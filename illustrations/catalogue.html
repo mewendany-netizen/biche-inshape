@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biche InShape — dessins des exercices</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #FFF8F0; font-family: Nunito, system-ui, sans-serif; color: #2D3436; }
+  .page { max-width: 375px; margin: 0 auto; padding: 24px 16px 40px; box-sizing: border-box; }
+  h1 { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .intro { font-size: 15px; font-weight: 600; color: #4F5659; margin: 0 0 20px; line-height: 1.4; }
+  .lot { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; font-size: 18px; color: #24577E; margin: 28px 0 12px; }
+  .exo { margin-bottom: 34px; }
+  .scene { background: #DCEEFB; border-radius: 28px; height: 236px; overflow: hidden; }
+  .scene svg, .mini svg { display: block; width: 100%; height: 100%; }
+  h2 { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; font-size: 22px; margin: 14px 0 8px; }
+  ul { margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  li { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+  li:first-child { font-size: 17px; font-weight: 800; color: #1D5488; }
+  li span { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; }
+  .minis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini { background: #DCEEFB; border-radius: 18px; height: 118px; overflow: hidden; position: relative; }
+  .mini b { position: absolute; top: 8px; left: 10px; font-size: 12px; font-weight: 800; background: #FFFFFF; color: #24577E; padding: 3px 9px; border-radius: 9px; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <h1>Dessins des exercices</h1>
+  <p class="intro">Chaque exercice : l'animation de la séance, puis le départ et l'arrivée pour la fiche. En orange : le muscle travaillé.</p>
+</div>
+<script src="rig.js"></script>
+<script src="exos-lot1.js"></script>
+<script src="exos-lot2.js"></script>
+<script src="exos-lot3.js"></script>
+<script src="exos-lot4.js"></script>
+<script src="exos-lot5.js"></script>
+<script src="exos-lot6.js"></script>
+<script src="exos-lot7.js"></script>
+<script>
+(function () {
+  const R = window.Rig;
+  const q = new URLSearchParams(location.search);
+  const onlyLot = q.get('lot') || window.DEFAULT_LOT || null, onlyId = q.get('id'), frozen = q.get('t');
+  const page = document.getElementById('page');
+  const dots = ['#2A72B5', '#9CC3E2', '#F7D46A'];
+  const live = [];
+  let lastLot = null;
+  for (const e of R.EXOS) {
+    if (onlyLot && String(e.lot) !== onlyLot) continue;
+    if (onlyId && e.id !== onlyId) continue;
+    if (e.lot !== lastLot) { const h = document.createElement('div'); h.className = 'lot'; h.textContent = e.lotName || ('Lot ' + e.lot); page.appendChild(h); lastLot = e.lot; }
+    const vb = e.viewBox || '0 0 360 248';
+    const sec = document.createElement('section');
+    sec.className = 'exo'; sec.id = e.id;
+    sec.innerHTML = `<div class="scene"><svg viewBox="${vb}" role="img" aria-label="Animation : ${e.nom}"></svg></div>
+      <h2>${e.nom}</h2>
+      <ul>${(e.consignes || []).map((c, i) => `<li><span style="background:${dots[i]}"></span>${c}</li>`).join('')}</ul>
+      <div class="minis"><div class="mini"><svg viewBox="${vb}"></svg><b>Départ</b></div><div class="mini"><svg viewBox="${vb}"></svg><b>Arrivée</b></div></div>`;
+    page.appendChild(sec);
+    const svgs = sec.querySelectorAll('svg');
+    svgs[1].innerHTML = R.render(e, 0, 0, true);
+    svgs[2].innerHTML = R.render(e, 1, 0, true);
+    live.push([e, svgs[0]]);
+  }
+  function frame(ms) {
+    const t = frozen !== null ? parseFloat(frozen) : ms / 1000;
+    for (const [e, svg] of live) {
+      const a = R.at(e.tempo || R.TEMPO.std, t);
+      svg.innerHTML = R.render(e, a.p, a.hold, false);
+    }
+    if (frozen === null) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
