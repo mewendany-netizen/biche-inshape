@@ -8,7 +8,7 @@
 
   // ---------- palette (cahier des charges : pas de rose) ----------
   const C = {
-    out: '#24384A', skin: '#F2C6A0', skinFar: '#E2B08A', hair: '#6B4A2F', tie: '#F7D46A',
+    out: '#24384A', skin: '#F2C6A0', skinFar: '#E2B08A', hair: '#EDC66B', hairDark: '#C99A3E', tie: '#2A72B5',
     top: '#3E9B66', topFar: '#33845A', legs: '#24577E', legsFar: '#1D4566',
     shoe: '#FFFFFF', shoeFar: '#E3E9ED', sole: '#9AA0A3',
     muscle: '#F08A3C', iron: '#4F5659', ironLight: '#7C8488', pad: '#4F6B82', padLight: '#6C88A0',
@@ -343,21 +343,46 @@
     return o.join('');
   }
 
+
+  // Cheveux bouclés : chaîne de boucles le long d'une courbe (racine → pointe)
+  function curlChain(root, ctrl, tip, r0, r1) {
+    const out = [], n = 7;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, u = 1 - t;
+      const p = [u * u * root[0] + 2 * u * t * ctrl[0] + t * t * tip[0], u * u * root[1] + 2 * u * t * ctrl[1] + t * t * tip[1]];
+      const d = norm([2 * u * (ctrl[0] - root[0]) + 2 * t * (tip[0] - ctrl[0]), 2 * u * (ctrl[1] - root[1]) + 2 * t * (tip[1] - ctrl[1])]);
+      out.push(circle(add(p, mul(perp(d), (i % 2 ? 1.6 : -1.6) * (i ? 1 : 0))), lerp(r0, r1, t)));
+    }
+    return out;
+  }
+  // Petits traits de boucles à l'intérieur de la chevelure
+  function curlMarks(c, up, fwd) {
+    const arc = (q, r, a0) => {
+      const p0 = add(q, mul(rotv(up, a0), r)), p1 = add(q, mul(rotv(up, a0 + 200), r));
+      return `<path d="M${f(p0[0])},${f(p0[1])}A${f(r)},${f(r)} 0 1 1 ${f(p1[0])},${f(p1[1])}" fill="none" stroke="${C.hairDark}" stroke-width="1.3" stroke-linecap="round"/>`;
+    };
+    return arc(add(c, mul(up, 5)), 2.6, 30) + arc(add(add(c, mul(up, -3)), mul(fwd, -3)), 2.4, 120);
+  }
+
   function sideHead(J, opts) {
     const Hc = J.head, fc = J.face, hd = J.hd;
     let s = '';
-    // queue de cheval : part de l'arrière du crâne et tombe vers le bas
+    // queue de cheval bouclée : part de l'arrière du crâne et tombe vers le bas
     const root = add(add(Hc, mul(fc, -10)), mul(hd, 5));
     const g = opts.hairDir || [0, 1];
-    const tip = add(add(root, mul(g, 22)), mul(fc, -5));
-    const ctrl = add(add(root, mul(fc, -14)), mul(g, 6));
-    const n = norm(perp(sub(tip, root)));
-    const a1 = add(root, mul(n, 5)), a2 = add(root, mul(n, -5));
-    s += part([path(`M${f(a1[0])},${f(a1[1])}Q${f(ctrl[0])},${f(ctrl[1])} ${f(tip[0])},${f(tip[1])}Q${f(ctrl[0] + n[0] * -4)},${f(ctrl[1] + n[1] * -4)} ${f(a2[0])},${f(a2[1])}Z`)], C.hair);
+    const tip = add(add(root, mul(g, 25)), mul(fc, -6));
+    const ctrl = add(add(root, mul(fc, -15)), mul(g, 6));
+    s += part(curlChain(root, ctrl, tip, 6.4, 4), C.hair);
     s += part([...seg(J.shoulder, add(Hc, mul(hd, -4)), 12, 11)], C.skin);
-    s += part([circle(Hc, 13.4)], C.hair);
+    // chevelure bouclée : un fond rond + des boucles sur le dessus et l'arrière
+    const curls = [circle(Hc, 13.4)];
+    for (let k = 0; k <= 7; k++) {
+      const ph = (-28 + k * 25) * Math.PI / 180;
+      curls.push(circle(add(Hc, add(mul(hd, 12.6 * Math.cos(ph)), mul(fc, -12.6 * Math.sin(ph)))), k % 2 ? 4.4 : 5));
+    }
+    s += part(curls, C.hair);
     s += part([circle(add(Hc, mul(fc, 2.8)), 11.2)], C.skin, { ow: 0 });
-    // frange sur le dessus
+    s += curlMarks(add(Hc, mul(fc, -6)), hd, fc);
     const eye = add(add(Hc, mul(fc, 8)), mul(hd, 2.5));
     s += `<ellipse cx="${f(eye[0])}" cy="${f(eye[1])}" rx="1.7" ry="2.2" fill="${C.eye}" transform="rotate(${f(angOf(hd) + 90)} ${f(eye[0])} ${f(eye[1])})"/>`;
     s += `<circle cx="${f(root[0])}" cy="${f(root[1])}" r="3.2" fill="${C.tie}" stroke="${C.out}" stroke-width="1.4"/>`;
@@ -378,7 +403,7 @@
     const o = [];
     if (layers.bg) o.push(layers.bg());
     // queue de cheval (de face : derrière la tête, sur le côté)
-    if (!spec.back) o.push(part([path(`M${cx + 5},${Y(15)} C${cx + 24},${Y(12)} ${cx + 29},${Y(32)} ${cx + 21},${Y(56)} C${cx + 19},${Y(42)} ${cx + 15},${Y(29)} ${cx + 3},${Y(22)} Z`)], C.hair));
+    if (!spec.back) o.push(part(curlChain([cx + 6, Y(16)], [cx + 30, Y(24)], [cx + 22, Y(58)], 6.4, 4), C.hair));
     // jambes
     const legs = [];
     const knees = {};
@@ -474,14 +499,22 @@
     // tête
     const hy = Y(33);
     if (spec.back) {
-      o.push(part([ellipse([cx, hy], 14.5, 17, 0)], C.hair));
-      o.push(part([path(`M${cx - 5},${hy - 6} C${cx - 9},${hy + 10} ${cx - 6},${hy + 26} ${cx},${hy + 34} C${cx + 6},${hy + 26} ${cx + 9},${hy + 10} ${cx + 5},${hy - 6} Z`)], C.hair));
+      const back = [ellipse([cx, hy], 14.5, 17, 0)];
+      for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; back.push(circle([cx + 14.5 * Math.cos(a), hy + 16.5 * Math.sin(a)], k % 2 ? 4.4 : 5.2)); }
+      o.push(part(back, C.hair));
+      o.push(part(curlChain([cx, hy - 6], [cx - 6, hy + 14], [cx, hy + 36], 6.6, 4.2), C.hair));
+      o.push(curlMarks([cx - 3, hy + 2], [0, -1], [1, 0]));
       o.push(`<circle cx="${cx}" cy="${hy - 6}" r="3.6" fill="${C.tie}" stroke="${C.out}" stroke-width="1.4"/>`);
       if (layers.top) o.push(layers.top(J));
       return o.join('');
     }
     o.push(part([ellipse([cx, hy], 14.5, 17, 0)], C.skin));
-    o.push(part([path(`M${cx - 15.5},${hy + 5} C${cx - 18},${hy - 16} ${cx - 8},${hy - 21} ${cx},${hy - 21} C${cx + 10},${hy - 21} ${cx + 18},${hy - 15} ${cx + 15.5},${hy + 7} C${cx + 13},${hy - 4} ${cx + 6},${hy - 10} ${cx - 2},${hy - 10.5} C${cx - 9},${hy - 9.5} ${cx - 13},${hy - 3} ${cx - 15.5},${hy + 5} Z`)], C.hair));
+    const cap = [ellipse([cx, hy - 11], 15.5, 9, 0)];
+    for (let k = 0; k <= 11; k++) {
+      const a = (152 + k * 21) * Math.PI / 180;
+      cap.push(circle([cx + 16 * Math.cos(a), hy - 1 + 18.5 * Math.sin(a)], k % 2 ? 4.6 : 5.4));
+    }
+    o.push(part(cap, C.hair));
     o.push(`<circle cx="${cx + 7}" cy="${hy - 19}" r="3.4" fill="${C.tie}" stroke="${C.out}" stroke-width="1.4"/>`);
     o.push(`<ellipse cx="${cx - 5.3}" cy="${hy + 2}" rx="1.7" ry="2.3" fill="${C.eye}"/><ellipse cx="${cx + 5.3}" cy="${hy + 2}" rx="1.7" ry="2.3" fill="${C.eye}"/>`);
     o.push(`<path d="M${cx - 4},${hy + 9.5} Q${cx},${hy + 12.5} ${cx + 4},${hy + 9.5}" stroke="${C.eye}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`);

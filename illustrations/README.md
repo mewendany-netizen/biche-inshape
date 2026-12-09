@@ -16,4 +16,4 @@ python3 build.py "Tous les dessins.html"   # page autonome (dossier dist/)
 
 ## Style
 
-Muscle travaillé en orange (#F08A3C), débardeur vert, legging bleu, contour #24384A, pas de rose. La consigne clé est montrée sur le dessin quand c'est utile (repère pointillé, flèche, étiquette « Serre 1 s »).
+Yléna est blonde aux cheveux bouclés (queue de cheval, chouchou bleu). Muscle travaillé en orange (#F08A3C), débardeur vert, legging bleu, contour #24384A, pas de rose. La consigne clé est montrée sur le dessin quand c'est utile (repère pointillé, flèche, étiquette « Serre 1 s »).
