@@ -1,4 +1,4 @@
-illustrations/shots/
-illustrations/dist/
 __pycache__/
+illustrations/dist/
+illustrations/shots/
 node_modules/
