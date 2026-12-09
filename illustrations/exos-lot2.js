@@ -85,6 +85,28 @@
   });
 
   // ------------------------------------------------------------------
+  // Élévations latérales haltères — vue de face
+  // ------------------------------------------------------------------
+  R.register({
+    id: 'elevations-laterales-halteres', nom: 'Élévations latérales haltères', lot, lotName, vue: 'face',
+    consignes: ["Jusqu'à hauteur d'épaules", "Bras légèrement vers l'avant", 'Pouces légèrement vers le haut'],
+    tempo: R.TEMPO.std,
+    draw(p, ctx) {
+      const th = lerp(9, 88, p), bend = lerp(4, 9, p);
+      const cueOp = ctx.mini ? (p > 0.5 ? 0.9 : 0.45) : lerp(0.45, 0.95, p);
+      return R.drawFront({ cx: 180, hl: ['deltoid'], arms: { L: { up: th, fore: th - bend }, R: { up: th, fore: th - bend } } }, {
+        bg() {
+          let s = Cue.floor(16, 344, 234) + Cue.dashed([20, 73], [340, 73], cueOp);
+          if (!ctx.mini) s += Cue.label(340, 64, "hauteur d'épaules", cueOp);
+          for (const sd of [-1, 1]) s += Cue.arc([180 + sd * 28, 73], 92, sd > 0 ? 66 : 114, sd > 0 ? 12 : 168, 0.35);
+          return s;
+        },
+        hand(sd, h) { return Gear.dbEnd(add(h.H, mul(h.d2, 3)), 10.5, { depth: [sd * 2.5, -2.5] }); }
+      });
+    }
+  });
+
+  // ------------------------------------------------------------------
   // Oiseau machine — vue de dos, assise face à la machine
   // ------------------------------------------------------------------
   R.register({
