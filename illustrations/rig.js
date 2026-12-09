@@ -236,7 +236,8 @@
     J.sh = add(J.shoulder, mul(J.td, -4));        // articulation de l'épaule
     J.shF = add(J.sh, OFF);
     // bras proche
-    if (P.handAt) { J.wrist = P.handAt; J.elbow = ik(J.sh, L.uarm, J.wrist, L.farm, P.elbowSide || 1); J.wrist = add(J.elbow, mul(norm(sub(P.handAt, J.elbow)), L.farm)); }
+    if (P.elbowAt) { J.elbow = P.elbowAt; J.wrist = P.handAt; }
+    else if (P.handAt) { J.wrist = P.handAt; J.elbow = ik(J.sh, L.uarm, J.wrist, L.farm, P.elbowSide || 1); J.wrist = add(J.elbow, mul(norm(sub(P.handAt, J.elbow)), L.farm)); }
     else { J.elbow = add(J.sh, mul(d('uarm'), L.uarm)); J.wrist = add(J.elbow, mul(d('farm'), L.farm)); }
     // bras éloigné
     if (P.handAtF) { J.elbowF = ik(J.shF, L.uarm, P.handAtF, L.farm, P.elbowSideF || P.elbowSide || 1); J.wristF = add(J.elbowF, mul(norm(sub(P.handAtF, J.elbowF)), L.farm)); }
