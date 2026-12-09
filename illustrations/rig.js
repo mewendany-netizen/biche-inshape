@@ -386,19 +386,26 @@
       if (layers.seat) o.push(layers.seat());
       o.push(part([path(`M${cx - 23},${Y(120)} L${cx + 23},${Y(120)} L${cx + 28},${seatY - 2} Q${cx},${seatY + 4} ${cx - 28},${seatY - 2} Z`)], C.legs));
     } else if (!spec.legs || spec.legs === 'stand' || spec.legs.stand) {
-      const spread = (spec.legs && spec.legs.spread) || 0;
+      const lg = spec.legs || {};
+      const spread = lg.spread || 0;
       for (const s of [-1, 1]) {
-        const hip = [cx + s * 13, Y(134)], knee = [cx + s * (15 + spread * 0.5), Y(183)], ank = [cx + s * (16 + spread), Y(223)];
-        legs.push(...seg(hip, knee, 25, 17), ...seg(knee, ank, 17, 11));
-        knees[s] = knee; knees['a' + s] = ank;
+        const hip = [cx + s * 13, Y(134)];
+        let knee = [cx + s * (15 + spread * 0.5), Y(183)], ank = [cx + s * (16 + spread), Y(223)];
+        const abd = s > 0 ? (lg.abdR || 0) : 0;            // écart de la jambe droite du dessin (abduction)
+        if (abd) { knee = add(hip, rotv(sub(knee, hip), -abd)); ank = add(hip, rotv(sub(ank, hip), -abd)); }
+        if (lg.knees) { knee = [cx + s * 15, Y(178)]; legs.push(...seg(hip, knee, 25, 18)); }
+        else legs.push(...seg(hip, knee, 25, 17), ...seg(knee, ank, 17, 11));
+        knees[s] = knee; knees['a' + s] = ank; knees['r' + s] = abd;
       }
       legs.push(path(`M${cx - 23},${Y(120)} L${cx + 23},${Y(120)} L${cx + 26},${Y(140)} Q${cx},${Y(150)} ${cx - 26},${Y(140)} Z`));
       o.push(part(legs, C.legs));
-      for (const s of [-1, 1]) {
-        const a = knees['a' + s];
+      if (!lg.knees) for (const s of [-1, 1]) {
+        const a = knees['a' + s], r = knees['r' + s];
+        if (r) { o.push(part([ellipse(add(a, rotv([s * 2, 5], -r)), 12, 6.5, -r)], C.shoe)); continue; }
         o.push(part([ellipse([a[0] + s * 2, floorY - 6], 12, 6.5, 0)], C.shoe));
         o.push(`<path d="M${f(a[0] + s * 2 - 11)},${floorY - 3} Q${f(a[0] + s * 2)},${floorY + 1} ${f(a[0] + s * 2 + 11)},${floorY - 3}" stroke="${C.sole}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
       }
+      if (hl.has('gmed')) for (const s of [-1, 1]) o.push(muscle([ellipse(add([cx + s * 21, Y(132)], rotv([0, 0], 0)), 6.5, 10, s * 8)]));
     } else {
       // assise : cuisses vers nous (raccourcies), tibias qui descendent
       const kx = spec.legs.kx, seatY = spec.legs.seatY;
