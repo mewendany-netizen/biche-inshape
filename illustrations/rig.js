@@ -447,9 +447,9 @@
       let t = '';
       if (layers.behindArm) t += layers.behindArm(s, J.hands[s]);
       t += part([circle(j, 9.5), ...seg(j, E, 13.5, 10.5), ...seg(E, H, 10.5, 8.5), circle(H, 5.8)], C.skin);
-      if (hl.has('deltoid')) t += part([...seg(add(j, mul(d1, -1)), add(j, mul(d1, 22)), 18, 11)], C.muscle);
-      if (hl.has('biceps')) t += muscle([ellipse(add(j, mul(d1, ul * 0.6)), ul * 0.28, 4, angOf(d1))]);
-      if (hl.has('triceps')) t += muscle([ellipse(add(j, mul(d1, ul * 0.6)), ul * 0.28, 4, angOf(d1))]);
+      if (!a.plain && hl.has('deltoid')) t += part([...seg(add(j, mul(d1, -1)), add(j, mul(d1, 22)), 18, 11)], C.muscle);
+      if (!a.plain && hl.has('biceps')) t += muscle([ellipse(add(j, mul(d1, ul * 0.6)), ul * 0.28, 4, angOf(d1))]);
+      if (!a.plain && hl.has('triceps')) t += muscle([ellipse(add(j, mul(d1, ul * 0.6)), ul * 0.28, 4, angOf(d1))]);
       if (layers.hand) t += layers.hand(s, J.hands[s]);
       armSvg.push(t);
     }
@@ -525,7 +525,10 @@
     return e;
   }
 
-  window.Rig = { C, L, OFF, add, sub, mul, len, norm, perp, dir, angOf, rotv, lerp, lerpAng, lerpPt, mid, f, ik,
+  // personne debout de profil, cheville proche en x
+  function stand(x, floorY, o) { return Object.assign({ root: 'ankle', at: [x, floorY - 9.5], shin: 92, thigh: 88, torso: 271, neck: 0, uarm: 92, farm: 90 }, o || {}); }
+
+  window.Rig = { stand, C, L, OFF, add, sub, mul, len, norm, perp, dir, angOf, rotv, lerp, lerpAng, lerpPt, mid, f, ik,
     circle, ellipse, path, poly, seg, rrect, obox, part, muscle, hexagon, line, Cue, Gear,
     solve, interp, drawSide, drawFront, TEMPO, at, EXOS, register, sideExo, render };
 })();
