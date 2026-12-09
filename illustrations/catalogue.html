@@ -65,8 +65,9 @@
   }
   function frame(ms) {
     const t = frozen !== null ? parseFloat(frozen) : ms / 1000;
+    const forcedP = q.get('p');
     for (const [e, svg] of live) {
-      const a = R.at(e.tempo || R.TEMPO.std, t);
+      const a = forcedP !== null ? { p: parseFloat(forcedP), hold: 1 } : R.at(e.tempo || R.TEMPO.std, t);
       svg.innerHTML = R.render(e, a.p, a.hold, false);
     }
     if (frozen === null) requestAnimationFrame(frame);

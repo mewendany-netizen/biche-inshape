@@ -71,7 +71,7 @@
     }
   });
 
-  const TM = { hip: [140, 168] };
+  const TM = { hip: [140, 161] };
   reg(A, {
     id: 'tirage-machine-prise-large', nom: 'Tirage machine prise large',
     consignes: ['Coudes vers le bas', "Poitrine contre l'appui", 'Retour lent'],
@@ -115,7 +115,7 @@
     consignes: ['Omoplates serrées', 'Banc à 30-45°', 'Coudes à 45° du corps'],
     tempo: R.TEMPO.std, hl: ['chest'], floorY: 225,
     pose(p) {
-      const P = { root: 'hip', at: [200, 162], torso: 216, thigh: 6, shin: 94, neck: 16 };
+      const P = { root: 'hip', at: [200, 162], torso: 216, thigh: 2, shin: 83, neck: 16 };
       const J = R.solve(P);
       P.handAt = lerpPt(add(J.sh, [4, -16]), add(J.sh, [12, -71]), p); P.elbowSide = -1;
       P.handAtF = add(P.handAt, R.OFF); P.elbowSideF = -1;
@@ -264,10 +264,10 @@
 
   // =========================== 5b : ABDOS ===========================
   const plankPose = (p) => {
-    const sh = [222, 174], th = 348.5;
+    const sh = [222, 174], th = 351.5;
     const hip = sub(sh, mul(dir(th), 66));
     const straight = add(hip, mul(dir(th + 180), 106));
-    return { root: 'shoulder', at: sh, torso: th, neck: 6, footAt: lerpPt([104, 212], straight, p), kneeSide: -1, foot: lerp(20, 70, p), uarm: 90, farm: 0 };
+    return { root: 'shoulder', at: sh, torso: th, neck: 6, footAt: lerpPt([60, 197.5], straight, p), kneeSide: -1, foot: 40, uarm: 90, farm: 0 };
   };
   reg(B, {
     id: 'planche', nom: 'Planche', chrono: true,
@@ -292,7 +292,7 @@
     id: 'releve-jambes-allongee', nom: 'Relevé de jambes allongée', viewBox: '20 60 310 214',
     consignes: ['Bas du dos plaqué', 'Genoux pliés', 'Descente lente'],
     tempo: R.TEMPO.slowDown, hl: ['abs'], floorY: 222, hairDir: [-1, -0.15],
-    start: { root: 'shoulder', at: [100, 209], torso: 180, neck: 0, thigh: 342, shin: 24, foot: 300, uarm: 6, farm: 3 },
+    start: { root: 'shoulder', at: [100, 209], torso: 180, neck: 0, thigh: 342, shin: 18, foot: 300, uarm: 6, farm: 3 },
     end: { root: 'shoulder', at: [100, 209], torso: 180, neck: 0, thigh: 272, shin: 2, foot: 280, uarm: 6, farm: 3 },
     layers() { return { bg: () => Gear.mat(28, 300, 222) }; }
   });
@@ -389,13 +389,13 @@
     consignes: ['Descendre sans douleur', 'Buste légèrement penché', 'Épaules basses'],
     tempo: R.TEMPO.slowDown, hl: ['triceps', 'chest'], floorY: FLOOR,
     pose(p) {
-      return { root: 'shoulder', at: [lerp(172, 170, p), lerp(78, 104, p)], torso: lerp(278, 284, p), neck: 0, thigh: 94, shin: 182, foot: 182, handAt: [178, 146], elbowSide: 1 };
+      return { root: 'shoulder', at: [lerp(172, 170, p), lerp(52, 78, p)], torso: lerp(278, 284, p), neck: 0, thigh: 94, shin: 182, foot: 182, handAt: [178, 120], elbowSide: 1 };
     },
     layers() {
       return {
-        bg: () => part([rrect(214, 20, 12, FLOOR - 20, 4), rrect(110, FLOOR - 6, 140, 6, 3), rrect(188, 140, 30, 9, 4)], C.metal),
+        bg: () => part([rrect(214, 20, 12, FLOOR - 20, 4), rrect(110, FLOOR - 6, 140, 6, 3), rrect(188, 114, 30, 9, 4)], C.metal),
         front: J => Gear.pad(add(J.knee, [-18, 12]), 62, 12, 0, C.padLight) + part([...seg(add(J.knee, [10, 16]), [214, add(J.knee, [10, 16])[1]], 7, 7)], C.metalDark),
-        top: J => part([obox([178, 146], 26, 8, 0, 4)], C.iron)
+        top: J => part([obox([178, 120], 26, 8, 0, 4)], C.iron)
       };
     }
   });

@@ -40,7 +40,7 @@
   // ------------------------------------------------------------------
   // Chest press machine — profil, assise
   // ------------------------------------------------------------------
-  const CP = { hip: [150, 166], floor: 224 };
+  const CP = { hip: [150, 161], floor: 224 };
   R.sideExo({
     id: 'chest-press-machine', nom: 'Chest press machine', lot, lotName,
     consignes: ['Omoplates serrées', 'Coudes à 45° du corps', 'Ne pas verrouiller les coudes'],
@@ -56,7 +56,7 @@
       return {
         bg: () => {
           let s = part([rrect(98, 70, 14, CP.floor - 70, 4), rrect(80, CP.floor - 6, 150, 6, 3), rrect(138, CP.hip[1] + 12, 10, CP.floor - CP.hip[1] - 12, 3)], C.metal);
-          s += Gear.pad([118, 128], 100, 16, 264, C.pad);
+          s += Gear.pad([118, 123], 100, 16, 264, C.pad);
           s += part([rrect(120, CP.hip[1] + 4, 66, 14, 7)], C.padLight);
           return s;
         },

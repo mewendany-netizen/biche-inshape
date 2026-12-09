@@ -69,12 +69,13 @@
     id: 'tractions-assistees-machine', nom: 'Tractions assistées machine',
     consignes: ['Descente contrôlée', "Genoux sur l'appui", 'Menton au-dessus de la barre'],
     tempo: R.TEMPO.slowDown, hl: ['lats'], floorY: FLOOR,
-    pose(p) { return { root: 'shoulder', at: [lerp(170, 172, p), lerp(112, 66, p)], torso: 272, neck: lerp(0, -10, p), thigh: 96, shin: 186, foot: 186, handAt: [192, 36], elbowSide: 1 }; },
+    pose(p) { return { root: 'shoulder', at: [lerp(170, 168, p), lerp(77, 18, p)], torso: 272, neck: lerp(0, -10, p), thigh: 96, shin: 186, foot: 186, handAt: [196, 10], elbowSide: 1 }; },
+    viewBox: '-10 -30 380 262',
     layers() {
       return {
-        bg: () => part([rrect(226, 10, 12, FLOOR - 10, 4), rrect(110, FLOOR - 6, 140, 6, 3), rrect(186, 30, 44, 9, 4)], C.metal),
+        bg: () => part([rrect(226, -16, 12, FLOOR + 16, 4), rrect(110, FLOOR - 6, 140, 6, 3), rrect(190, 4, 40, 9, 4)], C.metal),
         front: J => Gear.pad(add(J.knee, [-20, 12]), 62, 12, 0, C.padLight) + part([...seg(add(J.knee, [10, 16]), [226, add(J.knee, [10, 16])[1]], 7, 7)], C.metalDark),
-        top: J => part([obox([192, 36], 24, 8, 0, 4)], C.iron)
+        top: J => part([obox([196, 10], 24, 8, 0, 4)], C.iron)
       };
     }
   });
@@ -211,7 +212,7 @@
     id: 'pompes-pike', nom: 'Pompes pike, puis pompes hindoues',
     consignes: ['Fesses hautes', 'Tête vers le sol entre les mains', "Coudes vers l'arrière"],
     tempo: R.TEMPO.slowDown, hl: ['deltoid'], floorY: 222,
-    pose(p) { return { root: 'ankle', at: [84, 210], shin: 124, thigh: 124, foot: 40, torso: lerp(50, 66, p), neck: lerp(-6, -24, p), handAt: [222, 212], elbowSide: -1, handAtF: [225, 211], elbowSideF: -1 }; },
+    pose(p) { return { root: 'ankle', at: [84, 199.5], shin: 124, thigh: 124, foot: 40, torso: lerp(50, 66, p), neck: lerp(-6, -24, p), handAt: [222, 212], elbowSide: -1, handAtF: [225, 211], elbowSideF: -1 }; },
     layers() { return { bg: () => Gear.mat(40, 300, 222) }; }
   });
 
@@ -239,7 +240,7 @@
     consignes: ['Omoplates serrées', 'Dos collé au dossier', 'Retour lent'],
     tempo: R.TEMPO.std, hl: ['chest'], floorY: FLOOR,
     pose(p) {
-      const P = { root: 'hip', at: [150, 168], torso: 252, thigh: 2, shin: 96, neck: 8 };
+      const P = { root: 'hip', at: [150, 161], torso: 252, thigh: 2, shin: 96, neck: 8 };
       const J = R.solve(P);
       P.handAt = lerpPt(add(J.sh, [20, -6]), add(J.sh, [50, -54]), p); P.elbowSide = 1;
       P.handAtF = add(P.handAt, R.OFF);
@@ -247,8 +248,8 @@
     },
     layers() {
       return {
-        bg: () => part([rrect(98, 50, 14, FLOOR - 50, 4), rrect(80, FLOOR - 6, 150, 6, 3), rrect(138, 180, 10, FLOOR - 180, 3)], C.metal) +
-                  Gear.pad([116, 124], 104, 16, 252, C.pad) + part([rrect(120, 172, 66, 14, 7)], C.padLight),
+        bg: () => part([rrect(98, 50, 14, FLOOR - 50, 4), rrect(80, FLOOR - 6, 150, 6, 3), rrect(138, 173, 10, FLOOR - 173, 3)], C.metal) +
+                  Gear.pad([116, 117], 104, 16, 252, C.pad) + part([rrect(120, 165, 66, 14, 7)], C.padLight),
         mid: J => part([...seg(J.wristF, [106, 54], 7, 7)], C.metalDark),
         top: J => part([obox(J.wrist, 22, 7, 70, 3.5)], C.iron)
       };
@@ -263,7 +264,7 @@
     id: 'pompes-inclinees', nom: 'Pompes inclinées, mains sur un banc',
     consignes: ['Corps gainé', 'Mains sous les épaules', 'Poitrine vers le banc'],
     tempo: R.TEMPO.slowDown, hl: ['chest'], floorY: 222,
-    pose: p => { const P = pushPose(p, [56, 210], 164, 40, 26); P.handAtF = add(P.handAt, R.OFF); return P; },
+    pose: p => { const P = pushPose(p, [56, 198], 164, 35, 21.6); P.handAtF = add(P.handAt, R.OFF); return P; },
     layers() { return { bg: () => Gear.bench(160, 300, 170, 222) }; }
   });
 
@@ -288,7 +289,7 @@
     id: 'pompes-au-sol', nom: 'Pompes au sol, puis larges, puis diamant',
     consignes: ['Corps gainé', 'Coudes à 45° du corps', 'Poitrine près du sol'],
     tempo: R.TEMPO.slowDown, hl: ['chest'], floorY: 222,
-    pose: p => { const P = pushPose(p, [40, 210], 214, 23.5, 8); P.handAtF = add(P.handAt, R.OFF); return P; },
+    pose: p => { const P = pushPose(p, [40, 198], 214, 19.2, 4); P.handAtF = add(P.handAt, R.OFF); return P; },
     layers() { return { bg: () => Gear.mat(20, 320, 222) }; }
   });
 
@@ -297,8 +298,8 @@
     id: 'bird-dog', nom: 'Bird dog',
     consignes: ['Dos plat', 'Bras et jambe opposés', 'Mouvement lent'],
     tempo: R.TEMPO.squeeze, hl: ['abs', 'glutes'], floorY: 222,
-    start: { root: 'hip', at: [140, 160], torso: 347, neck: -6, thigh: 90, shin: 180, foot: 180, thighF: 90, shinF: 180, footF: 180, uarm: 92, farm: 90, uarmF: 92, farmF: 90 },
-    end: { root: 'hip', at: [140, 160], torso: 347, neck: -6, thigh: 90, shin: 180, foot: 180, thighF: 182, shinF: 182, footF: 90, uarm: 352, farm: 352, uarmF: 92, farmF: 90 },
+    start: { root: 'hip', at: [140, 153], torso: 347, neck: -6, thigh: 90, shin: 173, foot: 175, thighF: 90, shinF: 173, footF: 175, uarm: 92, farm: 90, uarmF: 92, farmF: 90 },
+    end: { root: 'hip', at: [140, 153], torso: 347, neck: -6, thigh: 90, shin: 173, foot: 175, thighF: 182, shinF: 182, footF: 90, uarm: 352, farm: 352, uarmF: 92, farmF: 90 },
     layers() { return { bg: () => Gear.mat(20, 320, 222) }; }
   });
 
@@ -319,7 +320,7 @@
         front: J => Gear.band(add(add(J.shoulder, mul(J.front, 12)), mul(J.td, -24)), J.wrist)
       };
     },
-    cues(J, p, ctx, layer) { return layer === 'over' && !ctx.mini ? Cue.pill(J.wrist[0] + 4, 58, 'Tiens 2 s', ctx.hold) : ''; }
+    cues(J, p, ctx, layer) { return layer === 'over' && !ctx.mini ? Cue.pill(262, 112, 'Tiens 2 s', ctx.hold) : ''; }
   });
 
   regF({

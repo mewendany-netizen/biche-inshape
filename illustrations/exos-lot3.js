@@ -51,8 +51,8 @@
     id: 'kickback-poulie', nom: 'Kickback poulie', lot, lotName,
     consignes: ['Ne pas cambrer le dos', "Pousser le talon vers l'arrière", 'Retour lent'],
     tempo: R.TEMPO.std, hl: ['glutes'], floorY: FLOOR,
-    start: { root: 'hip', at: KB.hip, torso: 300, neck: -10, thigh: 98, shin: 112, foot: 10, footAtF: [180, ANK], handAt: [250, 106], handAtF: [252, 104] },
-    end: { root: 'hip', at: KB.hip, torso: 300, neck: -10, thigh: 136, shin: 134, foot: 46, footAtF: [180, ANK], handAt: [250, 106], handAtF: [252, 104] },
+    start: { root: 'hip', at: KB.hip, torso: 300, neck: -10, thigh: 98, shin: 112, foot: 4, footF: 0, footAtF: [180, ANK], handAt: [250, 106], handAtF: [252, 104] },
+    end: { root: 'hip', at: KB.hip, torso: 300, neck: -10, thigh: 136, shin: 134, foot: 46, footF: 0, footAtF: [180, ANK], handAt: [250, 106], handAtF: [252, 104] },
     layers() {
       return {
         bg: () => Gear.cableTower(KB.tower, 16, FLOOR, FLOOR - 18, 1),
@@ -143,13 +143,13 @@
         top: J => Gear.handle(J.wrist, 90)
       };
     },
-    cues(J, p, ctx, layer) { return layer === 'over' && !ctx.mini ? Cue.pill(J.wrist[0] + 4, 58, 'Tiens 2 s', ctx.hold) : ''; }
+    cues(J, p, ctx, layer) { return layer === 'over' && !ctx.mini ? Cue.pill(262, 112, 'Tiens 2 s', ctx.hold) : ''; }
   });
 
   // ------------------------------------------------------------------
   // Curl pupitre haltère — profil, assise au pupitre
   // ------------------------------------------------------------------
-  const PU = { hip: [150, 168] };
+  const PU = { hip: [150, 159] };
   R.sideExo({
     id: 'curl-pupitre-haltere', nom: 'Curl pupitre haltère', lot, lotName,
     consignes: ['Pas de rebond en bas', 'Bras posé derrière le banc', 'Descente lente'],

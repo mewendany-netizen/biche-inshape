@@ -54,7 +54,7 @@
     consignes: ['Dos plat en reculant'], tempo: R.TEMPO.slowDown, floorY: FLOOR,
     pose(p) {
       return { root: 'knee', at: [138, 212], thigh: lerp(90, 56, p), shin: 180, foot: 180, thighF: lerp(90, 56, p), shinF: 180, footF: 180,
-               torso: lerp(347, 6, p), neck: -6, handAt: [218, 214], handAtF: [221, 213], elbowSide: 1 };
+               torso: lerp(347, 352, p), neck: -6, handAt: [218, 214], handAtF: [221, 213], elbowSide: 1 };
     },
     layers() { return { bg: () => Gear.mat(40, 300, FLOOR) }; },
     cues(J, p, ctx, layer) { return layer === 'under' && !ctx.mini ? Cue.arrow([96, 140], [62, 156], 0.35) : ''; }
@@ -141,8 +141,8 @@
     id: 'echauf-pompes-scapulaires', nom: 'Pompes scapulaires, mains sur un banc',
     consignes: ['Bras tendus, seules les omoplates bougent'], tempo: R.TEMPO.std, hl: [], floorY: FLOOR,
     pose(p) {
-      const a = lerp(39.5, 42.5, p);
-      return { root: 'ankle', at: [56, 208], shin: 180 - a, thigh: 180 - a, torso: 360 - a, foot: 50, neck: -4, handAt: [206, 166], handAtF: [209, 165] };
+      const a = lerp(35.5, 38, p);
+      return { root: 'ankle', at: [56, 198.5], shin: 180 - a, thigh: 180 - a, torso: 360 - a, foot: 50, neck: -4, handAt: [206, 166], handAtF: [209, 165] };
     },
     layers() { return { bg: () => Gear.bench(160, 300, 170, FLOOR) }; },
     cues(J, p, ctx, layer) { return layer === 'under' && !ctx.mini ? Cue.arrow([250, 110], [250, 82], 0.35) : ''; }
