@@ -18,7 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
       - run: npm ci
       - run: npm run check
       - run: npm run build
@@ -34,11 +37,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.navigateur.moteur }}
       - run: npm run build
       - run: npx playwright test --project=${{ matrix.navigateur.projet }}
       - uses: actions/upload-artifact@v4
         if: failure()
-        with: { name: echecs-${{ matrix.navigateur.projet }}, path: app/test-results, retention-days: 7 }
+        with:
+          name: echecs-${{ matrix.navigateur.projet }}
+          path: app/test-results
+          retention-days: 7
