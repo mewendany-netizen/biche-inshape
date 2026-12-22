@@ -5,7 +5,10 @@ const CACHE = 'biche-inshape-__VERSION__';
 const FICHIERS = __FICHIERS__;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
+  // « reload » : tout est repris du site. Sans cela, le téléphone peut ressortir un fichier de l'ancienne version
+  // (l'hébergeur autorise à les garder 10 minutes) et mélanger deux versions : écran blanc.
+  const frais = FICHIERS.map((f) => new Request(f, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(frais)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

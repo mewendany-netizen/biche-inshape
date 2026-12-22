@@ -81,6 +81,11 @@ test("P42 · nouvelle version en ligne : elle sert à l'ouverture suivante, donn
     await expect(page.locator('#app'), 'jamais d’écran blanc').not.toBeEmpty();
     await expect(page.getByRole('heading', { name: 'Coucou Yléna 2' })).toBeVisible();
     expect(await lire(page)).toEqual(donnees);
+    // La nouvelle version est complète dans le téléphone : elle s'ouvre aussi quand le site ne répond plus.
+    serveur.closeAllConnections();
+    await new Promise((ok) => serveur.close(ok));
+    await page.goto(`${url}?date=2026-12-23`);
+    await expect(page.getByRole('heading', { name: 'Coucou Yléna 2' })).toBeVisible();
   } finally {
     serveur.close();
     rmSync(dossier, { recursive: true });
