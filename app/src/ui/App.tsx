@@ -79,7 +79,8 @@ export function App() {
   // Chargement
   useEffect(() => {
     void demanderStockagePersistant();
-    Promise.all([charger(magasins.reel), charger(magasins.essai), magasins.soucis.lire()])
+    // L'essai et les soucis sont accessoires : s'ils sont illisibles, les vraies données s'ouvrent quand même.
+    Promise.all([charger(magasins.reel), charger(magasins.essai).catch(() => null), magasins.soucis.lire().catch(() => null)])
       .then(([a, e, so]) => {
         let etat = a ?? nouvelleApp(departParDefaut(aujourdhui));
         if (!a) ecrireReel(etat);
@@ -136,6 +137,8 @@ export function App() {
           try {
             const a = lireFichier(t);
             ecrireReel(a);
+            ecrireEssai(null);
+            ecrireFilm(null);
             setErreur(null);
           } catch (e) {
             setErreur(e instanceof Error ? e.message : String(e));

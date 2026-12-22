@@ -20,7 +20,7 @@ export function lireSoucis(texte: string | null): Souci[] {
   if (!texte) return [];
   try {
     const l = JSON.parse(texte) as unknown;
-    return Array.isArray(l) ? (l as Souci[]) : [];
+    return Array.isArray(l) ? (l as Souci[]).filter((s) => s && typeof s.quand === 'string' && typeof s.texte === 'string' && s.details) : [];
   } catch {
     return [];
   }

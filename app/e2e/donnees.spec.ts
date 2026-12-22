@@ -129,6 +129,16 @@ test('P39 · données illisibles : pas d’écran blanc, import possible', async
   await expect(bouton(page, 'Démarrer')).toBeVisible();
 });
 
+test('P39 · données illisibles pendant un essai : la copie importée remplace tout, l’essai ne revient pas', async ({ page }) => {
+  const essai = scenario('essai-en-cours');
+  await ouvrir(page, { ...essai, etat: 'abîmé' });
+  await importer(page, essai.etat!);
+  await expect(page.getByText('Le programme commence lundi')).toBeVisible();
+  await expect.poll(() => lireBrut(page, 'essai')).toBeNull();
+  await page.reload();
+  await expect(page.getByText('Le programme commence lundi')).toBeVisible();
+});
+
 test('P39 · essai abîmé : les vraies données restent accessibles', async ({ page }) => {
   await ouvrir(page, { ...scenario('semaine-2-mercredi'), essai: '{abîmé' });
   await expect(bouton(page, 'Démarrer')).toBeVisible();
