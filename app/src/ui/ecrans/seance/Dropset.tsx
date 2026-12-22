@@ -1,7 +1,8 @@
 import type { Charge } from '../../../moteur/charges';
 import { dropsetFait } from '../../../moteur/film';
 import { texteCharge } from '../../../moteur/textesCharges';
-import { BoutonPrincipal, Icone, Surtitre } from '../../composants';
+import { BoutonPrincipal, Surtitre } from '../../composants';
+import { Icone } from '../../icones';
 import { useCtx } from '../../contexte';
 import { ZoneDessin } from '../../images';
 import { type PropsEtape, nomExo, Tuile } from './morceaux';

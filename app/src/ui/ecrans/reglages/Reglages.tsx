@@ -1,6 +1,5 @@
-/** Réglages (maquette Reglages). */
-import { JOURS } from '../../../moteur/calendrier';
 import { useState } from 'preact/hooks';
+import { JOURS } from '../../../moteur/calendrier';
 import { type Materiel, type TailleDisque, avecPlusPetitDisque, listeHalteres } from '../../../moteur/materiel';
 import { changerJoursDeSalle, changerReglagesMateriel } from '../../../moteur/reglages';
 import { choisirFormule } from '../../../moteur/semaine';
@@ -9,8 +8,7 @@ import { exporter, importer } from '../../../stockage/donnees';
 import { BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../../composants';
 import { useCtx } from '../../contexte';
 import { INITIALES_JOURS, dateEntete, dateLongue } from '../../dates';
-import { partagerFichier } from '../../partage';
-import { envoyerSoucis } from '../Essai';
+import { envoyerSoucis, partagerFichier } from '../../partage';
 import { FeuilleDate } from './FeuilleDate';
 
 const LIGNE = 'padding: 11px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: none; background: none; color: #2D3436; text-align: left';

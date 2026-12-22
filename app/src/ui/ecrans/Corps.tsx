@@ -1,7 +1,8 @@
 /** Mon corps : récap de la semaine sur la silhouette (maquette Corps). */
 import { type Zone } from '../../moteur/bibliotheque';
 import { recapDeLaSemaine } from '../../moteur/recap';
-import { BarreOnglets, CARTE, Icone } from '../composants';
+import { BarreOnglets, CARTE } from '../composants';
+import { Icone } from '../icones';
 import { useCtx } from '../contexte';
 import { NIVEAUX, couleursDuRecap } from '../couleurs';
 import { Silhouettes } from '../images';

@@ -4,7 +4,8 @@
  */
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { BoutonPrincipal, Etoile, Icone, IconePause, STYLE_SECONDAIRE } from './composants';
+import { BoutonPrincipal, STYLE_SECONDAIRE } from './composants';
+import { Etoile, Icone, IconePause } from './icones';
 import { minSec } from './dates';
 
 /** Où en est un minuteur : `fin` = heure de fin (ms) s'il tourne, `reste` = secondes restantes s'il est en pause. */

@@ -256,7 +256,7 @@ export function demanderGene(f: Film): boolean {
 }
 
 /** Enregistre la séance dans le journal (progression de chaque exercice). */
-export function enregistrer(app: EtatApp, f: Film): EtatApp {
+export function enregistrerFilm(app: EtatApp, f: Film): EtatApp {
   let a = terminer(app, f.preparee, { deroulements: f.deroulements, ressenti: f.ressenti, avis: f.avis, enPlus: f.enPlus, dureeMin: f.dureeMin }, f.date);
   if (f.gene !== null) a = repondreGeneBasVentre(a, f.gene);
   return a;

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { enregistrer, cycleDe, demanderGene, exosFaits } from '../../../moteur/film';
+import { enregistrerFilm, cycleDe, demanderGene, exosFaits } from '../../../moteur/film';
 import type { ExoPrepare } from '../../../moteur/preparation';
 import type { Avis } from '../../../moteur/progression';
 import { BoutonPrincipal, BoutonRond, BoutonSecondaire, CARTE_LEGERE } from '../../composants';
@@ -17,7 +17,7 @@ export function AvisParExo({ film, setFilm }: PropsSeance) {
     const f = { ...film, avis: a };
     if (demanderGene(f)) setFilm({ ...f, etape: { t: 'gene' } });
     else {
-      maj((app) => enregistrer(app, f));
+      maj((app) => enregistrerFilm(app, f));
       setFilm({ ...f, enregistre: true, etape: { t: 'muscles' } });
     }
   };

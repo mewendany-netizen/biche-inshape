@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { regle } from '../src/moteur/bibliotheque';
 import { dureeEstimee } from '../src/moteur/duree';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
-import { type Etape, type Film, arreter, debutExo, demanderGene, dropsetFait, enregistrer, etapeSuivante, etapesEchauffement, exosFaits, nouveauFilm, passerFinisher, remplacerDansFilm, repondre, serieTerminee, seriesFaites } from '../src/moteur/film';
+import { type Etape, type Film, arreter, debutExo, demanderGene, dropsetFait, enregistrerFilm, etapeSuivante, etapesEchauffement, exosFaits, nouveauFilm, passerFinisher, remplacerDansFilm, repondre, serieTerminee, seriesFaites } from '../src/moteur/film';
 import { semaineType } from '../src/moteur/programme';
 import { nouvelEtat } from '../src/moteur/progression';
 import { niveauRecap, recapDeLaSemaine } from '../src/moteur/recap';
@@ -50,7 +50,7 @@ describe('Le petit film', () => {
     for (let k = 1; k < etapes.length; k++) expect(etapes[k - 1]?.t === 'repos' && etapes[k]?.t === 'repos').toBe(false);
     expect(etapes[etapes.length - 2]?.t).not.toBe('repos');
     expect(film.etape.t).toBe('fin');
-    const a = enregistrer(app, { ...film, ressenti: 'bien', dureeMin: 46 });
+    const a = enregistrerFilm(app, { ...film, ressenti: 'bien', dureeMin: 46 });
     expect(a.journal).toHaveLength(1);
     expect(a.journal[0]?.dureeMin).toBe(46);
     for (const x of a.journal[0]?.exos ?? []) expect(x.faites).toBe(x.prevues);
@@ -91,7 +91,7 @@ describe('Le petit film', () => {
     expect(film.etape.t).toBe('finisher');
     const g = passerFinisher(film);
     const fin = jouer(app, g).film;
-    const a = enregistrer(app, { ...fin, ressenti: 'bien' });
+    const a = enregistrerFilm(app, { ...fin, ressenti: 'bien' });
     const finisher = s.blocs.find((b) => b.role === 'finisher');
     const exosFinisher = a.journal[0]?.exos.filter((x) => x.emplacement === finisher?.emplacement) ?? [];
     expect(exosFinisher.length).toBe(2);
@@ -122,7 +122,7 @@ describe('Le petit film', () => {
     const g = arreter(film);
     expect(g.etape.t).toBe('fin');
     expect(exosFaits(g).length).toBeGreaterThan(0);
-    const a = enregistrer(app, { ...g, ressenti: 'dur' });
+    const a = enregistrerFilm(app, { ...g, ressenti: 'dur' });
     const exos = a.journal[0]?.exos ?? [];
     expect(exos.reduce((n, x) => n + x.faites, 0)).toBeLessThan(exos.reduce((n, x) => n + x.prevues, 0));
   });
@@ -168,7 +168,7 @@ describe('Le petit film', () => {
     const app = nouvelleApp(DEPART);
     const s = seance(1, 'haut-du-corps');
     const fin = jouer(app, nouveauFilm(app, { ...s, id: 'en-plus' }, 1, '2026-12-08', 0, { enPlus: true })).film;
-    const a = enregistrer(app, { ...fin, ressenti: 'facile' });
+    const a = enregistrerFilm(app, { ...fin, ressenti: 'facile' });
     expect(a.journal[0]?.enPlus).toBe(true);
   });
 });

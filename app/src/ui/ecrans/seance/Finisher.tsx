@@ -1,5 +1,6 @@
 import { etapeSuivante, passerFinisher } from '../../../moteur/film';
-import { BoutonPrincipal, BoutonSecondaire, Etoile, Icone } from '../../composants';
+import { BoutonPrincipal, BoutonSecondaire } from '../../composants';
+import { Etoile, Icone } from '../../icones';
 import type { PropsEtape } from './morceaux';
 
 /** « Dernier effort ! 7 min » : le finisher bras des semaines 3 à 8, qu'on peut passer. */

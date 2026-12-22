@@ -37,6 +37,12 @@ export function lundiDe(d: DateISO): DateISO {
   return ajouterJours(d, -jourDeLaSemaine(d));
 }
 
+/** Premier lancement : le programme démarre le lundi qui vient (ou aujourd'hui si on est lundi). */
+export function departParDefaut(aujourdhui: DateISO): DateISO {
+  const j = jourDeLaSemaine(aujourdhui);
+  return j === 0 ? aujourdhui : ajouterJours(aujourdhui, 7 - j);
+}
+
 export const SEMAINES_DU_PROGRAMME = 25;
 
 export type StatutSemaine =

@@ -3,7 +3,8 @@ import { seancesFaites } from '../../moteur/etat';
 import { biche } from '../../moteur/plan';
 import { jourDeLaSemaine, lundiDe } from '../../moteur/rythme';
 import { semaineReelle } from '../../moteur/semaine';
-import { CARTE_LEGERE, Entete, Etoile } from '../composants';
+import { CARTE_LEGERE, Entete } from '../composants';
+import { Etoile } from '../icones';
 import { useCtx } from '../contexte';
 import { Biche } from '../images';
 

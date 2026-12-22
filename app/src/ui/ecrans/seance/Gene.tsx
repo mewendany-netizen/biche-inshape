@@ -1,4 +1,4 @@
-import { enregistrer } from '../../../moteur/film';
+import { enregistrerFilm } from '../../../moteur/film';
 import { useState } from 'preact/hooks';
 import { BoutonPrincipal, BoutonSecondaire, Surtitre } from '../../composants';
 import { useCtx } from '../../contexte';
@@ -10,7 +10,7 @@ export function Gene({ film, setFilm }: PropsSeance) {
   const [oui, setOui] = useState(false);
   const finir = (gene: boolean) => {
     const f = { ...film, gene };
-    maj((app) => enregistrer(app, f));
+    maj((app) => enregistrerFilm(app, f));
     setFilm({ ...f, enregistre: true, etape: { t: 'muscles' } });
   };
   return (

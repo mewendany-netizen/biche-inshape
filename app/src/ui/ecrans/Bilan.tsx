@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import { type Zone, PRIORITE_ZONES } from '../../moteur/bibliotheque';
 import { repondreBilan } from '../../moteur/semaine';
-import { BoutonPrincipal, BoutonSecondaire, Etoile, Surtitre } from '../composants';
+import { BoutonPrincipal, BoutonSecondaire, Surtitre } from '../composants';
+import { Etoile } from '../icones';
 import { useCtx } from '../contexte';
 import { NOM_ZONE_COURT } from '../textes';
 

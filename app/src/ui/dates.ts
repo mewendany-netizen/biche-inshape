@@ -1,4 +1,3 @@
-/** Dates en français, comme dans les maquettes : « Mer. 16 déc. », « Ven 18 », « lun. 7 déc. 2026 ». */
 import { JOURS } from '../moteur/calendrier';
 import type { DateISO } from '../moteur/rythme';
 
@@ -65,4 +64,15 @@ export function dateLocale(maintenant: Date = new Date()): DateISO {
 export function minSec(s: number): string {
   const t = Math.max(0, Math.ceil(s));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+}
+
+/** Date du jour : celle du téléphone, ou `?date=2026-12-16` dans l'adresse (tests d'affichage). */
+export function jourDuTelephone(): DateISO {
+  try {
+    const d = new URLSearchParams(location.search).get('date');
+    if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  } catch {
+    // pas d'adresse (tests)
+  }
+  return dateLocale();
 }

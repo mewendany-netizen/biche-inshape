@@ -1,3 +1,5 @@
+import { type Souci, nomPageSoucis, pageSoucis } from '../stockage/soucis';
+
 /** Partager un fichier (feuille de partage de l'iPhone : Fichiers, iCloud, AirDrop, messages), sinon le télécharger. */
 export async function partagerFichier(nom: string, texte: string, type: string): Promise<'partage' | 'annule'> {
   const fichier = new File([texte], nom, { type });
@@ -19,4 +21,13 @@ export async function partagerFichier(nom: string, texte: string, type: string):
   lien.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
   return 'partage';
+}
+
+/** Envoie les soucis à Mewen. Rend le message à montrer, ou `null` si Yléna a annulé. */
+export async function envoyerSoucis(soucis: Souci[], aujourdhui: string): Promise<string | null> {
+  try {
+    return (await partagerFichier(nomPageSoucis(aujourdhui), pageSoucis(soucis), 'text/html')) === 'partage' ? 'Soucis envoyés ✓' : null;
+  } catch {
+    return "Les soucis n'ont pas pu être envoyés. Ils sont gardés : réessaie.";
+  }
 }

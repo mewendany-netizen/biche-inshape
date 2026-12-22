@@ -3,7 +3,8 @@ import { biche } from '../../../moteur/plan';
 import { bilanAProposer } from '../../../moteur/semaine';
 import { rappelSauvegarde } from '../../../stockage/donnees';
 import { ecrireMemo, lireMemo } from '../../../stockage/souvenirs';
-import { CARTE_LEGERE, Icone, Surtitre } from '../../composants';
+import { CARTE_LEGERE, Surtitre } from '../../composants';
+import { Icone } from '../../icones';
 import { useCtx } from '../../contexte';
 import { Biche } from '../../images';
 

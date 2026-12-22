@@ -1,6 +1,6 @@
 import type { SeancePlanifiee } from '../../../moteur/plan';
 import { ajouterJours, lundiDe } from '../../../moteur/rythme';
-import { Icone } from '../../composants';
+import { Icone } from '../../icones';
 import { useCtx } from '../../contexte';
 
 /** Les 7 jours de la semaine : séance faite, aujourd'hui, prévue. */

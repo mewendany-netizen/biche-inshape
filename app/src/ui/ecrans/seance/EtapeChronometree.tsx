@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { ChangeCote, Chrono, CompteARebours } from '../../chrono';
-import { BoutonPrincipal, Icone, Surtitre } from '../../composants';
+import { BoutonPrincipal, Surtitre } from '../../composants';
+import { Icone } from '../../icones';
 import { minSec } from '../../dates';
 
 /**
