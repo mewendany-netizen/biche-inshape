@@ -10,6 +10,8 @@
 - 22/12 — Étape 1 terminée (1.8 à 1.14, `app/src/moteur/actions.ts`) : séance en plus, focus du jour, « Remplacer »,
   matériel absent, badge « séance ajustée », réglages et réponses, plan de la semaine, séance manquée, biche, fin du
   programme, notes. 143 tests verts.
+- 22/12 — Étape 2 terminée : stockage local (IndexedDB, repli localStorage), versions et migrations, Exporter /
+  Importer, rappel du dimanche. 150 tests verts.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
 ## Choix pris (détails manquants)
@@ -39,6 +41,9 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 - Biche éveillée : jour avec une séance faite ou prévue (pas sautée).
 - Avertissement « jour déconseillé » : « Fessiers deux jours de suite : vas-y doucement. » ou « Bras déjà travaillés
   il y a moins de 48 h : vas-y doucement. »
+
+- Fichier d'export : JSON lisible, nommé `biche-inshape-sauvegarde-AAAA-MM-JJ.json`. Un fichier venant d'une version
+  plus récente de l'app est refusé avec un message (ouvrir l'app avec internet pour la mettre à jour).
 
 ## Problèmes restants
 

@@ -69,6 +69,8 @@ export interface EtatApp {
   /** Notes : poids corporel (grammes) et notes libres. */
   poids: { date: DateISO; g: number }[];
   notes: { id: number; date: DateISO; texte: string }[];
+  /** Date de la dernière copie exportée (« Dernière copie : … »). */
+  derniereCopie: DateISO | null;
 }
 
 export function nouvelleApp(depart: DateISO, materiel: Materiel = materielParDefaut()): EtatApp {
@@ -87,6 +89,7 @@ export function nouvelleApp(depart: DateISO, materiel: Materiel = materielParDef
     remplacerOuvert: {},
     poids: [],
     notes: [],
+    derniereCopie: null,
   };
 }
 

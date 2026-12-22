@@ -34,14 +34,15 @@ Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
 - ✅ 1.13 Après la semaine 25 : plus de séance du programme, l'historique reste, la séance en plus reste possible.
 - ✅ 1.14 Notes : poids corporel (avec courbe), notes libres.
 
-## Étape 2 — Stockage local ⬜
+## Étape 2 — Stockage local ✅
 
-- ⬜ Sauvegarde automatique à chaque action, dans le téléphone (IndexedDB, repli localStorage).
-- ⬜ Stockage persistant demandé à iOS (`navigator.storage.persist`).
-- ⬜ Numéro de version des données et migrations (chaque version lit les données des versions précédentes).
-- ⬜ Exporter (petit fichier) et Importer (récupère tout), avec contrôle du fichier.
-- ⬜ Rappel discret chaque dimanche.
-- ⬜ Tests : 3 semaines de fausses données relues après migration, export puis import identiques.
+- ✅ Sauvegarde dans le téléphone : IndexedDB, repli localStorage (`app/src/stockage/magasin.ts`). L'enregistrement après
+  chaque action est branché par les écrans (étape 3).
+- ✅ Stockage persistant demandé à iOS (`demanderStockagePersistant`).
+- ✅ Numéro de version des données et migrations (`app/src/stockage/donnees.ts`, version 1 ; version 0 = forme d'avant le 22/12).
+- ✅ Exporter (fichier `biche-inshape-sauvegarde-AAAA-MM-JJ.json`) et Importer (fichier vérifié avant tout remplacement).
+- ✅ Rappel discret chaque dimanche (`rappelSauvegarde`), date de la dernière copie retenue.
+- ✅ Tests : 3 semaines de fausses données relues après migration, export puis import identiques, IndexedDB simulé.
 
 ## Étape 3 — Écrans ⬜
 
