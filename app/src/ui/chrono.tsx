@@ -3,7 +3,7 @@
  * chronométrés, « Prête ? 3, 2, 1 », « Change de côté ». Les 5 dernières secondes : couleur et taille changent.
  */
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BoutonPrincipal, Etoile, Icone, IconePause, STYLE_SECONDAIRE } from './composants';
 import { minSec } from './dates';
 
@@ -26,7 +26,8 @@ export function useMinuteur(duree: number, onFin: () => void, repere: Repere = {
   const termine = useRef(false);
   const rappel = useRef(onFin);
   rappel.current = onFin;
-  useEffect(() => {
+  // Avant l'affichage : « Pause » arrête le temps tout de suite.
+  useLayoutEffect(() => {
     if (pause) {
       onRepere?.({ reste: reste.current });
       return;
