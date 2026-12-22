@@ -89,7 +89,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G4 | P17 | Deux séances le même jour : le calendrier n'en montre qu'une ; deux séances en plus le même jour : la 2e est introuvable. | corrigé |
 | G5 | P19 | Focus choisi : le détail de la séance montre encore l'ancienne séance. | corrigé |
 | G6 | P04 | Envoi des soucis refusé par le téléphone : aucun message. | corrigé |
-| G7 | P02 | Une date de départ absurde (an 2) est acceptée. | à corriger |
+| G7 | P02 | Une date de départ absurde (an 2) est acceptée. | corrigé |
 | G8 | — | README à la racine vide ; outils des tests navigateur pas expliqués : impossible de tout relancer en le suivant. | à corriger |
 | G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | à corriger |
 
