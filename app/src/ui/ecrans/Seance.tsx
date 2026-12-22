@@ -48,6 +48,7 @@ import {
 } from '../film';
 import { Biche, Dessin, Silhouettes, ZoneDessin, consignes } from '../images';
 import { NOM_MUSCLE, couleursDuJour, musclesTravailles, texteCible, texteDureeReelle, valeurCible } from '../logique';
+import { detail } from '../donnees/details';
 
 export interface PropsSeance {
   film: Film;
@@ -588,6 +589,7 @@ function FeuilleInfos(p: { x: ExoPrepare; reserve: string; onFermer: () => void 
         </div>
       </div>
       <Consignes liste={consignes(p.x.item.illustration)} />
+      <p style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #2D3436">{detail(ex.id)}</p>
       <ul style="margin: 0; padding-left: 20px; font-size: 15px; font-weight: 700; line-height: 1.5; color: #4F5659">
         <li>
           {p.x.item.series} séries de {fourchette}

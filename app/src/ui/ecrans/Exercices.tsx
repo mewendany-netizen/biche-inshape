@@ -8,6 +8,7 @@ import { texteCharge } from '../../moteur/affichage';
 import { reglageMachine } from '../../moteur/materiel';
 import { type EtatExo, type RegleExo, nouvelEtat } from '../../moteur/progression';
 import type { Materiel } from '../../moteur/materiel';
+import { detail } from '../donnees/details';
 import { BarreOnglets, BoutonPrincipal, CARTE_LEGERE, Entete, Icone, LienDiscret, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { Dessin, ZoneDessin, consignes } from '../images';
@@ -185,6 +186,7 @@ export function FicheExo(p: { exo: string }) {
               <span style="position: absolute; bottom: 6px; left: 8px; font-size: 11px; font-weight: 800; color: #24577E">Arrivée</span>
             </div>
           </div>
+          <p style="margin: 10px 0 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #2D3436">{detail(e.id)}</p>
           <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; font-weight: 600; line-height: 1.45; color: #4F5659">
             <li>
               {e.series[0] === e.series[1] ? e.series[0] : `${e.series[0]} à ${e.series[1]}`} séries de {fourchette}

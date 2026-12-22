@@ -87,7 +87,7 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
   - Fin de séance : « 1re séance de la semaine. Ta biche est fière. », puis « 2e séance… », etc.
   - Calendrier : une petite colonne « S1, S2… » donne la semaine du programme de chaque semaine réelle.
   - Fiche exercice, « i · Plus de détails » : positions de départ et d'arrivée, séries, répétitions, repos, muscles,
-    sécurité (le cahier des charges ne donne pas de texte d'exécution ni d'erreurs fréquentes, voir Problèmes restants).
+    sécurité, et le texte « i » de l'exercice (voir plus bas).
   - Mes haltères : poids courants proposés (0,5 à 30 kg) + « un autre poids » ; au moins un poids reste.
   - Mon matériel : barres (droite, EZ) et chaque machine de la bibliothèque (à crans / à disques, poids à vide,
     « Je ne sais pas »). La poulie est une seule machine.
@@ -122,12 +122,15 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     l'ancienne charge (exemple : montée de 3 à 4 kg, puis retour à 2 kg).
   - Une semaine allégée (semaine 13, semaine légère) ne change pas la progression : une hausse décidée avant elle
     s'applique après, même si la séance allégée a été « dure ».
+  - Textes « i » (réglages et erreurs fréquentes) : le cahier des charges ne les donnait pas. Rédigés le 22/12 à
+    partir de sources écrites de coachs et d'organismes de formation (pas de vidéos : impossible à regarder ici),
+    relus deux fois et validés par Mewen. Doc : https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT. Dans l'app :
+    `src/ui/donnees/details.ts`, affichés sous les consignes dans la feuille « i » de la séance et dans
+    « i · Plus de détails » de la fiche exercice. Test : un texte par exercice, deux phrases au plus.
 
 ## Problèmes restants
 
-- Fiche exercice : le cahier des charges prévoit « réglages et erreurs fréquentes » derrière le bouton « i », mais ne
-  donne pas ces textes pour les 76 exercices. En attendant, la fiche montre les positions de départ et d'arrivée, les
-  séries, le repos, les muscles et les règles de sécurité. Les textes pourront être ajoutés quand Mewen les aura.
+- Aucun pour l'instant.
 
 ## Pas testable ici
 
