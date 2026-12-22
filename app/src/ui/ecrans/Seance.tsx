@@ -24,6 +24,7 @@ import {
 import { useCtx } from '../contexte';
 import { useEcranAllume } from '../ecranAllume';
 import { minSec } from '../dates';
+import { lundiDe } from '../../moteur/rythme';
 import {
   type Etape,
   type Film,
@@ -614,8 +615,7 @@ function EcranFin({ film, setFilm }: PropsSeance) {
     if (film.dureeMin === null) setFilm({ ...film, dureeMin: duree });
   }, []);
   const b = biche(app, aujourdhui);
-  const lundi = film.date;
-  const dejaCetteSemaine = app.journal.filter((j) => j.date <= lundi && j.date >= debutSemaine(lundi)).length;
+  const dejaCetteSemaine = app.journal.filter((j) => j.date <= film.date && j.date >= lundiDe(film.date)).length;
   const rang = dejaCetteSemaine + 1;
   const message = rang === 1 ? '1re séance de la semaine. Ta biche est fière.' : `${rang}e séance de la semaine. Ta biche est fière.`;
   const options: { r: Ressenti; label: string; fond: string; c: string; bouche: string }[] = [
@@ -681,13 +681,6 @@ function EcranFin({ film, setFilm }: PropsSeance) {
       </BoutonPrincipal>
     </div>
   );
-}
-
-function debutSemaine(d: string): string {
-  const [a, m, j] = d.split('-').map(Number) as [number, number, number];
-  const t = new Date(Date.UTC(a, m - 1, j));
-  t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
-  return t.toISOString().slice(0, 10);
 }
 
 function EcranAvis({ film, setFilm }: PropsSeance) {

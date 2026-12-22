@@ -10,7 +10,7 @@ Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
 - ✅ Noms et consignes identiques au cahier des charges (onglet Consignes, tableaux d'échauffement) :
   vérifié par `app/tests/articulation.test.ts`.
 
-## Étape 1 — Moteur de règles (TypeScript pur, `app/src/moteur/`)
+## Étape 1 — Moteur de règles (TypeScript pur, `app/src/moteur/`) ✅
 
 - ✅ 1.1 Matériel et charges réelles (`materiel.ts`, `charges.ts`, `affichage.ts`) : Mes haltères, Mon plus petit
   disque, Mon matériel, calculs en grammes, pas, arrondis, garde-fou, approche, dropset, textes.

@@ -153,7 +153,7 @@ def main():
                     shutil.copy(chemin, ref)
                 elif os.path.exists(ref):
                     diff = ImageChops.difference(Image.open(ref).convert('RGB'), im)
-                    px = sum(1 for v in diff.convert('L').getdata() if v > 40)
+                    px = diff.convert('L').point(lambda v: 255 if v > 40 else 0).histogram()[255]
                     part = px / (w * h)
                     if part > 0.002:
                         ecart = f'DIFFÉRENT de la référence ({part:.1%} des points)'

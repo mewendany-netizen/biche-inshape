@@ -126,6 +126,8 @@ export function Accueil() {
   const plan = planDeLaSemaine(app, aujourdhui);
   const duJour = plan.find((p) => p.statut === 'aujourdhui') ?? null;
   const faiteAujourdhui = app.journal.some((j) => j.date === aujourdhui);
+  // Une séance en plus faite aujourd'hui ne remplace pas la séance prévue du jour.
+  const seanceDuPlanFaite = app.journal.some((j) => j.date === aujourdhui && !j.enPlus);
   const manquee = seanceManquee(app, aujourdhui);
   const legere = semaineLegereAProposer(app) && memo.legereRefusee !== app.journal[app.journal.length - 1]?.date;
   const bilan = bilanAProposer(app, aujourdhui);
@@ -230,7 +232,7 @@ export function Accueil() {
   );
 
   // ----- Jour de séance (maquette Main)
-  if (duJour && !faiteAujourdhui) {
+  if (duJour && !seanceDuPlanFaite) {
     const s0 = duJour.seance;
     const s = focus && focus.date === aujourdhui && focus.seance === s0.id ? appliquerFocus(app, s0, focus.zone, aujourdhui) : s0;
     const zones = zonesDeLaSeance(s).map((z) => NOM_ZONE_COURT[z]).join(' · ');
