@@ -1,3 +1,4 @@
+/** La semaine telle qu'elle s'affiche : séances faites, prévues, manquées ; biche et citation du jour. */
 import { type SeanceAPlacer, avertissement, placerSemaine, respecteLesRegles, versAPlacer } from './calendrier';
 import { type EntreeJournal, type EtatApp, seancesFaites } from './etat';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe, numeroCitation, palierBiche } from './rythme';

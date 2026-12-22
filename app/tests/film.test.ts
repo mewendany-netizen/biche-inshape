@@ -1,3 +1,4 @@
+/** L'enchaînement d'une séance, du premier écran au dernier. */
 import { describe, expect, it } from 'vitest';
 import { regle } from '../src/moteur/bibliotheque';
 import { dureeEstimee } from '../src/moteur/duree';

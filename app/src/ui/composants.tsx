@@ -1,3 +1,4 @@
+/** Les morceaux d'écran partagés : boutons, cartes, feuilles, onglets. */
 import type { ComponentChildren } from 'preact';
 import { useCtx, type Ecran } from './contexte';
 import { Icone, type NomIcone } from './icones';

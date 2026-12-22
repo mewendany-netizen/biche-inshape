@@ -1,3 +1,4 @@
+/** Exporter, importer, tout effacer, données abîmées. */
 import { readFile } from 'node:fs/promises';
 import { type Page, expect, test } from '@playwright/test';
 import { attendreAccueil, bouton, ecouterErreurs, lire, lireBrut, ouvrir, scenario, recharger } from './outils';

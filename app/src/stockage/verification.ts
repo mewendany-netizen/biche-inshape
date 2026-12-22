@@ -1,3 +1,4 @@
+/** Refuse les données abîmées, avant qu'elles n'entrent dans l'app. */
 import { EXERCICES } from '../moteur/exercices';
 import type { EtatApp } from '../moteur/etat';
 import type { Film } from '../moteur/film';

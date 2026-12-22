@@ -1,3 +1,4 @@
+/** Modèle du service worker (hors connexion). */
 /* Service worker de Biche InShape : toute l'app est gardée dans le téléphone et marche sans réseau.
    Une nouvelle version (mise en ligne par Mewen) s'installe toute seule ; elle sert dès la prochaine ouverture.
    Les données d'Yléna ne sont pas ici : elles restent dans IndexedDB, jamais effacées par une mise à jour. */

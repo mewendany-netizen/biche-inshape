@@ -6,13 +6,13 @@ Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
 ## Étape 0 — Dessins des exercices ✅
 
 - ✅ 92 dessins animés (76 exercices, 2 versions lestées, 14 échauffements) dans `illustrations/`.
-- ✅ Contrôles automatiques : `check.py` (92 dessins, 41 instants, aucune erreur), `check_floor.py` (rien dans le sol).
+- ✅ Contrôles automatiques : `app/e2e/dessins.spec.ts` (92 dessins, 41 instants, aucune erreur, rien dans le sol).
 - ✅ Noms et consignes identiques au cahier des charges (onglet Consignes, tableaux d'échauffement) :
   vérifié par `app/tests/articulation.test.ts`.
 
 ## Étape 1 — Moteur de règles (TypeScript pur, `app/src/moteur/`) ✅
 
-- ✅ 1.1 Matériel et charges réelles (`materiel.ts`, `charges.ts`, `affichage.ts`) : Mes haltères, Mon plus petit
+- ✅ 1.1 Matériel et charges réelles (`materiel.ts`, `charges.ts`, `textesCharges.ts`) : Mes haltères, Mon plus petit
   disque, Mon matériel, calculs en grammes, pas, arrondis, garde-fou, approche, dropset, textes.
 - ✅ 1.2 Progression (`progression.ts`) : séance test, progression double, 3 cas de hausse, montée série par série,
   « trop dur », plateau, tractions, gainages, séances allégées, « Je n'ai pas plus fin ».
@@ -21,16 +21,16 @@ Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
   matériel absent, échauffements, séries d'approche.
 - ✅ 1.5 Rythme libre (`rythme.ts`) : semaines faites, semaine refaite, reprise, biche, citations.
 - ✅ 1.6 Calendrier (`calendrier.ts`) : règles de repos, séance manquée.
-- ✅ 1.7 App reliée (`app.ts`) : préparer et terminer une séance, journal, critères, récap, Mon corps, formule, matériel.
+- ✅ 1.7 App reliée (`etat.ts`, `semaine.ts`, `preparation.ts`, `recap.ts`) : préparer et terminer une séance, journal, critères, récap, Mon corps, formule, matériel.
 - ✅ 1.8 Séance en plus : Yléna choisit une partie du corps, l'app génère une séance adaptée à ses charges ; elle compte
   dans le récap et comme séance de la semaine.
 - ✅ 1.9 Focus du jour : 1 ou 2 exercices ajoutés ou remplacés, durée gardée (règle fessiers de l'onglet Zone fessiers).
 - ✅ 1.10 « Remplacer » pendant la séance (machine prise), « Pas disponible dans ma salle » (3 premières fois dans
-  « Remplacer », puis lien discret), « Elle existe finalement » (`actions.ts`).
+  « Remplacer », puis lien discret), « Elle existe finalement » (`remplacement.ts`).
 - ✅ 1.11 Badge « séance ajustée » : chaque changement expliqué (récap, bilan, allègement, focus, remplacement).
 - ✅ 1.12 Actions de l'app encore à relier : correction de charge depuis la fiche, « Je n'ai pas ce disque »,
   « Je n'ai pas plus fin », réponse au questionnaire de la semaine 13, semaine légère acceptée, réponse « gêne au
-  bas-ventre », jours de salle, séance manquée (décaler oui / non), palier de la biche et citation (`actions.ts`).
+  bas-ventre », jours de salle, séance manquée (décaler oui / non), palier de la biche et citation (`reglages.ts`, `plan.ts`).
 - ✅ 1.13 Après la semaine 25 : plus de séance du programme, l'historique reste, la séance en plus reste possible.
 - ✅ 1.14 Notes : poids corporel (avec courbe), notes libres.
 
@@ -71,7 +71,7 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 - ✅ Les 175 citations (onglet Citations).
 - ✅ Sauvegarde automatique après chaque action ; séance en cours retrouvée si l'app se ferme.
 - ✅ Tests : film de la séance et calculs des écrans (`tests/film.test.ts`) ; parcours complet dans le navigateur
-  (`tests-visuels/parcours.py`) et captures (`tests-visuels/captures.py`).
+  (`e2e/seance.spec.ts`) et captures (`captures/`).
 
 ## Étape 4 — Web app hors ligne ✅
 
@@ -85,8 +85,8 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 
 ## Étape 5 — Tests d'affichage ✅
 
-- ✅ Captures de 36 écrans dans WebKit (WebKitGTK, le moteur de Safari) en 375 × 667, comparées à 65 captures de
-  référence (`app/tests-visuels/webkit.py`, `references/`). Contrôles : pas d'erreur JavaScript, rien ne dépasse.
+- ✅ Captures de 36 écrans dans WebKit (WebKitGTK, le moteur de Safari) en 375 × 667, comparées à 69 captures de
+  référence (`app/captures/`). Contrôles : pas d'erreur JavaScript, rien ne dépasse.
 - ✅ Cas extrêmes : nom d'exercice le plus long, charges à virgule (2 × 22,5 kg ; barre + 21,25 kg de chaque côté),
   chrono à 10:00, jour 1 sans données, 12 mois de données, plusieurs semaines sans séance (reprise), les 50 images
   de la biche, texte agrandi (125 % et 150 %).
@@ -100,3 +100,9 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 - ✅ Bouton discret « Signaler un souci » pendant l'essai : capture de l'écran, petit mot, détails ; Réglages →
   « Envoyer à Mewen » crée une page HTML avec toutes les captures. Testé dans Chromium et WebKit.
 - ⬜ La semaine d'essai réelle avec Yléna : à faire par Mewen et Yléna (ne peut pas être testée ici).
+
+## Étape 7 — Validation et rangement ✅
+
+- ✅ 43 parcours listés et testés un par un (`VALIDATION.md`, `app/e2e/`) ; bloquants et gênants corrigés.
+- ✅ Code rangé (`ARCHITECTURE.md`), linter et formateur, GitHub Actions à chaque envoi.
+- ⬜ Essai sur le téléphone de Mewen, puis mise en ligne : attendent son accord.

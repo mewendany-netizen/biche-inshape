@@ -1,3 +1,4 @@
+/** Les dates en toutes lettres. */
 import { JOURS } from '../moteur/calendrier';
 import type { DateISO } from '../moteur/rythme';
 

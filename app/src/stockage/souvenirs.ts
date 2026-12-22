@@ -1,3 +1,4 @@
+/** Petits souvenirs du téléphone, hors sauvegarde : réponses déjà données, séance en cours (localStorage). */
 import type { Film } from '../moteur/film';
 import type { Focus } from '../moteur/focus';
 import { filmUtilisable } from './verification';

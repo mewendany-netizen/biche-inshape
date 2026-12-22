@@ -7,7 +7,7 @@
 - 22/12 — Étape 1.3 à 1.7 : bibliothèque, programme, rythme libre, calendrier, app reliée ; 125 tests.
 - 22/12 — Contrôle de l'existant : 125 tests verts, dessins contrôlés, options TypeScript plus strictes, maquettes copiées
   dans `maquettes/` pour référence.
-- 22/12 — Étape 1 terminée (1.8 à 1.14, `app/src/moteur/actions.ts`) : séance en plus, focus du jour, « Remplacer »,
+- 22/12 — Étape 1 terminée (1.8 à 1.14) : séance en plus, focus du jour, « Remplacer »,
   matériel absent, badge « séance ajustée », réglages et réponses, plan de la semaine, séance manquée, biche, fin du
   programme, notes. 143 tests verts.
 - 22/12 — Étape 2 terminée : stockage local (IndexedDB, repli localStorage), versions et migrations, Exporter /
@@ -25,6 +25,10 @@
 - 22/12 — Vérification des charges demandée par Mewen : audit du programme entier avec l'app complète
   (`app/tests/audit-charges.ts`, `charges-app.test.ts`, `npm run bilan-charges`) : 4 profils de réponses × 3 tailles
   de plus petit disque, 10 320 séances. 2 vrais problèmes trouvés et corrigés (voir Choix pris). 183 tests verts.
+- 22/12 — Validation (branche `validation`) : 43 parcours écrits et testés dans un vrai navigateur. Premier passage : 22 tests
+  ratés sur 88, 12 parcours KO. 7 bloquants et 10 gênants corrigés, chacun avec son test (détail : `VALIDATION.md`).
+- 22/12 — Rangement : tout le code redécoupé (`ARCHITECTURE.md`), linter, formateur, GitHub Actions. 194 tests des règles,
+  92 tests de parcours. Le calcul des charges réécrit a été comparé à l'ancien : 136 800 résultats identiques.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
 ## Choix pris (détails manquants)
@@ -131,12 +135,23 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     redevient identique à un premier lancement (données, essai, soucis, séance en cours).
   - Correction : pendant la semaine d'essai, Exporter et Importer portaient sur les données de l'essai (effacées
     ensuite). Ils portent maintenant toujours sur les vraies données ; importer une copie arrête l'essai en cours.
-  - Changement de téléphone : Exporter sur l'ancien, Importer sur le nouveau. Test : `tests-visuels/telephone.py`
+  - Changement de téléphone : Exporter sur l'ancien, Importer sur le nouveau. Test : parcours P36 et P38
     (données identiques sur 4 autres tailles d'écran, sans débordement en largeur sur les Réglages).
+
+- Validation (22/12) :
+  - Un départ en milieu de semaine : les jours d'avant ne sont pas « manqués » (`premierJour`, champ facultatif des données).
+  - Date de départ : au plus 2 ans avant ou après aujourd'hui.
+  - Données abîmées à l'import : refusées avec un message, rien n'est remplacé.
+  - Un repos continue de compter quand l'app est fermée ou le téléphone en veille.
+  - Séance en plus : allégée et avec la même réserve que les séances de la semaine (semaine 13, reprise, semaine légère).
+  - Anciens scripts Python de test (parcours, hors connexion, téléphone, essai, contrôles des dessins) retirés : les mêmes
+    contrôles sont dans `app/e2e/`, lancés à chaque envoi.
 
 ## Problèmes restants
 
-- Aucun pour l'instant.
+- 6 détails cosmétiques, notés sans être corrigés comme demandé : `VALIDATION.md`, C1 à C6.
+- La branche `tmp-safari` reste sur GitHub (impossible à supprimer d'ici) : sans effet, à supprimer à la main.
+- Mise en ligne gratuite sur GitHub Pages : possible seulement si le dépôt devient public.
 
 ## Pas testable ici
 

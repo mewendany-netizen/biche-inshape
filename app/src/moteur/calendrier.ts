@@ -1,3 +1,4 @@
+/** Placement des séances dans la semaine : jours de salle, règles de repos, séance décalée. */
 import { exercice } from './bibliotheque';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe } from './rythme';
 import type { IdSeance, Jour, Seance } from './seances';

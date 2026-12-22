@@ -1,3 +1,4 @@
+/** Versions, migrations, exporter, importer, données abîmées. */
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
 import { regle } from '../src/moteur/bibliotheque';

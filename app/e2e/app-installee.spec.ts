@@ -1,3 +1,4 @@
+/** L'app installée : sans réseau, mise à jour, écran allumé. */
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';

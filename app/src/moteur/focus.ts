@@ -1,3 +1,4 @@
+/** Focus du jour : insister sur une zone sans casser les règles de repos. */
 import { plafondFessiers } from './ajustements';
 import { type Exercice, type Zone, PRIORITE_ZONES, exercice } from './bibliotheque';
 import { EXERCICES } from './exercices';

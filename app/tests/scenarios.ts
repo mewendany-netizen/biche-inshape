@@ -1,3 +1,4 @@
+/** Données de départ communes à tous les tests (jour 1, semaine 13, 12 mois…). */
 import { regle } from '../src/moteur/bibliotheque';
 import { commencerEssai } from '../src/moteur/essai';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';

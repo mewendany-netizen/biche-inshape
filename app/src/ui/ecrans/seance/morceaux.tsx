@@ -1,3 +1,4 @@
+/** Ce que toutes les étapes d'une séance partagent. */
 import type { ComponentChildren } from 'preact';
 import { exercice } from '../../../moteur/bibliotheque';
 import { etapesEchauffement, fini, type Film } from '../../../moteur/film';

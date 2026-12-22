@@ -26,7 +26,26 @@
 
 ## Le dépôt
 
-- `illustrations/` : les 92 dessins animés (JavaScript sans compilation). Contrôles : `python3 check.py`, `python3 check_floor.py`.
-- `app/` : l'app en TypeScript. Moteur de règles pur dans `src/moteur/`. Commandes : `npm run check` (types + tests).
+- `ARCHITECTURE.md` : où est quoi, et qui dépend de qui. À lire avant de coder.
+- `VALIDATION.md` : chaque parcours, son test, les problèmes trouvés et leur état.
+- `illustrations/` : les 92 dessins animés (JavaScript sans compilation), contrôlés par `app/e2e/dessins.spec.ts`.
+- `app/` : l'app en TypeScript. Dans `app/` :
+  - `npm run check` : types et tests des règles. `npm run build` puis `npm run e2e` : tous les parcours.
+  - `npm run lint` : linter et formateur. `npm run ranger` : corrige ce qui peut l'être tout seul.
+  - `npm run captures` : photos des écrans dans WebKit, comparées aux références.
+- GitHub relance lint, tests et parcours (Chromium et WebKit) à chaque envoi : `.github/workflows/tests.yml`.
 - `PLAN.md` : le plan et l'état de chaque étape. `SUIVI.md` : journal des étapes, choix, problèmes, ce qui n'a pas pu être testé.
+
+## Organisation du code
+
+- Un dossier = un rôle, un fichier = une responsabilité. Sens des dépendances : `ui` → `stockage` → `moteur`, jamais l'inverse.
+- Une règle du programme va dans `src/moteur/`, jamais dans un écran. Une lecture ou écriture du téléphone va dans `src/stockage/`.
+- Un écran = un fichier dans `src/ui/ecrans/`. Un écran n'en importe pas un autre. Ce qui est partagé va dans `src/ui/`.
+- Chaque règle, constante ou texte n'existe qu'une fois : chercher avant d'écrire, réutiliser au lieu de recopier.
+- Noms en français, clairs, un seul mot par idée. Chaque fichier commence par dire son rôle en une phrase.
+- Fonctions courtes. 320 lignes de code au plus par fichier (sauf la progression et les données).
+- Un fichier ajouté, retiré ou déplacé : mettre à jour l'arborescence de `ARCHITECTURE.md` (un test le vérifie).
+- Un bug : d'abord un test qui échoue, puis la cause, puis chercher la même erreur ailleurs, puis tous les tests, puis un commit.
+- Ranger et corriger ne se mélangent jamais dans un même commit.
+- Avant chaque commit : `npm run lint`, `npm run check`, `npm run build`, `npm run e2e`.
 - Commits : terminer chaque message par les lignes d'attribution demandées par l'environnement.

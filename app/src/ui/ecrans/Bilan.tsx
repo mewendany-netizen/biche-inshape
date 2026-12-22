@@ -1,3 +1,4 @@
+/** Le questionnaire de bilan de la semaine 13. */
 import { useState } from 'preact/hooks';
 import { type Zone, PRIORITE_ZONES } from '../../moteur/bibliotheque';
 import { repondreBilan } from '../../moteur/semaine';

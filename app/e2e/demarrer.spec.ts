@@ -1,3 +1,4 @@
+/** Premier lancement et semaine d'essai. */
 import { expect, test } from '@playwright/test';
 import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, lireBrut, ouvrir, scenario, rouvrirLe } from './outils';
 

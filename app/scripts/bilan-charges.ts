@@ -1,3 +1,4 @@
+/** npm run bilan-charges : le relevé de l'audit des charges. */
 import { materielParDefaut } from '../src/moteur/materiel';
 import { texteCharge } from '../src/moteur/textesCharges';
 import { PROFILS, parcourir } from '../tests/audit-charges';

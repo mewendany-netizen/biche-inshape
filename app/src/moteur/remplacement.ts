@@ -1,3 +1,4 @@
+/** « Remplacer » un exercice : quelles raisons, quel remplaçant, quels exercices sont indisponibles. */
 import { remplacant } from './ajustements';
 import { exercice } from './bibliotheque';
 import { EXERCICES } from './exercices';

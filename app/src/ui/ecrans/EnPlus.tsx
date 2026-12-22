@@ -1,3 +1,4 @@
+/** Choisir une séance en plus. */
 import { useState } from 'preact/hooks';
 import { dureeEstimee } from '../../moteur/duree';
 import { CHOIX_EN_PLUS, type ChoixEnPlus, seanceEnPlus } from '../../moteur/seanceEnPlus';

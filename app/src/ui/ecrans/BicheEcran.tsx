@@ -1,3 +1,4 @@
+/** Ma biche : son palier, ses semaines (maquette Biche). */
 import { useState } from 'preact/hooks';
 import { seancesFaites } from '../../moteur/etat';
 import { biche } from '../../moteur/plan';

@@ -1,3 +1,4 @@
+/** Séance test, hausses, baisses, plateaux. */
 import { describe, expect, it } from 'vitest';
 import type { Charge } from '../src/moteur/charges';
 import { avecHalteres, avecMachine, materielParDefaut } from '../src/moteur/materiel';

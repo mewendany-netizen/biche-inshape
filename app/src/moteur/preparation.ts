@@ -1,3 +1,4 @@
+/** Préparer une séance (charges, séries) et l'enregistrer quand elle est finie. */
 import { exercice, regle } from './bibliotheque';
 import { type Charge, chargeApproche, dropset, mesure, suivante } from './charges';
 import { type EntreeJournal, type EtatApp, type ExoJournal, etatDe } from './etat';

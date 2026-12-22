@@ -1,6 +1,6 @@
 /**
- * La bibliothèque : 76 exercices (onglets Zone fessiers, bras, dos, épaules, abdos, pecs ; noms officiels de
- * l'onglet Consignes). L'identifiant de chaque exercice est celui de son dessin (dossier `illustrations/`).
+ * La bibliothèque : chercher un des 76 exercices (`exercices.ts`) et sa règle selon la semaine. Cahier des charges :
+ * onglets Zone fessiers, bras, dos, épaules, abdos, pecs ; noms officiels de l'onglet Consignes. L'identifiant de chaque exercice est celui de son dessin (dossier `illustrations/`).
  * « Lesté » désigne le même exercice avec des haltères en main : step-up lesté et split squat bulgare lesté
  * partagent la charge du step-up et du bulgare (seul le dessin change).
  */

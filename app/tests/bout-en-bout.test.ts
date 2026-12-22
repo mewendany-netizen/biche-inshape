@@ -1,3 +1,4 @@
+/** 40 semaines réelles simulées. */
 import { describe, expect, it } from 'vitest';
 import { plafondFessiers } from '../src/moteur/ajustements';
 import { type Zone, exercice, regle } from '../src/moteur/bibliotheque';

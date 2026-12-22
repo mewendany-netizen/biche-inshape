@@ -1,3 +1,4 @@
+/** Règles de repos et jours des séances. */
 import { describe, expect, it } from 'vitest';
 import { JOURS_DE_SALLE_DEFAUT, NUMERO_JOUR, placerSemaine, respecteLesRegles, versAPlacer } from '../src/moteur/calendrier';
 import { semaineType } from '../src/moteur/programme';

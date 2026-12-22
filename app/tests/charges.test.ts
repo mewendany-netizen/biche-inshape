@@ -1,3 +1,4 @@
+/** Charges possibles, pas, arrondis, textes. */
 import { describe, expect, it } from 'vitest';
 import {
   type Charge,

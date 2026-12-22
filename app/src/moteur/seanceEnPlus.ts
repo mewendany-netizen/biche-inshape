@@ -1,3 +1,4 @@
+/** Séance en plus : les exercices de la partie choisie, pris dans les séances de la semaine. */
 import { plafondFessiers } from './ajustements';
 import { type Zone, exercice } from './bibliotheque';
 import { JOURS } from './calendrier';

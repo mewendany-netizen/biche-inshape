@@ -1,3 +1,4 @@
+/** L'enchaînement d'une séance, étape par étape : échauffement, séries, repos, questions, fin. */
 import { regle } from './bibliotheque';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement } from './echauffement';
 import type { EtatApp } from './etat';

@@ -1,3 +1,4 @@
+/** Les données d'Yléna : leur forme, une app vierge, l'état d'un exercice, les séances faites. */
 import { type Zone, regle } from './bibliotheque';
 import { JOURS_DE_SALLE_DEFAUT } from './calendrier';
 import type { Charge } from './charges';

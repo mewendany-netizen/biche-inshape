@@ -1,3 +1,4 @@
+/** Chaque exercice de la bibliothèque a son dessin, son nom et ses consignes. */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

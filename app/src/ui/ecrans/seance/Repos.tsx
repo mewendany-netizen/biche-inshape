@@ -1,3 +1,4 @@
+/** Le repos entre deux séries, avec son chrono. */
 import type { Charge } from '../../../moteur/charges';
 import { etapeSuivante, type Etape, type Film } from '../../../moteur/film';
 import { serieCourante } from '../../../moteur/progression';

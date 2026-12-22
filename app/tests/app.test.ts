@@ -1,3 +1,4 @@
+/** Règles reliées : préparer, terminer, critères, formule, « Mon corps ». */
 import { describe, expect, it } from 'vitest';
 import { regle } from '../src/moteur/bibliotheque';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';

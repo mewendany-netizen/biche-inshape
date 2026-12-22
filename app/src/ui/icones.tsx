@@ -1,3 +1,4 @@
+/** Les icônes dessinées des maquettes. */
 const ICONES = {
   retour: <path d="M15 5l-7 7 7 7" />,
   croix: <path d="M6 6l12 12M18 6L6 18" />,

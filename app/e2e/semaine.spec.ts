@@ -1,3 +1,4 @@
+/** La semaine : calendrier, séance manquée, bilan, focus, séance en plus. */
 import { expect, test } from '@playwright/test';
 import { nouvelleApp } from '../src/moteur/etat';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';

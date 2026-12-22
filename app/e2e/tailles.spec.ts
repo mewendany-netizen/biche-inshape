@@ -1,3 +1,4 @@
+/** Tous les écrans, sur plusieurs tailles de téléphone. */
 import { expect, test } from '@playwright/test';
 import { ouvrir, scenario } from './outils';
 import { ECRANS } from './ecrans';

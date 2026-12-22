@@ -1,3 +1,4 @@
+/** Le poids et les notes. */
 import type { EtatApp } from './etat';
 import type { DateISO } from './rythme';
 

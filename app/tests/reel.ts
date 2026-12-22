@@ -1,8 +1,9 @@
+/** Vérification indépendante du moteur : une charge existe-t-elle vraiment dans la salle ? */
 import type { Charge } from '../src/moteur/charges';
 import { type Materiel, listeHalteres, reglageMachine } from '../src/moteur/materiel';
 import type { RegleExo } from '../src/moteur/progression';
-export /** Vérification indépendante du moteur : la charge existe-t-elle dans le matériel ? */
-function estReelle(c: Charge, r: RegleExo, m: Materiel): boolean {
+/** Vérification indépendante du moteur : la charge existe-t-elle dans le matériel ? */
+export function estReelle(c: Charge, r: RegleExo, m: Materiel): boolean {
   const eq = r.equipement;
   switch (c.type) {
     case 'halteres':

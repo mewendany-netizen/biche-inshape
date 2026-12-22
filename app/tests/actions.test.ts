@@ -1,3 +1,4 @@
+/** Règles des boutons : séance en plus, focus, remplacer, matériel, réglages, séance manquée, notes. */
 import { describe, expect, it } from 'vitest';
 import { plafondFessiers } from '../src/moteur/ajustements';
 import { exercice, regle } from '../src/moteur/bibliotheque';

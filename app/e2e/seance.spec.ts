@@ -1,3 +1,4 @@
+/** Faire une séance, du début à la fin. */
 import { type Page, expect, test } from '@playwright/test';
 import { EXERCICES } from '../src/moteur/exercices';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';

@@ -1,3 +1,4 @@
+/** Semaines faites, biche, reprise. */
 import { describe, expect, it } from 'vitest';
 import { ajouterJours, chronologie, jourDeLaSemaine, lundiDe, numeroCitation, palierBiche, semaineEnCours } from '../src/moteur/rythme';
 

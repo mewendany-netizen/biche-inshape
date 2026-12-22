@@ -19,38 +19,17 @@ Tous les poids sont en grammes (nombres entiers) : aucune erreur d'arrondi possi
 La première fois : `npx playwright install chromium`. Dans WebKit (Safari) : `npx playwright install webkit`, puis
 `npx playwright test --project=iphone`. Un seul parcours : `npm run e2e -- -g P07`.
 
-## Captures d'écran (`tests-visuels/`)
+## Captures d'écran (`captures/`)
 
-Il faut Python 3 avec `pip install selenium pillow playwright`.
+`npm run build`, puis `npm run captures`. Chaque écran est photographié dans WebKit (le moteur de Safari, version WebKitGTK) en
+375 × 667, sur un grand iPhone et avec le texte agrandi, puis comparé à sa référence (`captures/references/`). Après un
+changement voulu : `python3 captures/webkit.py --references`. Rapport : `captures/resultats/rapport.txt`.
+Il faut Linux avec `webkit2gtk-driver` et `xvfb` (`Xvfb :99 &`, `export DISPLAY=:99`), et `pip install selenium pillow`.
 
-Avant : `npm run build`, puis `npx tsx tests-visuels/scenarios.ts tests-visuels/donnees` (données de test faites
-avec le vrai moteur).
+## Style du code
 
-- `DISPLAY=:99 python3 tests-visuels/webkit.py` : captures de 36 écrans dans WebKit (le moteur de Safari, version
-  WebKitGTK) en 375 × 667, grand iPhone 430 × 932, texte agrandi à 125 % et 150 %. Chaque capture est comparée à sa
-  référence (`tests-visuels/references/`) ; `--references` les réécrit après un changement voulu. Vérifie aussi :
-  aucune erreur JavaScript, rien ne dépasse en largeur, les 50 images de la biche. Rapport : `resultats/rapport.txt`.
-  Il faut `webkit2gtk-driver`, `xvfb` et `selenium` (`Xvfb :99 &` avant).
-- `python3 tests-visuels/parcours.py http://localhost:4173/ tests-visuels/donnees <dossier> chromium [scénario]` :
-  une séance complète, chronos accélérés (avec `npx vite preview --port 4173`).
-- `python3 tests-visuels/hors-ligne.py` : l'app s'ouvre sans réseau (même serveur).
+`npm run lint` vérifie, `npm run ranger` corrige ce qui peut l'être. Où va chaque chose : `../ARCHITECTURE.md`.
 
 ## Mise en ligne
 
 Préparée, pas activée : voir `../outils/github-pages.yml`. Elle attend l'accord de Mewen.
-
-## Fichiers
-
-- `src/moteur/` : le moteur de règles.
-  - `materiel.ts` : « Mes haltères », « Mon plus petit disque », « Mon matériel ».
-  - `charges.ts` : charges réelles, pas suivant et précédent, taille du pas, baisses en %, approche, dropset.
-  - `affichage.ts` : textes des charges (« 22,5 kg (barre + 1,25 kg de chaque côté) »).
-  - `progression.ts` : séance test, progression double, 3 cas de hausse, montée série par série, plateau…
-  - `bibliotheque.ts` : les 76 exercices. `programme.ts` : les séances de chaque semaine.
-  - `rythme.ts` : semaines faites, reprise, biche, citation. `calendrier.ts` : placement des séances.
-  - `app.ts` : le tout relié. `actions.ts` : ce que font les boutons (séance en plus, focus, Remplacer…).
-- `src/stockage/` : données du téléphone (IndexedDB), versions, migrations, Exporter et Importer.
-- `src/ui/` : les écrans (Preact). `film.ts` : l'enchaînement d'une séance. `logique.ts` : calculs des écrans.
-  `ecrans/` : un fichier par groupe d'écrans. `donnees/citations.ts` : les 175 phrases.
-- `public/` : images de la biche (`outils/biche.py`), icônes (`outils/icone.py`), manifest.
-- `tests/` : un test par règle, 12 mois simulés, 40 semaines de l'app entière, le film d'une séance.

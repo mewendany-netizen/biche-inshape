@@ -1,3 +1,4 @@
+/** Aides des tests de charges : exercices types, séries faites d'un coup. */
 import type { Charge } from '../src/moteur/charges';
 import type { Materiel } from '../src/moteur/materiel';
 import {

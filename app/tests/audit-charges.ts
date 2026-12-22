@@ -1,3 +1,4 @@
+/** Rejoue tout le programme avec 4 profils de réponses et relève les charges. */
 import { exercice, regle } from '../src/moteur/bibliotheque';
 import { type Charge, mesure, normaliser, precedente, suivante } from '../src/moteur/charges';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';

@@ -1,3 +1,4 @@
+/** Garde-fous des charges sur les 25 semaines. */
 import { describe, expect, it } from 'vitest';
 import { mesure } from '../src/moteur/charges';
 import { type TailleDisque, avecPlusPetitDisque, materielParDefaut } from '../src/moteur/materiel';

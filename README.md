@@ -17,6 +17,7 @@ npm run dev         # ouvre l'app sur l'ordinateur
 
 ```
 cd app
+npm run lint                                     # style du code
 npm run check                                    # types et tests des règles
 npx playwright install chromium                  # une seule fois
 npm run build && npm run e2e                     # tous les parcours, dans un vrai navigateur
@@ -28,4 +29,5 @@ GitHub relance ces tests à chaque envoi (`.github/workflows/tests.yml`), dans C
 
 - `app/` : l'app (voir `app/README.md`). `illustrations/` : les 92 dessins animés. `outils/` : ce qui fabrique les images.
 - `maquettes/` : la référence visuelle des écrans.
+- `ARCHITECTURE.md` : comment le code est rangé.
 - `VALIDATION.md` : les parcours testés et les problèmes trouvés. `PLAN.md`, `SUIVI.md` : le plan et le journal.

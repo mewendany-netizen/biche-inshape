@@ -1,3 +1,4 @@
+/** Séances et volumes de chaque semaine. */
 import { describe, expect, it } from 'vitest';
 import { remplacant } from '../src/moteur/ajustements';
 import { type Zone, exercice, regle } from '../src/moteur/bibliotheque';

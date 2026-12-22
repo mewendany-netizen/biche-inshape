@@ -1,3 +1,4 @@
+/** npm run apercu : les charges montent sur 25 semaines. */
 import { materielParDefaut } from '../src/moteur/materiel';
 import { type EtatExo, type RegleExo, cloturer, demarrer, estTermine, nouvelEtat, serieCourante, valider } from '../src/moteur/progression';
 import { texteCharge } from '../src/moteur/textesCharges';

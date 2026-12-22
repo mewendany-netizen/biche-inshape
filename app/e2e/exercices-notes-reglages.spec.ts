@@ -1,3 +1,4 @@
+/** Exercices, notes, réglages. */
 import { type Page, expect, test } from '@playwright/test';
 import { attendreAccueil, bouton, lire, ouvrir, scenario, recharger } from './outils';
 

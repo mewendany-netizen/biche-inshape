@@ -1,3 +1,4 @@
+/** Ce que l'app met à disposition de tous les écrans : données, date, navigation. */
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
 import type { EtatApp } from '../moteur/etat';

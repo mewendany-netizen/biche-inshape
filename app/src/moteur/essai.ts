@@ -1,3 +1,4 @@
+/** Semaine d'essai : quand elle est possible, ce qu'elle garde et ce qu'elle efface. */
 import { type EtatApp, nouvelleApp } from './etat';
 import { type DateISO, lundiDe } from './rythme';
 

@@ -1,3 +1,4 @@
+/** Textes du bouton « i ». */
 import { describe, expect, it } from 'vitest';
 import { EXERCICES } from '../src/moteur/exercices';
 import { DETAILS, detail } from '../src/ui/donnees/details';

@@ -1,3 +1,4 @@
+/** Ce que plusieurs accueils partagent. */
 import { BoutonRond, Surtitre } from '../../composants';
 import { useCtx } from '../../contexte';
 

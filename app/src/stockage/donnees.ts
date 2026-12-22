@@ -1,3 +1,4 @@
+/** Les données enregistrées : version, migrations, exporter, importer. */
 import { type EtatApp, nouvelleApp } from '../moteur/etat';
 import { materielParDefaut } from '../moteur/materiel';
 import { estDate, verifierEtat } from './verification';

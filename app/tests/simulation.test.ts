@@ -1,3 +1,4 @@
+/** 12 mois simulés, exercice par exercice. */
 import { describe, expect, it } from 'vitest';
 import { type Charge, egales, mesure, suivante } from '../src/moteur/charges';
 import { avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres, materielParDefaut, reglageMachine } from '../src/moteur/materiel';
