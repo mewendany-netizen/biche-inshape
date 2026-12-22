@@ -1,5 +1,6 @@
 import { plafondFessiers } from './ajustements';
-import { type Exercice, type Zone, EXERCICES, PRIORITE_ZONES, exercice } from './bibliotheque';
+import { type Exercice, type Zone, PRIORITE_ZONES, exercice } from './bibliotheque';
+import { EXERCICES } from './exercices';
 import type { EtatApp } from './etat';
 import { planDeLaSemaine } from './plan';
 import { type DateISO, ajouterJours } from './rythme';

@@ -1,5 +1,6 @@
 import { remplacant } from './ajustements';
-import { EXERCICES, exercice } from './bibliotheque';
+import { exercice } from './bibliotheque';
+import { EXERCICES } from './exercices';
 import type { EtatApp } from './etat';
 import { type SeancePreparee, preparerItem } from './preparation';
 import type { DateISO } from './rythme';

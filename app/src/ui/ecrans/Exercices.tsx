@@ -1,6 +1,7 @@
 /** Exercices : les siens en premier, puis la bibliothèque, puis « Indisponibles » (maquette Exercices). */
 import { useState } from 'preact/hooks';
-import { EXERCICES, PRIORITE_ZONES, type Exercice, type Zone } from '../../moteur/bibliotheque';
+import { PRIORITE_ZONES, type Exercice, type Zone } from '../../moteur/bibliotheque';
+import { EXERCICES } from '../../moteur/exercices';
 import { seancesDeLaSemaine } from '../../moteur/semaine';
 import { texteCharge } from '../../moteur/textesCharges';
 import { BarreOnglets, Surtitre } from '../composants';

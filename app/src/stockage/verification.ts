@@ -1,4 +1,4 @@
-import { EXERCICES } from '../moteur/bibliotheque';
+import { EXERCICES } from '../moteur/exercices';
 import type { EtatApp } from '../moteur/etat';
 import type { Film } from '../moteur/film';
 

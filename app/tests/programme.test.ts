@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { remplacant } from '../src/moteur/ajustements';
-import { EXERCICES, type Zone, exercice, regle } from '../src/moteur/bibliotheque';
+import { type Zone, exercice, regle } from '../src/moteur/bibliotheque';
+import { EXERCICES } from '../src/moteur/exercices';
 import { semaineTractions, semaineType } from '../src/moteur/programme';
 import { CRITERES_AUCUN, type Seance, contexte } from '../src/moteur/seances';
 

@@ -1,6 +1,6 @@
 /** Mon matériel : barres et machines (onglet Semaine type, décision du 09/12). */
 import { useState } from 'preact/hooks';
-import { EXERCICES } from '../../../moteur/bibliotheque';
+import { EXERCICES } from '../../../moteur/exercices';
 import {
   type Materiel,
   BARRE_DROITE_DEFAUT,

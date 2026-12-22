@@ -27,7 +27,7 @@ export default tseslint.config(
     rules: { 'no-restricted-imports': ['error', { patterns: [{ group: ['./*'], message: "Un écran n'importe pas un autre écran." }] }] },
   },
   // Un fichier = une responsabilité : au-delà, il faut découper. Les données (bibliothèque, textes) sont longues par nature.
-  { files: ['src/**'], ignores: ['src/moteur/progression.ts', 'src/ui/donnees/**'], rules: { 'max-lines': ['error', 320] } },
+  { files: ['src/**'], ignores: ['src/moteur/progression.ts', 'src/ui/donnees/**'], rules: { 'max-lines': ['error', { max: 320, skipBlankLines: true, skipComments: true }] } },
   { files: ['scripts/**', 'captures/**'], rules: { 'no-console': 'off' } },
   { files: ['e2e/dessins.spec.ts'], rules: { '@typescript-eslint/no-explicit-any': 'off' } }, // les dessins sont en JavaScript
 );

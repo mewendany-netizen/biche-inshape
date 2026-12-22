@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXERCICES } from '../src/moteur/bibliotheque';
+import { EXERCICES } from '../src/moteur/exercices';
 import { DETAILS, detail } from '../src/ui/donnees/details';
 
 describe('Textes du bouton « i »', () => {

@@ -1,5 +1,6 @@
 /** Ce qui change les séances du plan : matériel absent, bilan de la semaine 13, rattrapage, semaine allégée. */
-import { type Zone, EXERCICES, PRIORITE_ZONES, exercice } from './bibliotheque';
+import { type Zone, PRIORITE_ZONES, exercice } from './bibliotheque';
+import { EXERCICES } from './exercices';
 import { type ContexteSemaine, type Seance, reserve } from './seances';
 
 /** Nom d'une zone dans une phrase (« insister sur les bras »). */

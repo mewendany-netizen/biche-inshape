@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { EXERCICES } from '../src/moteur/bibliotheque';
+import { EXERCICES } from '../src/moteur/exercices';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT } from '../src/moteur/echauffement';
 import { semaineType } from '../src/moteur/programme';
 import { contexte } from '../src/moteur/seances';
