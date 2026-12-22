@@ -39,10 +39,11 @@ function kgSansUnite(g: number): string {
 }
 
 export function Reglages() {
-  const { app, aujourdhui, jourProgramme, maj, aller, reel, essai, soucis, terminerEssai, viderSoucis } = useCtx();
+  const { app, aujourdhui, jourProgramme, maj, aller, reel, essai, soucis, terminerEssai, viderSoucis, majReel, importerCopie, toutEffacer } = useCtx();
   const [disque, setDisque] = useState(false);
   const [arreterEssai, setArreterEssai] = useState(false);
   const [effacerSoucis, setEffacerSoucis] = useState(false);
+  const [effacement, setEffacement] = useState<null | 'question' | 'sur'>(null);
   const [dateOuverte, setDateOuverte] = useState(false);
   const [aImporter, setAImporter] = useState<{ texte: string; erreur: string | null } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -51,10 +52,10 @@ export function Reglages() {
   const changerMat = (m: Materiel) => maj((a) => changerReglagesMateriel(a, m, jourProgramme));
 
   const exporterCopie = async () => {
-    const r = exporter(app, aujourdhui);
+    const r = exporter(reel, aujourdhui); // toujours les vraies données, même pendant la semaine d'essai
     try {
       if ((await partagerFichier(r.nom, r.texte, 'application/json')) === 'annule') return;
-      maj(() => r.etat);
+      majReel(() => r.etat);
       setMessage('Copie créée. Range-la dans Fichiers ou iCloud.');
     } catch {
       setMessage("La copie n'a pas pu être créée.");
@@ -127,7 +128,7 @@ export function Reglages() {
             <span style="font-size: 13px; font-weight: 700; color: #2E6B2A">Auto sur ce téléphone</span>
           </div>
           <span style="font-size: 13px; font-weight: 700; color: #4F5659">
-            {app.derniereCopie ? `Dernière copie : ${dateEntete(app.derniereCopie).toLowerCase()}` : 'Aucune copie pour l’instant.'} Rappel chaque dimanche.
+            {reel.derniereCopie ? `Dernière copie : ${dateEntete(reel.derniereCopie).toLowerCase()}` : 'Aucune copie pour l’instant.'} Rappel chaque dimanche.
           </span>
           <div style="display: flex; gap: 8px">
             <button onClick={() => void exporterCopie()} style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800">
@@ -181,7 +182,29 @@ export function Reglages() {
             </div>
           </div>
         )}
+        <button onClick={() => setEffacement('question')} style="border: none; background: none; min-height: 44px; font-size: 14px; font-weight: 800; color: #4F5659; text-decoration: underline">
+          Tout effacer et repartir de zéro
+        </button>
       </div>
+      {effacement && (
+        <Feuille label="Tout effacer" onFermer={() => setEffacement(null)}>
+          <h2 style="font-size: 24px">{effacement === 'question' ? 'Tout effacer ?' : 'Tu es sûre ?'}</h2>
+          <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+            {effacement === 'question'
+              ? "Séances, charges, notes, biche et réglages : tout s'en va de ce téléphone. L'app sera comme au premier jour. Pour garder une trace, exporte d'abord une copie."
+              : "Dernière question. Sans copie exportée, on ne peut pas revenir en arrière."}
+          </span>
+          <BoutonPrincipal onClick={() => setEffacement(null)}>Garder mes données</BoutonPrincipal>
+          <BoutonSecondaire
+            onClick={() => {
+              if (effacement === 'question') setEffacement('sur');
+              else toutEffacer();
+            }}
+          >
+            {effacement === 'question' ? 'Continuer' : 'Tout effacer'}
+          </BoutonSecondaire>
+        </Feuille>
+      )}
       {arreterEssai && (
         <Feuille label="Arrêter l'essai" onFermer={() => setArreterEssai(false)}>
           <h2 style="font-size: 24px">Arrêter la semaine d'essai ?</h2>
@@ -262,7 +285,7 @@ export function Reglages() {
                   style="flex: 1.4"
                   onClick={() => {
                     const etat = importer(aImporter.texte);
-                    maj(() => etat);
+                    importerCopie(etat);
                     setAImporter(null);
                     setMessage('Copie importée.');
                   }}

@@ -124,9 +124,15 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     s'applique après, même si la séance allégée a été « dure ».
   - Textes « i » (réglages et erreurs fréquentes) : le cahier des charges ne les donnait pas. Rédigés le 22/12 à
     partir de sources écrites de coachs et d'organismes de formation (pas de vidéos : impossible à regarder ici),
-    relus deux fois et validés par Mewen. Doc : https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT. Dans l'app :
+    relus une fois en entier par Claude ; Mewen fait confiance et ne les a pas relus un par un. Doc : https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT. Dans l'app :
     `src/ui/donnees/details.ts`, affichés sous les consignes dans la feuille « i » de la séance et dans
     « i · Plus de détails » de la fiche exercice. Test : un texte par exercice, deux phrases au plus.
+  - « Tout effacer et repartir de zéro » (demande de Mewen, 22/12) : en bas des Réglages, 2 confirmations. L'app
+    redevient identique à un premier lancement (données, essai, soucis, séance en cours).
+  - Correction : pendant la semaine d'essai, Exporter et Importer portaient sur les données de l'essai (effacées
+    ensuite). Ils portent maintenant toujours sur les vraies données ; importer une copie arrête l'essai en cours.
+  - Changement de téléphone : Exporter sur l'ancien, Importer sur le nouveau. Test : `tests-visuels/telephone.py`
+    (données identiques sur 4 autres tailles d'écran, sans débordement en largeur sur les Réglages).
 
 ## Problèmes restants
 

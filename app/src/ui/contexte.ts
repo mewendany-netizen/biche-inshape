@@ -52,6 +52,10 @@ export interface Contexte {
   terminerEssai: () => void;
   soucis: Souci[];
   viderSoucis: () => void;
+  /** Remplace toutes les vraies données par une copie importée (un essai en cours s'arrête). */
+  importerCopie: (e: EtatApp) => void;
+  /** Efface tout : l'app redevient comme au premier lancement. */
+  toutEffacer: () => void;
 }
 
 export interface Focus {

@@ -146,6 +146,14 @@ export function App() {
   if (!reel) return <div class="ecran" aria-busy="true" />;
 
   const app = essai ?? reel;
+  /** Remplace toutes les données : l'essai, la séance en cours et les petits souvenirs de l'interface s'en vont aussi. */
+  const toutRemplacer = (n: EtatApp) => {
+    ecrireReel(n);
+    ecrireEssai(null);
+    setFilm(null);
+    setFocus(null);
+    ecrireMemo({ legereRefusee: null, rappelVu: null, focus: null });
+  };
   const avantDepart = aujourdhui < app.depart;
   const setFilm = (f: Film | null) => {
     setFilmEtat(f);
@@ -191,6 +199,12 @@ export function App() {
     },
     soucis,
     viderSoucis: () => ecrireSoucis([]),
+    importerCopie: toutRemplacer,
+    toutEffacer: () => {
+      toutRemplacer(nouvelleApp(departParDefaut(aujourdhui)));
+      ecrireSoucis([]);
+      setPile([{ nom: 'accueil' }]);
+    },
   };
 
   const ecran = pile[pile.length - 1] as Ecran;

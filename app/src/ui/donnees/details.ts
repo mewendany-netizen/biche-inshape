@@ -1,7 +1,7 @@
 /**
  * Les textes du bouton « i » : un par exercice, une ou deux phrases (réglage, bon geste, erreur qui blesse).
  * Ils complètent les 3 consignes du dessin. Source : doc « Biche InShape — les « i » des 76 exercices »
- * (https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT), relu et validé par Mewen le 22/12.
+ * (https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT), relu par Claude le 22/12 (Mewen fait confiance).
  */
 export const DETAILS: Readonly<Record<string, string>> = {
   // Fessiers
