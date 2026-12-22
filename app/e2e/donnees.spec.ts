@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { type Page, expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, ecouterErreurs, lire, lireBrut, ouvrir, scenario } from './outils';
+import { attendreAccueil, bouton, ecouterErreurs, lire, lireBrut, ouvrir, scenario, recharger } from './outils';
 
 const importer = (page: Page, contenu: string) => page.locator('input[type=file]').setInputFiles({ name: 'copie.json', mimeType: 'application/json', buffer: Buffer.from(contenu) });
 
@@ -29,7 +29,7 @@ for (const nom of ['semaine-2-mercredi', '12-mois']) {
       await bouton(neuf, 'Remplacer').click();
       await expect(neuf.getByText('Copie importée.')).toBeVisible();
       await expect.poll(() => lire(neuf)).toEqual(avant);
-      await neuf.reload();
+      await recharger(neuf);
       await attendreAccueil(neuf);
       expect(await lire(neuf)).toEqual(avant);
       expect(await neuf.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -112,7 +112,7 @@ for (const nom of ['semaine-2-mercredi', '12-mois', 'essai-en-cours', 'en-seance
       await expect.poll(() => lire(page)).toEqual(await lire(neuf));
       expect(await lireBrut(page, 'essai')).toBeNull();
       expect(await page.locator('body').innerText()).toBe(await neuf.locator('body').innerText());
-      await page.reload();
+      await recharger(page);
     }
   });
 }
@@ -125,7 +125,7 @@ test('P39 · données illisibles : pas d’écran blanc, import possible', async
   await expect(page.getByText(/pas une sauvegarde/)).toBeVisible();
   await importer(page, scenario('semaine-2-mercredi').etat!);
   await expect(bouton(page, 'Démarrer')).toBeVisible();
-  await page.reload();
+  await recharger(page);
   await expect(bouton(page, 'Démarrer')).toBeVisible();
 });
 
@@ -135,7 +135,7 @@ test('P39 · données illisibles pendant un essai : la copie importée remplace 
   await importer(page, essai.etat!);
   await expect(page.getByText('Le programme commence lundi')).toBeVisible();
   await expect.poll(() => lireBrut(page, 'essai')).toBeNull();
-  await page.reload();
+  await recharger(page);
   await expect(page.getByText('Le programme commence lundi')).toBeVisible();
 });
 

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, ecouterErreurs, lire, ouvrir, scenario } from './outils';
+import { attendreAccueil, bouton, ecouterErreurs, lire, ouvrir, scenario, recharger } from './outils';
 import { nouvelleApp } from '../src/moteur/app';
 import { seanceEnPlus } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
@@ -28,7 +28,7 @@ test('P16 · séance manquée : décalée', async ({ page }) => {
   await expect(page.getByText("Fessiers B n'a pas été faite vendredi.")).toBeVisible();
   await bouton(page, 'Oui').click();
   await expect(bouton(page, 'Démarrer')).toBeVisible();
-  await page.reload();
+  await recharger(page);
   await expect(page.getByText(/n'a pas été faite/)).toHaveCount(0);
   expect((await lire(page)).decisions).toEqual([{ lundi: '2026-12-14', seance: 'fessiers-b', date: '2026-12-19' }]);
 });
@@ -36,7 +36,7 @@ test('P16 · séance manquée : décalée', async ({ page }) => {
 test('P16 · séance manquée : sautée', async ({ page }) => {
   await ouvrir(page, scenario('seance-manquee'));
   await bouton(page, 'Non').click();
-  await page.reload();
+  await recharger(page);
   await attendreAccueil(page);
   await expect(page.getByText(/n'a pas été faite/)).toHaveCount(0);
   await bouton(page, 'Calendrier').click();
@@ -132,7 +132,7 @@ for (const oui of [true, false]) {
     await expect(page.getByText('3 séances dures de suite. On souffle un peu ?')).toBeVisible();
     await bouton(page, oui ? 'Oui' : 'Non merci').click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await page.reload();
+    await recharger(page);
     await attendreAccueil(page);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     expect((await lire(page)).semainesLegeres).toEqual(oui ? ['2026-12-21'] : []);

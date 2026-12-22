@@ -1,5 +1,5 @@
 import { type Page, expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario } from './outils';
+import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger } from './outils';
 import { type EtatApp, nouvelleApp } from '../src/moteur/app';
 import { planDeLaSemaine } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
@@ -43,7 +43,7 @@ test('P05 · double appui sur « Valider » : une seule séance enregistrée', a
   await bouton(page, 'Valider').dblclick();
   // Le 2e appui peut tomber sur « Retour à l'accueil », au même endroit : ce qui compte, c'est le journal.
   await expect(page.getByText("Muscles travaillés aujourd'hui").or(page.getByText('Séance faite !'))).toBeVisible();
-  await page.reload();
+  await recharger(page);
   expect((await lire(page)).journal).toHaveLength(1);
 });
 
@@ -77,6 +77,7 @@ test('P07 · repos : pause, fin toute seule, passer', async ({ page }) => {
   await ouvrir(page, s);
   const chrono = page.getByRole('timer');
   await expect(chrono).toHaveText(/^(10:00|9:5\d)$/);
+  await page.clock.runFor(500); // le chrono est lancé
   await page.clock.fastForward(60_000);
   await expect(chrono).toHaveText(/^(9:00|8:5\d)$/);
   await bouton(page, 'Pause').click();
@@ -120,7 +121,7 @@ test("P07 · app fermée puis rouverte pendant le repos : le chrono ne repart pa
   };
   const debut = await lu();
   await page.clock.runFor(60_000);
-  await page.reload();
+  await recharger(page);
   await expect(page.getByText('Souffle un peu')).toBeVisible();
   expect(await lu()).toBeLessThanOrEqual(debut - 55);
 });
@@ -189,7 +190,7 @@ test('P10 · app fermée en pleine séance : reprise au même endroit', async ({
   await bouton(page, 'Passer').click();
   const titre = await page.locator('h1').first().innerText();
   await expect(page.getByText('2/2')).toBeVisible();
-  await page.reload();
+  await recharger(page);
   await expect(page.getByRole('heading', { name: titre })).toBeVisible();
   await expect(page.getByText('2/2')).toBeVisible();
 });
@@ -199,7 +200,7 @@ test('P10 · rouverte le lendemain : enregistrée une seule fois', async ({ page
   await bouton(page, 'Série terminée').click();
   await page.goto('?date=2026-12-17');
   await attendreAccueil(page);
-  await page.reload();
+  await recharger(page);
   await attendreAccueil(page);
   const j = (await lire(page)).journal;
   expect(j).toHaveLength(4);
@@ -216,7 +217,7 @@ for (const [motif, nom] of [['prise', 'La machine est prise'], ['douleur', "J'ai
     expect(await page.locator('h1').first().innerText()).not.toBe(avant);
     const e = await lire(page);
     expect(e.indisponibles).toEqual(motif === 'absent' ? ['tirage-vertical'] : []);
-    await page.reload(); // le remplacement est gardé
+    await recharger(page); // le remplacement est gardé
     expect(await page.locator('h1').first().innerText()).not.toBe(avant);
   });
 }

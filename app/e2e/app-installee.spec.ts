@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { type Page, expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, ecouterErreurs, lire } from './outils';
+import { attendreAccueil, bouton, ecouterErreurs, lire, recharger } from './outils';
 
 test.use({ serviceWorkers: 'allow' });
 
@@ -51,7 +51,7 @@ test("P41 · sans réseau : l'app s'ouvre et marche", async ({ page, context }) 
   await page.getByRole('textbox').fill('sans réseau');
   await bouton(page, 'Enregistrer').click();
   await expect.poll(async () => (await lire(page)).notes.length).toBe(1);
-  await page.reload();
+  await recharger(page);
   expect((await lire(page)).notes[0]?.texte).toBe('sans réseau');
   expect(erreurs).toEqual([]);
 });

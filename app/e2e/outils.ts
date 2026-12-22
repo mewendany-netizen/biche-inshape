@@ -48,6 +48,12 @@ export async function ouvrir(page: Page, d: Donnees): Promise<void> {
   await page.goto(`?date=${d.date}`);
 }
 
+/** Ferme et rouvre l'app, comme une personne : un instant après le dernier geste (enregistrer prend environ 10 ms). */
+export async function recharger(page: Page): Promise<void> {
+  await page.waitForTimeout(150);
+  await page.reload();
+}
+
 /** Le texte rangé dans le téléphone sous cette clé. */
 export async function lireBrut(page: Page, cle: 'etat' | 'essai' | 'soucis' = 'etat'): Promise<string | null> {
   return page.evaluate(

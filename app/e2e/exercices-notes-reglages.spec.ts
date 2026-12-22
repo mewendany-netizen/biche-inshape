@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, lire, ouvrir, scenario } from './outils';
+import { attendreAccueil, bouton, lire, ouvrir, scenario, recharger } from './outils';
 
 const onglet = (page: import('@playwright/test').Page, nom: string) => page.getByRole('navigation').getByText(nom).click();
 
@@ -65,7 +65,7 @@ test('P30 · ajouter un poids', async ({ page }) => {
   await champ.fill('45,7');
   await bouton(page, 'Valider').click();
   await expect(page.getByText('45,7 kg')).toBeVisible();
-  await page.reload();
+  await recharger(page);
   expect((await lire(page)).poids).toContainEqual({ date: '2026-12-16', g: 45700 });
 });
 
@@ -82,7 +82,7 @@ test('P31 · ajouter, modifier, supprimer une note', async ({ page }) => {
   await page.getByRole('textbox').fill('Siège sur 6');
   await bouton(page, 'Enregistrer').click();
   await expect.poll(async () => (await lire(page)).notes[0]?.texte).toBe('Siège sur 6');
-  await page.reload();
+  await recharger(page);
   await onglet(page, 'Notes');
   await bouton(page, /Siège sur 6/).click();
   await bouton(page, 'Supprimer la note').click();
@@ -109,7 +109,7 @@ test('P33 · 3 ou 4 séances', async ({ page }) => {
   await ouvrir(page, scenario('semaine-2-mercredi'));
   await bouton(page, 'Réglages').click();
   await page.getByRole('radio', { name: '3', exact: true }).click();
-  await page.reload();
+  await recharger(page);
   await bouton(page, 'Réglages').click();
   await expect(page.getByRole('radio', { name: '3', exact: true })).toBeChecked();
   expect((await lire(page)).formules).toEqual([{ lundi: '2026-12-21', formule: 3 }]);
@@ -130,7 +130,7 @@ test('P34 · mes haltères', async ({ page }) => {
   const actifs = page.locator('button[aria-pressed=true]');
   while ((await actifs.count()) > 1) await actifs.first().click();
   await expect(actifs).toBeDisabled();
-  await page.reload();
+  await recharger(page);
   await attendreAccueil(page);
   const e = await lire(page);
   expect(e.materiel.halteres).toHaveLength(1);
@@ -153,7 +153,7 @@ test('P35 · plus petit disque et matériel', async ({ page }) => {
   await barre.blur();
   await page.getByRole('radio', { name: 'À disques' }).nth(1).click();
   await expect.poll(async () => Object.values((await lire(page)).materiel.machines).length).toBe(2);
-  await page.reload();
+  await recharger(page);
   const m = (await lire(page)).materiel;
   expect(m.plusPetitDisque).toBe(1250);
   expect(m.barres.droite).toBe(15000);
