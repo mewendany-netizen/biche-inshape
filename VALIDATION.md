@@ -59,7 +59,7 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | OK |
 | P43 | Autres tailles de téléphone | Rien ne dépasse, bouton principal visible | OK |
 
-Statuts après corrections (22/12) : 43 parcours OK sur 43, 90 tests. Avant : 12 KO.
+Statuts après corrections (22/12) : 43 parcours OK sur 43, 92 tests. Avant : 12 KO.
 
 ## Premier passage (22/12, avant toute correction)
 
@@ -104,3 +104,21 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 - C4 : séance passée faite à la barre : si le poids de la barre est corrigé plus tard, le total affiché suit.
 - C5 : une barre à 0 kg est acceptée dans « Mon matériel ».
 - C6 : semaine d'essai, « Signaler un souci » : la toute première capture peut prendre quelques secondes dans Safari (0,2 s ensuite). Le bouton affiche « Capture… ».
+
+## Dernière vérification (22/12, commit 2e2a518)
+
+Deux copies neuves du dépôt, l'une après l'autre. Mêmes commandes, mêmes résultats les deux fois :
+
+| Commande | Résultat |
+| --- | --- |
+| `npm ci` | 177 paquets installés, 0 faille |
+| `npm run lint` | aucune erreur |
+| `npm run check` | 194 tests réussis sur 194 |
+| `npm run build` | construit |
+| `npm run e2e` | 92 tests réussis sur 92 (Chromium) |
+
+`npm run captures` : 69 captures sur 69 identiques aux références, 0 problème. Le même envoi est rejoué sur GitHub, avec en plus
+les parcours dans WebKit (Safari).
+
+Pas testé, faute d'un vrai iPhone : installation sur l'écran d'accueil, feuille de partage (Exporter, Envoyer), durée de vie des
+données dans Safari, écran qui reste allumé, vraie mise à jour, confort pendant une vraie séance.
