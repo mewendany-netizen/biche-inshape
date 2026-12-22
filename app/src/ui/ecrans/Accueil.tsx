@@ -118,6 +118,7 @@ export function Accueil() {
           <span style="font-size: 15px; font-weight: 700; color: #4A3A00; text-align: center">Ta biche est au sommet. Tout ton historique est gardé.</span>
         </button>
         <BoutonSecondaire onClick={() => aller({ nom: 'calendrier' })}>Mon calendrier</BoutonSecondaire>
+        <BoutonSecondaire onClick={() => aller({ nom: 'en-plus' })}>+ Faire une séance en plus</BoutonSecondaire>
         <BarreOnglets actif="accueil" />
       </div>
     );

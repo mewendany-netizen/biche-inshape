@@ -76,7 +76,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | B3 | P39 | Données de l'essai abîmées : les vraies données, saines, deviennent inaccessibles. | corrigé |
 | B4 | P39 | Séance en cours abîmée ou venue d'une autre version : écran blanc à chaque ouverture. | corrigé |
 | B5 | P22 | Semaine légère : après « Oui », la question revient aussitôt, sans fin. Seul « Non merci » en sort. | corrigé |
-| B6 | P23 | Après la semaine 25, aucun bouton ne mène à la séance en plus, pourtant prévue (PLAN 1.13). | à corriger |
+| B6 | P23 | Après la semaine 25, aucun bouton ne mène à la séance en plus, pourtant prévue (PLAN 1.13). | corrigé |
 | B7 | P02, P03 | Départ ou essai commencé en milieu de semaine : l'app annonce « séance pas faite lundi » alors que rien n'avait commencé. | à corriger |
 
 ### Gênants (ça marche, mais mal)

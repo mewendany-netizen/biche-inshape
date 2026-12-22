@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, ecouterErreurs, lire, ouvrir, scenario, recharger } from './outils';
+import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger } from './outils';
 import { nouvelleApp } from '../src/moteur/app';
 import { seanceEnPlus } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
@@ -160,11 +160,15 @@ test('P23 · fin du programme', async ({ page }) => {
 });
 
 test('P23 · après le programme, la séance en plus reste possible', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.clock.install({ time: new Date('2027-12-06T18:00:00') });
   await ouvrir(page, scenario('12-mois'));
   await bouton(page, /séance en plus/i).click();
   await bouton(page, 'Fessiers').click();
   await bouton(page, 'Démarrer').click();
-  await expect(page.getByText(/Échauffement/).first()).toBeVisible();
+  await derouler(page);
+  await expect(page.getByText('25 semaines, mission accomplie')).toBeVisible();
+  expect((await lire(page)).journal.at(-1)).toMatchObject({ date: '2027-12-06', enPlus: true });
 });
 
 test('P24 · retour après 5 semaines', async ({ page }) => {
