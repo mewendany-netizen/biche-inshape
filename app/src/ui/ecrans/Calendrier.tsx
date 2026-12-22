@@ -5,6 +5,7 @@ import { type EntreeJournal, preparer, semaineReelle } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
 import { texteCharge } from '../../moteur/affichage';
 import type { IdSeance } from '../../moteur/programme';
+import type { Materiel } from '../../moteur/materiel';
 import { type DateISO, ajouterJours, chronologie, lundiDe } from '../../moteur/rythme';
 import { BoutonPrincipal, CARTE_LEGERE, Entete, Icone, IconePlay, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
@@ -26,8 +27,7 @@ export function Calendrier() {
   const jours = joursDuMois(mois.a, mois.m);
   const premier = jours[0] as DateISO;
   const decalage = (new Date(`${premier}T12:00:00Z`).getUTCDay() + 6) % 7;
-  const faites = new Map<DateISO, EntreeJournal>();
-  for (const j of app.journal) if (!faites.has(j.date)) faites.set(j.date, j);
+  const faites = new Set(app.journal.map((j) => j.date));
   const plan = avantDepart ? [] : planDeLaSemaine(app, aujourdhui);
   const prevues = new Set(plan.filter((p) => p.statut === 'a-venir' || p.statut === 'aujourdhui').map((p) => p.date));
   const chrono = avantDepart ? [] : chronologie(app.depart, app.journal.map((j) => j.date), aujourdhui);
@@ -72,13 +72,13 @@ export function Calendrier() {
                 ...l.map((d, j) => {
                   if (d === null) return <span key={`${k}-${j}`} />;
                   const num = Number(d.slice(8));
-                  const fait = faites.get(d);
+                  const fait = faites.has(d);
                   const auj = d === aujourdhui;
                   const prevu = prevues.has(d);
                   const base = 'height: 40px; border-radius: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 15px; padding: 0; gap: 1px';
                   if (fait)
                     return (
-                      <button key={d} aria-label={`${jourMois(d)} : séance faite`} onClick={() => aller({ nom: 'seance-passee', date: d, seance: fait.seance })} style={`${base}; border: ${auj ? '2px solid #2A72B5' : 'none'}; background: #E2F1E6; color: #2E6B45; font-weight: 800`}>
+                      <button key={d} aria-label={`${jourMois(d)} : séance faite`} onClick={() => aller({ nom: 'seance-passee', date: d })} style={`${base}; border: ${auj ? '2px solid #2A72B5' : 'none'}; background: #E2F1E6; color: #2E6B45; font-weight: 800`}>
                         {num}
                         <Icone nom="check" taille={10} couleur="#1D5488" epaisseur={4} />
                       </button>
@@ -158,7 +158,7 @@ export function Calendrier() {
                   <button
                     key={p.seance.id}
                     disabled={!cliquable}
-                    onClick={() => (p.statut === 'faite' && p.entree ? aller({ nom: 'seance-passee', date: p.entree.date, seance: p.entree.seance }) : aller({ nom: 'seance-prevue', seance: p.seance.id }))}
+                    onClick={() => (p.statut === 'faite' && p.entree ? aller({ nom: 'seance-passee', date: p.entree.date }) : aller({ nom: 'seance-prevue', seance: p.seance.id }))}
                     style={`${CARTE_LEGERE}; border: none; color: #2D3436; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; text-align: left; opacity: ${p.statut === 'sautee' ? 0.6 : 1}`}
                   >
                     <span style="display: flex; flex-direction: column">
@@ -169,8 +169,8 @@ export function Calendrier() {
                   </button>
                 );
               })}
-              {enPlus.map((j) => (
-                <button key={`ep-${j.date}`} onClick={() => aller({ nom: 'seance-passee', date: j.date, seance: j.seance })} style={`${CARTE_LEGERE}; border: none; color: #2D3436; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; text-align: left`}>
+              {enPlus.map((j, k) => (
+                <button key={`ep-${k}`} onClick={() => aller({ nom: 'seance-passee', date: j.date })} style={`${CARTE_LEGERE}; border: none; color: #2D3436; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; text-align: left`}>
                   <span style="display: flex; flex-direction: column">
                     <span style="font-size: 16px; font-weight: 800">
                       {jourCourt(j.date)} · Séance en plus
@@ -188,17 +188,31 @@ export function Calendrier() {
   );
 }
 
-/** Séance passée : figée comme un journal. */
-export function SeancePassee(p: { date: DateISO; seance: IdSeance }) {
+/** Les séances passées d'un jour (une, parfois plusieurs avec les séances en plus) : figées comme un journal. */
+export function SeancePassee(p: { date: DateISO }) {
   const { app } = useCtx();
-  const j = app.journal.find((x) => x.date === p.date && x.seance === p.seance) ?? null;
-  if (!j) return <div class="ecran"><Entete titre={jourMois(p.date)} /></div>;
+  const seances = app.journal.filter((x) => x.date === p.date);
+  return (
+    <div class="ecran" style="gap: 12px">
+      <Entete titre={jourMois(p.date)} />
+      <div class="defile" style="gap: 12px">
+        {seances.map((j, k) => (
+          <EntreePassee key={k} j={j} materiel={app.materiel} />
+        ))}
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #4F5659">
+          <Icone nom="cadenas" taille={20} couleur="#5F676B" style="flex-shrink: 0" />
+          {seances.length > 1 ? 'Séances enregistrées. Elles ne changent plus.' : 'Séance enregistrée. Elle ne change plus.'}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EntreePassee({ j, materiel }: { j: EntreeJournal; materiel: Materiel }) {
   const series = j.exos.reduce((n, x) => n + x.faites, 0);
   const puce = 'font-size: 14px; font-weight: 800; background: #FFFFFF; color: #2E6B45; padding: 6px 12px; border-radius: 14px';
   return (
-    <div class="ecran" style="gap: 12px">
-      <Entete titre={jourMois(j.date)} />
-      <div class="defile" style="gap: 12px">
+    <>
         <div style="background: #E2F1E6; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
           <h2 style="font-size: 26px">{nomSeanceJournal(j)}</h2>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -215,7 +229,7 @@ export function SeancePassee(p: { date: DateISO; seance: IdSeance }) {
             const premiere = x.series[0];
             const cibles = [...new Set(x.series.map((s) => s.cible))];
             const droite = x.faites === 0 ? 'Passé' : cibles.length === 1 ? `${x.faites} × ${cibles[0]}` : x.series.map((s) => s.cible).join(', ');
-            const charge = premiere ? texteCharge(premiere.charge, app.materiel) : '';
+            const charge = premiere ? texteCharge(premiere.charge, materiel) : '';
             const avis = x.avis ? ` · ${x.avis}` : '';
             return (
               <div key={k} style={`padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; ${k > 0 ? 'border-top: 1px solid #EEEBE6' : ''}`}>
@@ -231,12 +245,7 @@ export function SeancePassee(p: { date: DateISO; seance: IdSeance }) {
             );
           })}
         </div>
-        <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #4F5659">
-          <Icone nom="cadenas" taille={20} couleur="#5F676B" style="flex-shrink: 0" />
-          Séance enregistrée. Elle ne change plus.
-        </div>
-      </div>
-    </div>
+    </>
   );
 }
 

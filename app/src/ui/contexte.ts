@@ -20,7 +20,7 @@ export type Ecran =
   | { nom: 'materiel' }
   | { nom: 'biche' }
   | { nom: 'calendrier' }
-  | { nom: 'seance-passee'; date: DateISO; seance: IdSeance }
+  | { nom: 'seance-passee'; date: DateISO }
   | { nom: 'seance-prevue'; seance: IdSeance }
   | { nom: 'en-plus' }
   | { nom: 'bilan' }

@@ -319,7 +319,7 @@ export function Accueil() {
             <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
               <button
                 disabled={!derniere}
-                onClick={() => derniere && aller({ nom: 'seance-passee', date: derniere.date, seance: derniere.seance })}
+                onClick={() => derniere && aller({ nom: 'seance-passee', date: derniere.date })}
                 style="border: none; text-align: left; color: #2D3436; background: #DCEEFB; border-radius: 18px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; opacity: 1"
               >
                 <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #24577E">Passées</span>

@@ -265,7 +265,7 @@ function rendre(e: Ecran, film: Film | null, setFilm: (f: Film | null) => void) 
     case 'calendrier':
       return <Calendrier />;
     case 'seance-passee':
-      return <SeancePassee date={e.date} seance={e.seance} />;
+      return <SeancePassee date={e.date} />;
     case 'seance-prevue':
       return <SeancePrevue seance={e.seance} />;
     case 'en-plus':
