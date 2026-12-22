@@ -9,10 +9,11 @@
 ## Commandes
 
 ```
-python3 check.py              # contrôle : nombre de dessins, erreurs, coordonnées invalides
 python3 shot.py 3 0.9 2.4     # captures du lot 3 à 0,9 s et 2,4 s (dossier shots/)
 python3 build.py "Tous les dessins.html"   # page autonome (dossier dist/)
 ```
+
+Le contrôle des dessins (nombre, valeurs invalides, rien dans le sol) est un test : `cd app && npm run e2e -- dessins`.
 
 ## Style
 

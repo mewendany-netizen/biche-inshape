@@ -1,4 +1,4 @@
-/** Les écrans à vérifier : nom, données de départ, boutons à toucher pour y arriver. */
+/** Les écrans à vérifier (tailles d'écran et captures) : nom, données de départ, boutons à toucher pour y arriver. */
 export const ECRANS: readonly (readonly [string, string, readonly string[]])[] = [
   ["01-accueil-seance", "semaine-2-mercredi", []],
   ["02-accueil-repos", "semaine-2-jeudi-repos", []],

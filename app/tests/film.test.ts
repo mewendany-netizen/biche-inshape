@@ -10,7 +10,7 @@ import { type Seance, contexte, zonesDeLaSeance } from '../src/moteur/seances';
 import { seancesDeLaSemaine, semaineReelle } from '../src/moteur/semaine';
 import { CITATIONS, citation } from '../src/ui/donnees/citations';
 import { texteCible, texteDuree } from '../src/ui/textes';
-import { fairePlan } from '../tests-visuels/scenarios';
+import { fairePlan } from './scenarios';
 
 const DEPART = '2026-12-07';
 

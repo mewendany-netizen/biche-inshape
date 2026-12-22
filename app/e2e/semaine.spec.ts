@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { nouvelleApp } from '../src/moteur/etat';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { ecrireFichier } from '../src/stockage/donnees';
-import { faire, fairePlan } from '../tests-visuels/scenarios';
+import { faire, fairePlan } from '../tests/scenarios';
 import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, recharger, rouvrirLe, scenario } from './outils';
 
 const DEPART = '2026-12-07';

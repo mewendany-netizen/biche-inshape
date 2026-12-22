@@ -1,5 +1,3 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { regle } from '../src/moteur/bibliotheque';
 import { commencerEssai } from '../src/moteur/essai';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
@@ -11,7 +9,6 @@ import { type DateISO, ajouterJours } from '../src/moteur/rythme';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import type { Seance } from '../src/moteur/seances';
 import { semaineReelle } from '../src/moteur/semaine';
-import { ecrireFichier } from '../src/stockage/donnees';
 
 export function faire(app: EtatApp, date: DateISO, s: Seance, ressenti: Ressenti = 'bien', rep: Reponse = '2-4', enPlus = false): EtatApp {
   const semaine = semaineReelle(app, date).semaineProgramme;
@@ -139,13 +136,3 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
     },
   },
 };
-
-if (process.argv[1]?.endsWith('scenarios.ts')) {
-  const dossier = process.argv[2] ?? 'tests-visuels/donnees';
-  mkdirSync(dossier, { recursive: true });
-  for (const [nom, s] of Object.entries(SCENARIOS)) {
-    const etat = s.etat();
-    writeFileSync(join(dossier, `${nom}.json`), JSON.stringify({ date: s.date, fichier: ecrireFichier(etat, new Date('2026-12-01T00:00:00Z')), film: s.film ? s.film(etat) : null, essai: s.essai ? ecrireFichier(s.essai(), new Date('2026-12-01T00:00:00Z')) : null }));
-    console.log(nom);
-  }
-}

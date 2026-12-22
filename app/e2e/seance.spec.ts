@@ -7,7 +7,7 @@ import { preparer } from '../src/moteur/preparation';
 import { ajouterJours } from '../src/moteur/rythme';
 import { semaineReelle } from '../src/moteur/semaine';
 import { ecrireFichier } from '../src/stockage/donnees';
-import { faire, fairePlan } from '../tests-visuels/scenarios';
+import { faire, fairePlan } from '../tests/scenarios';
 import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, recharger, rouvrirLe, scenario } from './outils';
 
 const DEPART = '2026-12-07';

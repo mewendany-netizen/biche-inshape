@@ -1,11 +1,11 @@
 """Tests d'affichage dans WebKit (le moteur de Safari), version WebKitGTK pilotée par WebDriver.
 
-Usage : DISPLAY=:99 python3 tests-visuels/webkit.py [--references] [filtre...]
+Usage : npm run captures -- [--references] [filtre...]
 - Sert app/dist (après `npm run build`) avec une page « cadre » qui affiche l'app à la taille exacte du téléphone.
 - Tailles : iPhone SE 2022 (375 × 667), grand iPhone (430 × 932), texte agrandi 125 % et 150 % (sur l'iPhone SE).
-- Compare chaque capture à sa référence (tests-visuels/references/) ; `--references` les (ré)écrit.
+- Compare chaque capture à sa référence (captures/references/) ; `--references` les (ré)écrit.
 - Vérifie aussi : pas d'erreur JavaScript, rien ne dépasse en largeur, les 50 images de la biche se chargent.
-Résultats : tests-visuels/resultats/ (captures, différences, rapport.txt).
+Résultats : captures/resultats/ (captures, différences, rapport.txt).
 """
 import functools, http.server, json, os, shutil, socketserver, sys, threading, time
 from PIL import Image, ImageChops
@@ -13,13 +13,13 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, ICI)
-from liste import ECRANS  # noqa: E402
 
 DIST = os.path.join(ICI, '..', 'dist')
 DONNEES = os.path.join(ICI, 'donnees')
 REFS = os.path.join(ICI, 'references')
 SORTIE = os.path.join(ICI, 'resultats')
+ECRANS = json.load(open(os.path.join(DONNEES, 'ecrans.json')))  # écrit par preparer.ts, d'après e2e/ecrans.ts
+ATTENTE = {'41-essai-souci': 2.5}  # la capture dans l'app prend un moment
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 ECRIRE_REFS = '--references' in sys.argv
 TAILLES = [('se', 375, 667, 1.0), ('grand', 430, 932, 1.0), ('texte-125', 375, 667, 1.25), ('texte-150', 375, 667, 1.5)]
@@ -117,11 +117,7 @@ def main():
                 time.sleep(1.2)
                 erreurs = []
                 d.switch_to.frame(d.find_element(By.ID, 'c'))
-                for a in actions:
-                    if a[0] == 'attendre':
-                        time.sleep(a[1] / 1000)
-                        continue
-                    sel = a[1]
+                for sel in actions:
                     try:
                         x = xpath(sel)
                         els = d.find_elements(By.XPATH, x) if x else d.find_elements(By.CSS_SELECTOR, sel)
@@ -132,6 +128,7 @@ def main():
                         time.sleep(0.5)
                     except Exception as e:  # noqa: BLE001
                         erreurs.append(str(e).split('\n')[0][:120])
+                time.sleep(ATTENTE.get(nom, 0))
                 d.switch_to.default_content()
                 time.sleep(0.3)
                 deborde = d.execute_script(DEBORDE)

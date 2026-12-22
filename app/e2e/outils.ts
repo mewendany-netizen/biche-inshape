@@ -1,7 +1,7 @@
 import { type Page, expect } from '@playwright/test';
 import type { EtatApp } from '../src/moteur/etat';
 import { ecrireFichier } from '../src/stockage/donnees';
-import { SCENARIOS } from '../tests-visuels/scenarios';
+import { SCENARIOS } from '../tests/scenarios';
 
 export interface Donnees {
   date: string;
