@@ -2,3 +2,8 @@ export * from './materiel';
 export * from './charges';
 export * from './affichage';
 export * from './progression';
+export * from './bibliotheque';
+export * from './programme';
+export * from './rythme';
+export * from './app';
+export * from './calendrier';

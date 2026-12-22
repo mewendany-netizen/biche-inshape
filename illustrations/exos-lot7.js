@@ -27,7 +27,7 @@
   });
 
   regF({
-    id: 'echauf-90-90-jambe-arriere', nom: 'Levé de la jambe arrière en 90/90', vue: 'face',
+    id: 'echauf-90-90-jambe-arriere', nom: 'Levé de la jambe arrière en position 90/90', vue: 'face',
     consignes: ['Bassin immobile'], tempo: R.TEMPO.std,
     draw(p, ctx) {
       const cx = 172, seatY = 206, lift = lerp(0, 26, p);
@@ -149,7 +149,7 @@
   });
 
   regF({
-    id: 'echauf-ecartes-elastique', nom: "Écartés à l'élastique", vue: 'face',
+    id: 'echauf-ecartes-elastique', nom: "Écartés à l'élastique, bras tendus", vue: 'face',
     consignes: ['Omoplates serrées'], tempo: R.TEMPO.std,
     draw(p, ctx) {
       const cx = 180, arms = {};
@@ -173,7 +173,7 @@
   });
 
   regF({
-    id: 'echauf-rotations-externes', nom: "Rotations externes à l'élastique", vue: 'face',
+    id: 'echauf-rotations-externes', nom: "Rotations externes à l'élastique, coude collé au corps", vue: 'face',
     consignes: ['Coude collé au corps'], tempo: R.TEMPO.std,
     draw(p, ctx) {
       const cx = 180;
@@ -202,5 +202,5 @@
     }
   });
 
-  alias('bird-dog', { id: 'echauf-bird-dog', nom: 'Bird dog', consignes: ['Dos plat'] });
+  alias('bird-dog', { id: 'echauf-bird-dog', nom: 'Bird dog', consignes: ['Dos plat', 'Bras et jambe opposés', 'Mouvement lent'] });
 })();

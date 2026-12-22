@@ -29,6 +29,7 @@ import {
   valider,
 } from '../src/moteur';
 import { TOUS } from './aides';
+import { estReelle } from './reel';
 
 function hasard(graine: number): () => number {
   let a = graine >>> 0;
@@ -39,27 +40,6 @@ function hasard(graine: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-/** Vérification indépendante du moteur : la charge existe-t-elle dans le matériel ? */
-function estReelle(c: Charge, r: RegleExo, m: Materiel): boolean {
-  const eq = r.equipement;
-  switch (c.type) {
-    case 'halteres':
-      return eq.type === 'halteres' && c.nb === eq.nb && listeHalteres(m).includes(c.g);
-    case 'barre':
-      return eq.type === 'barre' && c.barre === eq.barre && c.parCote >= 0 && c.parCote % m.plusPetitDisque === 0;
-    case 'disques':
-      return eq.type === 'machine' && reglageMachine(m, c.machine).type === 'disques' && c.parCote >= 0 && c.parCote % m.plusPetitDisque === 0;
-    case 'crans':
-      return eq.type === 'machine' && reglageMachine(m, c.machine).type === 'crans' && Number.isInteger(c.cran) && c.cran >= 1;
-    case 'corps':
-      return eq.type === 'corps' && (c.lest === null || listeHalteres(m).includes(c.lest.g));
-    case 'elastique':
-      return eq.type === 'elastique' && Number.isInteger(c.niveau) && c.niveau >= 0;
-    case 'liste':
-      return eq.type === 'liste' && eq.valeurs.includes(c.g);
-  }
 }
 
 function choisir<T>(rnd: () => number, poids: [T, number][]): T {

@@ -145,7 +145,7 @@
     return P;
   }
   R.sideExo({
-    id: 'crunch-poulie', nom: 'Crunch poulie', lot, lotName,
+    id: 'crunch-poulie', nom: 'Crunch poulie ou machine', lot, lotName,
     consignes: ['Souffler en enroulant', 'Enrouler le buste', 'Hanches immobiles'],
     tempo: R.TEMPO.std, hl: ['abs'], floorY: FLOOR, pose: crunchPose,
     layers() {

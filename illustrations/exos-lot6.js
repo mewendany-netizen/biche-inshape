@@ -146,7 +146,7 @@
   });
 
   reg({
-    id: 'pull-over-poulie', nom: 'Pull-over poulie bras tendus',
+    id: 'pull-over-poulie', nom: 'Pull-over poulie',
     consignes: ['Bras presque tendus', 'Ramener vers les cuisses', 'Buste immobile'],
     tempo: R.TEMPO.std, hl: ['lats'], floorY: FLOOR,
     pose(p) { const a = 300 + 155 * p; return st(162, { shin: 96, thigh: 80, torso: 290, neck: -10, uarm: a, farm: a + 4 }); },
@@ -261,7 +261,7 @@
     return { root: 'ankle', at: ank, shin: 180 - a, thigh: 180 - a, torso: 360 - a, foot: 50, neck: -4, handAt: [ank[0] + 172 * Math.cos(a0 * Math.PI / 180) + 6, handY], elbowSide: -1 };
   }
   reg({
-    id: 'pompes-inclinees', nom: 'Pompes inclinées, mains sur un banc',
+    id: 'pompes-inclinees', nom: 'Pompes inclinées',
     consignes: ['Corps gainé', 'Mains sous les épaules', 'Poitrine vers le banc'],
     tempo: R.TEMPO.slowDown, hl: ['chest'], floorY: 222,
     pose: p => { const P = pushPose(p, [56, 198], 164, 35, 21.6); P.handAtF = add(P.handAt, R.OFF); return P; },
@@ -286,7 +286,7 @@
   });
 
   reg({
-    id: 'pompes-au-sol', nom: 'Pompes au sol, puis larges, puis diamant',
+    id: 'pompes-au-sol', nom: 'Pompes au sol',
     consignes: ['Corps gainé', 'Coudes à 45° du corps', 'Poitrine près du sol'],
     tempo: R.TEMPO.slowDown, hl: ['chest'], floorY: 222,
     pose: p => { const P = pushPose(p, [40, 198], 214, 19.2, 4); P.handAtF = add(P.handAt, R.OFF); return P; },

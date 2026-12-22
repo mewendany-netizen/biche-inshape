@@ -108,6 +108,11 @@ export interface Retour {
   /** Semaine du programme (et non date réelle). */
   semaine: number;
   cycle: 1 | 2;
+  /**
+   * Première séance de l'exercice après 3 semaines ou plus d'absence (ou retour après un changement de
+   * formule) : séance faite sans augmentation.
+   */
+  sansAugmentation?: boolean;
 }
 
 export const REPS_MINIMUM = 6;
@@ -275,7 +280,7 @@ export function cloturer(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement, r
     return { ...base, phase: { nom: 'normal' } };
   }
 
-  if (d.contexte.allegee) return e;
+  if (d.contexte.allegee || ret.sansAugmentation) return e;
 
   const tropDur = ret.avis === 'trop dur';
   const dur = ret.ressenti === 'dur';
