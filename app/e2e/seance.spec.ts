@@ -1,5 +1,5 @@
 import { type Page, expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger } from './outils';
+import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger, rouvrirLe } from './outils';
 import { type EtatApp, nouvelleApp } from '../src/moteur/app';
 import { planDeLaSemaine } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
@@ -230,7 +230,7 @@ test('P10 · app fermée en pleine séance : reprise au même endroit', async ({
 test('P10 · rouverte le lendemain : enregistrée une seule fois', async ({ page }) => {
   await ouvrir(page, scenario('en-seance'));
   await bouton(page, 'Série terminée').click();
-  await page.goto('?date=2026-12-17');
+  await rouvrirLe(page, '2026-12-17');
   await attendreAccueil(page);
   await recharger(page);
   await attendreAccueil(page);

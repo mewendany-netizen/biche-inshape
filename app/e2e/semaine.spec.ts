@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger } from './outils';
+import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger, rouvrirLe } from './outils';
 import { nouvelleApp } from '../src/moteur/app';
 import { seanceEnPlus } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
@@ -136,7 +136,7 @@ for (const oui of [true, false]) {
     await attendreAccueil(page);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     expect((await lire(page)).semainesLegeres).toEqual(oui ? ['2026-12-21'] : []);
-    await page.goto('?date=2026-12-21');
+    await rouvrirLe(page, '2026-12-21');
     await page.getByRole('heading', { name: 'Fessiers A' }).or(page.getByRole('dialog')).first().waitFor();
     await expect(page.getByRole('dialog'), 'la question ne revient pas le lundi').toHaveCount(0);
     await page.getByRole('heading', { name: 'Fessiers A' }).click();

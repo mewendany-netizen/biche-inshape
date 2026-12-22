@@ -54,6 +54,12 @@ export async function recharger(page: Page): Promise<void> {
   await page.reload();
 }
 
+/** Ferme l'app et la rouvre un autre jour. */
+export async function rouvrirLe(page: Page, date: string): Promise<void> {
+  await page.waitForTimeout(150);
+  await page.goto(`?date=${date}`);
+}
+
 /** Le texte rangé dans le téléphone sous cette clé. */
 export async function lireBrut(page: Page, cle: 'etat' | 'essai' | 'soucis' = 'etat'): Promise<string | null> {
   return page.evaluate(

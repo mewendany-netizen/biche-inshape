@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, lireBrut, ouvrir, scenario } from './outils';
+import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, lireBrut, ouvrir, scenario, rouvrirLe } from './outils';
 import { nouvelleApp } from '../src/moteur/app';
 import { ecrireFichier } from '../src/stockage/donnees';
 
@@ -27,7 +27,7 @@ test('P02 · date de départ changée, un autre jour que lundi', async ({ page }
   await bouton(page, 'Valider').click();
   await expect(page.getByText('mer. 23 déc. 2026')).toBeVisible();
   // Le jour du départ, un mercredi : rien n'a pu être manqué lundi ou mardi.
-  await page.goto('?date=2026-12-23');
+  await rouvrirLe(page, '2026-12-23');
   await attendreAccueil(page);
   await expect(page.getByText(/n'a pas été faite/)).toHaveCount(0);
   await expect(bouton(page, /^Démarrer|^Maintenant/).first()).toBeVisible();
@@ -61,7 +61,7 @@ test("P03 · semaine d'essai commencée un mercredi, puis vrai départ", async (
   await bouton(page, 'Réglages').click();
   await bouton(page, /Mon plus petit disque/).click();
   await bouton(page, '5 kg', true).click();
-  await page.goto('?date=2026-12-28');
+  await rouvrirLe(page, '2026-12-28');
   await expect(page.getByText("La semaine d'essai est finie")).toBeVisible();
   await bouton(page, "C'est parti !").click();
   await expect(bouton(page, 'Démarrer')).toBeVisible();
