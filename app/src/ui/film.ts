@@ -18,7 +18,8 @@ export type Etape =
   /** Séance test et montée série par série : « Tu aurais pu en faire combien de plus ? ». */
   | { t: 'question'; exo: number }
   | { t: 'dropset'; exo: number }
-  | { t: 'repos'; duree: number; apres: Etape }
+  /** `fin` : heure (ms) où le repos se termine ; `reste` : secondes restantes s'il est en pause. Pour le retrouver juste si l'app se ferme. */
+  | { t: 'repos'; duree: number; apres: Etape; fin?: number | undefined; reste?: number | undefined }
   | { t: 'essai-traction' }
   | { t: 'fin' }
   | { t: 'avis' }

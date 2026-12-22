@@ -230,7 +230,16 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
 
   // ----- Repos
   if (e.t === 'repos') {
-    return <EcranRepos key={JSON.stringify(e.apres) + film.deroulements.map((d) => d.reponses.length).join()} duree={e.duree} ensuite={ensuite(film, e.apres, charge)} onFin={() => aller(etapeSuivante(film))} />;
+    return (
+      <EcranRepos
+        key={JSON.stringify(e.apres) + film.deroulements.map((d) => d.reponses.length).join()}
+        duree={e.duree}
+        ensuite={ensuite(film, e.apres, charge)}
+        onFin={() => aller(etapeSuivante(film))}
+        repere={{ fin: e.fin, reste: e.reste }}
+        onRepere={(r) => aller({ ...film, etape: { ...e, fin: r.fin, reste: r.reste } })}
+      />
+    );
   }
 
   // ----- Écran « Dernier effort ! 7 min » (finisher bras)

@@ -110,6 +110,15 @@ test("P07 · le téléphone s'endort pendant le repos : le chrono reste juste", 
   await expect(page.getByRole('timer')).toHaveText(/^4:\d\d$/);
 });
 
+/** L'app est fermée, le temps passe, elle est rouverte. */
+async function poserHeure(page: Page, ms: number) {
+  const url = page.url();
+  await page.waitForTimeout(150);
+  await page.goto('about:blank');
+  await page.clock.fastForward(ms);
+  await page.goto(url);
+}
+
 test("P07 · app fermée puis rouverte pendant le repos : le chrono ne repart pas de zéro", async ({ page }) => {
   await horloge(page, '2026-12-16');
   await ouvrir(page, scenario('en-seance'));
@@ -124,6 +133,18 @@ test("P07 · app fermée puis rouverte pendant le repos : le chrono ne repart pa
   await recharger(page);
   await expect(page.getByText('Souffle un peu')).toBeVisible();
   expect(await lu()).toBeLessThanOrEqual(debut - 55);
+  // En pause : fermée puis rouverte, elle est toujours en pause au même temps
+  await bouton(page, 'Pause').click();
+  const fige = await lu();
+  await page.clock.fastForward(120_000);
+  await recharger(page);
+  await expect(bouton(page, 'Reprendre')).toBeVisible();
+  expect(await lu()).toBe(fige);
+  // Rouverte bien après la fin : la série suivante est là
+  await bouton(page, 'Reprendre').click();
+  await page.clock.runFor(500);
+  await poserHeure(page, 10 * 60_000);
+  await expect(bouton(page, 'Série terminée')).toBeVisible();
 });
 
 test('P08 · gainage latéral : un côté puis l’autre, tout seul', async ({ page }) => {

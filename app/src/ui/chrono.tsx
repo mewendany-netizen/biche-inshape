@@ -7,21 +7,32 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { BoutonPrincipal, Etoile, Icone, IconePause, STYLE_SECONDAIRE } from './composants';
 import { minSec } from './dates';
 
+/** Où en est un minuteur : `fin` = heure de fin (ms) s'il tourne, `reste` = secondes restantes s'il est en pause. */
+export interface Repere {
+  fin?: number | undefined;
+  reste?: number | undefined;
+}
+
 /**
  * Minuteur : temps restant (s), pause. Appelle `onFin` une seule fois à zéro.
  * Il suit l'heure du téléphone (`Date.now`) : `performance.now` s'arrête quand le téléphone dort.
  */
-export function useMinuteur(duree: number, onFin: () => void): { restant: number; pause: boolean; basculer: () => void } {
-  const [restant, setRestant] = useState(duree);
-  const [pause, setPause] = useState(false);
-  const fin = useRef(Date.now() + duree * 1000);
-  const reste = useRef(duree);
+export function useMinuteur(duree: number, onFin: () => void, repere: Repere = {}, onRepere?: (r: Repere) => void): { restant: number; pause: boolean; basculer: () => void } {
+  const depart = repere.reste ?? (repere.fin === undefined ? duree : Math.min(duree, Math.max(0, (repere.fin - Date.now()) / 1000)));
+  const [restant, setRestant] = useState(depart);
+  const [pause, setPause] = useState(repere.reste !== undefined);
+  const reste = useRef(depart);
+  const fin = useRef(0);
   const termine = useRef(false);
   const rappel = useRef(onFin);
   rappel.current = onFin;
   useEffect(() => {
-    if (pause) return;
+    if (pause) {
+      onRepere?.({ reste: reste.current });
+      return;
+    }
     fin.current = Date.now() + reste.current * 1000;
+    onRepere?.({ fin: fin.current });
     const tic = () => {
       const r = Math.max(0, (fin.current - Date.now()) / 1000);
       reste.current = r;
@@ -74,8 +85,8 @@ export function BoutonPause(p: { pause: boolean; onClick: () => void; style?: st
 }
 
 /** Écran de repos (maquette Repos) : chrono animé, « Ensuite », Pause et Passer. Fin : passage automatique. */
-export function EcranRepos(p: { duree: number; ensuite: { titre: string; detail: string }; onFin: () => void }) {
-  const m = useMinuteur(p.duree, p.onFin);
+export function EcranRepos(p: { duree: number; ensuite: { titre: string; detail: string }; onFin: () => void; repere: Repere; onRepere: (r: Repere) => void }) {
+  const m = useMinuteur(p.duree, p.onFin, p.repere, p.onRepere);
   const fin5 = m.restant <= 5;
   return (
     <div class="ecran" style="align-items: center; gap: 20px">
