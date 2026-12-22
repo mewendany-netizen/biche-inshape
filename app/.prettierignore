@@ -1,0 +1,6 @@
+dist
+public
+captures/donnees
+captures/resultats
+package-lock.json
+src/ui/silhouettes.ts

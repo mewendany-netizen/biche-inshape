@@ -1,6 +1,6 @@
 /** Textes courts communs aux écrans : noms, durées, répétitions. */
 import { type Muscle, type Zone, exercice } from '../moteur/bibliotheque';
-import { Recap } from '../moteur/recap';
+import { type Recap } from '../moteur/recap';
 
 export const NOM_ZONE_COURT: Record<Zone, string> = {
   fessiers: 'Fessiers',

@@ -1,6 +1,6 @@
 import { exercice, regle } from './bibliotheque';
 import { type Charge, chargeApproche, dropset, mesure, suivante } from './charges';
-import { EntreeJournal, EtatApp, ExoJournal, etatDe } from './etat';
+import { type EntreeJournal, type EtatApp, type ExoJournal, etatDe } from './etat';
 import { type Avis, type Deroulement, type EtatExo, type Ressenti, cloturer, demarrer, estTermine } from './progression';
 import { type DateISO, ajouterJours } from './rythme';
 import type { Bloc, Item, Seance } from './seances';

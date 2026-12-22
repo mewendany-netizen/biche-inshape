@@ -1,6 +1,6 @@
 import { type Zone, exercice } from './bibliotheque';
 import type { Charge } from './charges';
-import { EtatApp, ExoJournal, seancesFaites } from './etat';
+import { type EtatApp, type ExoJournal, seancesFaites } from './etat';
 import { semaineType } from './programme';
 import { type DateISO, type SemaineReelle, ajouterJours, chronologie, lundiDe } from './rythme';
 import { type ContexteSemaine, type Criteres, type Formule, type Seance, contexte } from './seances';

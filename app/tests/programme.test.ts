@@ -17,7 +17,7 @@ function volume(seances: Seance[], avecFacultatives = false) {
       if (e.muscles.includes('dos')) v.dos += i.series;
       if (e.muscles.includes('arriereEpaule')) v.arriere += i.series;
       if (e.zone === 'pecs') v.pecs += i.series;
-      if (e.muscles.includes('epaules')) (e.id.includes('elevation') ? (v.cote += i.series) : (v.developpe += i.series));
+      if (e.muscles.includes('epaules')) v[e.id.includes('elevation') ? 'cote' : 'developpe'] += i.series;
       if (e.zone === 'abdos') v.abdos += i.series;
     }
   }

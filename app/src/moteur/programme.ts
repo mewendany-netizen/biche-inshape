@@ -4,7 +4,7 @@
  * (cycle 1), onglet Cycle 2, onglets des zones.
  */
 import { NOM_ZONE, ajouterSerie, allegerSeance, appliquerIndisponibles } from './ajustements';
-import { Bloc, ContexteSemaine, Criteres, Formule, IdSeance, Item, Jour, Seance, reserve, NOM_SEANCE } from './seances';
+import { type Bloc, type ContexteSemaine, type Criteres, type Formule, type IdSeance, type Item, type Jour, type Seance, reserve, NOM_SEANCE } from './seances';
 
 function item(exo: string, series: number, o: Partial<Omit<Item, 'exo' | 'series'>> = {}): Item {
   return { exo, series, illustration: o.illustration ?? exo, leste: false, dropset: false, tempoLent: false, approche: [], ...o };

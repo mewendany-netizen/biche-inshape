@@ -1,7 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 import { attendreAccueil, bouton, lire, ouvrir, scenario, recharger } from './outils';
 
-const onglet = (page: import('@playwright/test').Page, nom: string) => page.getByRole('navigation').getByText(nom).click();
+const onglet = (page: Page, nom: string) => page.getByRole('navigation').getByText(nom).click();
 
 test('P27 · chercher et filtrer', async ({ page }) => {
   await ouvrir(page, scenario('semaine-2-mercredi'));

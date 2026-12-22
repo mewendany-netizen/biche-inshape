@@ -1,7 +1,7 @@
 /** Ce que les réglages et la fiche d'un exercice changent : charge, matériel, jours, date de départ. */
 import { regle } from './bibliotheque';
 import type { Charge } from './charges';
-import { EtatApp, etatDe } from './etat';
+import { type EtatApp, etatDe } from './etat';
 import { type Materiel, disqueSuivant } from './materiel';
 import { type EtatExo, appliquerMateriel, corrigerCharge, pasPlusFin } from './progression';
 import type { DateISO } from './rythme';

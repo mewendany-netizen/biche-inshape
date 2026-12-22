@@ -1,6 +1,6 @@
 /** « Mon corps » : les muscles travaillés, et le récap de la semaine. */
 import { type Muscle, type Zone, exercice } from './bibliotheque';
-import { EtatApp, seancesFaites } from './etat';
+import { type EtatApp, seancesFaites } from './etat';
 import { type DateISO, ajouterJours, lundiDe } from './rythme';
 import type { Seance } from './seances';
 import { seancesDeLaSemaine, semaineReelle, zonesARattraper } from './semaine';
