@@ -38,8 +38,9 @@ export function fairePlan(app: EtatApp, du: DateISO, au: DateISO, ressenti: Ress
 }
 
 /** Une séance en cours, arrêtée sur la première série du 1er exercice (sauf `etape`). */
-function enSeance(app: EtatApp, date: DateISO, etape?: (f: Film) => Film): string {
-  const s = planDeLaSemaine(app, date).find((p) => p.date === date)?.seance ?? planDeLaSemaine(app, date)[0]!.seance;
+function enSeance(app: EtatApp, date: DateISO, etape?: (f: Film) => Film, id?: string): string {
+  const plan = planDeLaSemaine(app, date);
+  const s = (id ? plan.find((p) => p.seance.id === id) : plan.find((p) => p.date === date))?.seance ?? plan[0]!.seance;
   const f = nouveauFilm(app, s, semaineReelle(app, date).semaineProgramme, date, Date.parse(`${date}T18:00:00`));
   const g = { ...f, etape: debutExo(f, 0) };
   return JSON.stringify(etape ? etape(g) : { ...g, etape: { t: 'serie', exo: 0 } });
@@ -89,7 +90,29 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
       }
       return { ...a, materiel: { ...a.materiel, halteres: [...a.materiel.halteres, 22500], plusPetitDisque: 1250 } };
     },
-    film: (a) => enSeance(a, '2027-03-24'),
+    film: (a) => enSeance(a, '2027-03-24', undefined, 'fessiers-a'),
+  },
+  'charges-lourdes-barre': {
+    date: '2027-03-24',
+    etat: () => SCENARIOS['charges-lourdes']!.etat(),
+    film: (a) => enSeance(a, '2027-03-24', (f) => ({ ...f, etape: { t: 'serie', exo: f.preparee.exos.findIndex((x) => x.item.exo === 'hip-thrust-barre') } }), 'fessiers-a'),
+  },
+  // Nom d'exercice le plus long (cycle 2, superset de la séance Tirage)
+  'nom-long': {
+    date: '2027-03-08',
+    etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2027-03-07'),
+    film: (a) => enSeance(a, '2027-03-08', (f) => ({ ...f, etape: { t: 'serie', exo: f.preparee.exos.findIndex((x) => x.item.exo === 'extension-haltere-assise') } }), 'tirage'),
+  },
+  // Chrono de repos à 10:00
+  'repos-10-min': {
+    date: '2026-12-16',
+    etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2026-12-15'),
+    film: (a) => enSeance(a, '2026-12-16', (f) => ({ ...f, etape: { t: 'repos', duree: 600, apres: { t: 'serie', exo: 0 } } })),
+  },
+  // Plusieurs semaines sans séance : reprise légère
+  'pause-5-semaines': {
+    date: '2027-01-25',
+    etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2026-12-20'),
   },
   // Semaine 13 : bilan
   'semaine-13': {

@@ -83,12 +83,15 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 - ✅ Configuration de l'hébergement (GitHub Pages) préparée dans `outils/github-pages.yml`, pas activée :
   la mise en ligne attend l'accord de Mewen.
 
-## Étape 5 — Tests d'affichage ⬜
+## Étape 5 — Tests d'affichage ✅
 
-- ⬜ Captures de chaque écran en 375 × 667 dans le moteur de Safari (WebKit), comparées à des captures de référence.
-- ⬜ Cas extrêmes : nom d'exercice le plus long, charges à virgule (2 × 22,5 kg), chrono à 10:00, jour 1 sans données,
-  12 mois de données, plusieurs semaines sans séance, les 25 paliers de la biche éveillée et endormie, texte agrandi.
-- ⬜ Deuxième taille : un grand iPhone récent.
+- ✅ Captures de 36 écrans dans WebKit (WebKitGTK, le moteur de Safari) en 375 × 667, comparées à 65 captures de
+  référence (`app/tests-visuels/webkit.py`, `references/`). Contrôles : pas d'erreur JavaScript, rien ne dépasse.
+- ✅ Cas extrêmes : nom d'exercice le plus long, charges à virgule (2 × 22,5 kg ; barre + 21,25 kg de chaque côté),
+  chrono à 10:00, jour 1 sans données, 12 mois de données, plusieurs semaines sans séance (reprise), les 50 images
+  de la biche, texte agrandi (125 % et 150 %).
+- ✅ Deuxième taille : grand iPhone (430 × 932).
+- ✅ Parcours complets d'une séance dans le navigateur (chronos accélérés) ; app hors connexion.
 
 ## Étape 6 — Semaine d'essai ⬜
 

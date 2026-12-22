@@ -39,7 +39,8 @@ with sync_playwright() as p:
     page.goto(URL + '?date=' + s['date'])
     page.wait_for_timeout(500)
     avant = len(json.loads(page.evaluate(LIRE))['etat']['journal'])
-    page.get_by_role('button', name='Démarrer').first.click()
+    d = page.get_by_role('button', name='Démarrer')
+    (d if d.count() else page.get_by_role('button', name='Maintenant')).first.click()
     n = 0
     vues = []
     while n < MAX:

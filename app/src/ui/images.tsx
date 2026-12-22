@@ -48,6 +48,7 @@ export function consignes(id: string): string[] {
 
 /** Respecte le réglage « Réduire les animations » de l'iPhone. */
 function animationsReduites(): boolean {
+  if (typeof location !== 'undefined' && /[?&]fige\b/.test(location.search)) return true; // captures de test
   return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
@@ -94,7 +95,7 @@ export function Dessin(p: { id: string; pose?: number; mini?: boolean; label?: s
 export function ZoneDessin(p: { id: string; hauteur?: number; label?: string; souple?: boolean }) {
   // `souple` : pendant la séance, le dessin rapetisse si l'écran manque de place (le bouton reste visible).
   const h = p.hauteur ?? 236;
-  const taille = p.souple ? `flex: 0 1 ${h}px; height: ${h}px; min-height: 140px` : `height: ${h}px; flex-shrink: 0`;
+  const taille = p.souple ? `flex: 0 4 ${h}px; height: ${h}px; min-height: 96px` : `height: ${h}px; flex-shrink: 0`;
   return (
     <div style={`background: #DCEEFB; border-radius: 28px; ${taille}; position: relative; overflow: hidden`}>
       <Dessin id={p.id} label={p.label} />

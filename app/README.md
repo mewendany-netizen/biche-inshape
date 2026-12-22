@@ -15,12 +15,17 @@ Tous les poids sont en grammes (nombres entiers) : aucune erreur d'arrondi possi
 
 ## Tests dans le navigateur (`tests-visuels/`)
 
-- `npx tsx tests-visuels/scenarios.ts tests-visuels/donnees` : prépare des données (séances faites avec le vrai moteur).
-- `python3 tests-visuels/captures.py http://localhost:4173/ tests-visuels/donnees <dossier> webkit` : captures 375 × 667.
-- `python3 tests-visuels/parcours.py …` : une séance complète, chronos accélérés, sans erreur.
-- `python3 tests-visuels/hors-ligne.py` : l'app s'ouvre sans réseau.
+Avant : `npm run build`, puis `npx tsx tests-visuels/scenarios.ts tests-visuels/donnees` (données de test faites
+avec le vrai moteur).
 
-(Lancer avant : `npm run build` puis `npx vite preview --port 4173`.)
+- `DISPLAY=:99 python3 tests-visuels/webkit.py` : captures de 36 écrans dans WebKit (le moteur de Safari, version
+  WebKitGTK) en 375 × 667, grand iPhone 430 × 932, texte agrandi à 125 % et 150 %. Chaque capture est comparée à sa
+  référence (`tests-visuels/references/`) ; `--references` les réécrit après un changement voulu. Vérifie aussi :
+  aucune erreur JavaScript, rien ne dépasse en largeur, les 50 images de la biche. Rapport : `resultats/rapport.txt`.
+  Il faut `webkit2gtk-driver`, `xvfb` et `selenium` (`Xvfb :99 &` avant).
+- `python3 tests-visuels/parcours.py http://localhost:4173/ tests-visuels/donnees <dossier> chromium [scénario]` :
+  une séance complète, chronos accélérés (avec `npx vite preview --port 4173`).
+- `python3 tests-visuels/hors-ligne.py` : l'app s'ouvre sans réseau (même serveur).
 
 ## Mise en ligne
 

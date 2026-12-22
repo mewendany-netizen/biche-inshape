@@ -17,6 +17,9 @@
   le navigateur sans erreur, captures de 31 écrans relues.
 - 22/12 — Étape 4 terminée : manifest, icône, service worker (testé hors connexion), écran allumé pendant la séance,
   mise en ligne GitHub Pages préparée mais pas activée.
+- 22/12 — Étape 5 terminée : tests d'affichage dans WebKit, 65 captures de référence, cas extrêmes. Corrigé grâce à
+  eux : titre d'exercice coupé lettre par lettre et bouton « Série terminée » caché avec le texte agrandi, chrono de
+  repos trop grand, bouton « Focus du jour » qui dépassait.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
 ## Choix pris (détails manquants)
@@ -91,6 +94,11 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 - Web app (étape 4) : une nouvelle version prend la place de l'ancienne dès qu'elle est téléchargée, sans recharger
   l'écran ouvert ; elle sert à la prochaine ouverture (une séance en cours n'est jamais coupée). Hébergement choisi :
   GitHub Pages (le dépôt y est déjà). Le fichier de mise en ligne se lance à la main seulement.
+
+- Tests d'affichage (étape 5) : le WebKit de Playwright ne se télécharge pas ici (réseau fermé) ; les captures sont
+  faites avec WebKitGTK (même moteur que Safari, version Linux). Le « texte agrandi » de l'iPhone est simulé comme
+  le fait Safari (toute la page zoomée à 125 % et 150 %). Les dessins sont figés pendant les captures (`?fige`),
+  pour pouvoir les comparer. À 150 %, le milieu de l'écran de série défile ; « Série terminée » reste visible.
 
 ## Problèmes restants
 

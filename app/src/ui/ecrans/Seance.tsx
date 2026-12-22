@@ -213,12 +213,14 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
       >
         {haut}
         <ZoneDessin id={et.illustration} souple />
-        <h1 style="font-size: 24px; line-height: 1.15">{et.nom}</h1>
-        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-          <Tuile titre="Échauffement" valeur={`${e.i + 1}/${etapes.length}`} jaune />
-          <Tuile titre="Dose" valeur={et.dose} />
+        <div class="defile" style="gap: 16px; flex: 0 1 auto">
+          <h1 style="font-size: 24px; line-height: 1.15">{et.nom}</h1>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <Tuile titre="Échauffement" valeur={`${e.i + 1}/${etapes.length}`} jaune />
+            <Tuile titre="Dose" valeur={et.dose} />
+          </div>
+          {film.avertissement && e.i === 0 && <span style="font-size: 14px; font-weight: 700; color: #6B4E00">{film.avertissement}</span>}
         </div>
-        {film.avertissement && e.i === 0 && <span style="font-size: 14px; font-weight: 700; color: #6B4E00">{film.avertissement}</span>}
         {feuilleQuitter}
       </EtapeChronometree>
     );
@@ -265,9 +267,11 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
       <div class="ecran" style="gap: 16px">
         {haut}
         <ZoneDessin id={x.item.illustration} souple />
-        <h1 style="font-size: 24px; line-height: 1.1">{nomExo(x)}</h1>
-        <Tuiles charge={charge(x.approche[e.i] as Charge)} titreReps="Reps" reps="6" titreSerie="Approche" serie={`${e.i + 1}/${x.approche.length}`} />
-        <span style="font-size: 15px; font-weight: 700; color: #4F5659">Série d'approche, non comptée : pour préparer la charge de travail.</span>
+        <div class="defile" style="gap: 16px; flex: 0 1 auto">
+          <h1 style="font-size: 24px; line-height: 1.1">{nomExo(x)}</h1>
+          <Tuiles charge={charge(x.approche[e.i] as Charge)} titreReps="Reps" reps="6" titreSerie="Approche" serie={`${e.i + 1}/${x.approche.length}`} />
+          <span style="font-size: 15px; font-weight: 700; color: #4F5659">Série d'approche, non comptée : pour préparer la charge de travail.</span>
+        </div>
         <BoutonPrincipal onClick={() => aller(etapeSuivante(film))} style="margin-top: auto">
           <Icone nom="check" taille={22} couleur="#FFFFFF" epaisseur={3} />
           Fait
@@ -343,8 +347,9 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
       >
         {haut}
         <ZoneDessin id={x.item.illustration} souple />
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-shrink: 0">
-          <h1 style="font-size: 24px; line-height: 1.1; min-width: 0; overflow-wrap: anywhere">{nomExo(x)}</h1>
+        <div class="defile" style="gap: 16px; flex: 0 1 auto">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; flex-shrink: 0">
+          <h1 style="flex: 1 1 150px; font-size: 24px; line-height: 1.1; min-width: 0; overflow-wrap: break-word">{nomExo(x)}</h1>
           {peutRemplacer(film, k) && (
             <button
               onClick={ouvrirR}
@@ -375,6 +380,7 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
         <Consignes liste={consignes(x.item.illustration)} />
         {disque && <LienDiscret onClick={pasDeDisque}>Je n'ai pas ce disque</LienDiscret>}
         {elastique && <LienDiscret onClick={pasPlusFin}>Je n'ai pas d'élastique plus fin</LienDiscret>}
+        </div>
         {infos && <FeuilleInfos x={x} reserve={film.preparee.seance.reserve} onFermer={() => setInfos(false)} />}
         {remplacer && (
           <Feuille label="Remplacer" onFermer={() => setRemplacer(null)}>

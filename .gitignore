@@ -5,3 +5,4 @@ node_modules/
 app/dist/
 app/public/illustrations/
 app/tests-visuels/resultats/
+app/tests-visuels/donnees/

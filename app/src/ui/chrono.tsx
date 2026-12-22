@@ -41,8 +41,8 @@ function Anneau(p: { fraction: number; piste: string; couleur: string; children:
   const off = CIRC * (1 - Math.max(0, Math.min(1, p.fraction)));
   const a = (-90 + 360 * Math.max(0, Math.min(1, p.fraction))) * (Math.PI / 180);
   return (
-    <div style="width: 270px; height: 270px; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: center">
-      <svg aria-hidden="true" width="270" height="270" viewBox="0 0 270 270" style="position: absolute; inset: 0">
+    <div style="width: min(270px, 100%, 42vh); aspect-ratio: 1; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: center">
+      <svg aria-hidden="true" viewBox="0 0 270 270" style="position: absolute; inset: 0; width: 100%; height: 100%">
         <circle cx="135" cy="135" r="118" fill="#FFFFFF" stroke={p.piste} stroke-width="22" />
         <circle cx="135" cy="135" r="118" fill="none" stroke={p.couleur} stroke-width="22" stroke-linecap="round" stroke-dasharray={CIRC} stroke-dashoffset={off} transform="rotate(-90 135 135)" />
         {p.curseur && p.fraction > 0.01 && <circle cx={135 + 118 * Math.cos(a)} cy={135 + 118 * Math.sin(a)} r="9" fill="#FFFFFF" stroke={p.couleur} stroke-width="4" />}
@@ -79,11 +79,12 @@ export function EcranRepos(p: { duree: number; ensuite: { titre: string; detail:
       <Etoile haut={150} gauche={36} taille={18} couleur="#F7D46A" />
       <Etoile haut={420} droite={34} taille={12} couleur="#9CC3E2" />
       <Etoile haut={200} droite={60} taille={10} couleur="#8CC9A3" />
+      <div class="defile" style="align-self: stretch; align-items: center; gap: 20px">
       <span style="align-self: stretch; text-align: center; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #2F6E9E">Repos</span>
-      <h1 style="font-size: 30px">Souffle un peu</h1>
-      <div style="margin-top: 8px">
+      <h1 style="font-size: 30px; text-align: center">Souffle un peu</h1>
+      <div style="margin-top: 8px; align-self: stretch; display: flex; justify-content: center; flex-shrink: 0">
         <Anneau fraction={m.restant / p.duree} piste="#DCEEFB" couleur={fin5 ? '#2A72B5' : '#7FB3DD'} curseur>
-          <span class={fin5 ? 'chrono-fin' : ''} role="timer" aria-live="off" style={`font-family: Fredoka, sans-serif; font-size: ${fin5 ? 92 : 68}px; font-weight: 600; line-height: 1; color: ${fin5 ? '#2A72B5' : '#24577E'}`}>
+          <span class={fin5 ? 'chrono-fin' : ''} role="timer" aria-live="off" style={`font-family: Fredoka, sans-serif; font-size: min(${fin5 ? 92 : 68}px, ${fin5 ? 24 : 18}vw, ${fin5 ? 14 : 10}vh); font-weight: 600; line-height: 1; color: ${fin5 ? '#2A72B5' : '#24577E'}`}>
             {minSec(m.restant)}
           </span>
           <span style="font-size: 14px; font-weight: 700; color: #4F5659">sur {minSec(p.duree)}</span>
@@ -94,9 +95,10 @@ export function EcranRepos(p: { duree: number; ensuite: { titre: string; detail:
         <span style="font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600">{p.ensuite.titre}</span>
         <span style="font-size: 15px; font-weight: 700; color: #4F5659">{p.ensuite.detail}</span>
       </div>
-      <div style="align-self: stretch; margin-top: auto; display: flex; gap: 12px">
-        <BoutonPause pause={m.pause} onClick={m.basculer} bleu style="flex: 1" />
-        <BoutonPrincipal onClick={p.onFin} style="flex: 1.4; font-size: 18px; gap: 8px">
+      </div>
+      <div style="align-self: stretch; margin-top: auto; display: flex; gap: 12px; flex-shrink: 0">
+        <BoutonPause pause={m.pause} onClick={m.basculer} bleu style="flex: 1; min-width: 0; padding: 0 8px" />
+        <BoutonPrincipal onClick={p.onFin} style="flex: 1.4; min-width: 0; padding: 0 8px; font-size: 18px; gap: 8px">
           Passer
           <Icone nom="passer" taille={20} couleur="#FFFFFF" epaisseur={3} />
         </BoutonPrincipal>
@@ -128,9 +130,9 @@ export function Chrono(p: { duree: number; haut: ComponentChildren; ensuite: str
   return (
     <>
       {p.haut}
-      <div style="margin-top: 6px">
+      <div style="margin-top: 6px; align-self: stretch; display: flex; justify-content: center; flex-shrink: 0">
         <Anneau fraction={(p.duree - m.restant) / p.duree} piste="#E2F1E6" couleur="#2A72B5">
-          <span class={fin5 ? 'chrono-fin' : ''} role="timer" style={`font-family: Fredoka, sans-serif; font-size: ${fin5 ? 120 : 88}px; font-weight: 600; line-height: 1; color: ${fin5 ? '#2A72B5' : '#24577E'}`}>
+          <span class={fin5 ? 'chrono-fin' : ''} role="timer" style={`font-family: Fredoka, sans-serif; font-size: min(${fin5 ? 120 : 88}px, ${fin5 ? 32 : 24}vw, ${fin5 ? 18 : 13}vh); font-weight: 600; line-height: 1; color: ${fin5 ? '#2A72B5' : '#24577E'}`}>
             {s >= 60 ? minSec(s) : s}
           </span>
           <span style="font-size: 15px; font-weight: 700; color: #4F5659">secondes · sur {p.duree}</span>

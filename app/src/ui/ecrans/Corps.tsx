@@ -38,7 +38,7 @@ export function Corps() {
   else info = { titre: 'Tout est dans le plan', texte: 'Continue comme ça.' };
   return (
     <div class="ecran">
-      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-shrink: 0">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; flex-shrink: 0">
         <div style="display: flex; flex-direction: column; gap: 2px">
           <h1 style="font-size: 30px">Mon corps</h1>
           <span style="font-size: 14px; font-weight: 700; color: #5F676B">Récap de la semaine {r.semaine}</span>
