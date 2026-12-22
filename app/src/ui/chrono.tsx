@@ -7,20 +7,23 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { BoutonPrincipal, Etoile, Icone, IconePause, STYLE_SECONDAIRE } from './composants';
 import { minSec } from './dates';
 
-/** Minuteur : temps restant (s), pause. Appelle `onFin` une seule fois à zéro. */
+/**
+ * Minuteur : temps restant (s), pause. Appelle `onFin` une seule fois à zéro.
+ * Il suit l'heure du téléphone (`Date.now`) : `performance.now` s'arrête quand le téléphone dort.
+ */
 export function useMinuteur(duree: number, onFin: () => void): { restant: number; pause: boolean; basculer: () => void } {
   const [restant, setRestant] = useState(duree);
   const [pause, setPause] = useState(false);
-  const fin = useRef(performance.now() + duree * 1000);
+  const fin = useRef(Date.now() + duree * 1000);
   const reste = useRef(duree);
   const termine = useRef(false);
   const rappel = useRef(onFin);
   rappel.current = onFin;
   useEffect(() => {
     if (pause) return;
-    fin.current = performance.now() + reste.current * 1000;
+    fin.current = Date.now() + reste.current * 1000;
     const tic = () => {
-      const r = Math.max(0, (fin.current - performance.now()) / 1000);
+      const r = Math.max(0, (fin.current - Date.now()) / 1000);
       reste.current = r;
       setRestant(r);
       if (r <= 0 && !termine.current) {

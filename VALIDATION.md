@@ -84,7 +84,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | N° | Parcours | Problème | État |
 | --- | --- | --- | --- |
 | G1 | P09 | Pendant un chrono, la croix « Quitter » ne répond pas ; la question surgit après le chrono. | corrigé |
-| G2 | P07 | Téléphone endormi pendant le repos : le chrono s'arrête et prend du retard. | à corriger |
+| G2 | P07 | Téléphone endormi pendant le repos : le chrono s'arrête et prend du retard. | corrigé |
 | G3 | P07 | App fermée puis rouverte pendant le repos : le repos repart de zéro. | à corriger |
 | G4 | P17 | Deux séances le même jour : le calendrier n'en montre qu'une ; deux séances en plus le même jour : la 2e est introuvable. | à corriger |
 | G5 | P19 | Focus choisi : le détail de la séance montre encore l'ancienne séance. | à corriger |
