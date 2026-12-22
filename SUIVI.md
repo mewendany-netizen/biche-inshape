@@ -20,6 +20,8 @@
 - 22/12 — Étape 5 terminée : tests d'affichage dans WebKit, 65 captures de référence, cas extrêmes. Corrigé grâce à
   eux : titre d'exercice coupé lettre par lettre et bouton « Série terminée » caché avec le texte agrandi, chrono de
   repos trop grand, bouton « Focus du jour » qui dépassait.
+- 22/12 — Étape 6 terminée (partie codée) : semaine d'essai (données à part, effacées au vrai départ, réglages de
+  la salle gardés) et « Signaler un souci » avec capture d'écran ; page des soucis à envoyer à Mewen. 168 tests verts.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
 ## Choix pris (détails manquants)
@@ -99,6 +101,14 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
   faites avec WebKitGTK (même moteur que Safari, version Linux). Le « texte agrandi » de l'iPhone est simulé comme
   le fait Safari (toute la page zoomée à 125 % et 150 %). Les dessins sont figés pendant les captures (`?fige`),
   pour pouvoir les comparer. À 150 %, le milieu de l'écran de série défile ; « Série terminée » reste visible.
+
+- Semaine d'essai (étape 6) : proposée sur l'accueil tant que le programme n'a pas commencé. Elle démarre le lundi
+  de la semaine en cours (une séance de lundi pas faite est proposée « aujourd'hui »). Au vrai départ, un écran
+  « La semaine d'essai est finie » efface ses données d'un clic. Gardé : matériel, haltères, plus petit disque, jours
+  de salle, exercices indisponibles, formule. Effacé : séances, charges, notes, poids.
+- « Signaler un souci » : petit bouton jaune en haut de l'écran, seulement pendant l'essai. Chaque souci garde une
+  capture (image), l'heure, l'écran, l'étape de la séance et la taille de l'écran. Les soucis restent après l'essai
+  jusqu'à ce qu'Yléna les efface (Réglages). Envoi : une page HTML par la feuille de partage de l'iPhone.
 
 ## Problèmes restants
 

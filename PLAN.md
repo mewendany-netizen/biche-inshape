@@ -93,8 +93,10 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 - ✅ Deuxième taille : grand iPhone (430 × 932).
 - ✅ Parcours complets d'une séance dans le navigateur (chronos accélérés) ; app hors connexion.
 
-## Étape 6 — Semaine d'essai ⬜
+## Étape 6 — Semaine d'essai ✅ (partie codée)
 
-- ⬜ Mode « semaine d'essai » : ses données sont effacées ensuite, elle ne compte pas dans le programme.
-- ⬜ Bouton discret « Signaler un souci » qui garde une capture pour Mewen.
+- ✅ Mode « semaine d'essai » (avant le vrai départ) : ses données sont rangées à part et effacées au vrai départ
+  (ou avec « Arrêter l'essai ») ; elles ne comptent pas dans le programme. Les réglages de la salle sont gardés.
+- ✅ Bouton discret « Signaler un souci » pendant l'essai : capture de l'écran, petit mot, détails ; Réglages →
+  « Envoyer à Mewen » crée une page HTML avec toutes les captures. Testé dans Chromium et WebKit.
 - ⬜ La semaine d'essai réelle avec Yléna : à faire par Mewen et Yléna (ne peut pas être testée ici).
