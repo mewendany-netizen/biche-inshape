@@ -4,6 +4,7 @@
  */
 import type { Focus } from './contexte';
 import type { Film } from './film';
+import { filmUtilisable } from '../stockage/verification';
 
 const CLE_MEMO = 'biche-inshape:memo';
 const CLE_FILM = 'biche-inshape:seance-en-cours';
@@ -43,13 +44,18 @@ export function ecrireMemo(m: Memo): void {
   }
 }
 
+/** La séance en cours. Abîmée ou venue d'une autre version de l'app : elle est retirée, sinon l'app ne s'ouvrirait plus. */
 export function lireFilm(): Film | null {
   try {
     const t = stockage()?.getItem(CLE_FILM);
-    return t ? (JSON.parse(t) as Film) : null;
+    if (!t) return null;
+    const f: unknown = JSON.parse(t);
+    if (filmUtilisable(f)) return f;
   } catch {
-    return null;
+    // illisible : retirée ci-dessous
   }
+  ecrireFilm(null);
+  return null;
 }
 
 export function ecrireFilm(f: Film | null): void {
