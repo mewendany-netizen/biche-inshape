@@ -44,24 +44,34 @@ Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
 - ✅ Rappel discret chaque dimanche (`rappelSauvegarde`), date de la dernière copie retenue.
 - ✅ Tests : 3 semaines de fausses données relues après migration, export puis import identiques, IndexedDB simulé.
 
-## Étape 3 — Écrans ⬜
+## Étape 3 — Écrans ✅
 
 D'après les maquettes, en 375 × 667, polices Fredoka et Nunito embarquées, palette du cahier des charges, pas de rose.
+Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm run build`.
 
-- ⬜ Accueil jour de séance (Main), accueil jour de repos (AccueilRepos), questionnaire de la semaine 13 (Bilan).
-- ⬜ Séance, le petit film : aperçu et citation, échauffement guidé, exercice (Seance), séance test (SeanceTest),
-  repos (Repos), exercices chronométrés (Chrono, ChangeCote), « Dernier effort ! 7 min », fin et ressenti (Fin),
-  avis par exercice (AvisExos), muscles travaillés (FinMuscles), « Remplacer ».
-- ⬜ Calendrier, séance passée (SeancePassee), séance manquée (SeanceManquee).
-- ⬜ Mon corps (Corps), Focus du jour (Focus).
-- ⬜ Ma biche (Biche) : paliers atteints, « ? » ensuite, biche éveillée ou endormie.
-- ⬜ Exercices (bibliothèque), fiche exercice (FicheExo) avec charge modifiable, « Pas disponible dans ma salle »,
-  « Indisponibles ».
-- ⬜ Notes (poids et courbe, notes libres).
-- ⬜ Réglages : jours de salle, séances dès la semaine 14, Mes haltères, Mon plus petit disque, **Mon matériel**
-  (absent de la maquette), date de départ, sauvegarde.
-- ⬜ Dessins animés intégrés (zone 343 × 236, fond #DCEEFB, coins 28) ; silhouettes « Mon corps » en blond bouclé.
-- ⬜ Images de la biche : 25 éveillées, 25 endormies (`semaine-01` … `dort-25`).
+- ✅ Accueil jour de séance (Main), accueil jour de repos (AccueilRepos), questionnaire de la semaine 13 (Bilan),
+  avant le départ, fin du programme, rappel de sauvegarde du dimanche, semaine légère proposée, badge « séance ajustée ».
+- ✅ Séance, le petit film : échauffement guidé, séries d'approche, exercice (Seance), séance test (SeanceTest),
+  repos (Repos), exercices chronométrés avec « Prête ? 3, 2, 1 » (Chrono, ChangeCote), « Dernier effort ! 7 min »,
+  dropset, essai de traction, fin et ressenti (Fin), avis par exercice (AvisExos), muscles travaillés (FinMuscles),
+  « Remplacer », « Je n'ai pas ce disque », « Je n'ai pas d'élastique plus fin », arrêter la séance.
+- ✅ Calendrier (avec le numéro de la semaine du programme), séance passée (SeancePassee), séance prévue,
+  séance manquée (SeanceManquee).
+- ✅ Mon corps (Corps), Focus du jour (Focus).
+- ✅ Ma biche (Biche) : paliers atteints, « ? » ensuite, biche éveillée ou endormie.
+- ✅ Exercices (bibliothèque, recherche, zones), fiche exercice (FicheExo) avec charge modifiable,
+  « Pas disponible dans ma salle », « Indisponibles », « Elle existe finalement ».
+- ✅ Notes (poids et courbe, notes libres).
+- ✅ Réglages : jours de salle, séances dès la semaine 14, Mes haltères, Mon plus petit disque, **Mon matériel**
+  (absent de la maquette), date de départ, sauvegarde (Exporter, Importer).
+- ✅ Séance en plus (choix de la partie du corps).
+- ✅ Dessins animés intégrés (zone 343 × 236, fond #DCEEFB, coins 28) ; silhouettes « Mon corps » en blond
+  (`outils/silhouettes.py`).
+- ✅ Images de la biche : 25 éveillées, 25 endormies (`outils/biche.py` → `app/public/biche/`).
+- ✅ Les 175 citations (onglet Citations).
+- ✅ Sauvegarde automatique après chaque action ; séance en cours retrouvée si l'app se ferme.
+- ✅ Tests : film de la séance et calculs des écrans (`tests/film.test.ts`) ; parcours complet dans le navigateur
+  (`tests-visuels/parcours.py`) et captures (`tests-visuels/captures.py`).
 
 ## Étape 4 — Web app hors ligne ⬜
 

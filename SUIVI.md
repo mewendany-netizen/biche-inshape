@@ -12,6 +12,9 @@
   programme, notes. 143 tests verts.
 - 22/12 — Étape 2 terminée : stockage local (IndexedDB, repli localStorage), versions et migrations, Exporter /
   Importer, rappel du dimanche. 150 tests verts.
+- 22/12 — Étape 3 terminée : tous les écrans des maquettes (Vite + Preact, `app/src/ui/`), Mon matériel, séance en
+  plus, 50 images de la biche, silhouettes blondes, 175 citations. 165 tests verts ; une séance complète jouée dans
+  le navigateur sans erreur, captures de 31 écrans relues.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
 ## Choix pris (détails manquants)
@@ -45,9 +48,49 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 - Fichier d'export : JSON lisible, nommé `biche-inshape-sauvegarde-AAAA-MM-JJ.json`. Un fichier venant d'une version
   plus récente de l'app est refusé avec un message (ouvrir l'app avec internet pour la mettre à jour).
 
+- Écrans (étape 3), options les plus simples :
+  - Premier lancement : le programme démarre le lundi qui vient (ou le jour même si c'est un lundi). Avant, l'accueil
+    affiche « Le programme commence lundi » ; la date se change dans Réglages.
+  - Couleurs de « Mon corps » : chaque muscle part de la couleur de sa priorité (fessiers rouge foncé ; bras, dos,
+    ischios orange ; épaules, abdos, quadriceps jaune ; pecs vert clair), comme la maquette pour une semaine faite en
+    entier. La couleur s'éclaircit si moins de 90 % des séries prévues de la semaine sont faites (2 crans sous 50 %,
+    vert clair à 0), et fonce d'un cran au-delà de 130 % (séances en plus).
+  - Message sous la légende : zone prioritaire à rattraper (+1 série la semaine prochaine), sinon « Pecs un peu moins
+    travaillés · C'est prévu : ils montent au cycle 2 » au cycle 1, sinon « Tout est dans le plan ».
+  - Durée affichée : chiffres du cahier des charges (Fessiers 45 / 50 / 70 min, 1 h au cycle 2 en 4 séances,
+    1 h 15 en 3 ; Haut du corps 50 min puis 1 h 10 ; Tirage et Poussée 1 h 10 ; Bonus 50 min). Séance allégée :
+    environ 60 %. Séance en plus : 8 min + 2 min 30 par série. La durée réelle est gardée dans le journal.
+  - Séance test : la série à vide s'affiche « À vide » et n'est pas comptée dans « Série 1/2 ».
+  - « Remplacer » propose : la machine est prise, j'ai mal, pas disponible dans ma salle (3 premières fois).
+    Sans remplaçant possible : « Passer cet exercice ».
+  - Arrêter une séance (croix) : confirmation ; ce qui est fait est gardé, le reste est passé. Si rien n'est fait,
+    la séance n'est pas comptée.
+  - Une séance en cours est gardée dans le téléphone. Rouverte le même jour, elle reprend ; un autre jour, ce qui
+    était fait est enregistré tout seul.
+  - Question du roll-out : « Pendant la planche, une gêne au bas-ventre ? » à la fin d'une séance avec planche.
+    « Oui » : conseil de voir un médecin ou un kiné.
+  - Essai de traction sans aide : un écran « 1 traction sans aide ? », rien à noter.
+  - « Je n'ai pas d'élastique plus fin » : lien discret le jour où l'app propose un élastique plus fin, et case dans
+    la fiche des tractions.
+  - Focus du jour : seulement pour la séance prévue aujourd'hui, avant de la démarrer. Zones impossibles (règles de
+    repos) grisées.
+  - Fin de séance : « 1re séance de la semaine. Ta biche est fière. », puis « 2e séance… », etc.
+  - Calendrier : une petite colonne « S1, S2… » donne la semaine du programme de chaque semaine réelle.
+  - Fiche exercice, « i · Plus de détails » : positions de départ et d'arrivée, séries, répétitions, repos, muscles,
+    sécurité (le cahier des charges ne donne pas de texte d'exécution ni d'erreurs fréquentes, voir Problèmes restants).
+  - Mes haltères : poids courants proposés (0,5 à 30 kg) + « un autre poids » ; au moins un poids reste.
+  - Mon matériel : barres (droite, EZ) et chaque machine de la bibliothèque (à crans / à disques, poids à vide,
+    « Je ne sais pas »). La poulie est une seule machine.
+  - Petits souvenirs d'affichage gardés à part (pas dans la sauvegarde) : focus du jour, semaine légère refusée, rappel
+    du dimanche déjà vu, séance en cours.
+  - Quand un écran est trop haut (texte agrandi, petit écran), la partie du milieu défile, avec un fondu en bas ;
+    les boutons d'action et la barre d'onglets restent visibles. Pendant une série, le dessin rapetisse au besoin.
+
 ## Problèmes restants
 
-- Aucun à ce stade.
+- Fiche exercice : le cahier des charges prévoit « réglages et erreurs fréquentes » derrière le bouton « i », mais ne
+  donne pas ces textes pour les 76 exercices. En attendant, la fiche montre les positions de départ et d'arrivée, les
+  séries, le repos, les muscles et les règles de sécurité. Les textes pourront être ajoutés quand Mewen les aura.
 
 ## Pas testable ici
 

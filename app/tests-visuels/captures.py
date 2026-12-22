@@ -25,7 +25,7 @@ ECRIRE = """async ([texte, film]) => {
 def ouvrir(page, scenario):
     s = json.load(open(os.path.join(DONNEES, scenario + '.json')))
     page.goto(URL + 'biche/semaine-01.svg')  # même origine, sans lancer l'app
-    page.evaluate(ECRIRE, [s['fichier'], None])
+    page.evaluate(ECRIRE, [s['fichier'], s.get('film')])
     page.goto(URL + '?date=' + s['date'])
     page.wait_for_load_state('networkidle')
     page.wait_for_timeout(300)
@@ -53,6 +53,15 @@ PARCOURS = [
     ('19-bilan', 'semaine-13', []),
     ('20-semaine-13-accueil', 'semaine-13', []),
     ('21-12-mois-calendrier', '12-mois', [('clic', 'text=Calendrier')]),
+    ('23-serie', 'en-seance', []),
+    ('24-remplacer', 'en-seance', [('clic', 'text=Remplacer')]),
+    ('25-infos', 'en-seance', [('clic', '[aria-label="Plus d\'infos sur l\'exercice"]')]),
+    ('26-serie-test', 'en-seance-test', []),
+    ('27-charges-lourdes', 'charges-lourdes', []),
+    ('28-quitter', 'en-seance', [('clic', '[aria-label="Quitter la séance"]')]),
+    ('29-seance-prevue', 'semaine-2-mercredi', [('clic', 'h2:has-text("Haut du corps")')]),
+    ('30-fin-programme', '12-mois', []),
+    ('31-fiche-longue', 'semaine-2-mercredi', [('clic', 'nav >> text=Exercices'), ('clic', 'text=Élévations latérales poulie')]),
     ('22-en-plus', 'semaine-2-jeudi-repos', [('clic', 'text=Faire une séance en plus'), ('clic', 'text=Bras')]),
 ]
 

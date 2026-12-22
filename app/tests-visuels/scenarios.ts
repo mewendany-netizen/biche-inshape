@@ -11,6 +11,7 @@ import { type Reponse, type Ressenti, estTermine, serieCourante, valider } from 
 import { type DateISO, ajouterJours } from '../src/moteur/rythme';
 import { ecrireFichier } from '../src/stockage/donnees';
 import type { Seance } from '../src/moteur/programme';
+import { type Film, debutExo, nouveauFilm } from '../src/ui/film';
 
 export function faire(app: EtatApp, date: DateISO, s: Seance, ressenti: Ressenti = 'bien', rep: Reponse = '2-4', enPlus = false): EtatApp {
   const semaine = semaineReelle(app, date).semaineProgramme;
@@ -36,7 +37,15 @@ export function fairePlan(app: EtatApp, du: DateISO, au: DateISO, ressenti: Ress
   return a;
 }
 
-export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp }> = {
+/** Une séance en cours, arrêtée sur la première série du 1er exercice (sauf `etape`). */
+function enSeance(app: EtatApp, date: DateISO, etape?: (f: Film) => Film): string {
+  const s = planDeLaSemaine(app, date).find((p) => p.date === date)?.seance ?? planDeLaSemaine(app, date)[0]!.seance;
+  const f = nouveauFilm(app, s, semaineReelle(app, date).semaineProgramme, date, Date.parse(`${date}T18:00:00`));
+  const g = { ...f, etape: debutExo(f, 0) };
+  return JSON.stringify(etape ? etape(g) : { ...g, etape: { t: 'serie', exo: 0 } });
+}
+
+export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; film?: (a: EtatApp) => string }> = {
   // Jour 1 sans données (le programme commence lundi)
   'jour-1': { date: '2026-12-07', etat: () => nouvelleApp('2026-12-07') },
   'avant-depart': { date: '2026-12-03', etat: () => nouvelleApp('2026-12-07') },
@@ -58,6 +67,29 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp }> =
   'seance-manquee': {
     date: '2026-12-19',
     etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2026-12-17'),
+  },
+  'en-seance': {
+    date: '2026-12-16',
+    etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2026-12-15'),
+    film: (a) => enSeance(a, '2026-12-16'),
+  },
+  'en-seance-test': {
+    date: '2026-12-07',
+    etat: () => nouvelleApp('2026-12-07'),
+    film: (a) => enSeance(a, '2026-12-07'),
+  },
+  // Cas extrêmes : charge à virgule (2 × 22,5 kg), nom d'exercice le plus long
+  'charges-lourdes': {
+    date: '2027-03-24',
+    etat: () => {
+      let a = fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2027-03-23');
+      for (const [id, e] of Object.entries(a.etats)) {
+        if (e.charge.type === 'halteres' && e.charge.nb === 2) a = { ...a, etats: { ...a.etats, [id]: { ...e, charge: { ...e.charge, g: 22500 } } } };
+        if (e.charge.type === 'barre') a = { ...a, etats: { ...a.etats, [id]: { ...e, charge: { ...e.charge, parCote: 21250 } } } };
+      }
+      return { ...a, materiel: { ...a.materiel, halteres: [...a.materiel.halteres, 22500], plusPetitDisque: 1250 } };
+    },
+    film: (a) => enSeance(a, '2027-03-24'),
   },
   // Semaine 13 : bilan
   'semaine-13': {
@@ -84,7 +116,8 @@ if (process.argv[1]?.endsWith('scenarios.ts')) {
   const dossier = process.argv[2] ?? 'tests-visuels/donnees';
   mkdirSync(dossier, { recursive: true });
   for (const [nom, s] of Object.entries(SCENARIOS)) {
-    writeFileSync(join(dossier, `${nom}.json`), JSON.stringify({ date: s.date, fichier: ecrireFichier(s.etat(), new Date('2026-12-01T00:00:00Z')) }));
+    const etat = s.etat();
+    writeFileSync(join(dossier, `${nom}.json`), JSON.stringify({ date: s.date, fichier: ecrireFichier(etat, new Date('2026-12-01T00:00:00Z')), film: s.film ? s.film(etat) : null }));
     console.log(nom);
   }
 }
