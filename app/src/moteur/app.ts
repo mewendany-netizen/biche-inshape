@@ -326,9 +326,11 @@ export function changerMateriel(app: EtatApp, m: Materiel, semaine: number): Eta
   return { ...app, materiel: m, etats };
 }
 
-/** 3 séances de suite avec un ressenti « dur » : semaine légère proposée. */
+/** 3 séances de suite avec un ressenti « dur » : semaine légère proposée, sauf si elle est déjà acceptée depuis. */
 export function semaineLegereAProposer(app: EtatApp): boolean {
   const derniers = app.journal.slice(-3);
+  const derniere = derniers[derniers.length - 1];
+  if (derniere && app.semainesLegeres.some((l) => l > lundiDe(derniere.date))) return false;
   return derniers.length === 3 && derniers.every((j) => j.ressenti === 'dur' && !j.allegee);
 }
 
