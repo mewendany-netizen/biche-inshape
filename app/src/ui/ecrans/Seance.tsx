@@ -212,6 +212,7 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
         surtitre={`Échauffement · ${e.i + 1}/${etapes.length}`}
         cote={false}
         onFini={() => aller(etapeSuivante(film))}
+        feuilleQuitter={feuilleQuitter}
       >
         {haut}
         <ZoneDessin id={et.illustration} souple />
@@ -223,7 +224,6 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
           </div>
           {film.avertissement && e.i === 0 && <span style="font-size: 14px; font-weight: 700; color: #6B4E00">{film.avertissement}</span>}
         </div>
-        {feuilleQuitter}
       </EtapeChronometree>
     );
   }
@@ -333,6 +333,7 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
         surtitre={`${nomExo(x)} · série ${texteSerie(film, k)}`}
         cote={ex.cote === 'cote'}
         onFini={() => aller(serieTerminee(film, app))}
+        feuilleQuitter={feuilleQuitter}
         boutonFin={
           <div style="margin-top: auto; display: flex; gap: 12px; flex-shrink: 0">
             {estFinisher(film, k) && (
@@ -410,7 +411,6 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
             )}
           </Feuille>
         )}
-        {feuilleQuitter}
       </EtapeChronometree>
     );
   }
@@ -496,6 +496,7 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
         <BoutonPrincipal onClick={() => aller(etapeSuivante(film))} style="margin-top: auto">
           Continuer
         </BoutonPrincipal>
+        {feuilleQuitter}
       </div>
     );
   }
@@ -526,6 +527,8 @@ function EtapeChronometree(p: {
   cote: boolean;
   onFini: () => void;
   boutonFin?: preact.ComponentChildren;
+  /** Question « Arrêter la séance ? » : elle s'ouvre aussi pendant le chrono. */
+  feuilleQuitter: preact.ComponentChildren;
   children: preact.ComponentChildren;
 }) {
   const [phase, setPhase] = useState<'pret' | 'compte' | 'droit' | 'change' | 'gauche'>('pret');
@@ -548,6 +551,7 @@ function EtapeChronometree(p: {
             <Icone nom="passer" taille={20} couleur="#FFFFFF" epaisseur={3} />
           </BoutonPrincipal>
         )}
+        {p.feuilleQuitter}
       </div>
     );
   }
@@ -560,6 +564,7 @@ function EtapeChronometree(p: {
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4l13 8-13 8z" /></svg>
           Lancer le chrono · {duree >= 60 ? minSec(duree) : `${duree} s`}
         </BoutonPrincipal>
+        {p.feuilleQuitter}
       </div>
     );
   }
@@ -569,6 +574,7 @@ function EtapeChronometree(p: {
       {phase === 'droit' && <Chrono duree={duree} haut={enTete(p.cote ? 'Côté droit' : p.titre)} ensuite={p.cote ? 'change de côté' : null} onFin={() => (p.cote ? setPhase('change') : p.onFini())} />}
       {phase === 'change' && <ChangeCote haut={p.haut} onFin={() => setPhase('gauche')} />}
       {phase === 'gauche' && <Chrono duree={duree} haut={enTete('Côté gauche')} ensuite={null} onFin={p.onFini} />}
+      {p.feuilleQuitter}
     </div>
   );
 }

@@ -182,6 +182,17 @@ test('P09 · la croix marche aussi pendant un chrono', async ({ page }) => {
   await expect(page.getByText("L'écran passe tout seul à la suite.")).toBeVisible();
   await bouton(page, 'Quitter la séance').click();
   await expect(page.getByRole('dialog', { name: 'Arrêter la séance' })).toBeVisible();
+  await bouton(page, 'Arrêter', true).click();
+  await attendreAccueil(page);
+});
+
+test('P09 · la croix marche aussi sur l’essai de traction', async ({ page }) => {
+  const s = scenario('en-seance');
+  const f = JSON.parse(s.film!) as Film;
+  await ouvrir(page, { ...s, film: JSON.stringify({ ...f, etape: { t: 'essai-traction' } }) });
+  await expect(page.getByRole('heading', { name: '1 traction sans aide ?' })).toBeVisible();
+  await bouton(page, 'Quitter la séance').click();
+  await expect(page.getByRole('dialog', { name: 'Arrêter la séance' })).toBeVisible();
 });
 
 test('P10 · app fermée en pleine séance : reprise au même endroit', async ({ page }) => {
