@@ -7,7 +7,7 @@ export default defineConfig({
   forbidOnly: !!process.env['CI'],
   retries: 0,
   workers: 2,
-  reporter: [['list']],
+  reporter: process.env['CI'] ? [['list'], ['github']] : [['list']], // « github » : les échecs s'affichent sur la page du commit
   use: {
     baseURL: 'http://localhost:4173/',
     locale: 'fr-FR',
