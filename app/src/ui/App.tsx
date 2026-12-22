@@ -21,6 +21,9 @@ import { Note, Notes } from './ecrans/Notes';
 import { Halteres, MonMateriel, Reglages } from './ecrans/Reglages';
 import { EcranSeance } from './ecrans/Seance';
 import { lireFichier } from '../stockage/donnees';
+import { commencerEssai, essaiFini, reglagesDeLEssai } from '../stockage/essai';
+import { type Souci, ajouterSouci, lireSoucis } from '../stockage/soucis';
+import { BoutonSouci, EcranFinEssai } from './ecrans/Essai';
 
 /** Date du jour : celle du téléphone, ou `?date=2026-12-16` dans l'adresse (tests d'affichage). */
 export function jourDuTelephone(): DateISO {
@@ -40,9 +43,12 @@ export function departParDefaut(aujourdhui: DateISO): DateISO {
 }
 
 export function App() {
-  const magasin = useMemo(() => magasinDuTelephone(), []);
-  const [app, setApp] = useState<EtatApp | null>(null);
-  const appRef = useRef<EtatApp | null>(null);
+  const magasins = useMemo(() => ({ reel: magasinDuTelephone('etat'), essai: magasinDuTelephone('essai'), soucis: magasinDuTelephone('soucis') }), []);
+  const [reel, setReel] = useState<EtatApp | null>(null);
+  const [essai, setEssai] = useState<EtatApp | null>(null);
+  const reelRef = useRef<EtatApp | null>(null);
+  const essaiRef = useRef<EtatApp | null>(null);
+  const [soucis, setSoucis] = useState<Souci[]>([]);
   const [erreur, setErreur] = useState<string | null>(null);
   const [sauvegardeKo, setSauvegardeKo] = useState(false);
   const [aujourdhui, setAujourdhui] = useState(jourDuTelephone());
@@ -50,22 +56,34 @@ export function App() {
   const [film, setFilmEtat] = useState<Film | null>(null);
   const [focus, setFocus] = useState<Focus | null>(lireMemo().focus);
 
-  const ecrire = (n: EtatApp) => {
-    appRef.current = n;
-    setApp(n);
-    enregistrer(magasin, n).then(
+  const suivre = (p: Promise<void>) =>
+    p.then(
       () => setSauvegardeKo(false),
       () => setSauvegardeKo(true),
     );
+  const ecrireReel = (n: EtatApp) => {
+    reelRef.current = n;
+    setReel(n);
+    suivre(enregistrer(magasins.reel, n));
+  };
+  const ecrireEssai = (n: EtatApp | null) => {
+    essaiRef.current = n;
+    setEssai(n);
+    suivre(n ? enregistrer(magasins.essai, n) : magasins.essai.effacer());
+  };
+  const ecrireSoucis = (l: Souci[]) => {
+    setSoucis(l);
+    suivre(l.length ? magasins.soucis.ecrire(JSON.stringify(l)) : magasins.soucis.effacer());
   };
 
   // Chargement
   useEffect(() => {
     void demanderStockagePersistant();
-    charger(magasin)
-      .then((a) => {
+    Promise.all([charger(magasins.reel), charger(magasins.essai), magasins.soucis.lire()])
+      .then(([a, e, so]) => {
         let etat = a ?? nouvelleApp(departParDefaut(aujourdhui));
-        if (!a) ecrire(etat);
+        if (!a) ecrireReel(etat);
+        let actif = e;
         // Séance en cours retrouvée
         const f = lireFilm();
         if (f) {
@@ -74,14 +92,22 @@ export function App() {
             setPile([{ nom: 'accueil' }, { nom: 'seance' }]);
           } else {
             if (!f.enregistre && seriesFaites(f) > 0) {
-              etat = enregistrerFilm(etat, f);
-              ecrire(etat);
+              if (actif) {
+                actif = enregistrerFilm(actif, f);
+                ecrireEssai(actif);
+              } else {
+                etat = enregistrerFilm(etat, f);
+                ecrireReel(etat);
+              }
             }
             ecrireFilm(null);
           }
         }
-        appRef.current = etat;
-        setApp(etat);
+        reelRef.current = etat;
+        essaiRef.current = actif;
+        setReel(etat);
+        setEssai(actif);
+        setSoucis(lireSoucis(so));
       })
       .catch((e: unknown) => setErreur(e instanceof Error ? e.message : String(e)));
   }, []);
@@ -102,17 +128,24 @@ export function App() {
     window.scrollTo(0, 0);
   }, [pile]);
 
-  if (erreur) return <EcranErreur message={erreur} onImporter={(t) => {
-    try {
-      const a = lireFichier(t);
-      ecrire(a);
-      setErreur(null);
-    } catch (e) {
-      setErreur(e instanceof Error ? e.message : String(e));
-    }
-  }} />;
-  if (!app) return <div class="ecran" aria-busy="true" />;
+  if (erreur)
+    return (
+      <EcranErreur
+        message={erreur}
+        onImporter={(t) => {
+          try {
+            const a = lireFichier(t);
+            ecrireReel(a);
+            setErreur(null);
+          } catch (e) {
+            setErreur(e instanceof Error ? e.message : String(e));
+          }
+        }}
+      />
+    );
+  if (!reel) return <div class="ecran" aria-busy="true" />;
 
+  const app = essai ?? reel;
   const avantDepart = aujourdhui < app.depart;
   const setFilm = (f: Film | null) => {
     setFilmEtat(f);
@@ -123,12 +156,12 @@ export function App() {
     aujourdhui,
     jourProgramme: avantDepart ? app.depart : aujourdhui,
     avantDepart,
-    maj: (f) => ecrire(f(appRef.current as EtatApp)),
+    maj: (f) => (essaiRef.current ? ecrireEssai(f(essaiRef.current)) : ecrireReel(f(reelRef.current as EtatApp))),
     aller: (e) => setPile((p) => [...p, e]),
     remplacerPar: (e) => setPile((p) => (e.nom === 'accueil' ? [e] : [...p.slice(0, -1), e])),
     retour: () => setPile((p) => (p.length > 1 ? p.slice(0, -1) : p)),
     demarrer: (s: Seance, enPlus = false) => {
-      const a = appRef.current as EtatApp;
+      const a = (essaiRef.current ?? reelRef.current) as EtatApp;
       const semaine = semaineReelle(a, aujourdhui).semaineProgramme;
       const avecFocus = !enPlus && focus && focus.date === aujourdhui && focus.seance === s.id ? appliquerFocus(a, s, focus.zone, aujourdhui) : s;
       const avert = enPlus ? null : avertissementDuJour(a, avecFocus, aujourdhui);
@@ -140,12 +173,43 @@ export function App() {
       setFocus(f);
       ecrireMemo({ ...lireMemo(), focus: f });
     },
+    essai: essai !== null,
+    reel,
+    majReel: (f) => ecrireReel(f(reelRef.current as EtatApp)),
+    commencerEssai: () => {
+      ecrireEssai(commencerEssai(reelRef.current as EtatApp, aujourdhui));
+      setPile([{ nom: 'accueil' }]);
+    },
+    terminerEssai: () => {
+      const e = essaiRef.current;
+      if (e) ecrireReel(reglagesDeLEssai(reelRef.current as EtatApp, e));
+      ecrireEssai(null);
+      setFilm(null);
+      setFocus(null);
+      ecrireMemo({ legereRefusee: null, rappelVu: null, focus: null });
+      setPile([{ nom: 'accueil' }]);
+    },
+    soucis,
+    viderSoucis: () => ecrireSoucis([]),
   };
 
   const ecran = pile[pile.length - 1] as Ecran;
+  const finEssai = essai !== null && essaiFini(reel, aujourdhui);
   return (
     <Ctx.Provider value={ctx}>
-      {rendre(ecran, film, setFilm)}
+      {finEssai ? <EcranFinEssai /> : rendre(ecran, film, setFilm)}
+      {essai && !finEssai && (
+        <BoutonSouci
+          ecran={ecran.nom}
+          details={() => ({
+            semaine: String(semaineReelle(essai, aujourdhui).semaineProgramme),
+            etape: film && ecran.nom === 'seance' ? JSON.stringify(film.etape) : '',
+            ecran: `${innerWidth} × ${innerHeight}`,
+            navigateur: navigator.userAgent,
+          })}
+          onGarder={(s) => ecrireSoucis(ajouterSouci(soucis, { ...s, date: aujourdhui }))}
+        />
+      )}
       {sauvegardeKo && (
         <div role="alert" style="position: fixed; left: 12px; right: 12px; bottom: calc(90px + env(safe-area-inset-bottom)); background: #B3261E; color: #FFFFFF; border-radius: 16px; padding: 10px 14px; font-size: 14px; font-weight: 800; z-index: 30">
           La sauvegarde n'a pas marché. Exporte une copie dans les Réglages.

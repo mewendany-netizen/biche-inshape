@@ -5,6 +5,7 @@ import type { EtatApp } from '../moteur/app';
 import type { Zone } from '../moteur/bibliotheque';
 import type { IdSeance, Seance } from '../moteur/programme';
 import type { DateISO } from '../moteur/rythme';
+import type { Souci } from '../stockage/soucis';
 
 export type Ecran =
   | { nom: 'accueil' }
@@ -42,6 +43,15 @@ export interface Contexte {
   /** Focus du jour choisi pour une séance d'aujourd'hui. */
   focus: Focus | null;
   choisirFocus: (f: Focus | null) => void;
+  /** Semaine d'essai en cours : `app` est l'essai, `reel` les vraies données (date de départ, réglages). */
+  essai: boolean;
+  reel: EtatApp;
+  majReel: (f: (a: EtatApp) => EtatApp) => void;
+  commencerEssai: () => void;
+  /** Fin de l'essai : ses données sont effacées, les réglages de la salle sont gardés. */
+  terminerEssai: () => void;
+  soucis: Souci[];
+  viderSoucis: () => void;
 }
 
 export interface Focus {

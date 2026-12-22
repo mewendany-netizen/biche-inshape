@@ -38,4 +38,8 @@ ECRANS = [
     ('36-12-mois-calendrier', '12-mois', [('clic', 'text=Mon calendrier')]),
     ('37-12-mois-corps', '12-mois', [('clic', 'nav >> text=Mon corps')]),
     ('38-12-mois-notes', '12-mois', [('clic', 'nav >> text=Notes')]),
+    ('40-essai-accueil', 'essai-en-cours', []),
+    ('41-essai-souci', 'essai-en-cours', [('clic', 'text=Essai · Signaler un souci'), ('attendre', 2500)]),
+    ('42-essai-fini', 'essai-fini', []),
+    ('43-essai-reglages', 'essai-en-cours', [('clic', '[aria-label="Réglages"]')]),
 ]

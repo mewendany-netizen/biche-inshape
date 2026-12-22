@@ -22,6 +22,8 @@ import { exporter, importer } from '../../stockage/donnees';
 import { BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { INITIALES_JOURS, dateEntete, dateLongue } from '../dates';
+import { partagerFichier } from '../partage';
+import { envoyerSoucis } from './Essai';
 
 const LIGNE = 'padding: 11px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: none; background: none; color: #2D3436; text-align: left';
 
@@ -37,8 +39,10 @@ function kgSansUnite(g: number): string {
 }
 
 export function Reglages() {
-  const { app, aujourdhui, jourProgramme, maj, aller } = useCtx();
+  const { app, aujourdhui, jourProgramme, maj, aller, reel, essai, soucis, terminerEssai, viderSoucis } = useCtx();
   const [disque, setDisque] = useState(false);
+  const [arreterEssai, setArreterEssai] = useState(false);
+  const [effacerSoucis, setEffacerSoucis] = useState(false);
   const [dateOuverte, setDateOuverte] = useState(false);
   const [aImporter, setAImporter] = useState<{ texte: string; erreur: string | null } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -48,24 +52,11 @@ export function Reglages() {
 
   const exporterCopie = async () => {
     const r = exporter(app, aujourdhui);
-    const fichier = new File([r.texte], r.nom, { type: 'application/json' });
     try {
-      if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [fichier] })) {
-        await navigator.share({ files: [fichier], title: r.nom });
-      } else {
-        const url = URL.createObjectURL(fichier);
-        const lien = document.createElement('a');
-        lien.href = url;
-        lien.download = r.nom;
-        document.body.appendChild(lien);
-        lien.click();
-        lien.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      }
+      if ((await partagerFichier(r.nom, r.texte, 'application/json')) === 'annule') return;
       maj(() => r.etat);
       setMessage('Copie créée. Range-la dans Fichiers ou iCloud.');
-    } catch (e) {
-      if (e instanceof Error && e.name === 'AbortError') return; // partage annulé
+    } catch {
       setMessage("La copie n'a pas pu être créée.");
     }
   };
@@ -115,7 +106,7 @@ export function Reglages() {
         <div style={`${CARTE_LEGERE}; padding: 4px 16px; display: flex; flex-direction: column`}>
           <button style={LIGNE} onClick={() => setDateOuverte(true)}>
             <span style="font-size: 16px; font-weight: 800">Début du programme</span>
-            <span style="font-size: 15px; font-weight: 700; color: #4F5659">{dateLongue(app.depart)}</span>
+            <span style="font-size: 15px; font-weight: 700; color: #4F5659">{dateLongue(reel.depart)}</span>
           </button>
           <button style={`${LIGNE}; border-top: 1px solid #EEEBE6`} onClick={() => aller({ nom: 'halteres' })}>
             <span style="font-size: 16px; font-weight: 800">Mes haltères</span>
@@ -167,7 +158,64 @@ export function Reglages() {
           </div>
           {message && <span style="font-size: 13px; font-weight: 800; color: #2E6B45">{message}</span>}
         </div>
+        {essai && (
+          <div style={`${CARTE_LEGERE}; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px`}>
+            <Surtitre>Semaine d'essai</Surtitre>
+            <span style="font-size: 13px; font-weight: 700; color: #4F5659">Rien ne compte. Tout est effacé le {dateLongue(reel.depart)}, jour du vrai départ. Les réglages de la salle sont gardés.</span>
+            <BoutonSecondaire onClick={() => setArreterEssai(true)} style="height: 46px; font-size: 15px">
+              Arrêter l'essai maintenant
+            </BoutonSecondaire>
+          </div>
+        )}
+        {soucis.length > 0 && (
+          <div style={`${CARTE_LEGERE}; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px`}>
+            <Surtitre>Soucis signalés · {soucis.length}</Surtitre>
+            <span style="font-size: 13px; font-weight: 700; color: #4F5659">Une page avec les captures, à envoyer à Mewen.</span>
+            <div style="display: flex; gap: 8px">
+              <button onClick={() => void envoyerSoucis(soucis, aujourdhui).then((ok) => ok && setMessage('Soucis envoyés.'))} style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800">
+                Envoyer à Mewen
+              </button>
+              <button onClick={() => setEffacerSoucis(true)} style="flex: 1; height: 46px; border: 2px solid #8CC9A3; border-radius: 23px; background: #FFFFFF; color: #2E6B45; font-size: 15px; font-weight: 800">
+                Effacer
+              </button>
+            </div>
+          </div>
+        )}
       </div>
+      {arreterEssai && (
+        <Feuille label="Arrêter l'essai" onFermer={() => setArreterEssai(false)}>
+          <h2 style="font-size: 24px">Arrêter la semaine d'essai ?</h2>
+          <span style="font-size: 16px; font-weight: 700; color: #4F5659">Les séances, charges et notes de l'essai sont effacées. Les réglages de la salle sont gardés. Le vrai programme commence le {dateLongue(reel.depart)}.</span>
+          <div style="display: flex; gap: 10px; align-items: center">
+            <BoutonSecondaire onClick={() => setArreterEssai(false)} style="flex: 1">
+              Continuer l'essai
+            </BoutonSecondaire>
+            <BoutonPrincipal style="flex: 1" onClick={terminerEssai}>
+              Arrêter
+            </BoutonPrincipal>
+          </div>
+        </Feuille>
+      )}
+      {effacerSoucis && (
+        <Feuille label="Effacer les soucis" onFermer={() => setEffacerSoucis(false)}>
+          <h2 style="font-size: 24px">Effacer les soucis signalés ?</h2>
+          <span style="font-size: 16px; font-weight: 700; color: #4F5659">À faire une fois qu'ils sont envoyés à Mewen.</span>
+          <div style="display: flex; gap: 10px; align-items: center">
+            <BoutonSecondaire onClick={() => setEffacerSoucis(false)} style="flex: 1">
+              Garder
+            </BoutonSecondaire>
+            <BoutonPrincipal
+              style="flex: 1"
+              onClick={() => {
+                viderSoucis();
+                setEffacerSoucis(false);
+              }}
+            >
+              Effacer
+            </BoutonPrincipal>
+          </div>
+        </Feuille>
+      )}
       {disque && (
         <Feuille label="Mon plus petit disque" onFermer={() => setDisque(false)}>
           <h2 style="font-size: 24px">Mon plus petit disque</h2>
@@ -231,9 +279,9 @@ export function Reglages() {
 }
 
 function FeuilleDate(p: { onFermer: () => void }) {
-  const { app, maj } = useCtx();
-  const [d, setD] = useState(app.depart);
-  const dejaCommence = app.journal.length > 0;
+  const { reel, majReel } = useCtx();
+  const [d, setD] = useState(reel.depart);
+  const dejaCommence = reel.journal.length > 0;
   return (
     <Feuille label="Début du programme" onFermer={p.onFermer}>
       <h2 style="font-size: 24px">Début du programme</h2>
@@ -245,7 +293,7 @@ function FeuilleDate(p: { onFermer: () => void }) {
       <BoutonPrincipal
         disabled={!/^\d{4}-\d{2}-\d{2}$/.test(d)}
         onClick={() => {
-          maj((a) => changerDateDeDepart(a, d));
+          majReel((a) => changerDateDeDepart(a, d));
           p.onFermer();
         }}
       >

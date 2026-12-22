@@ -31,7 +31,7 @@ CADRE = """<!doctype html><html><head><meta charset="utf-8"><style>html,body{mar
 #c{position:absolute;left:0;top:0;border:0;transform-origin:0 0}</style></head><body><iframe id="c"></iframe>
 <div id="biches"></div></body></html>"""
 
-ECRIRE = """const [texte, film, fini] = arguments;
+ECRIRE = """const [texte, film, essai, fini] = arguments;
 (async () => {
   localStorage.clear();
   if (film) localStorage.setItem('biche-inshape:seance-en-cours', film);
@@ -40,7 +40,7 @@ ECRIRE = """const [texte, film, fini] = arguments;
   await new Promise((ok, ko) => {
     const r = indexedDB.open('biche-inshape', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('donnees');
-    r.onsuccess = () => { const t = r.result.transaction('donnees', 'readwrite'); t.objectStore('donnees').put(texte, 'etat'); t.oncomplete = () => { r.result.close(); ok(); }; t.onerror = ko; };
+    r.onsuccess = () => { const t = r.result.transaction('donnees', 'readwrite'); t.objectStore('donnees').put(texte, 'etat'); if (essai) t.objectStore('donnees').put(essai, 'essai'); t.oncomplete = () => { r.result.close(); ok(); }; t.onerror = ko; };
     r.onerror = ko;
   });
 })().then(() => fini('ok'), (e) => fini(String(e)));"""
@@ -110,7 +110,7 @@ def main():
                     continue
                 d.switch_to.default_content()
                 d.get(base + 'cadre.html')
-                d.execute_async_script(ECRIRE, s['fichier'], s.get('film'))
+                d.execute_async_script(ECRIRE, s['fichier'], s.get('film'), s.get('essai'))
                 # Texte agrandi = la page est zoomée : la largeur utile en points CSS diminue
                 cw, ch = round(w / zoom), round(h / zoom)
                 d.execute_script(f"const c = document.getElementById('c'); c.style.width = '{cw}px'; c.style.height = '{ch}px'; c.style.transform = 'scale({zoom})'; window.__err = []; c.src = './?fige&date={s['date']}'; c.onload = () => {{ c.contentWindow.addEventListener('error', e => window.__err.push(String(e.message))); c.contentWindow.addEventListener('unhandledrejection', e => window.__err.push(String(e.reason))); }};")
@@ -118,6 +118,9 @@ def main():
                 erreurs = []
                 d.switch_to.frame(d.find_element(By.ID, 'c'))
                 for a in actions:
+                    if a[0] == 'attendre':
+                        time.sleep(a[1] / 1000)
+                        continue
                     sel = a[1]
                     try:
                         x = xpath(sel)

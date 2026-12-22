@@ -12,6 +12,7 @@ import { type DateISO, ajouterJours } from '../src/moteur/rythme';
 import { ecrireFichier } from '../src/stockage/donnees';
 import type { Seance } from '../src/moteur/programme';
 import { type Film, debutExo, nouveauFilm } from '../src/ui/film';
+import { commencerEssai } from '../src/stockage/essai';
 
 export function faire(app: EtatApp, date: DateISO, s: Seance, ressenti: Ressenti = 'bien', rep: Reponse = '2-4', enPlus = false): EtatApp {
   const semaine = semaineReelle(app, date).semaineProgramme;
@@ -46,7 +47,12 @@ function enSeance(app: EtatApp, date: DateISO, etape?: (f: Film) => Film, id?: s
   return JSON.stringify(etape ? etape(g) : { ...g, etape: { t: 'serie', exo: 0 } });
 }
 
-export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; film?: (a: EtatApp) => string }> = {
+const essaiDeDecembre = (): EtatApp => fairePlan(commencerEssai(nouvelleApp('2026-12-07'), '2026-12-02'), '2026-11-30', '2026-12-01');
+
+export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; film?: (a: EtatApp) => string; essai?: () => EtatApp }> = {
+  // Semaine d'essai (avant le vrai départ du lundi 7 déc.), puis fin de l'essai le jour du départ
+  'essai-en-cours': { date: '2026-12-02', etat: () => nouvelleApp('2026-12-07'), essai: essaiDeDecembre },
+  'essai-fini': { date: '2026-12-07', etat: () => nouvelleApp('2026-12-07'), essai: essaiDeDecembre },
   // Jour 1 sans données (le programme commence lundi)
   'jour-1': { date: '2026-12-07', etat: () => nouvelleApp('2026-12-07') },
   'avant-depart': { date: '2026-12-03', etat: () => nouvelleApp('2026-12-07') },
@@ -140,7 +146,7 @@ if (process.argv[1]?.endsWith('scenarios.ts')) {
   mkdirSync(dossier, { recursive: true });
   for (const [nom, s] of Object.entries(SCENARIOS)) {
     const etat = s.etat();
-    writeFileSync(join(dossier, `${nom}.json`), JSON.stringify({ date: s.date, fichier: ecrireFichier(etat, new Date('2026-12-01T00:00:00Z')), film: s.film ? s.film(etat) : null }));
+    writeFileSync(join(dossier, `${nom}.json`), JSON.stringify({ date: s.date, fichier: ecrireFichier(etat, new Date('2026-12-01T00:00:00Z')), film: s.film ? s.film(etat) : null, essai: s.essai ? ecrireFichier(s.essai(), new Date('2026-12-01T00:00:00Z')) : null }));
     console.log(nom);
   }
 }

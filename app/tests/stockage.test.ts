@@ -20,6 +20,8 @@ import {
 } from '../src/moteur';
 import { VERSION_DONNEES, ecrireFichier, exporter, importer, lireFichier, rappelSauvegarde } from '../src/stockage/donnees';
 import { charger, enregistrer, magasinIndexedDB, magasinLocalStorage, magasinMemoire } from '../src/stockage/magasin';
+import { commencerEssai, essaiFini, essaiPossible, reglagesDeLEssai } from '../src/stockage/essai';
+import { ajouterSouci, lireSoucis, pageSoucis } from '../src/stockage/soucis';
 
 const DEPART = '2027-01-04';
 const jour = (w: number, j = 0) => ajouterJours(DEPART, (w - 1) * 7 + j);
@@ -105,5 +107,57 @@ describe('Magasins', () => {
       await enregistrer(m, app);
       expect(await charger(m)).toEqual(app);
     }
+  });
+});
+
+describe("Semaine d'essai et soucis signalés", () => {
+  it('chaque clé a sa place : les vraies données, l’essai et les soucis ne se mélangent pas', async () => {
+    const idb = new IDBFactory();
+    const reel = magasinIndexedDB(idb, 'etat');
+    const essai = magasinIndexedDB(idb, 'essai');
+    await reel.ecrire('vrai');
+    await essai.ecrire('essai');
+    expect(await reel.lire()).toBe('vrai');
+    expect(await essai.lire()).toBe('essai');
+    await essai.effacer();
+    expect(await essai.lire()).toBeNull();
+    expect(await reel.lire()).toBe('vrai');
+    const ls = new Map<string, string>();
+    const faux = { getItem: (k: string) => ls.get(k) ?? null, setItem: (k: string, v: string) => void ls.set(k, v), removeItem: (k: string) => void ls.delete(k) } as unknown as Storage;
+    const a = magasinLocalStorage(faux, 'essai');
+    await a.ecrire('x');
+    await a.effacer();
+    expect(await a.lire()).toBeNull();
+  });
+
+  it("l'essai démarre cette semaine, ne touche pas aux vraies données et rend les réglages de la salle", () => {
+    const reel = nouvelleApp('2027-01-04');
+    expect(essaiPossible(reel, '2026-12-30')).toBe(true);
+    expect(essaiPossible(reel, '2027-01-04')).toBe(false);
+    const e = commencerEssai(reel, '2026-12-30');
+    expect(e.depart).toBe('2026-12-28');
+    expect(e.journal).toEqual([]);
+    const e2 = { ...e, materiel: { ...e.materiel, plusPetitDisque: 5000 as const }, joursDeSalle: [0, 2, 4], notes: [{ id: 1, date: '2026-12-30', texte: 'essai' }] };
+    expect(essaiFini(reel, '2027-01-03')).toBe(false);
+    expect(essaiFini(reel, '2027-01-04')).toBe(true);
+    const apres = reglagesDeLEssai(reel, e2);
+    expect(apres.materiel.plusPetitDisque).toBe(5000);
+    expect(apres.joursDeSalle).toEqual([0, 2, 4]);
+    expect(apres.notes).toEqual([]);
+    expect(apres.journal).toEqual([]);
+    expect(apres.depart).toBe('2027-01-04');
+  });
+
+  it('les soucis : ajout, lecture, page pour Mewen (texte échappé)', () => {
+    let l = lireSoucis(null);
+    l = ajouterSouci(l, { quand: '2026-12-30T18:02:00', date: '2026-12-30', ecran: 'seance', texte: 'Le <bouton> ne marche pas', image: null, details: { semaine: '1' } });
+    l = ajouterSouci(l, { quand: '2026-12-31T18:02:00', date: '2026-12-31', ecran: 'accueil', texte: '', image: 'data:image/png;base64,AAAA', details: {} });
+    expect(l.map((s) => s.id)).toEqual([1, 2]);
+    expect(lireSoucis(JSON.stringify(l))).toEqual(l);
+    expect(lireSoucis('pas du json')).toEqual([]);
+    const p = pageSoucis(l);
+    expect(p).toContain('Le &lt;bouton&gt; ne marche pas');
+    expect(p).toContain('<img src="data:image/png;base64,AAAA"');
+    expect(p).toContain('Soucis signalés (2)');
   });
 });

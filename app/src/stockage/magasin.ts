@@ -8,11 +8,18 @@ import { ecrireFichier, lireFichier } from './donnees';
 export interface Magasin {
   lire(): Promise<string | null>;
   ecrire(texte: string): Promise<void>;
+  /** Efface ce qui est rangé sous cette clé (fin de la semaine d'essai). */
+  effacer(): Promise<void>;
 }
+
+/**
+ * Clés : `etat` (les vraies données d'Yléna), `essai` (la semaine d'essai, effacée ensuite),
+ * `soucis` (les soucis signalés pour Mewen).
+ */
+export type Cle = 'etat' | 'essai' | 'soucis';
 
 const BASE = 'biche-inshape';
 const TABLE = 'donnees';
-const CLE = 'etat';
 
 function requete<T>(r: IDBRequest<T>): Promise<T> {
   return new Promise((ok, ko) => {
@@ -21,7 +28,7 @@ function requete<T>(r: IDBRequest<T>): Promise<T> {
   });
 }
 
-export function magasinIndexedDB(idb: IDBFactory = indexedDB): Magasin {
+export function magasinIndexedDB(idb: IDBFactory = indexedDB, cle: Cle = 'etat'): Magasin {
   const ouvrir = (): Promise<IDBDatabase> =>
     new Promise((ok, ko) => {
       const r = idb.open(BASE, 1);
@@ -33,7 +40,7 @@ export function magasinIndexedDB(idb: IDBFactory = indexedDB): Magasin {
     async lire() {
       const db = await ouvrir();
       try {
-        const v = await requete(db.transaction(TABLE, 'readonly').objectStore(TABLE).get(CLE));
+        const v = await requete(db.transaction(TABLE, 'readonly').objectStore(TABLE).get(cle));
         return typeof v === 'string' ? v : null;
       } finally {
         db.close();
@@ -43,12 +50,18 @@ export function magasinIndexedDB(idb: IDBFactory = indexedDB): Magasin {
       const db = await ouvrir();
       try {
         const t = db.transaction(TABLE, 'readwrite');
-        t.objectStore(TABLE).put(texte, CLE);
-        await new Promise<void>((ok, ko) => {
-          t.oncomplete = () => ok();
-          t.onerror = () => ko(t.error);
-          t.onabort = () => ko(t.error);
-        });
+        t.objectStore(TABLE).put(texte, cle);
+        await fin(t);
+      } finally {
+        db.close();
+      }
+    },
+    async effacer() {
+      const db = await ouvrir();
+      try {
+        const t = db.transaction(TABLE, 'readwrite');
+        t.objectStore(TABLE).delete(cle);
+        await fin(t);
       } finally {
         db.close();
       }
@@ -56,13 +69,24 @@ export function magasinIndexedDB(idb: IDBFactory = indexedDB): Magasin {
   };
 }
 
-export function magasinLocalStorage(ls: Storage = localStorage): Magasin {
+function fin(t: IDBTransaction): Promise<void> {
+  return new Promise<void>((ok, ko) => {
+    t.oncomplete = () => ok();
+    t.onerror = () => ko(t.error);
+    t.onabort = () => ko(t.error);
+  });
+}
+
+export function magasinLocalStorage(ls: Storage = localStorage, cle: Cle = 'etat'): Magasin {
   return {
     async lire() {
-      return ls.getItem(`${BASE}:${CLE}`);
+      return ls.getItem(`${BASE}:${cle}`);
     },
     async ecrire(texte) {
-      ls.setItem(`${BASE}:${CLE}`, texte);
+      ls.setItem(`${BASE}:${cle}`, texte);
+    },
+    async effacer() {
+      ls.removeItem(`${BASE}:${cle}`);
     },
   };
 }
@@ -76,14 +100,17 @@ export function magasinMemoire(): Magasin & { contenu: string | null } {
     async ecrire(texte: string) {
       m.contenu = texte;
     },
+    async effacer() {
+      m.contenu = null;
+    },
   };
   return m;
 }
 
 /** Le magasin du téléphone : IndexedDB si possible, sinon localStorage. */
-export function magasinDuTelephone(): Magasin {
-  if (typeof indexedDB !== 'undefined') return magasinIndexedDB();
-  return magasinLocalStorage();
+export function magasinDuTelephone(cle: Cle = 'etat'): Magasin {
+  if (typeof indexedDB !== 'undefined') return magasinIndexedDB(indexedDB, cle);
+  return magasinLocalStorage(localStorage, cle);
 }
 
 /** Demande à iOS de garder les données de l'app (stockage persistant). Renvoie `true` si c'est accordé. */
