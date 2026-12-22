@@ -259,116 +259,97 @@ function hausse(r: RegleExo, e: EtatExo, m: Materiel, semaine: number, depuisDep
   return appliquer();
 }
 
+/** Après une séance test : la charge de la dernière série devient la référence. */
+function apresSeanceTest(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement): EtatExo {
+  const derniere = d.series[d.series.length - 1] as SeriePlan;
+  const rep = d.reponses[d.reponses.length - 1] ?? null;
+  const base: EtatExo = { ...e, charge: derniere.charge, cible: Math.min(r.bas, derniere.cible), tropDurDeSuite: 0, sansProgres: 0 };
+  if (rep === '5+') {
+    const plus = monter(derniere.charge, r.grosExo ? 2 : 1, r.equipement, m);
+    if (!egales(plus, derniere.charge)) return { ...base, phase: { nom: 'calibrage', prochaine: plus } };
+  }
+  return { ...base, phase: { nom: 'normal' } };
+}
+
+/** « Trop dur » deux fois de suite : charge baissée d'un pas. */
+function baisserDUnPas(r: RegleExo, etat: EtatExo, m: Materiel): EtatExo {
+  // Pendant une montée série par série, la charge la plus lourde est la nouvelle : un pas plus bas, c'est l'ancienne.
+  // La montée s'arrête, toutes les séries reviennent à l'ancienne charge (jamais 2 pas sous la nouvelle).
+  if (etat.phase.nom === 'montee' || etat.phase.nom === 'retour') {
+    return { ...etat, cible: Math.min(etat.cible, r.haut), phase: { nom: 'normal' }, tropDurDeSuite: 0, sansProgres: 0 };
+  }
+  const p = precedente(etat.charge, r.equipement, m);
+  return {
+    ...etat,
+    charge: p ?? etat.charge,
+    cible: p !== null ? Math.min(etat.cible, r.haut) : moinsDeux(Math.min(etat.cible, r.haut), r),
+    phase: { nom: 'normal' },
+    tropDurDeSuite: 0,
+    sansProgres: 0,
+  };
+}
+
+/** Progression double : les répétitions montent jusqu'à `plafond`, puis la charge. */
+function monterRepsPuisCharge(r: RegleExo, etat: EtatExo, m: Materiel, semaine: number, plafond: number, depassement: boolean): Issue {
+  if (etat.cible < plafond) return { etat: { ...etat, cible: Math.min(plafond, etat.cible + increment(r)) }, progres: true };
+  return hausse(r, etat, m, semaine, depassement);
+}
+
+/** Montée série par série : la réponse à « combien de plus ? » décide de la suite. */
+function suiteDeLaMontee(r: RegleExo, etat: EtatExo, ph: Phase & { nom: 'montee' }, d: Deroulement): Issue {
+  const iQuestion = d.series.findIndex((s) => s.question);
+  const rep = iQuestion >= 0 ? (d.reponses[iQuestion] ?? null) : null;
+  if (rep === null) return { etat, progres: false };
+  if (rep === '0-1') return { etat: { ...etat, phase: { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: 0 } }, progres: false };
+  const k = Math.min(ph.series, d.series.length);
+  if (k + 1 >= d.series.length) return { etat: { ...etat, charge: ph.nouvelle, cible: r.bas, phase: { nom: 'normal' } }, progres: true };
+  return { etat: { ...etat, phase: { nom: 'montee', nouvelle: ph.nouvelle, series: k + 1 } }, progres: true };
+}
+
+/** Retour à l'ancienne charge pendant 2 séances, puis nouvel essai. */
+function suiteDuRetour(etat: EtatExo, ph: Phase & { nom: 'retour' }, dur: boolean): Issue {
+  const faites = ph.seancesFaites + 1;
+  // Jamais de hausse après « dur » ou « trop dur » : le nouvel essai attend une séance de plus (au haut + 5).
+  if (faites >= 2 && dur) return { etat: { ...etat, phase: { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: 1 } }, progres: false };
+  const phase: Phase =
+    faites >= 2 ? { nom: 'montee', nouvelle: ph.nouvelle, series: 1 } : { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: faites };
+  return { etat: { ...etat, phase }, progres: true };
+}
+
+/** Ce que la séance change selon la phase de l'exercice. */
+function progresser(r: RegleExo, etat: EtatExo, m: Materiel, d: Deroulement, ret: Retour): Issue {
+  const dur = ret.ressenti === 'dur' || ret.avis === 'trop dur';
+  const peutProgresser = !dur && (ret.cycle === 1 || ret.avis === 'bien' || ret.avis === 'trop facile');
+  const pareil: Issue = { etat, progres: false };
+  switch (etat.phase.nom) {
+    case 'normal':
+      return peutProgresser ? monterRepsPuisCharge(r, etat, m, ret.semaine, r.haut, false) : pareil;
+    case 'depassement':
+      return peutProgresser ? monterRepsPuisCharge(r, etat, m, ret.semaine, plafondDepassement(r), true) : pareil;
+    case 'montee':
+      return dur ? pareil : suiteDeLaMontee(r, etat, etat.phase, d); // dur : même nombre de séries à la nouvelle charge
+    case 'retour':
+      return suiteDuRetour(etat, etat.phase, dur);
+    case 'calibrage':
+      return pareil;
+  }
+}
+
 /**
  * Fin de l'exercice : met à jour l'état selon ce qui a été fait et le retour d'Yléna.
  * Un exercice pas terminé (séries passées) ne change rien. Une séance allégée ne fait pas progresser.
  */
 export function cloturer(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement, ret: Retour): EtatExo {
   if (!estTermine(d)) return e;
-
-  // Séance test : la charge de la dernière série devient la référence.
-  if (d.calibrage) {
-    const derniere = d.series[d.series.length - 1] as SeriePlan;
-    const rep = d.reponses[d.reponses.length - 1] ?? null;
-    const base: EtatExo = { ...e, charge: derniere.charge, cible: Math.min(r.bas, derniere.cible), tropDurDeSuite: 0, sansProgres: 0 };
-    if (rep === '5+') {
-      const plus = monter(derniere.charge, r.grosExo ? 2 : 1, r.equipement, m);
-      if (!egales(plus, derniere.charge)) return { ...base, phase: { nom: 'calibrage', prochaine: plus } };
-    }
-    return { ...base, phase: { nom: 'normal' } };
-  }
-
+  if (d.calibrage) return apresSeanceTest(r, e, m, d);
   if (d.contexte.allegee || ret.sansAugmentation) return e;
 
-  const tropDur = ret.avis === 'trop dur';
-  const dur = ret.ressenti === 'dur';
-  const peutProgresser = !dur && !tropDur && (ret.cycle === 1 || ret.avis === 'bien' || ret.avis === 'trop facile');
+  const tropDurDeSuite = ret.avis === 'trop dur' ? e.tropDurDeSuite + 1 : ret.avis !== null ? 0 : e.tropDurDeSuite;
+  const avant: EtatExo = { ...e, tropDurDeSuite };
+  if (tropDurDeSuite >= 2) return baisserDUnPas(r, avant, m);
 
-  // « Trop dur » deux fois de suite : charge baissée d'un pas.
-  let etat: EtatExo = { ...e, tropDurDeSuite: tropDur ? e.tropDurDeSuite + 1 : ret.avis !== null ? 0 : e.tropDurDeSuite };
-  if (etat.tropDurDeSuite >= 2) {
-    // Pendant une montée série par série, la charge la plus lourde est la nouvelle : un pas plus bas, c'est l'ancienne.
-    // La montée s'arrête, toutes les séries reviennent à l'ancienne charge (jamais 2 pas sous la nouvelle).
-    if (etat.phase.nom === 'montee' || etat.phase.nom === 'retour') {
-      return { ...etat, cible: Math.min(etat.cible, r.haut), phase: { nom: 'normal' }, tropDurDeSuite: 0, sansProgres: 0 };
-    }
-    const p = precedente(etat.charge, r.equipement, m);
-    return {
-      ...etat,
-      charge: p ?? etat.charge,
-      cible: p !== null ? Math.min(etat.cible, r.haut) : moinsDeux(Math.min(etat.cible, r.haut), r),
-      phase: { nom: 'normal' },
-      tropDurDeSuite: 0,
-      sansProgres: 0,
-    };
-  }
-
-  let progres: boolean | null = false;
-  const ph = etat.phase;
-  switch (ph.nom) {
-    case 'normal': {
-      if (!peutProgresser) break;
-      if (etat.cible < r.haut) {
-        etat = { ...etat, cible: Math.min(r.haut, etat.cible + increment(r)) };
-        progres = true;
-      } else {
-        const h = hausse(r, etat, m, ret.semaine, false);
-        etat = h.etat;
-        progres = h.progres;
-      }
-      break;
-    }
-    case 'depassement': {
-      if (!peutProgresser) break;
-      const plafond = plafondDepassement(r);
-      if (etat.cible < plafond) {
-        etat = { ...etat, cible: Math.min(plafond, etat.cible + increment(r)) };
-        progres = true;
-      } else {
-        const h = hausse(r, etat, m, ret.semaine, true);
-        etat = h.etat;
-        progres = h.progres;
-      }
-      break;
-    }
-    case 'montee': {
-      if (dur || tropDur) break; // on garde le même nombre de séries à la nouvelle charge
-      const iQuestion = d.series.findIndex((s) => s.question);
-      const rep = iQuestion >= 0 ? (d.reponses[iQuestion] ?? null) : null;
-      if (rep === null) break;
-      const k = Math.min(ph.series, d.series.length);
-      if (rep === '0-1') {
-        etat = { ...etat, phase: { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: 0 } };
-      } else if (k + 1 >= d.series.length) {
-        etat = { ...etat, charge: ph.nouvelle, cible: r.bas, phase: { nom: 'normal' } };
-        progres = true;
-      } else {
-        etat = { ...etat, phase: { nom: 'montee', nouvelle: ph.nouvelle, series: k + 1 } };
-        progres = true;
-      }
-      break;
-    }
-    case 'retour': {
-      const faites = ph.seancesFaites + 1;
-      if (faites >= 2 && (dur || tropDur)) {
-        // Jamais de hausse après « dur » ou « trop dur » : le nouvel essai attend une séance de plus (au haut + 5).
-        etat = { ...etat, phase: { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: 1 } };
-        break;
-      }
-      etat = {
-        ...etat,
-        phase:
-          faites >= 2
-            ? { nom: 'montee', nouvelle: ph.nouvelle, series: 1 }
-            : { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: faites },
-      };
-      progres = true;
-      break;
-    }
-    case 'calibrage':
-      break;
-  }
-  etat = avecProgres(etat, progres);
+  const suite = progresser(r, avant, m, d, ret);
+  let etat = avecProgres(suite.etat, suite.progres);
 
   // Plateau (cycle 2, anti-stagnation) : 3 séances de suite sans aucun progrès → −10 %, puis on remonte.
   if (ret.cycle === 2 && etat.sansProgres >= 3) {

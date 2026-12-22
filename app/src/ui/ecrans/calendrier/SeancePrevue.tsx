@@ -1,18 +1,18 @@
 /** Séance à venir : ce qui est prévu, et « La faire maintenant ». */
-import { exercice } from '../../moteur/bibliotheque';
-import { dureeDe } from '../../moteur/duree';
-import { seanceDuJour } from '../../moteur/focus';
-import { planDeLaSemaine } from '../../moteur/plan';
-import { preparer } from '../../moteur/preparation';
-import { ajouterJours, lundiDe } from '../../moteur/rythme';
-import type { IdSeance } from '../../moteur/seances';
-import { semaineReelle } from '../../moteur/semaine';
-import { texteCharge } from '../../moteur/textesCharges';
-import { BoutonPrincipal, CARTE_LEGERE, Entete, Surtitre } from '../composants';
-import { IconePlay } from '../icones';
-import { useCtx } from '../contexte';
-import { jourMois } from '../dates';
-import { texteCible, texteDuree } from '../textes';
+import { exercice } from '../../../moteur/bibliotheque';
+import { dureeDe } from '../../../moteur/duree';
+import { seanceDuJour } from '../../../moteur/focus';
+import { planDeLaSemaine } from '../../../moteur/plan';
+import { preparer } from '../../../moteur/preparation';
+import { ajouterJours, lundiDe } from '../../../moteur/rythme';
+import type { IdSeance } from '../../../moteur/seances';
+import { semaineReelle } from '../../../moteur/semaine';
+import { texteCharge } from '../../../moteur/textesCharges';
+import { BoutonPrincipal, CARTE_LEGERE, Entete, Surtitre } from '../../composants';
+import { IconePlay } from '../../icones';
+import { useCtx } from '../../contexte';
+import { jourMois } from '../../dates';
+import { texteCible, texteDuree } from '../../textes';
 
 /** Séance à venir : consultable, peut encore changer. */
 export function SeancePrevue(p: { seance: IdSeance }) {

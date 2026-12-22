@@ -1,15 +1,15 @@
 /** Séances passées d’un jour (maquette SeancePassee). */
-import { NOM_SEANCE } from '../../moteur/seances';
-import { exercice } from '../../moteur/bibliotheque';
-import type { EntreeJournal } from '../../moteur/etat';
-import type { Materiel } from '../../moteur/materiel';
-import { type DateISO } from '../../moteur/rythme';
-import { texteCharge } from '../../moteur/textesCharges';
-import { CARTE_LEGERE, Entete } from '../composants';
-import { Icone } from '../icones';
-import { useCtx } from '../contexte';
-import { jourMois } from '../dates';
-import { texteDureeReelle } from '../textes';
+import { NOM_SEANCE } from '../../../moteur/seances';
+import { exercice } from '../../../moteur/bibliotheque';
+import type { EntreeJournal } from '../../../moteur/etat';
+import type { Materiel } from '../../../moteur/materiel';
+import { type DateISO } from '../../../moteur/rythme';
+import { texteCharge } from '../../../moteur/textesCharges';
+import { CARTE_LEGERE, Entete } from '../../composants';
+import { Icone } from '../../icones';
+import { useCtx } from '../../contexte';
+import { jourMois } from '../../dates';
+import { texteDureeReelle } from '../../textes';
 
 /** Les séances passées d'un jour (une, parfois plusieurs avec les séances en plus) : figées comme un journal. */
 export function SeancePassee(p: { date: DateISO }) {
