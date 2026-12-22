@@ -91,7 +91,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G6 | P04 | Envoi des soucis refusé par le téléphone : aucun message. | corrigé |
 | G7 | P02 | Une date de départ absurde (an 2) est acceptée. | corrigé |
 | G8 | — | README à la racine vide ; outils des tests navigateur pas expliqués : impossible de tout relancer en le suivant. | à corriger |
-| G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | à corriger |
+| G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | corrigé |
 
 ### Cosmétiques (notés, pas corrigés)
 
