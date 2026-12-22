@@ -44,7 +44,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.navigateur.moteur }}
       - run: npm run build
-      - run: npx playwright test --project=${{ matrix.navigateur.projet }}
+      - run: npx playwright test --project=${{ matrix.navigateur.projet }} zz
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
