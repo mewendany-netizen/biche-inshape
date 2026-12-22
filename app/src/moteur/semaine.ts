@@ -1,6 +1,6 @@
 import { type Zone, exercice } from './bibliotheque';
 import type { Charge } from './charges';
-import { EtatApp, ExoJournal } from './etat';
+import { EtatApp, ExoJournal, seancesFaites } from './etat';
 import { semaineType } from './programme';
 import { type DateISO, type SemaineReelle, ajouterJours, chronologie, lundiDe } from './rythme';
 import { type ContexteSemaine, type Criteres, type Formule, type Seance, contexte } from './seances';
@@ -54,8 +54,7 @@ const ZONES_PRIORITAIRES: Zone[] = ['fessiers', 'bras', 'dos', 'epaules', 'abdos
  * commençant `lundi`. Une séance sautée n'est jamais rattrapée ; jamais après une semaine légère ou de reprise.
  */
 export function zonesARattraper(app: EtatApp, lundi: DateISO): Zone[] {
-  const fin = ajouterJours(lundi, 6);
-  const entrees = app.journal.filter((j) => j.date >= lundi && j.date <= fin);
+  const entrees = seancesFaites(app, lundi);
   if (entrees.length === 0 || entrees.some((j) => j.allegee)) return [];
   const manque = new Set<Zone>();
   for (const j of entrees) for (const x of j.exos) if (x.faites < x.prevues) manque.add(exercice(x.exo).zone);

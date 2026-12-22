@@ -1,4 +1,5 @@
 /** Séances passées d’un jour (maquette SeancePassee). */
+import { NOM_SEANCE } from '../../moteur/seances';
 import { exercice } from '../../moteur/bibliotheque';
 import type { EntreeJournal } from '../../moteur/etat';
 import type { Materiel } from '../../moteur/materiel';
@@ -8,7 +9,6 @@ import { CARTE_LEGERE, Entete, Icone } from '../composants';
 import { useCtx } from '../contexte';
 import { jourMois } from '../dates';
 import { texteDureeReelle } from '../textes';
-import { nomSeanceJournal } from './Accueil';
 
 /** Les séances passées d'un jour (une, parfois plusieurs avec les séances en plus) : figées comme un journal. */
 export function SeancePassee(p: { date: DateISO }) {
@@ -36,7 +36,7 @@ function EntreePassee({ j, materiel }: { j: EntreeJournal; materiel: Materiel })
   return (
     <>
         <div style="background: #E2F1E6; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
-          <h2 style="font-size: 26px">{nomSeanceJournal(j)}</h2>
+          <h2 style="font-size: 26px">{NOM_SEANCE[j.seance]}</h2>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             {j.dureeMin ? <span style={puce}>{texteDureeReelle(j.dureeMin)}</span> : null}
             <span style={puce}>

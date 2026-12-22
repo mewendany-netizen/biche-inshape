@@ -1,10 +1,10 @@
 /** Ce que les réglages et la fiche d'un exercice changent : charge, matériel, jours, date de départ. */
 import { regle } from './bibliotheque';
-import { type Charge } from './charges';
-import { EtatApp } from './etat';
+import type { Charge } from './charges';
+import { EtatApp, etatDe } from './etat';
 import { type Materiel, disqueSuivant } from './materiel';
-import { type EtatExo, appliquerMateriel, corrigerCharge, nouvelEtat, pasPlusFin } from './progression';
-import { type DateISO } from './rythme';
+import { type EtatExo, appliquerMateriel, corrigerCharge, pasPlusFin } from './progression';
+import type { DateISO } from './rythme';
 import { semaineDuProgramme } from './semaine';
 
 /** Changement de « Mes haltères », « Mon plus petit disque » ou « Mon matériel » : toutes les charges suivent. */
@@ -18,7 +18,7 @@ export function changerMateriel(app: EtatApp, m: Materiel, semaine: number): Eta
 export function corrigerChargeExo(app: EtatApp, exo: string, c: Charge, aujourdhui: DateISO): EtatApp {
   const semaine = semaineDuProgramme(app, aujourdhui);
   const r = regle(exo, semaine);
-  const e = app.etats[exo] ?? nouvelEtat(r, app.materiel);
+  const e = etatDe(app, exo, semaine);
   return { ...app, etats: { ...app.etats, [exo]: corrigerCharge(r, e, app.materiel, c) } };
 }
 
@@ -34,8 +34,9 @@ export function changerReglagesMateriel(app: EtatApp, m: Materiel, aujourdhui: D
 
 /** Tractions : « Je n'ai pas plus fin » (modifiable dans la fiche de l'exo). */
 export function jeNaiPasPlusFin(app: EtatApp, actif: boolean, aujourdhui: DateISO): EtatApp {
-  const r = regle('tractions-elastique', semaineDuProgramme(app, aujourdhui));
-  const e = app.etats['tractions-elastique'] ?? nouvelEtat(r, app.materiel);
+  const semaine = semaineDuProgramme(app, aujourdhui);
+  const r = regle('tractions-elastique', semaine);
+  const e = etatDe(app, 'tractions-elastique', semaine);
   return { ...app, etats: { ...app.etats, 'tractions-elastique': pasPlusFin(r, e, actif) } };
 }
 

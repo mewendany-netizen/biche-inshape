@@ -5,6 +5,16 @@ export type Formule = 3 | 4;
 
 export type IdSeance = 'fessiers-a' | 'fessiers-b' | 'haut-du-corps' | 'tirage' | 'poussee' | 'bonus' | 'en-plus';
 
+export const NOM_SEANCE: Record<IdSeance, string> = {
+  'fessiers-a': 'Fessiers A',
+  'fessiers-b': 'Fessiers B',
+  'haut-du-corps': 'Haut du corps',
+  tirage: 'Tirage',
+  poussee: 'Poussée',
+  bonus: 'Bonus',
+  'en-plus': 'Séance en plus',
+};
+
 export type Jour = 'lundi' | 'mardi' | 'mercredi' | 'jeudi' | 'vendredi' | 'samedi' | 'dimanche';
 
 export interface Item {

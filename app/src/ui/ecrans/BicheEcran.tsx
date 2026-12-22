@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
+import { seancesFaites } from '../../moteur/etat';
 import { biche } from '../../moteur/plan';
-import { ajouterJours, jourDeLaSemaine, lundiDe } from '../../moteur/rythme';
+import { jourDeLaSemaine, lundiDe } from '../../moteur/rythme';
 import { semaineReelle } from '../../moteur/semaine';
 import { CARTE_LEGERE, Entete, Etoile } from '../composants';
 import { useCtx } from '../contexte';
@@ -22,7 +23,7 @@ export function BicheEcran() {
   const b = avantDepart ? { palier: 1, eveillee: false } : biche(app, aujourdhui);
   const [vue, setVue] = useState(b.palier);
   const lundi = lundiDe(aujourdhui);
-  const seanceCetteSemaine = app.journal.some((j) => j.date >= lundi && j.date <= ajouterJours(lundi, 6));
+  const seanceCetteSemaine = seancesFaites(app, lundi).length > 0;
   const sr = avantDepart ? null : semaineReelle(app, aujourdhui);
   const dimanche = jourDeLaSemaine(aujourdhui) === 6;
   let phrase: string;

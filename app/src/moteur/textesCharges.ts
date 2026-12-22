@@ -15,6 +15,11 @@ export function kg(g: Grammes): string {
   return `${entier},${dec} kg`;
 }
 
+/** 2500 → « 2,5 » */
+export function kgSansUnite(g: number): string {
+  return kg(g).replace(' kg', '');
+}
+
 export function texteCharge(c: Charge, m: Materiel): string {
   switch (c.type) {
     case 'halteres':

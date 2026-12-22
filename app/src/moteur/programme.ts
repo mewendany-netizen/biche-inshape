@@ -4,7 +4,7 @@
  * (cycle 1), onglet Cycle 2, onglets des zones.
  */
 import { NOM_ZONE, ajouterSerie, allegerSeance, appliquerIndisponibles } from './ajustements';
-import { Bloc, ContexteSemaine, Criteres, Formule, IdSeance, Item, Jour, Seance, reserve } from './seances';
+import { Bloc, ContexteSemaine, Criteres, Formule, IdSeance, Item, Jour, Seance, reserve, NOM_SEANCE } from './seances';
 
 function item(exo: string, series: number, o: Partial<Omit<Item, 'exo' | 'series'>> = {}): Item {
   return { exo, series, illustration: o.illustration ?? exo, leste: false, dropset: false, tempoLent: false, approche: [], ...o };
@@ -217,19 +217,10 @@ function hautDuCorps2(s: number, c: Criteres): Bloc[] {
 }
 
 function seance(id: IdSeance, jour: Jour, blocs: Bloc[], s: number, o: Partial<Seance> = {}): Seance {
-  const noms: Record<IdSeance, string> = {
-    'fessiers-a': 'Fessiers A',
-    'fessiers-b': 'Fessiers B',
-    'haut-du-corps': 'Haut du corps',
-    tirage: 'Tirage',
-    poussee: 'Poussée',
-    bonus: 'Bonus',
-    'en-plus': 'Séance en plus',
-  };
   const fessiers = id === 'fessiers-a' || id === 'fessiers-b';
   return {
     id,
-    nom: noms[id],
+    nom: NOM_SEANCE[id],
     jour,
     facultative: false,
     echauffement: fessiers ? 'fessiers' : 'haut',

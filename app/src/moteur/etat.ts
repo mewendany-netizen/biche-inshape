@@ -3,7 +3,7 @@ import { JOURS_DE_SALLE_DEFAUT } from './calendrier';
 import type { Charge } from './charges';
 import { type Materiel, materielParDefaut } from './materiel';
 import { type Avis, type EtatExo, type Ressenti, nouvelEtat } from './progression';
-import type { DateISO } from './rythme';
+import { type DateISO, ajouterJours } from './rythme';
 import type { Formule, IdSeance } from './seances';
 
 export interface ExoJournal {
@@ -83,6 +83,13 @@ export function nouvelleApp(depart: DateISO, materiel: Materiel = materielParDef
   };
 }
 
+/** L'état d'un exercice ; jamais fait : son état de départ. */
 export function etatDe(app: EtatApp, exo: string, semaine: number): EtatExo {
   return app.etats[exo] ?? nouvelEtat(regle(exo, semaine), app.materiel);
+}
+
+/** Les séances faites pendant la semaine réelle qui commence `lundi` (séances en plus comprises). */
+export function seancesFaites(app: EtatApp, lundi: DateISO): EntreeJournal[] {
+  const dimanche = ajouterJours(lundi, 6);
+  return app.journal.filter((j) => j.date >= lundi && j.date <= dimanche);
 }

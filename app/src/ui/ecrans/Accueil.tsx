@@ -1,10 +1,9 @@
 import { useState } from 'preact/hooks';
 import { dureeDe } from '../../moteur/duree';
-import type { EtatApp } from '../../moteur/etat';
 import { seanceDuJour } from '../../moteur/focus';
-import { type SeancePlanifiee, biche, citationDuJour, deciderSeanceManquee, planDeLaSemaine, seanceManquee } from '../../moteur/plan';
+import { biche, citationDuJour, deciderSeanceManquee, planDeLaSemaine, prochaineSeance, seanceManquee } from '../../moteur/plan';
 import { type DateISO, ajouterJours, lundiDe } from '../../moteur/rythme';
-import { zonesDeLaSeance } from '../../moteur/seances';
+import { NOM_SEANCE, zonesDeLaSeance } from '../../moteur/seances';
 import { accepterSemaineLegere, bilanAProposer, programmeFini, semaineLegereAProposer, semaineReelle } from '../../moteur/semaine';
 import { rappelSauvegarde } from '../../stockage/donnees';
 import { ecrireMemo, lireMemo } from '../../stockage/souvenirs';
@@ -14,21 +13,6 @@ import { dateEntete, dateLongue, jourCourt, jourNomme, nomDuJour } from '../date
 import { citation } from '../donnees/citations';
 import { Biche } from '../images';
 import { NOM_ZONE_COURT, texteDuree } from '../textes';
-
-/** La prochaine séance à faire : cette semaine (jour prévu ou à placer), sinon la semaine suivante. */
-export function prochaineSeance(app: EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {
-  const plan = planDeLaSemaine(app, aujourdhui);
-  const aVenir = plan.filter((p) => p.statut === 'a-venir' && p.date !== null).sort((a, b) => ((a.date as string) < (b.date as string) ? -1 : 1));
-  const ici = aVenir[0] ?? plan.find((p) => p.statut === 'a-placer') ?? null;
-  if (ici) return ici;
-  const lundiSuivant = ajouterJours(lundiDe(aujourdhui), 7);
-  try {
-    const suite = planDeLaSemaine(app, lundiSuivant).filter((p) => p.date !== null);
-    return suite[0] ?? null;
-  } catch {
-    return null;
-  }
-}
 
 function MotDuJour(p: { texte: string; grand?: boolean }) {
   return (
@@ -302,7 +286,7 @@ export function Accueil() {
                 style="border: none; text-align: left; color: #2D3436; background: #DCEEFB; border-radius: 18px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; opacity: 1"
               >
                 <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #24577E">Passées</span>
-                <span style="font-size: 15px; font-weight: 800">{derniere ? `${jourCourt(derniere.date)} · ${nomSeanceJournal(derniere)}` : 'Aucune encore'}</span>
+                <span style="font-size: 15px; font-weight: 800">{derniere ? `${jourCourt(derniere.date)} · ${NOM_SEANCE[derniere.seance]}` : 'Aucune encore'}</span>
                 <span style="font-size: 13px; font-weight: 700; color: #3D5A73">{derniere ? (derniere.ressenti ? `Ressenti : ${derniere.ressenti}` : 'Faite') : "C'est parti !"}</span>
               </button>
               <button
@@ -381,18 +365,3 @@ export function Accueil() {
     </div>
   );
 }
-
-/** Nom d'une séance du journal (« Fessiers A », « Séance en plus »). */
-export function nomSeanceJournal(j: { seance: string; enPlus: boolean }): string {
-  const noms: Record<string, string> = {
-    'fessiers-a': 'Fessiers A',
-    'fessiers-b': 'Fessiers B',
-    'haut-du-corps': 'Haut du corps',
-    tirage: 'Tirage',
-    poussee: 'Poussée',
-    bonus: 'Bonus',
-    'en-plus': 'Séance en plus',
-  };
-  return j.enPlus ? 'Séance en plus' : noms[j.seance] ?? j.seance;
-}
-

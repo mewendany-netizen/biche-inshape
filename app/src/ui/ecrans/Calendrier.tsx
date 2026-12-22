@@ -1,8 +1,9 @@
 /** Calendrier : le mois, et les séances de la semaine (maquette Calendrier). */
 import { useState } from 'preact/hooks';
 import { dureeDe } from '../../moteur/duree';
+import { seancesFaites } from '../../moteur/etat';
 import { planDeLaSemaine } from '../../moteur/plan';
-import { type DateISO, ajouterJours, chronologie, lundiDe } from '../../moteur/rythme';
+import { type DateISO, chronologie, lundiDe } from '../../moteur/rythme';
 import { semaineReelle } from '../../moteur/semaine';
 import { CARTE_LEGERE, Entete, Icone, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
@@ -35,7 +36,7 @@ export function Calendrier() {
   const changer = (d: number) => setMois(({ a, m }) => (m + d < 1 ? { a: a - 1, m: 12 } : m + d > 12 ? { a: a + 1, m: 1 } : { a, m: m + d }));
   const sr = avantDepart ? null : semaineReelle(app, aujourdhui);
   const lundi = lundiDe(aujourdhui);
-  const enPlus = app.journal.filter((j) => j.enPlus && j.date >= lundi && j.date <= ajouterJours(lundi, 6));
+  const enPlus = seancesFaites(app, lundi).filter((j) => j.enPlus);
   const flecheMois = (label: string, d: number, icone: 'retour' | 'droite') => (
     <button aria-label={label} onClick={() => changer(d)} style="width: 44px; height: 44px; border: none; border-radius: 22px; background: #F3F1EE; display: flex; align-items: center; justify-content: center; padding: 0">
       <Icone nom={icone} taille={18} couleur="#2D3436" epaisseur={2.4} />

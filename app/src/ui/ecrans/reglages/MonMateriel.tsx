@@ -3,10 +3,10 @@ import { useState } from 'preact/hooks';
 import { EXERCICES } from '../../../moteur/bibliotheque';
 import { type Materiel, BARRE_DROITE_DEFAUT, BARRE_EZ_DEFAUT, MACHINE_PRESSE, VIDE_INCONNU, avecBarre, avecMachine, reglageMachine } from '../../../moteur/materiel';
 import { changerReglagesMateriel } from '../../../moteur/reglages';
-import { kg } from '../../../moteur/textesCharges';
+import { kg, kgSansUnite } from '../../../moteur/textesCharges';
 import { CARTE_LEGERE, Entete, Surtitre } from '../../composants';
 import { useCtx } from '../../contexte';
-import { kgSansUnite, lireKg } from '../../saisie';
+import { lireKg } from '../../saisie';
 
 /** Les machines de la bibliothèque, avec les exercices qui s'en servent. */
 export function machinesDeLaBibliotheque(): { id: string; exos: string[] }[] {

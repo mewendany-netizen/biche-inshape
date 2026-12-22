@@ -1,15 +1,15 @@
 /** Réglages (maquette Reglages). */
+import { JOURS } from '../../../moteur/calendrier';
 import { useState } from 'preact/hooks';
 import { type Materiel, type TailleDisque, avecPlusPetitDisque, listeHalteres } from '../../../moteur/materiel';
 import { changerJoursDeSalle, changerReglagesMateriel } from '../../../moteur/reglages';
 import { choisirFormule } from '../../../moteur/semaine';
-import { kg } from '../../../moteur/textesCharges';
+import { kg, kgSansUnite } from '../../../moteur/textesCharges';
 import { exporter, importer } from '../../../stockage/donnees';
 import { BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../../composants';
 import { useCtx } from '../../contexte';
 import { INITIALES_JOURS, dateEntete, dateLongue } from '../../dates';
 import { partagerFichier } from '../../partage';
-import { kgSansUnite } from '../../saisie';
 import { envoyerSoucis } from '../Essai';
 import { FeuilleDate } from './FeuilleDate';
 
@@ -49,12 +49,11 @@ export function Reglages() {
           <div style="display: flex; gap: 5px">
             {INITIALES_JOURS.map((l, j) => {
               const actif = app.joursDeSalle.includes(j);
-              const noms = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
               return (
                 <button
                   key={j}
                   aria-pressed={actif}
-                  aria-label={noms[j]}
+                  aria-label={JOURS[j]}
                   onClick={() => maj((a) => changerJoursDeSalle(a, actif ? a.joursDeSalle.filter((x) => x !== j) : [...a.joursDeSalle, j]))}
                   style={`flex: 1; height: 44px; border: none; border-radius: 14px; background: ${actif ? '#2A72B5' : '#F3F1EE'}; color: ${actif ? '#FFFFFF' : '#4F5659'}; font-size: 14px; font-weight: 800; padding: 0`}
                 >

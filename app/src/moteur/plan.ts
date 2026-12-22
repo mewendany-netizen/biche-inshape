@@ -1,5 +1,5 @@
 import { type SeanceAPlacer, avertissement, placerSemaine, respecteLesRegles, versAPlacer } from './calendrier';
-import type { EntreeJournal, EtatApp } from './etat';
+import { type EntreeJournal, type EtatApp, seancesFaites } from './etat';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe, numeroCitation, palierBiche } from './rythme';
 import type { IdSeance, Seance } from './seances';
 import { seancesDeLaSemaine, semaineDuProgramme } from './semaine';
@@ -13,11 +13,6 @@ export interface SeancePlanifiee {
   entree: EntreeJournal | null;
 }
 
-function faitesDeLaSemaine(app: EtatApp, lundi: DateISO): EntreeJournal[] {
-  const fin = ajouterJours(lundi, 6);
-  return app.journal.filter((j) => j.date >= lundi && j.date <= fin && !j.enPlus);
-}
-
 /** Les séances de la semaine avec leur jour : fait, prévu (jours du lundi), décalé ou sauté. */
 export function planDeLaSemaine(app: EtatApp, aujourdhui: DateISO): SeancePlanifiee[] {
   const lundi = lundiDe(aujourdhui);
@@ -25,7 +20,7 @@ export function planDeLaSemaine(app: EtatApp, aujourdhui: DateISO): SeancePlanif
   // La première semaine peut commencer un autre jour que lundi : rien n'est prévu (ni manqué) avant.
   const premierJour = app.premierJour ?? app.depart;
   const prevus = placerSemaine(versAPlacer(seances), app.joursDeSalle, lundi, [], premierJour > lundi ? premierJour : lundi);
-  const faites = faitesDeLaSemaine(app, lundi);
+  const faites = seancesFaites(app, lundi).filter((j) => !j.enPlus);
   return seances.map((s) => {
     const entree = faites.find((j) => j.seance === s.id) ?? null;
     if (entree) return { seance: s, date: entree.date, statut: 'faite' as const, entree };
@@ -36,6 +31,21 @@ export function planDeLaSemaine(app: EtatApp, aujourdhui: DateISO): SeancePlanif
     const statut: StatutPlan = date < aujourdhui ? 'manquee' : date === aujourdhui ? 'aujourdhui' : 'a-venir';
     return { seance: s, date, statut, entree: null };
   });
+}
+
+/** La prochaine séance à faire : cette semaine (jour prévu ou à placer), sinon la semaine suivante. */
+export function prochaineSeance(app: EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {
+  const plan = planDeLaSemaine(app, aujourdhui);
+  const aVenir = plan.filter((p) => p.statut === 'a-venir' && p.date !== null).sort((a, b) => ((a.date as string) < (b.date as string) ? -1 : 1));
+  const ici = aVenir[0] ?? plan.find((p) => p.statut === 'a-placer') ?? null;
+  if (ici) return ici;
+  const lundiSuivant = ajouterJours(lundiDe(aujourdhui), 7);
+  try {
+    const suite = planDeLaSemaine(app, lundiSuivant).filter((p) => p.date !== null);
+    return suite[0] ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /**

@@ -1,33 +1,29 @@
 /** La fiche d'un exercice (maquette FicheExo). */
 import { exercice, regle } from '../../moteur/bibliotheque';
 import { precedente, suivante } from '../../moteur/charges';
-import { reglageMachine, type Materiel } from '../../moteur/materiel';
-import { nouvelEtat, type EtatExo, type RegleExo } from '../../moteur/progression';
+import { etatDe } from '../../moteur/etat';
+import { reglageMachine } from '../../moteur/materiel';
 import { corrigerChargeExo, jeNaiPasPlusFin } from '../../moteur/reglages';
 import { elleExisteFinalement, pasDisponible } from '../../moteur/remplacement';
-import { semaineReelle } from '../../moteur/semaine';
+import { semaineDuProgramme } from '../../moteur/semaine';
 import { texteCharge, texteProchaineHausse } from '../../moteur/textesCharges';
-import { BoutonPrincipal, CARTE_LEGERE, Entete, LienDiscret, Surtitre } from '../composants';
+import { BoutonPrincipal, CARTE_LEGERE, Consignes, Entete, LienDiscret, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { minSec } from '../dates';
 import { detail } from '../donnees/details';
 import { Dessin, ZoneDessin, consignes } from '../images';
 import { NOM_MUSCLE } from '../textes';
 
-export function etatDe(etats: Record<string, EtatExo>, r: RegleExo, m: Materiel): EtatExo {
-  return etats[r.id] ?? nouvelEtat(r, m);
-}
-
 export function FicheExo(p: { exo: string }) {
   const { app, jourProgramme, maj, aller } = useCtx();
   const e = exercice(p.exo);
-  const r = regle(p.exo, semaineReelle(app, jourProgramme).semaineProgramme);
-  const et = etatDe(app.etats, r, app.materiel);
+  const semaine = semaineDuProgramme(app, jourProgramme);
+  const r = regle(p.exo, semaine);
+  const et = etatDe(app, p.exo, semaine);
   const m = app.materiel;
   const moins = precedente(et.charge, r.equipement, m);
   const plus = suivante(et.charge, r.equipement, m);
   const indispo = app.indisponibles.includes(p.exo);
-  const cs = consignes(e.illustration);
   const machine = e.equipement.type === 'machine' ? reglageMachine(m, e.equipement.machine) : null;
   const suffixe =
     r.equipement.type === 'halteres' || (r.equipement.type === 'corps' && r.equipement.lestInitial)
@@ -43,14 +39,7 @@ export function FicheExo(p: { exo: string }) {
         <div style="position: relative">
           <ZoneDessin id={e.illustration} hauteur={220} />
         </div>
-        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
-          {cs.map((c, k) => (
-            <li key={k} style={`display: flex; align-items: center; gap: 10px; font-size: ${k === 0 ? 17 : 16}px; font-weight: ${k === 0 ? 800 : 700}; ${k === 0 ? 'color: #1D5488' : ''}`}>
-              <span style={`width: 10px; height: 10px; border-radius: 5px; background: ${['#2A72B5', '#9CC3E2', '#F7D46A'][k]}; flex-shrink: 0`} />
-              {c}
-            </li>
-          ))}
-        </ul>
+        <Consignes liste={consignes(e.illustration)} />
         <details style={`${CARTE_LEGERE}; padding: 14px 16px`}>
           <summary style="font-size: 16px; font-weight: 800; color: #2E6B45; cursor: pointer">i · Plus de détails</summary>
           <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px">

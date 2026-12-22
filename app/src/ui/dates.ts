@@ -1,7 +1,7 @@
 /** Dates en français, comme dans les maquettes : « Mer. 16 déc. », « Ven 18 », « lun. 7 déc. 2026 ». */
+import { JOURS } from '../moteur/calendrier';
 import type { DateISO } from '../moteur/rythme';
 
-const JOURS_LONGS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 const JOURS_COURTS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const MOIS_LONGS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -35,11 +35,11 @@ export function dateLongue(d: DateISO): string {
 /** « samedi 19 » */
 export function jourNomme(d: DateISO): string {
   const p = parts(d);
-  return `${JOURS_LONGS[p.js]} ${p.j}`;
+  return `${JOURS[p.js]} ${p.j}`;
 }
 /** « vendredi » */
 export function nomDuJour(d: DateISO): string {
-  return JOURS_LONGS[parts(d).js] as string;
+  return JOURS[parts(d).js] as string;
 }
 /** « 7 déc. » */
 export function jourEtMois(d: DateISO): string {

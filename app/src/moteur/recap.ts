@@ -1,6 +1,6 @@
 /** « Mon corps » : les muscles travaillés, et le récap de la semaine. */
 import { type Muscle, type Zone, exercice } from './bibliotheque';
-import { EtatApp } from './etat';
+import { EtatApp, seancesFaites } from './etat';
 import { type DateISO, ajouterJours, lundiDe } from './rythme';
 import type { Seance } from './seances';
 import { seancesDeLaSemaine, semaineReelle, zonesARattraper } from './semaine';
@@ -73,13 +73,12 @@ export function recapDeLaSemaine(app: EtatApp, aujourdhui: DateISO): Recap {
   const prevues = seriesPrevuesParMuscle(seancesDeLaSemaine(app, aujourdhui));
   const niveaux = {} as Record<Muscle, number>;
   for (const m of MUSCLES) niveaux[m] = niveauRecap(m, faites[m] ?? 0, prevues[m] ?? 0);
-  const seancesFaites = app.journal.filter((j) => j.date >= lundi && j.date <= ajouterJours(lundi, 6)).length;
-  return {
+    return {
     niveaux,
     semaine: semaineReelle(app, aujourdhui).semaineProgramme,
     faites,
     aRattraper: zonesARattraper(app, lundi),
-    seancesFaites,
+    seancesFaites: seancesFaites(app, lundi).length,
   };
 }
 
