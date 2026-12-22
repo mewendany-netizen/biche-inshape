@@ -46,6 +46,8 @@ export interface EntreeJournal {
 export interface EtatApp {
   /** Date de départ du programme. */
   depart: DateISO;
+  /** Semaine d'essai commencée en cours de semaine : rien n'est prévu avant ce jour. Sinon, c'est la date de départ. */
+  premierJour?: DateISO;
   materiel: Materiel;
   /**
    * « Séances dès la semaine 14 » : chaque choix prend effet le lundi suivant (la semaine en cours reste telle

@@ -47,7 +47,7 @@ function enSeance(app: EtatApp, date: DateISO, etape?: (f: Film) => Film, id?: s
   return JSON.stringify(etape ? etape(g) : { ...g, etape: { t: 'serie', exo: 0 } });
 }
 
-const essaiDeDecembre = (): EtatApp => fairePlan(commencerEssai(nouvelleApp('2026-12-07'), '2026-12-02'), '2026-11-30', '2026-12-01');
+const essaiDeDecembre = (): EtatApp => fairePlan(commencerEssai(nouvelleApp('2026-12-07'), '2026-11-30'), '2026-11-30', '2026-12-01');
 
 export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; film?: (a: EtatApp) => string; essai?: () => EtatApp }> = {
   // Semaine d'essai (avant le vrai départ du lundi 7 déc.), puis fin de l'essai le jour du départ

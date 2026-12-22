@@ -331,7 +331,9 @@ function faitesDeLaSemaine(app: EtatApp, lundi: DateISO): EntreeJournal[] {
 export function planDeLaSemaine(app: EtatApp, aujourdhui: DateISO): SeancePlanifiee[] {
   const lundi = lundiDe(aujourdhui);
   const seances = seancesDeLaSemaine(app, aujourdhui);
-  const prevus = placerSemaine(versAPlacer(seances), app.joursDeSalle, lundi, [], lundi);
+  // La première semaine peut commencer un autre jour que lundi : rien n'est prévu (ni manqué) avant.
+  const premierJour = app.premierJour ?? app.depart;
+  const prevus = placerSemaine(versAPlacer(seances), app.joursDeSalle, lundi, [], premierJour > lundi ? premierJour : lundi);
   const faites = faitesDeLaSemaine(app, lundi);
   return seances.map((s) => {
     const entree = faites.find((j) => j.seance === s.id) ?? null;

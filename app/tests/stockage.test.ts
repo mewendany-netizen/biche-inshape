@@ -136,6 +136,8 @@ describe("Semaine d'essai et soucis signalés", () => {
     expect(essaiPossible(reel, '2027-01-04')).toBe(false);
     const e = commencerEssai(reel, '2026-12-30');
     expect(e.depart).toBe('2026-12-28');
+    // Essai commencé un mercredi : aucune séance n'est prévue, donc manquée, lundi ou mardi.
+    for (const p of planDeLaSemaine(e, '2026-12-30')) expect(p.date === null || p.date >= '2026-12-30', p.seance.nom).toBe(true);
     expect(e.journal).toEqual([]);
     const e2 = { ...e, materiel: { ...e.materiel, plusPetitDisque: 5000 as const }, joursDeSalle: [0, 2, 4], notes: [{ id: 1, date: '2026-12-30', texte: 'essai' }] };
     expect(essaiFini(reel, '2027-01-03')).toBe(false);

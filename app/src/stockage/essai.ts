@@ -16,6 +16,7 @@ export function essaiPossible(reel: EtatApp, aujourdhui: DateISO): boolean {
 export function commencerEssai(reel: EtatApp, aujourdhui: DateISO): EtatApp {
   return {
     ...nouvelleApp(lundiDe(aujourdhui), reel.materiel),
+    premierJour: aujourdhui,
     joursDeSalle: [...reel.joursDeSalle],
     indisponibles: [...reel.indisponibles],
     formules: [...reel.formules],

@@ -55,6 +55,7 @@ const zones = liste(parmi('fessiers', 'bras', 'dos', 'epaules', 'abdos', 'pecs')
 /** Ce que l'app attend de chaque champ, avec le nom montré si ça ne va pas. */
 const CHAMPS: { [K in keyof Required<EtatApp>]: [string, Test] } = {
   depart: ['date de départ', estDate],
+  premierJour: ['premier jour', ou(vide, estDate)],
   materiel: [
     'matériel',
     forme({
