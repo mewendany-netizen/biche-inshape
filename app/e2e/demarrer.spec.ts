@@ -1,9 +1,5 @@
 import { expect, test } from '@playwright/test';
 import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, lireBrut, ouvrir, scenario, rouvrirLe } from './outils';
-import { nouvelleApp } from '../src/moteur/app';
-import { ecrireFichier } from '../src/stockage/donnees';
-
-const neuve = (depart: string) => ecrireFichier(nouvelleApp(depart));
 
 test('P01 · premier lancement : app vierge', async ({ page }) => {
   const erreurs = ecouterErreurs(page);
@@ -114,5 +110,8 @@ test("P04 · l'envoi est refusé par le téléphone : un message le dit", async 
   expect(erreurs).toEqual([]);
   // Rien n'est perdu
   expect(await lireBrut(page, 'soucis')).toContain('"texte":"x"');
-  void neuve;
+  // Même message sur l'écran de fin de l'essai
+  await page.goto('?date=2026-12-07');
+  await bouton(page, 'Envoyer le souci à Mewen').click();
+  await expect(page.getByText(/pas pu/)).toBeVisible();
 });

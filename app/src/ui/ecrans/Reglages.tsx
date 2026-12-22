@@ -47,6 +47,7 @@ export function Reglages() {
   const [dateOuverte, setDateOuverte] = useState(false);
   const [aImporter, setAImporter] = useState<{ texte: string; erreur: string | null } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [messageSoucis, setMessageSoucis] = useState<string | null>(null);
   const formule = app.formules.length ? (app.formules[app.formules.length - 1] as { formule: 3 | 4 }).formule : 4;
   const h = listeHalteres(app.materiel);
   const changerMat = (m: Materiel) => maj((a) => changerReglagesMateriel(a, m, jourProgramme));
@@ -173,13 +174,14 @@ export function Reglages() {
             <Surtitre>Soucis signalés · {soucis.length}</Surtitre>
             <span style="font-size: 13px; font-weight: 700; color: #4F5659">Une page avec les captures, à envoyer à Mewen.</span>
             <div style="display: flex; gap: 8px">
-              <button onClick={() => void envoyerSoucis(soucis, aujourdhui).then((ok) => ok && setMessage('Soucis envoyés.'))} style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800">
+              <button onClick={() => void envoyerSoucis(soucis, aujourdhui).then(setMessageSoucis)} style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800">
                 Envoyer à Mewen
               </button>
               <button onClick={() => setEffacerSoucis(true)} style="flex: 1; height: 46px; border: 2px solid #8CC9A3; border-radius: 23px; background: #FFFFFF; color: #2E6B45; font-size: 15px; font-weight: 800">
                 Effacer
               </button>
             </div>
+            {messageSoucis && <span style="font-size: 13px; font-weight: 800; color: #2E6B45">{messageSoucis}</span>}
           </div>
         )}
         <button onClick={() => setEffacement('question')} style="border: none; background: none; min-height: 44px; font-size: 14px; font-weight: 800; color: #4F5659; text-decoration: underline">
