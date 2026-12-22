@@ -102,3 +102,4 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 - C3 : double appui sur « Valider » (avis) : l'écran des muscles peut être sauté. La séance est bien enregistrée une seule fois.
 - C4 : séance passée faite à la barre : si le poids de la barre est corrigé plus tard, le total affiché suit.
 - C5 : une barre à 0 kg est acceptée dans « Mon matériel ».
+- C6 : semaine d'essai, « Signaler un souci » : la toute première capture peut prendre quelques secondes dans Safari (0,2 s ensuite). Le bouton affiche « Capture… ».

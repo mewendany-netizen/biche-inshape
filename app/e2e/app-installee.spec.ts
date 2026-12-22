@@ -34,12 +34,16 @@ const installee = (page: Page) =>
     while (!navigator.serviceWorker.controller) await new Promise((ok) => setTimeout(ok, 50));
   });
 
-test("P41 · sans réseau : l'app s'ouvre et marche", async ({ page, context }) => {
+test("P41 · sans réseau : l'app s'ouvre et marche", async ({ page }) => {
   const erreurs = ecouterErreurs(page);
-  await page.goto('?date=2026-12-23');
+  const { serveur, url } = await servir('dist');
+  await page.goto(`${url}?date=2026-12-23`);
   await installee(page);
-  await context.setOffline(true);
-  await page.goto('?date=2026-12-28');
+  // Le site ne répond plus du tout (marche aussi dans WebKit, où l'outil de test ne sait pas couper le réseau).
+  serveur.closeAllConnections();
+  await new Promise((ok) => serveur.close(ok));
+  await expect(page.evaluate(() => fetch('./absent.txt'))).rejects.toThrow();
+  await page.goto(`${url}?date=2026-12-28`);
   await expect(bouton(page, 'Démarrer')).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { Rig: { EXOS: unknown[] } }).Rig.EXOS.length)).toBe(92);
   expect(await page.evaluate(async () => (await document.fonts.ready, document.fonts.check('700 16px Nunito') && document.fonts.check('600 16px Fredoka')))).toBe(true);

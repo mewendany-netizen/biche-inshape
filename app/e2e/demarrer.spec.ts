@@ -80,7 +80,9 @@ test("P03 · l'essai s'arrête à la main", async ({ page }) => {
 test('P04 · signaler un souci, l’envoyer, l’effacer', async ({ page }) => {
   await ouvrir(page, scenario('essai-en-cours'));
   await bouton(page, 'Essai · Signaler un souci').click();
-  await page.getByLabel('Le souci en quelques mots').fill('Bouton <b>trop</b> petit');
+  const mot = page.getByLabel('Le souci en quelques mots');
+  await expect(mot).toBeVisible({ timeout: 15_000 }); // Safari : la toute 1re capture peut prendre quelques secondes
+  await mot.fill('Bouton <b>trop</b> petit');
   await bouton(page, 'Garder pour Mewen').click();
   await expect(bouton(page, 'Gardé pour Mewen')).toBeVisible();
   const soucis = JSON.parse((await lireBrut(page, 'soucis')) ?? '[]') as { image: string; texte: string }[];
