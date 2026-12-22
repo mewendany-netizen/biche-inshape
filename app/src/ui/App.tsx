@@ -24,7 +24,7 @@ import { BoutonSouci, EcranFinEssai } from './ecrans/Essai';
 import { Exercices, FicheExo } from './ecrans/Exercices';
 import { Note, Notes } from './ecrans/Notes';
 import { Halteres, MonMateriel, Reglages } from './ecrans/Reglages';
-import { EcranSeance } from './ecrans/Seance';
+import { EcranSeance } from './ecrans/seance/EcranSeance';
 
 /** Date du jour : celle du téléphone, ou `?date=2026-12-16` dans l'adresse (tests d'affichage). */
 export function jourDuTelephone(): DateISO {

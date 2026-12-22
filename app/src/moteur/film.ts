@@ -1,7 +1,9 @@
+
+
 import { regle } from './bibliotheque';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement } from './echauffement';
 import type { EtatApp } from './etat';
-import { type SeancePreparee, preparer, terminer } from './preparation';
+import { type SeancePreparee, preparer, preparerItem, terminer } from './preparation';
 import { type Avis, type Deroulement, type Reponse, type Ressenti, estTermine, serieCourante, valider } from './progression';
 import { repondreGeneBasVentre } from './reglages';
 import { type MotifRemplacement, remplacer as remplacerMoteur } from './remplacement';
@@ -262,4 +264,43 @@ export function enregistrer(app: EtatApp, f: Film): EtatApp {
 
 export function cycleDe(f: Film): 1 | 2 {
   return f.preparee.semaine <= 13 ? 1 : 2;
+}
+
+/** Après un exercice passé sans remplaçant : l'exercice suivant. */
+function etapeApresPasse(f: Film, k: number): Etape {
+  const j = f.preparee.exos.findIndex((_, i) => i > k && !fini(f, i));
+  const i = j >= 0 ? j : f.preparee.exos.findIndex((_, i2) => !fini(f, i2));
+  if (i < 0) return { t: 'fin' };
+  return { t: 'serie', exo: i };
+}
+
+/** « Passer cet exercice » (aucun remplaçant possible). */
+export function passerExo(f: Film, k: number): Film {
+  const g = { ...f, passes: f.passes.map((p, j) => p || j === k) };
+  return { ...g, etape: g.preparee.exos.every((_, j) => fini(g, j)) ? { t: 'fin' } : etapeApresPasse(g, k) };
+}
+
+/** Le jour où l'app propose un élastique plus fin que la dernière fois (« Je n'ai pas d'élastique plus fin »). */
+export function elastiquePlusFinPropose(app: EtatApp, f: Film, k: number): boolean {
+  const d = f.deroulements[k];
+  const charge = d && !commence(f, k) ? serieCourante(d)?.charge : undefined;
+  if (charge?.type !== 'elastique') return false;
+  const avant = [...app.journal]
+    .reverse()
+    .flatMap((j) => j.exos)
+    .find((x) => x.exo === 'tractions-elastique' && x.series.length > 0)?.series[0]?.charge;
+  return avant?.type === 'elastique' && charge.niveau > avant.niveau;
+}
+
+/** Le matériel vient de changer : la charge de l'exercice est recalculée, la séance continue. */
+export function repreparerExo(app: EtatApp, f: Film, k: number): Film {
+  const x = f.preparee.exos[k];
+  const bloc = f.preparee.seance.blocs.find((b) => b.emplacement === x?.emplacement);
+  if (!x || !bloc) return f;
+  const nouveau = preparerItem(app, x.item, bloc, x.paire, f.preparee.seance.allegee, f.preparee.semaine, f.date);
+  return {
+    ...f,
+    preparee: { ...f.preparee, exos: f.preparee.exos.map((y, j) => (j === k ? nouveau : y)) },
+    deroulements: f.deroulements.map((y, j) => (j === k ? nouveau.deroulement : y)),
+  };
 }

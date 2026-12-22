@@ -1,4 +1,3 @@
-/** Petits morceaux communs à tous les écrans (styles repris des maquettes). */
 import type { ComponentChildren } from 'preact';
 import { useCtx, type Ecran } from './contexte';
 
@@ -209,3 +208,17 @@ export function Puce(p: { children: ComponentChildren; fond?: string; couleur?: 
   return <span style={`font-size: 14px; font-weight: 800; background: ${p.fond ?? '#E2F1E6'}; color: ${p.couleur ?? '#2E6B45'}; padding: 6px 12px; border-radius: 14px`}>{p.children}</span>;
 }
 
+/** Les 3 consignes d'un exercice, la première (consigne clé) en avant. */
+export function Consignes(p: { liste: string[] }) {
+  const puces = ['#2A72B5', '#9CC3E2', '#F7D46A'];
+  return (
+    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+      {p.liste.slice(0, 3).map((c, k) => (
+        <li key={k} style={`display: flex; align-items: center; gap: 10px; font-size: ${k === 0 ? 17 : 16}px; font-weight: ${k === 0 ? 800 : 700}; ${k === 0 ? 'color: #1D5488' : ''}`}>
+          <span style={`width: 10px; height: 10px; border-radius: 5px; background: ${puces[k]}; flex-shrink: 0`} />
+          {c}
+        </li>
+      ))}
+    </ul>
+  );
+}
