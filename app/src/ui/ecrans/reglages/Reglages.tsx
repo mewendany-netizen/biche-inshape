@@ -1,29 +1,19 @@
+/** Réglages (maquette Reglages). */
 import { useState } from 'preact/hooks';
-import { EXERCICES } from '../../moteur/bibliotheque';
-import { type Materiel, type TailleDisque, BARRE_DROITE_DEFAUT, BARRE_EZ_DEFAUT, MACHINE_PRESSE, VIDE_INCONNU, avecBarre, avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres, reglageMachine } from '../../moteur/materiel';
-import { changerDateDeDepart, changerJoursDeSalle, changerReglagesMateriel } from '../../moteur/reglages';
-import { ajouterJours } from '../../moteur/rythme';
-import { choisirFormule } from '../../moteur/semaine';
-import { kg } from '../../moteur/textesCharges';
-import { exporter, importer } from '../../stockage/donnees';
-import { BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../composants';
-import { useCtx } from '../contexte';
-import { INITIALES_JOURS, dateEntete, dateLongue } from '../dates';
-import { partagerFichier } from '../partage';
-import { envoyerSoucis } from './Essai';
+import { type Materiel, type TailleDisque, avecPlusPetitDisque, listeHalteres } from '../../../moteur/materiel';
+import { changerJoursDeSalle, changerReglagesMateriel } from '../../../moteur/reglages';
+import { choisirFormule } from '../../../moteur/semaine';
+import { kg } from '../../../moteur/textesCharges';
+import { exporter, importer } from '../../../stockage/donnees';
+import { BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../../composants';
+import { useCtx } from '../../contexte';
+import { INITIALES_JOURS, dateEntete, dateLongue } from '../../dates';
+import { partagerFichier } from '../../partage';
+import { kgSansUnite } from '../../saisie';
+import { envoyerSoucis } from '../Essai';
+import { FeuilleDate } from './FeuilleDate';
 
 const LIGNE = 'padding: 11px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: none; background: none; color: #2D3436; text-align: left';
-
-/** « 2,5 » → 2500 g ; `null` si illisible. */
-export function lireKg(t: string, max = 200): number | null {
-  const n = Number(t.trim().replace(',', '.').replace(/\s*kg$/i, ''));
-  if (!Number.isFinite(n) || n < 0 || n > max) return null;
-  return Math.round(n * 1000);
-}
-
-function kgSansUnite(g: number): string {
-  return kg(g).replace(' kg', '');
-}
 
 export function Reglages() {
   const { app, aujourdhui, jourProgramme, maj, aller, reel, essai, soucis, terminerEssai, viderSoucis, majReel, importerCopie, toutEffacer } = useCtx();
@@ -286,181 +276,6 @@ export function Reglages() {
           )}
         </Feuille>
       )}
-    </div>
-  );
-}
-
-function FeuilleDate(p: { onFermer: () => void }) {
-  const { reel, majReel, aujourdhui } = useCtx();
-  const [d, setD] = useState(reel.depart);
-  // Au-delà de 2 ans, c'est une année mal tapée.
-  const min = ajouterJours(aujourdhui, -730);
-  const max = ajouterJours(aujourdhui, 730);
-  const valable = /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= min && d <= max;
-  const dejaCommence = reel.journal.length > 0;
-  return (
-    <Feuille label="Début du programme" onFermer={p.onFermer}>
-      <h2 style="font-size: 24px">Début du programme</h2>
-      <label>
-        <span class="visuellement-cache">Date de départ</span>
-        <input type="date" value={d} min={min} max={max} onInput={(ev) => setD((ev.currentTarget as HTMLInputElement).value)} />
-      </label>
-      {dejaCommence && <span style="font-size: 14px; font-weight: 700; color: #6B4E00">Attention : les semaines du programme sont recomptées depuis cette date.</span>}
-      <BoutonPrincipal
-        disabled={!valable}
-        onClick={() => {
-          majReel((a) => changerDateDeDepart(a, d));
-          p.onFermer();
-        }}
-      >
-        Valider
-      </BoutonPrincipal>
-    </Feuille>
-  );
-}
-
-const HALTERES_PROPOSES = [500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 12500, 13000, 14000, 15000, 16000, 17500, 18000, 20000, 22500, 24000, 25000, 27500, 30000];
-
-export function Halteres() {
-  const { app, jourProgramme, maj } = useCtx();
-  const [autre, setAutre] = useState('');
-  const liste = listeHalteres(app.materiel);
-  const tous = [...new Set([...HALTERES_PROPOSES, ...liste])].sort((a, b) => a - b);
-  const changer = (l: number[]) => maj((a) => changerReglagesMateriel(a, avecHalteres(a.materiel, l), jourProgramme));
-  const g = lireKg(autre, 60);
-  return (
-    <div class="ecran">
-      <Entete titre="Mes haltères" />
-      <span style="font-size: 15px; font-weight: 700; color: #4F5659; flex-shrink: 0">Touche les poids qui existent dans ta salle (un haltère). Un poids retiré n'est plus jamais proposé.</span>
-      <div class="defile">
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-          {tous.map((x) => {
-            const actif = liste.includes(x);
-            return (
-              <button
-                key={x}
-                aria-pressed={actif}
-                disabled={actif && liste.length === 1}
-                onClick={() => changer(actif ? liste.filter((y) => y !== x) : [...liste, x])}
-                style={`height: 48px; border: none; border-radius: 16px; background: ${actif ? '#2A72B5' : '#F3F1EE'}; color: ${actif ? '#FFFFFF' : '#4F5659'}; font-size: 15px; font-weight: 800; padding: 0`}
-              >
-                {kg(x)}
-              </button>
-            );
-          })}
-        </div>
-        <div style={`${CARTE_LEGERE}; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px`}>
-          <Surtitre>Un autre poids</Surtitre>
-          <div style="display: flex; gap: 8px; align-items: center">
-            <input type="text" inputMode="decimal" placeholder="Ex. 7,5" value={autre} onInput={(ev) => setAutre((ev.currentTarget as HTMLInputElement).value)} aria-label="Autre poids en kilos" />
-            <button
-              disabled={g === null || g === 0}
-              onClick={() => {
-                if (g) changer([...liste, g]);
-                setAutre('');
-              }}
-              style="height: 48px; padding: 0 16px; border: none; border-radius: 24px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800; flex-shrink: 0"
-            >
-              Ajouter
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Les machines de la bibliothèque, avec les exercices qui s'en servent. */
-export function machinesDeLaBibliotheque(): { id: string; exos: string[] }[] {
-  const res = new Map<string, string[]>();
-  for (const e of EXERCICES) if (e.equipement.type === 'machine') res.set(e.equipement.machine, [...(res.get(e.equipement.machine) ?? []), e.nom]);
-  return [...res.entries()].map(([id, exos]) => ({ id, exos })).sort((a, b) => (a.id === MACHINE_PRESSE ? -1 : b.id === MACHINE_PRESSE ? 1 : a.exos[0]! < b.exos[0]! ? -1 : 1));
-}
-
-function ChampPoids(p: { label: string; valeur: number | null; inconnu: number; onChange: (g: number | null) => void }) {
-  const [t, setT] = useState(p.valeur === null ? '' : kgSansUnite(p.valeur));
-  const valider = () => {
-    const g = lireKg(t);
-    if (g !== null && t.trim() !== '') p.onChange(g);
-    else setT(p.valeur === null ? '' : kgSansUnite(p.valeur));
-  };
-  return (
-    <div style="display: flex; flex-direction: column; gap: 6px">
-      <span style="font-size: 14px; font-weight: 800; color: #4F5659">{p.label}</span>
-      <div style="display: flex; gap: 8px; align-items: center">
-        <input
-          type="text"
-          inputMode="decimal"
-          aria-label={`${p.label} en kilos`}
-          placeholder={p.valeur === null ? '?' : ''}
-          value={t}
-          onInput={(ev) => setT((ev.currentTarget as HTMLInputElement).value)}
-          onBlur={valider}
-          onKeyDown={(ev) => ev.key === 'Enter' && (ev.currentTarget as HTMLInputElement).blur()}
-        />
-        <span style="font-size: 16px; font-weight: 800">kg</span>
-        <button
-          aria-pressed={p.valeur === null}
-          onClick={() => {
-            setT('');
-            p.onChange(null);
-          }}
-          style={`height: 48px; padding: 0 10px; border: none; border-radius: 16px; background: ${p.valeur === null ? '#2A72B5' : '#F3F1EE'}; color: ${p.valeur === null ? '#FFFFFF' : '#4F5659'}; font-size: 13px; font-weight: 800; flex-shrink: 0`}
-        >
-          Je ne sais pas
-        </button>
-      </div>
-      {p.valeur === null && <span style="font-size: 13px; font-weight: 700; color: #4F5659">Je ne sais pas : l'app prend {kg(p.inconnu)}, pour monter doucement.</span>}
-    </div>
-  );
-}
-
-export function MonMateriel() {
-  const { app, jourProgramme, maj } = useCtx();
-  const m = app.materiel;
-  const changer = (n: Materiel) => maj((a) => changerReglagesMateriel(a, n, jourProgramme));
-  return (
-    <div class="ecran">
-      <Entete titre="Mon matériel" />
-      <span style="font-size: 15px; font-weight: 700; color: #4F5659; flex-shrink: 0">Modifiable à tout moment. Un changement compte dès la séance suivante.</span>
-      <div class="defile">
-        <Surtitre>Barres</Surtitre>
-        <div style={`${CARTE_LEGERE}; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px`}>
-          <ChampPoids label={`Barre droite (${kgSansUnite(BARRE_DROITE_DEFAUT)} kg en général)`} valeur={m.barres.droite} inconnu={VIDE_INCONNU.barreDroite} onChange={(g) => changer(avecBarre(m, 'droite', g))} />
-          <ChampPoids label={`Barre EZ (${kgSansUnite(BARRE_EZ_DEFAUT)} kg en général)`} valeur={m.barres.ez} inconnu={VIDE_INCONNU.barreEz} onChange={(g) => changer(avecBarre(m, 'ez', g))} />
-        </div>
-        <Surtitre style="margin-top: 6px">Machines</Surtitre>
-        <span style="font-size: 13px; font-weight: 700; color: #4F5659">À crans : une pile de poids avec une goupille. À disques : on ajoute des disques de chaque côté. Changer le type relance la séance test de la machine.</span>
-        {machinesDeLaBibliotheque().map((x) => {
-          const r = reglageMachine(m, x.id);
-          return (
-            <div key={x.id} style={`${CARTE_LEGERE}; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px`}>
-              <span style="font-size: 16px; font-weight: 800">{x.id === MACHINE_PRESSE ? 'Presse' : x.exos.length > 3 ? `Poulie (${x.exos.length} exercices)` : x.exos.join(' · ')}</span>
-              <div role="radiogroup" style="display: flex; gap: 6px">
-                {(['crans', 'disques'] as const).map((t) => (
-                  <button
-                    key={t}
-                    role="radio"
-                    aria-checked={r.type === t}
-                    onClick={() => r.type !== t && changer(avecMachine(m, x.id, { type: t, vide: r.vide }))}
-                    style={`flex: 1; height: 44px; border: none; border-radius: 14px; background: ${r.type === t ? '#2A72B5' : '#F3F1EE'}; color: ${r.type === t ? '#FFFFFF' : '#4F5659'}; font-size: 15px; font-weight: 800`}
-                  >
-                    {t === 'crans' ? 'À crans' : 'À disques'}
-                  </button>
-                ))}
-              </div>
-              {r.type === 'disques' && (
-                <ChampPoids
-                  label={x.id === MACHINE_PRESSE ? 'Poids du chariot à vide' : 'Poids à vide (levier)'}
-                  valeur={r.vide}
-                  inconnu={x.id === MACHINE_PRESSE ? VIDE_INCONNU.presse : VIDE_INCONNU.autreMachine}
-                  onChange={(g) => changer(avecMachine(m, x.id, { type: 'disques', vide: g }))}
-                />
-              )}
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }

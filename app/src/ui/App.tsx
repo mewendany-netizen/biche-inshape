@@ -17,14 +17,21 @@ import { dateLocale } from './dates';
 import { Accueil } from './ecrans/Accueil';
 import { BicheEcran } from './ecrans/BicheEcran';
 import { Bilan } from './ecrans/Bilan';
-import { Calendrier, SeancePassee, SeancePrevue } from './ecrans/Calendrier';
-import { Corps, FocusDuJour } from './ecrans/Corps';
+import { Calendrier } from './ecrans/Calendrier';
+import { Corps } from './ecrans/Corps';
 import { EnPlus } from './ecrans/EnPlus';
 import { BoutonSouci, EcranFinEssai } from './ecrans/Essai';
-import { Exercices, FicheExo } from './ecrans/Exercices';
-import { Note, Notes } from './ecrans/Notes';
-import { Halteres, MonMateriel, Reglages } from './ecrans/Reglages';
+import { Exercices } from './ecrans/Exercices';
+import { FicheExo } from './ecrans/FicheExo';
+import { FocusDuJour } from './ecrans/FocusDuJour';
+import { Note } from './ecrans/Note';
+import { Notes } from './ecrans/Notes';
+import { Halteres } from './ecrans/reglages/MesHalteres';
+import { MonMateriel } from './ecrans/reglages/MonMateriel';
+import { Reglages } from './ecrans/reglages/Reglages';
 import { EcranSeance } from './ecrans/seance/EcranSeance';
+import { SeancePassee } from './ecrans/SeancePassee';
+import { SeancePrevue } from './ecrans/SeancePrevue';
 
 /** Date du jour : celle du téléphone, ou `?date=2026-12-16` dans l'adresse (tests d'affichage). */
 export function jourDuTelephone(): DateISO {

@@ -2,8 +2,9 @@
  * Textes des charges, en français. Exemples du cahier des charges :
  * « 22,5 kg (barre + 1,25 kg de chaque côté) », « Chariot + 2,5 kg de chaque côté ».
  */
-import type { Charge } from './charges';
-import { type Grammes, type Materiel, MACHINE_PRESSE, poidsBarre } from './materiel';
+import { categoriePas, suivante, type Charge } from './charges';
+import { MACHINE_PRESSE, poidsBarre, type Grammes, type Materiel } from './materiel';
+import { type EtatExo, type RegleExo } from './progression';
 
 /** 2500 → « 2,5 kg », 1250 → « 1,25 kg », 20000 → « 20 kg ». Jamais d'arrondi caché. */
 export function kg(g: Grammes): string {
@@ -39,4 +40,18 @@ export function texteCharge(c: Charge, m: Materiel): string {
     case 'liste':
       return kg(c.g);
   }
+}
+/** « Prochaine hausse : 2 × 7 kg, après 15 répétitions. » (règle « Hausse de charge »). */
+export function texteProchaineHausse(r: RegleExo, e: EtatExo, m: Materiel): string {
+  if (e.phase.nom === 'calibrage') return 'Séance test à sa prochaine apparition : la charge se calibre toute seule.';
+  if (r.equipement.type === 'elastique') return e.pasPlusFin ? "Tu n'as pas d'élastique plus fin : les répétitions montent." : `Élastique plus fin quand tu fais 3 × ${r.haut}.`;
+  const n = suivante(e.charge, r.equipement, m);
+  if (n === null) return r.equipement.type === 'halteres' ? 'Tu es au plus lourd de « Mes haltères ». Ajoute des poids dans Réglages.' : 'Charge la plus lourde possible : les répétitions montent.';
+  const t = texteCharge(n, m);
+  if (r.unite === 'secondes') return `Prochaine étape : ${t}, quand tu tiens ${r.haut} s.`;
+  if (e.phase.nom === 'montee' || e.phase.nom === 'retour') return `Montée en cours vers ${texteCharge(e.phase.nouvelle, m)}, série par série.`;
+  const cat = categoriePas(e.charge, n, m);
+  if (cat === 'gros') return `Prochaine hausse : ${t}, après ${r.haut} répétitions, série par série.`;
+  if (cat === 'moyen') return `Prochaine hausse : ${t}, après ${r.haut + (r.depassementLarge ? 5 : 3)} répétitions.`;
+  return `Prochaine hausse : ${t}, après ${r.haut} répétitions.`;
 }
