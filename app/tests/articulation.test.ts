@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { EXERCICES } from '../src/moteur/exercices';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT } from '../src/moteur/echauffement';
 import { semaineType } from '../src/moteur/programme';
-import { contexte } from '../src/moteur/seances';
+import { contexteSemaine } from '../src/moteur/seances';
 
 const DOSSIER = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'illustrations');
 const sources = readdirSync(DOSSIER)
@@ -33,7 +33,7 @@ describe('Moteur ↔ dessins', () => {
   it('chaque dessin demandé par le programme existe (25 semaines, formules 3 et 4)', () => {
     for (let w = 1; w <= 25; w++) {
       for (const formule of [3, 4] as const) {
-        for (const x of semaineType(contexte(w, { formule }))) {
+        for (const x of semaineType(contexteSemaine(w, { formule }))) {
           for (const i of x.blocs.flatMap((b) => b.items)) expect(dessins.has(i.illustration), `S${w} ${i.illustration}`).toBe(true);
         }
       }

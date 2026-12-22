@@ -1,7 +1,7 @@
 import type { Charge } from '../src/moteur/charges';
 import type { Materiel } from '../src/moteur/materiel';
 import {
-  type Contexte,
+  type ContexteExo,
   type Deroulement,
   type EtatExo,
   type RegleExo,
@@ -124,7 +124,7 @@ export const TOUS: RegleExo[] = [
 export const RETOUR_BIEN: Retour = { ressenti: 'bien', avis: null, semaine: 3, cycle: 1 };
 
 /** Fait toutes les séries de l'exercice, avec les réponses données dans l'ordre (ou la dernière répétée). */
-export function faire(r: RegleExo, e: EtatExo, m: Materiel, ctx: Contexte, reponses: Reponse[] = ['2-4']): Deroulement {
+export function faire(r: RegleExo, e: EtatExo, m: Materiel, ctx: ContexteExo, reponses: Reponse[] = ['2-4']): Deroulement {
   let d = demarrer(r, e, m, ctx);
   let i = 0;
   while (!estTermine(d)) {
@@ -142,7 +142,7 @@ export function seance(
   e: EtatExo,
   m: Materiel,
   ret: Partial<Retour> = {},
-  ctx: Partial<Contexte> = {},
+  ctx: Partial<ContexteExo> = {},
   reponses?: Reponse[],
 ): EtatExo {
   const d = faire(r, e, m, { series: 3, allegee: false, ...ctx }, reponses);

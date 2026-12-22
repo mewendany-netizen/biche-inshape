@@ -12,7 +12,7 @@ const HALTERES_PROPOSES = [
   17500, 18000, 20000, 22500, 24000, 25000, 27500, 30000,
 ];
 
-export function Halteres() {
+export function MesHalteres() {
   const { app, jourProgramme, maj } = useCtx();
   const [autre, setAutre] = useState('');
   const liste = listeHalteres(app.materiel);

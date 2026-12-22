@@ -3,7 +3,7 @@ import type { Charge } from './charges';
 import { type EtatApp, type ExoJournal, seancesFaites } from './etat';
 import { semaineType } from './programme';
 import { type DateISO, type SemaineReelle, ajouterJours, chronologie, lundiDe } from './rythme';
-import { type ContexteSemaine, type Criteres, type Formule, type Seance, contexte } from './seances';
+import { type ContexteSemaine, type Criteres, type Formule, type Seance, contexteSemaine } from './seances';
 
 function datesDesSeances(app: EtatApp): DateISO[] {
   return app.journal.map((j) => j.date);
@@ -132,7 +132,7 @@ export function seancesDeReference(app: EtatApp, aujourdhui: DateISO): Seance[] 
   const l = seancesDeLaSemaine(app, aujourdhui);
   return l.length > 0
     ? l
-    : semaineType(contexte(25, { formule: contexteDeLaSemaine(app, aujourdhui).formule, indisponibles: app.indisponibles }));
+    : semaineType(contexteSemaine(25, { formule: contexteDeLaSemaine(app, aujourdhui).formule, indisponibles: app.indisponibles }));
 }
 
 /** Le questionnaire de la semaine 13 s'affiche à l'accueil tant qu'il n'a pas de réponse. */

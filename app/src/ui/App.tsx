@@ -24,7 +24,7 @@ import { FocusDuJour } from './ecrans/FocusDuJour';
 import { Note } from './ecrans/Note';
 import { Notes } from './ecrans/Notes';
 import { Oups } from './ecrans/Oups';
-import { Halteres } from './ecrans/reglages/MesHalteres';
+import { MesHalteres } from './ecrans/reglages/MesHalteres';
 import { MonMateriel } from './ecrans/reglages/MonMateriel';
 import { Reglages } from './ecrans/reglages/Reglages';
 import { EcranSeance } from './ecrans/seance/EcranSeance';
@@ -154,7 +154,7 @@ function rendre(e: Ecran, film: Film | null, setFilm: (f: Film | null) => void) 
     case 'reglages':
       return <Reglages />;
     case 'halteres':
-      return <Halteres />;
+      return <MesHalteres />;
     case 'materiel':
       return <MonMateriel />;
     case 'biche':

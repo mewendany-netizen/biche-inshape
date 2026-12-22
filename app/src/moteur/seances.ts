@@ -100,7 +100,7 @@ export interface ContexteSemaine {
   indisponibles: string[];
 }
 
-export function contexte(semaine: number, partiel: Partial<ContexteSemaine> = {}): ContexteSemaine {
+export function contexteSemaine(semaine: number, partiel: Partial<ContexteSemaine> = {}): ContexteSemaine {
   return { semaine, formule: 4, criteres: CRITERES_AUCUN, zonesBilan: [], zonesRecap: [], allegee: false, indisponibles: [], ...partiel };
 }
 

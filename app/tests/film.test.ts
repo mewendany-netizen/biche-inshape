@@ -23,7 +23,7 @@ import {
 import { semaineType } from '../src/moteur/programme';
 import { nouvelEtat } from '../src/moteur/progression';
 import { niveauRecap, recapDeLaSemaine } from '../src/moteur/recap';
-import { type Seance, contexte, zonesDeLaSeance } from '../src/moteur/seances';
+import { type Seance, contexteSemaine, zonesDeLaSeance } from '../src/moteur/seances';
 import { seancesDeLaSemaine, semaineReelle } from '../src/moteur/semaine';
 import { CITATIONS, citation } from '../src/ui/donnees/citations';
 import { texteCible, texteDuree } from '../src/ui/textes';
@@ -32,7 +32,7 @@ import { fairePlan } from './scenarios';
 const DEPART = '2026-12-07';
 
 function seance(semaine: number, id: string, formule: 3 | 4 = 4): Seance {
-  const s = semaineType(contexte(semaine, { formule })).find((x) => x.id === id);
+  const s = semaineType(contexteSemaine(semaine, { formule })).find((x) => x.id === id);
   if (!s) throw new Error(`séance ${id} absente en semaine ${semaine}`);
   return s;
 }

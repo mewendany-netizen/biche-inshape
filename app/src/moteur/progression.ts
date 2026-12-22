@@ -83,7 +83,7 @@ export interface SeriePlan {
   question: boolean;
 }
 
-export interface Contexte {
+export interface ContexteExo {
   /** Nombre de séries prévues (comptées) pour cet exercice aujourd'hui. */
   series: number;
   /** Séance allégée (semaine 13 ou semaine légère) : charges −10 %, mêmes répétitions. */
@@ -92,7 +92,7 @@ export interface Contexte {
 
 /** Le déroulé d'un exercice pendant une séance. */
 export interface Deroulement {
-  contexte: Contexte;
+  contexte: ContexteExo;
   calibrage: boolean;
   /** Séries connues à ce stade (en séance test, la suivante est calculée après chaque réponse). */
   series: SeriePlan[];
@@ -166,7 +166,7 @@ function serie(charge: Charge, cible: number, question = false, echauffement = f
 }
 
 /** Prépare l'exercice pour la séance du jour. */
-export function demarrer(r: RegleExo, e: EtatExo, m: Materiel, ctx: Contexte): Deroulement {
+export function demarrer(r: RegleExo, e: EtatExo, m: Materiel, ctx: ContexteExo): Deroulement {
   const n = Math.max(1, ctx.series);
   const ph = e.phase;
   if (ph.nom === 'calibrage') {
