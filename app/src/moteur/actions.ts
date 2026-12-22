@@ -195,6 +195,17 @@ export function appliquerFocus(app: EtatApp, seance: Seance, z: Zone, aujourdhui
   return x;
 }
 
+export interface Focus {
+  date: DateISO;
+  seance: IdSeance;
+  zone: Zone;
+}
+
+/** La séance telle qu'elle sera faite aujourd'hui : avec le focus choisi, s'il la concerne. */
+export function seanceDuJour(app: EtatApp, seance: Seance, focus: Focus | null, aujourdhui: DateISO): Seance {
+  return focus && focus.date === aujourdhui && focus.seance === seance.id ? appliquerFocus(app, seance, focus.zone, aujourdhui) : seance;
+}
+
 // ---------------------------------------------------------------------------------------------------------
 // « Remplacer » pendant la séance, matériel absent
 

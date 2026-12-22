@@ -2,7 +2,7 @@
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
 import type { EtatApp } from '../moteur/app';
-import type { Zone } from '../moteur/bibliotheque';
+import type { Focus } from '../moteur/actions';
 import type { IdSeance, Seance } from '../moteur/programme';
 import type { DateISO } from '../moteur/rythme';
 import type { Souci } from '../stockage/soucis';
@@ -56,12 +56,6 @@ export interface Contexte {
   importerCopie: (e: EtatApp) => void;
   /** Efface tout : l'app redevient comme au premier lancement. */
   toutEffacer: () => void;
-}
-
-export interface Focus {
-  date: DateISO;
-  seance: IdSeance;
-  zone: Zone;
 }
 
 export const Ctx = createContext<Contexte | null>(null);

@@ -3,13 +3,13 @@ import { useState } from 'preact/hooks';
 import {
   type SeancePlanifiee,
   accepterSemaineLegere,
-  appliquerFocus,
   bilanAProposer,
   biche,
   citationDuJour,
   deciderSeanceManquee,
   planDeLaSemaine,
   programmeFini,
+  seanceDuJour,
   seanceManquee,
 } from '../../moteur/actions';
 import { semaineLegereAProposer, semaineReelle } from '../../moteur/app';
@@ -235,7 +235,7 @@ export function Accueil() {
   // ----- Jour de séance (maquette Main)
   if (duJour && !seanceDuPlanFaite) {
     const s0 = duJour.seance;
-    const s = focus && focus.date === aujourdhui && focus.seance === s0.id ? appliquerFocus(app, s0, focus.zone, aujourdhui) : s0;
+    const s = seanceDuJour(app, s0, focus, aujourdhui);
     const zones = zonesDeLaSeance(s).map((z) => NOM_ZONE_COURT[z]).join(' · ');
     const lundi = lundiDe(aujourdhui);
     const derniere = [...app.journal].filter((j) => j.date <= aujourdhui).sort((x, y) => (x.date < y.date ? -1 : 1)).pop() ?? null;

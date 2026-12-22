@@ -1,6 +1,6 @@
 /** Calendrier, séance passée (figée) et séance prévue (maquettes Calendrier et SeancePassee). */
 import { useState } from 'preact/hooks';
-import { planDeLaSemaine } from '../../moteur/actions';
+import { planDeLaSemaine, seanceDuJour } from '../../moteur/actions';
 import { type EntreeJournal, preparer, semaineReelle } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
 import { texteCharge } from '../../moteur/affichage';
@@ -251,11 +251,11 @@ function EntreePassee({ j, materiel }: { j: EntreeJournal; materiel: Materiel })
 
 /** Séance à venir : consultable, peut encore changer. */
 export function SeancePrevue(p: { seance: IdSeance }) {
-  const { app, aujourdhui, demarrer } = useCtx();
+  const { app, aujourdhui, demarrer, focus } = useCtx();
   const plan = planDeLaSemaine(app, aujourdhui);
   const sp = plan.find((x) => x.seance.id === p.seance) ?? null;
   if (!sp) return <div class="ecran"><Entete titre="Séance" /></div>;
-  const s = sp.seance;
+  const s = seanceDuJour(app, sp.seance, focus, aujourdhui);
   const semaine = semaineReelle(app, aujourdhui).semaineProgramme;
   const prep = preparer(app, s, semaine, aujourdhui);
   const series = s.blocs.reduce((n, b) => n + b.items.reduce((k, i) => k + i.series, 0), 0);
@@ -308,13 +308,13 @@ export function SeancePrevue(p: { seance: IdSeance }) {
         <span style="font-size: 14px; font-weight: 700; color: #4F5659">Prévue · peut encore changer.</span>
       </div>
       {(sp.statut === 'aujourdhui' || sp.statut === 'a-venir' || sp.statut === 'a-placer') && sp.date !== null && sp.date < ajouterJours(lundiDe(aujourdhui), 7) && (
-        <BoutonPrincipal onClick={() => demarrer(s)} style="flex-shrink: 0">
+        <BoutonPrincipal onClick={() => demarrer(sp.seance)} style="flex-shrink: 0">
           <IconePlay />
           {sp.statut === 'aujourdhui' ? 'Démarrer' : 'La faire maintenant'}
         </BoutonPrincipal>
       )}
       {sp.statut === 'a-placer' && (
-        <BoutonPrincipal onClick={() => demarrer(s)} style="flex-shrink: 0">
+        <BoutonPrincipal onClick={() => demarrer(sp.seance)} style="flex-shrink: 0">
           <IconePlay />
           La faire maintenant
         </BoutonPrincipal>

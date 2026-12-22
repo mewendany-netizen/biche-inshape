@@ -1,12 +1,12 @@
 /** L'app : chargement des données, sauvegarde à chaque action, navigation entre les écrans. */
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { appliquerFocus, avertissementDuJour } from '../moteur/actions';
+import { type Focus, avertissementDuJour, seanceDuJour } from '../moteur/actions';
 import { type EtatApp, nouvelleApp, semaineReelle } from '../moteur/app';
 import type { Seance } from '../moteur/programme';
 import { type DateISO, ajouterJours, jourDeLaSemaine } from '../moteur/rythme';
 import { charger, demanderStockagePersistant, enregistrer, magasinDuTelephone } from '../stockage/magasin';
 import { BoutonPrincipal } from './composants';
-import { Ctx, type Contexte, type Ecran, type Focus } from './contexte';
+import { Ctx, type Contexte, type Ecran } from './contexte';
 import { dateLocale } from './dates';
 import { type Film, enregistrer as enregistrerFilm, nouveauFilm, seriesFaites } from './film';
 import { ecrireFilm, ecrireMemo, lireFilm, lireMemo } from './memo';
@@ -174,7 +174,7 @@ export function App() {
     demarrer: (s: Seance, enPlus = false) => {
       const a = (essaiRef.current ?? reelRef.current) as EtatApp;
       const semaine = semaineReelle(a, aujourdhui).semaineProgramme;
-      const avecFocus = !enPlus && focus && focus.date === aujourdhui && focus.seance === s.id ? appliquerFocus(a, s, focus.zone, aujourdhui) : s;
+      const avecFocus = enPlus ? s : seanceDuJour(a, s, focus, aujourdhui);
       const avert = enPlus ? null : avertissementDuJour(a, avecFocus, aujourdhui);
       setFilm(nouveauFilm(a, avecFocus, semaine, aujourdhui, Date.now(), { enPlus, avertissement: avert }));
       setPile((p) => [...p, { nom: 'seance' }]);
