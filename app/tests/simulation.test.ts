@@ -7,7 +7,6 @@ import { describe, expect, it } from 'vitest';
 import {
   type Charge,
   type EtatExo,
-  type Materiel,
   type Reponse,
   type RegleExo,
   appliquerMateriel,
