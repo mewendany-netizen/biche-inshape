@@ -1,29 +1,29 @@
-/** L'app : chargement des données, sauvegarde à chaque action, navigation entre les écrans. */
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { type Focus, avertissementDuJour, seanceDuJour } from '../moteur/actions';
 import { type EtatApp, nouvelleApp, semaineReelle } from '../moteur/app';
+import { commencerEssai, essaiFini, reglagesDeLEssai } from '../moteur/essai';
+import { type Film, enregistrer as enregistrerFilm, nouveauFilm, seriesFaites } from '../moteur/film';
+import { type Focus, seanceDuJour } from '../moteur/focus';
+import { avertissementDuJour } from '../moteur/plan';
 import type { Seance } from '../moteur/programme';
 import { type DateISO, ajouterJours, jourDeLaSemaine } from '../moteur/rythme';
+import { lireFichier } from '../stockage/donnees';
 import { charger, demanderStockagePersistant, enregistrer, magasinDuTelephone } from '../stockage/magasin';
-import { BoutonPrincipal } from './composants';
-import { Ctx, type Contexte, type Ecran } from './contexte';
-import { dateLocale } from './dates';
-import { type Film, enregistrer as enregistrerFilm, nouveauFilm, seriesFaites } from '../moteur/film';
+import { type Souci, ajouterSouci, lireSoucis } from '../stockage/soucis';
 import { ecrireFilm, ecrireMemo, lireFilm, lireMemo } from '../stockage/souvenirs';
+import { BoutonPrincipal } from './composants';
+import { type Contexte, Ctx, type Ecran } from './contexte';
+import { dateLocale } from './dates';
 import { Accueil } from './ecrans/Accueil';
 import { BicheEcran } from './ecrans/BicheEcran';
 import { Bilan } from './ecrans/Bilan';
 import { Calendrier, SeancePassee, SeancePrevue } from './ecrans/Calendrier';
 import { Corps, FocusDuJour } from './ecrans/Corps';
 import { EnPlus } from './ecrans/EnPlus';
+import { BoutonSouci, EcranFinEssai } from './ecrans/Essai';
 import { Exercices, FicheExo } from './ecrans/Exercices';
 import { Note, Notes } from './ecrans/Notes';
 import { Halteres, MonMateriel, Reglages } from './ecrans/Reglages';
 import { EcranSeance } from './ecrans/Seance';
-import { lireFichier } from '../stockage/donnees';
-import { commencerEssai, essaiFini, reglagesDeLEssai } from '../moteur/essai';
-import { type Souci, ajouterSouci, lireSoucis } from '../stockage/soucis';
-import { BoutonSouci, EcranFinEssai } from './ecrans/Essai';
 
 /** Date du jour : celle du téléphone, ou `?date=2026-12-16` dans l'adresse (tests d'affichage). */
 export function jourDuTelephone(): DateISO {

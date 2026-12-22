@@ -1,0 +1,46 @@
+/** Ce que les réglages et la fiche d'un exercice changent : charge, matériel, jours, date de départ. */
+import { type EtatApp, changerMateriel } from './app';
+import { regle } from './bibliotheque';
+import type { Charge } from './charges';
+import { type Materiel, disqueSuivant } from './materiel';
+import { corrigerCharge, nouvelEtat, pasPlusFin } from './progression';
+import { type DateISO } from './rythme';
+import { semaineDuProgramme } from './semaine';
+
+/** Charge actuelle modifiable dans la fiche de l'exercice. */
+export function corrigerChargeExo(app: EtatApp, exo: string, c: Charge, aujourdhui: DateISO): EtatApp {
+  const semaine = semaineDuProgramme(app, aujourdhui);
+  const r = regle(exo, semaine);
+  const e = app.etats[exo] ?? nouvelEtat(r, app.materiel);
+  return { ...app, etats: { ...app.etats, [exo]: corrigerCharge(r, e, app.materiel, c) } };
+}
+
+/** « Je n'ai pas ce disque » : « Mon plus petit disque » passe à la taille suivante, la séance continue. */
+export function jeNaiPasCeDisque(app: EtatApp, aujourdhui: DateISO): EtatApp {
+  return changerMateriel(app, { ...app.materiel, plusPetitDisque: disqueSuivant(app.materiel.plusPetitDisque) }, semaineDuProgramme(app, aujourdhui));
+}
+
+/** Changement de « Mes haltères », « Mon plus petit disque » ou « Mon matériel » depuis les Réglages ou la fiche. */
+export function changerReglagesMateriel(app: EtatApp, m: Materiel, aujourdhui: DateISO): EtatApp {
+  return changerMateriel(app, m, semaineDuProgramme(app, aujourdhui));
+}
+
+/** Tractions : « Je n'ai pas plus fin » (modifiable dans la fiche de l'exo). */
+export function jeNaiPasPlusFin(app: EtatApp, actif: boolean, aujourdhui: DateISO): EtatApp {
+  const r = regle('tractions-elastique', semaineDuProgramme(app, aujourdhui));
+  const e = app.etats['tractions-elastique'] ?? nouvelEtat(r, app.materiel);
+  return { ...app, etats: { ...app.etats, 'tractions-elastique': pasPlusFin(r, e, actif) } };
+}
+
+/** Critère du roll-out : aucune gêne au bas-ventre pendant la planche. */
+export function repondreGeneBasVentre(app: EtatApp, gene: boolean): EtatApp {
+  return { ...app, plancheSansGene: !gene };
+}
+
+export function changerJoursDeSalle(app: EtatApp, jours: number[]): EtatApp {
+  return { ...app, joursDeSalle: [...new Set(jours.filter((j) => j >= 0 && j <= 6))].sort((a, b) => a - b) };
+}
+
+export function changerDateDeDepart(app: EtatApp, depart: DateISO): EtatApp {
+  return { ...app, depart };
+}

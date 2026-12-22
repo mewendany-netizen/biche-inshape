@@ -1,12 +1,9 @@
-/**
- * Le « petit film » d'une séance : l'enchaînement des étapes (échauffement, séries d'approche, séries, question
- * de la séance test, repos, dropset, fin et ressenti, avis par exo, muscles travaillés). Sans affichage : testé seul.
- */
 import { type EtatApp, type SeancePreparee, preparer, terminer } from './app';
-import { remplacer as remplacerMoteur, repondreGeneBasVentre, type MotifRemplacement } from './actions';
 import { regle } from './bibliotheque';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement, type Seance } from './programme';
 import { type Avis, type Deroulement, type Reponse, type Ressenti, estTermine, serieCourante, valider } from './progression';
+import { repondreGeneBasVentre } from './reglages';
+import { type MotifRemplacement, remplacer as remplacerMoteur } from './remplacement';
 import type { DateISO } from './rythme';
 
 export type Etape =

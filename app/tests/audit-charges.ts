@@ -1,8 +1,8 @@
-import { planDeLaSemaine } from '../src/moteur/actions';
 import { type EtatApp, nouvelleApp, preparer, semaineReelle, terminer } from '../src/moteur/app';
 import { exercice, regle } from '../src/moteur/bibliotheque';
 import { type Charge, mesure, normaliser, precedente, suivante } from '../src/moteur/charges';
 import { type Materiel, materielParDefaut } from '../src/moteur/materiel';
+import { planDeLaSemaine } from '../src/moteur/plan';
 import { type Avis, type Reponse, type Ressenti, estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { ajouterJours } from '../src/moteur/rythme';
 /** Petit générateur au hasard reproductible. */

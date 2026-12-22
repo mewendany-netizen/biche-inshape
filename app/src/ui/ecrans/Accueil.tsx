@@ -1,40 +1,17 @@
-/** Accueil (maquettes Main, AccueilRepos et SeanceManquee). */
 import { useState } from 'preact/hooks';
-import {
-  type SeancePlanifiee,
-  accepterSemaineLegere,
-  bilanAProposer,
-  biche,
-  citationDuJour,
-  deciderSeanceManquee,
-  planDeLaSemaine,
-  programmeFini,
-  seanceDuJour,
-  seanceManquee,
-} from '../../moteur/actions';
 import { semaineLegereAProposer, semaineReelle } from '../../moteur/app';
+import { seanceDuJour } from '../../moteur/focus';
+import { type SeancePlanifiee, biche, citationDuJour, deciderSeanceManquee, planDeLaSemaine, seanceManquee } from '../../moteur/plan';
 import { type DateISO, ajouterJours, lundiDe } from '../../moteur/rythme';
+import { accepterSemaineLegere, bilanAProposer, programmeFini } from '../../moteur/semaine';
 import { rappelSauvegarde } from '../../stockage/donnees';
-import {
-  BarreOnglets,
-  BoutonPrincipal,
-  BoutonRond,
-  BoutonSecondaire,
-  CARTE,
-  CARTE_LEGERE,
-  Etoile,
-  Feuille,
-  Icone,
-  IconePlay,
-  STYLE_SECONDAIRE,
-  Surtitre,
-} from '../composants';
+import { ecrireMemo, lireMemo } from '../../stockage/souvenirs';
+import { BarreOnglets, BoutonPrincipal, BoutonRond, BoutonSecondaire, CARTE, CARTE_LEGERE, Etoile, Feuille, Icone, IconePlay, STYLE_SECONDAIRE, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { dateEntete, dateLongue, jourCourt, jourNomme, nomDuJour } from '../dates';
 import { citation } from '../donnees/citations';
 import { Biche } from '../images';
 import { NOM_ZONE_COURT, dureeDe, texteDuree, zonesDeLaSeance } from '../logique';
-import { lireMemo, ecrireMemo } from '../../stockage/souvenirs';
 
 /** La prochaine séance à faire : cette semaine (jour prévu ou à placer), sinon la semaine suivante. */
 export function prochaineSeance(app: import('../../moteur/app').EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {

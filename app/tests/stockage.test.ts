@@ -1,9 +1,10 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
-import { ajouterNote, ajouterPoids, planDeLaSemaine } from '../src/moteur/actions';
 import { type EtatApp, type FinDeSeance, contexteDeLaSemaine, formuleDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, terminer } from '../src/moteur/app';
 import { regle } from '../src/moteur/bibliotheque';
 import { commencerEssai, essaiFini, essaiPossible, reglagesDeLEssai } from '../src/moteur/essai';
+import { ajouterNote, ajouterPoids } from '../src/moteur/notes';
+import { planDeLaSemaine } from '../src/moteur/plan';
 import { estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { ajouterJours } from '../src/moteur/rythme';
 import { VERSION_DONNEES, ecrireFichier, exporter, importer, lireFichier, rappelSauvegarde } from '../src/stockage/donnees';

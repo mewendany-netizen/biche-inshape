@@ -1,54 +1,22 @@
-/** La séance : le petit film, étape par étape (maquettes Seance, SeanceTest, Repos, Chrono, ChangeCote, Fin, AvisExos, FinMuscles). */
 import { useEffect, useState } from 'preact/hooks';
-import { biche, jeNaiPasCeDisque, jeNaiPasPlusFin, ouvrirRemplacer, proposerPasDisponible, type MotifRemplacement } from '../../moteur/actions';
-import type { ExoPrepare } from '../../moteur/app';
+import { type ExoPrepare, preparerItem } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
 import type { Charge } from '../../moteur/charges';
-import { texteCharge } from '../../moteur/textesCharges';
-import { preparerItem } from '../../moteur/app';
+import { type Etape, type Film, arreter, commence, cycleDe, demanderGene, dropsetFait, enregistrer, estFinisher, etapeSuivante, etapesEchauffement, exosFaits, fini, passerFinisher, peutRemplacer, remplacerDansFilm, repondre, serieTerminee, seriesFaites } from '../../moteur/film';
+import { biche } from '../../moteur/plan';
 import { type Avis, type Reponse, type Ressenti, serieCourante } from '../../moteur/progression';
-import { ChangeCote, Chrono, CompteARebours, EcranRepos } from '../chrono';
-import {
-  BoutonPrincipal,
-  BoutonRond,
-  BoutonSecondaire,
-  CARTE,
-  CARTE_LEGERE,
-  Etoile,
-  Feuille,
-  Icone,
-  LienDiscret,
-  Puce,
-  Surtitre,
-} from '../composants';
-import { useCtx } from '../contexte';
-import { useEcranAllume } from '../ecranAllume';
-import { minSec } from '../dates';
+import { jeNaiPasCeDisque, jeNaiPasPlusFin } from '../../moteur/reglages';
+import { type MotifRemplacement, ouvrirRemplacer, proposerPasDisponible } from '../../moteur/remplacement';
 import { lundiDe } from '../../moteur/rythme';
-import {
-  type Etape,
-  type Film,
-  arreter,
-  commence,
-  cycleDe,
-  demanderGene,
-  dropsetFait,
-  enregistrer,
-  estFinisher,
-  etapeSuivante,
-  etapesEchauffement,
-  exosFaits,
-  fini,
-  passerFinisher,
-  peutRemplacer,
-  remplacerDansFilm,
-  repondre,
-  serieTerminee,
-  seriesFaites,
-} from '../../moteur/film';
+import { texteCharge } from '../../moteur/textesCharges';
+import { ChangeCote, Chrono, CompteARebours, EcranRepos } from '../chrono';
+import { BoutonPrincipal, BoutonRond, BoutonSecondaire, CARTE, CARTE_LEGERE, Etoile, Feuille, Icone, LienDiscret, Puce, Surtitre } from '../composants';
+import { useCtx } from '../contexte';
+import { minSec } from '../dates';
+import { detail } from '../donnees/details';
+import { useEcranAllume } from '../ecranAllume';
 import { Biche, Dessin, Silhouettes, ZoneDessin, consignes } from '../images';
 import { NOM_MUSCLE, couleursDuJour, musclesTravailles, texteCible, texteDureeReelle, valeurCible } from '../logique';
-import { detail } from '../donnees/details';
 
 export interface PropsSeance {
   film: Film;

@@ -1,8 +1,7 @@
-/** L'état partagé par tous les écrans : les données d'Yléna, la date du jour, la navigation. */
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
 import type { EtatApp } from '../moteur/app';
-import type { Focus } from '../moteur/actions';
+import type { Focus } from '../moteur/focus';
 import type { IdSeance, Seance } from '../moteur/programme';
 import type { DateISO } from '../moteur/rythme';
 import type { Souci } from '../stockage/soucis';

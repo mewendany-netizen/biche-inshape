@@ -1,6 +1,5 @@
-/** Séance en plus : Yléna choisit une partie du corps, l'app génère la séance avec ses charges. */
 import { useState } from 'preact/hooks';
-import { CHOIX_EN_PLUS, type ChoixEnPlus, seanceEnPlus } from '../../moteur/actions';
+import { CHOIX_EN_PLUS, type ChoixEnPlus, seanceEnPlus } from '../../moteur/seanceEnPlus';
 import { BoutonPrincipal, Entete } from '../composants';
 import { useCtx } from '../contexte';
 import { dureeEstimee, texteDuree } from '../logique';

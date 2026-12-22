@@ -1,7 +1,6 @@
-/** Ma biche : palier actuel, paliers atteints, « ? » pour la suite (aucun spoil). Maquette Biche. */
 import { useState } from 'preact/hooks';
-import { biche } from '../../moteur/actions';
 import { semaineReelle } from '../../moteur/app';
+import { biche } from '../../moteur/plan';
 import { ajouterJours, jourDeLaSemaine, lundiDe } from '../../moteur/rythme';
 import { CARTE_LEGERE, Entete, Etoile } from '../composants';
 import { useCtx } from '../contexte';

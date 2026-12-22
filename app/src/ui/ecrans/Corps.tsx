@@ -1,7 +1,7 @@
-/** Mon corps : récap de la semaine sur la silhouette, et Focus du jour (maquettes Corps et Focus). */
 import { useState } from 'preact/hooks';
-import { planDeLaSemaine, zonesFocusPossibles } from '../../moteur/actions';
 import { type Zone, PRIORITE_ZONES } from '../../moteur/bibliotheque';
+import { zonesFocusPossibles } from '../../moteur/focus';
+import { planDeLaSemaine } from '../../moteur/plan';
 import { BarreOnglets, BoutonPrincipal, BoutonSecondaire, CARTE, Entete, Icone } from '../composants';
 import { useCtx } from '../contexte';
 import { NIVEAUX, Silhouettes } from '../images';

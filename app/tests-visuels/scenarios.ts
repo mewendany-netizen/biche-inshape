@@ -1,18 +1,15 @@
-/**
- * Données de test pour les captures d'écran : des parcours faits avec le vrai moteur (séances validées série par
- * série). Usage : npx tsx tests-visuels/scenarios.ts <dossier> → un fichier JSON par scénario.
- */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { planDeLaSemaine, seanceEnPlus } from '../src/moteur/actions';
 import { type EtatApp, nouvelleApp, preparer, semaineReelle, terminer } from '../src/moteur/app';
 import { regle } from '../src/moteur/bibliotheque';
+import { commencerEssai } from '../src/moteur/essai';
+import { type Film, debutExo, nouveauFilm } from '../src/moteur/film';
+import { planDeLaSemaine } from '../src/moteur/plan';
+import type { Seance } from '../src/moteur/programme';
 import { type Reponse, type Ressenti, estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { type DateISO, ajouterJours } from '../src/moteur/rythme';
+import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { ecrireFichier } from '../src/stockage/donnees';
-import type { Seance } from '../src/moteur/programme';
-import { type Film, debutExo, nouveauFilm } from '../src/moteur/film';
-import { commencerEssai } from '../src/moteur/essai';
 
 export function faire(app: EtatApp, date: DateISO, s: Seance, ressenti: Ressenti = 'bien', rep: Reponse = '2-4', enPlus = false): EtatApp {
   const semaine = semaineReelle(app, date).semaineProgramme;

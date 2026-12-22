@@ -1,7 +1,6 @@
-/** Questionnaire de bilan de la semaine 13 : « Sur quoi tu veux insister ? » (maquette Bilan). */
 import { useState } from 'preact/hooks';
-import { repondreBilan } from '../../moteur/actions';
 import { type Zone, PRIORITE_ZONES } from '../../moteur/bibliotheque';
+import { repondreBilan } from '../../moteur/semaine';
 import { BoutonPrincipal, BoutonSecondaire, Etoile, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { NOM_ZONE_COURT } from '../logique';

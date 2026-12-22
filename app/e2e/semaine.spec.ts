@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger, rouvrirLe } from './outils';
 import { nouvelleApp } from '../src/moteur/app';
-import { seanceEnPlus } from '../src/moteur/actions';
+import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { ecrireFichier } from '../src/stockage/donnees';
 import { faire, fairePlan } from '../tests-visuels/scenarios';
+import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, recharger, rouvrirLe, scenario } from './outils';
 
 const DEPART = '2026-12-07';
 

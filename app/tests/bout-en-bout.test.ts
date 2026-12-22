@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CHOIX_EN_PLUS, appliquerFocus, remplacer, seanceEnPlus, zonesFocusPossibles } from '../src/moteur/actions';
 import { type EtatApp, changerMateriel, choisirFormule, contexteDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, semaineLegereAProposer, semaineReelle, terminer } from '../src/moteur/app';
 import { type Zone, exercice, regle } from '../src/moteur/bibliotheque';
+import { appliquerFocus, zonesFocusPossibles } from '../src/moteur/focus';
 import { avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres } from '../src/moteur/materiel';
 import { plafondFessiers } from '../src/moteur/programme';
 import { type Reponse, estTermine, serieCourante, valider } from '../src/moteur/progression';
+import { remplacer } from '../src/moteur/remplacement';
 import { ajouterJours } from '../src/moteur/rythme';
+import { CHOIX_EN_PLUS, seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { estReelle } from './reel';
 
 function hasard(graine: number): () => number {

@@ -1,24 +1,10 @@
-/** Réglages, Mes haltères, Mon matériel (maquette Reglages ; Mon matériel : onglet Semaine type, décision du 09/12). */
 import { useState } from 'preact/hooks';
-import { changerDateDeDepart, changerJoursDeSalle, changerReglagesMateriel } from '../../moteur/actions';
 import { choisirFormule } from '../../moteur/app';
 import { EXERCICES } from '../../moteur/bibliotheque';
-import { kg } from '../../moteur/textesCharges';
-import {
-  type Materiel,
-  type TailleDisque,
-  BARRE_DROITE_DEFAUT,
-  BARRE_EZ_DEFAUT,
-  MACHINE_PRESSE,
-  VIDE_INCONNU,
-  avecBarre,
-  avecHalteres,
-  avecMachine,
-  avecPlusPetitDisque,
-  listeHalteres,
-  reglageMachine,
-} from '../../moteur/materiel';
+import { type Materiel, type TailleDisque, BARRE_DROITE_DEFAUT, BARRE_EZ_DEFAUT, MACHINE_PRESSE, VIDE_INCONNU, avecBarre, avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres, reglageMachine } from '../../moteur/materiel';
+import { changerDateDeDepart, changerJoursDeSalle, changerReglagesMateriel } from '../../moteur/reglages';
 import { ajouterJours } from '../../moteur/rythme';
+import { kg } from '../../moteur/textesCharges';
 import { exporter, importer } from '../../stockage/donnees';
 import { BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../composants';
 import { useCtx } from '../contexte';

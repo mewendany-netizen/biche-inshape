@@ -1,9 +1,5 @@
-/**
- * Petits souvenirs de l'interface, gardés dans le téléphone à côté des données : la séance en cours, le focus
- * du jour, une semaine légère refusée, le rappel du dimanche déjà vu. Ils ne font pas partie de la sauvegarde.
- */
-import type { Focus } from '../moteur/actions';
 import type { Film } from '../moteur/film';
+import type { Focus } from '../moteur/focus';
 import { filmUtilisable } from './verification';
 
 const CLE_MEMO = 'biche-inshape:memo';

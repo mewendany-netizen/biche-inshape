@@ -1,13 +1,12 @@
 import { type Page, expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger, rouvrirLe } from './outils';
 import { type EtatApp, nouvelleApp, preparer, semaineReelle } from '../src/moteur/app';
 import { EXERCICES } from '../src/moteur/bibliotheque';
+import { type Film, nouveauFilm } from '../src/moteur/film';
+import { planDeLaSemaine } from '../src/moteur/plan';
 import { ajouterJours } from '../src/moteur/rythme';
-import { planDeLaSemaine } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
 import { faire, fairePlan } from '../tests-visuels/scenarios';
-import { nouveauFilm } from '../src/moteur/film';
-import type { Film } from '../src/moteur/film';
+import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, recharger, rouvrirLe, scenario } from './outils';
 
 const DEPART = '2026-12-07';
 const horloge = (page: Page, date: string) => page.clock.install({ time: new Date(`${date}T18:00:00`) });

@@ -1,12 +1,12 @@
-/** Calendrier, séance passée (figée) et séance prévue (maquettes Calendrier et SeancePassee). */
 import { useState } from 'preact/hooks';
-import { planDeLaSemaine, seanceDuJour } from '../../moteur/actions';
 import { type EntreeJournal, preparer, semaineReelle } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
-import { texteCharge } from '../../moteur/textesCharges';
-import type { IdSeance } from '../../moteur/programme';
+import { seanceDuJour } from '../../moteur/focus';
 import type { Materiel } from '../../moteur/materiel';
+import { planDeLaSemaine } from '../../moteur/plan';
+import type { IdSeance } from '../../moteur/programme';
 import { type DateISO, ajouterJours, chronologie, lundiDe } from '../../moteur/rythme';
+import { texteCharge } from '../../moteur/textesCharges';
 import { BoutonPrincipal, CARTE_LEGERE, Entete, Icone, IconePlay, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { INITIALES_JOURS, jourCourt, jourMois, moisAnnee } from '../dates';

@@ -1,19 +1,18 @@
-/** Exercices : ses exercices en premier, puis la bibliothèque, puis « Indisponibles ». Fiche de l'exo. */
 import { useState } from 'preact/hooks';
-import { corrigerChargeExo, elleExisteFinalement, jeNaiPasPlusFin, pasDisponible } from '../../moteur/actions';
 import { seancesDeLaSemaine, semaineReelle } from '../../moteur/app';
-import { EXERCICES, type Exercice, type Zone, PRIORITE_ZONES, exercice, regle } from '../../moteur/bibliotheque';
+import { EXERCICES, PRIORITE_ZONES, exercice, regle, type Exercice, type Zone } from '../../moteur/bibliotheque';
 import { categoriePas, precedente, suivante } from '../../moteur/charges';
+import { reglageMachine, type Materiel } from '../../moteur/materiel';
+import { nouvelEtat, type EtatExo, type RegleExo } from '../../moteur/progression';
+import { corrigerChargeExo, jeNaiPasPlusFin } from '../../moteur/reglages';
+import { elleExisteFinalement, pasDisponible } from '../../moteur/remplacement';
 import { texteCharge } from '../../moteur/textesCharges';
-import { reglageMachine } from '../../moteur/materiel';
-import { type EtatExo, type RegleExo, nouvelEtat } from '../../moteur/progression';
-import type { Materiel } from '../../moteur/materiel';
-import { detail } from '../donnees/details';
 import { BarreOnglets, BoutonPrincipal, CARTE_LEGERE, Entete, Icone, LienDiscret, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
+import { minSec } from '../dates';
+import { detail } from '../donnees/details';
 import { Dessin, ZoneDessin, consignes } from '../images';
 import { NOM_MUSCLE, NOM_ZONE_COURT } from '../logique';
-import { minSec } from '../dates';
 
 const COULEUR_ZONE: Record<Zone, { fond: string; texte: string }> = {
   fessiers: { fond: '#E2F1E6', texte: '#2E6B45' },
