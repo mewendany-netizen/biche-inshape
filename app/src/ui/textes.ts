@@ -58,6 +58,7 @@ const NOM_NIVEAU = ['très sollicités', 'bien', 'moyen', 'pas assez'];
 
 /** Texte lu par VoiceOver pour la silhouette du récap. */
 export function labelRecap(r: Recap, vue: 'face' | 'dos'): string {
-  const muscles: Muscle[] = vue === 'face' ? ['epaules', 'pecs', 'biceps', 'abdos', 'quadriceps'] : ['fessiers', 'dos', 'triceps', 'arriereEpaule', 'ischios'];
+  const muscles: Muscle[] =
+    vue === 'face' ? ['epaules', 'pecs', 'biceps', 'abdos', 'quadriceps'] : ['fessiers', 'dos', 'triceps', 'arriereEpaule', 'ischios'];
   return `Silhouette de ${vue === 'face' ? 'face' : 'dos'} : ${muscles.map((m) => `${NOM_MUSCLE[m].toLowerCase()} ${NOM_NIVEAU[r.niveaux[m]]}`).join(', ')}`;
 }

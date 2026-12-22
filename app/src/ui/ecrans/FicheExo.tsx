@@ -56,7 +56,8 @@ export function FicheExo(p: { exo: string }) {
           <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; font-weight: 600; line-height: 1.45; color: #4F5659">
             <li>
               {e.series[0] === e.series[1] ? e.series[0] : `${e.series[0]} à ${e.series[1]}`} séries de {fourchette}
-              {e.cote === 'jambe' ? ' par jambe' : e.cote === 'bras' ? ' par bras' : e.cote === 'cote' ? ' par côté' : ''}, repos {minSec(e.repos)}.
+              {e.cote === 'jambe' ? ' par jambe' : e.cote === 'bras' ? ' par bras' : e.cote === 'cote' ? ' par côté' : ''}, repos{' '}
+              {minSec(e.repos)}.
             </li>
             <li>Muscles : {e.muscles.map((x) => NOM_MUSCLE[x].toLowerCase()).join(', ')}.</li>
             {e.incontournable && <li>Incontournable ⭐ : il reste dans le programme.</li>}
@@ -64,7 +65,10 @@ export function FicheExo(p: { exo: string }) {
           </ul>
         </details>
         {machine && e.equipement.type === 'machine' && (
-          <button onClick={() => aller({ nom: 'materiel' })} style={`${CARTE_LEGERE}; border: none; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; color: #2D3436`}>
+          <button
+            onClick={() => aller({ nom: 'materiel' })}
+            style={`${CARTE_LEGERE}; border: none; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; color: #2D3436`}
+          >
             <span style="font-size: 16px; font-weight: 800">Ma machine</span>
             <span style="font-size: 15px; font-weight: 700; color: #4F5659">{machine.type === 'crans' ? 'à crans' : 'à disques'} ›</span>
           </button>
@@ -81,7 +85,11 @@ export function FicheExo(p: { exo: string }) {
               >
                 −
               </button>
-              <span style={`font-family: Fredoka, sans-serif; font-size: ${texteCharge(et.charge, m).length > 12 ? 20 : 30}px; font-weight: 600; text-align: center`}>{texteCharge(et.charge, m)}</span>
+              <span
+                style={`font-family: Fredoka, sans-serif; font-size: ${texteCharge(et.charge, m).length > 12 ? 20 : 30}px; font-weight: 600; text-align: center`}
+              >
+                {texteCharge(et.charge, m)}
+              </span>
               <button
                 aria-label="Monter la charge"
                 disabled={plus === null}
@@ -97,7 +105,12 @@ export function FicheExo(p: { exo: string }) {
             </span>
             {r.equipement.type === 'elastique' && (
               <label style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700">
-                <input type="checkbox" checked={et.pasPlusFin} onChange={(ev) => maj((a) => jeNaiPasPlusFin(a, (ev.currentTarget as HTMLInputElement).checked, jourProgramme))} style="width: 22px; height: 22px" />
+                <input
+                  type="checkbox"
+                  checked={et.pasPlusFin}
+                  onChange={(ev) => maj((a) => jeNaiPasPlusFin(a, (ev.currentTarget as HTMLInputElement).checked, jourProgramme))}
+                  style="width: 22px; height: 22px"
+                />
                 Je n'ai pas d'élastique plus fin
               </label>
             )}

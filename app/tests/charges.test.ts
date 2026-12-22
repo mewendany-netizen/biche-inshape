@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { type Charge, baisserPourcent, categoriePas, chargeApproche, chargeDepart, dropset, normaliser, precedente, suivante } from '../src/moteur/charges';
+import {
+  type Charge,
+  baisserPourcent,
+  categoriePas,
+  chargeApproche,
+  chargeDepart,
+  dropset,
+  normaliser,
+  precedente,
+  suivante,
+} from '../src/moteur/charges';
 import { avecBarre, avecHalteres, avecMachine, avecPlusPetitDisque, disqueSuivant, materielParDefaut } from '../src/moteur/materiel';
 import { kg, texteCharge } from '../src/moteur/textesCharges';
 import { CHEST_PRESS, CURL_EZ, ELEVATIONS, HIP_THRUST_BARRE, PLANCHE_LESTEE, PRESSE, RDL, SQUAT_GOBELET } from './aides';
@@ -36,13 +46,13 @@ describe('Affichage des poids', () => {
 });
 
 describe('Un pas de charge', () => {
-  it('haltères : l\'haltère suivant de « Mes haltères » (1 à 10, puis 12, 14, 16)', () => {
+  it("haltères : l'haltère suivant de « Mes haltères » (1 à 10, puis 12, 14, 16)", () => {
     expect(suivante(h(1000), RDL.equipement, M)).toEqual(h(2000));
     expect(suivante(h(10000), RDL.equipement, M)).toEqual(h(12000));
     expect(suivante(h(16000), RDL.equipement, M)).toBeNull();
     expect(precedente(h(1000), RDL.equipement, M)).toBeNull();
   });
-  it('un haltère retiré de la liste n\'est plus jamais proposé', () => {
+  it("un haltère retiré de la liste n'est plus jamais proposé", () => {
     const m = avecHalteres(M, [1000, 2000, 4000, 5000]);
     expect(suivante(h(2000), RDL.equipement, m)).toEqual(h(4000));
     expect(precedente(h(4000), RDL.equipement, m)).toEqual(h(2000));
@@ -61,7 +71,7 @@ describe('Un pas de charge', () => {
   it('poids du corps : la première charge ajoutée est celle de la bibliothèque', () => {
     expect(suivante({ type: 'corps', lest: null }, SQUAT_GOBELET.equipement, M)).toEqual({ type: 'corps', lest: { nb: 1, g: 4000 } });
   });
-  it('« Je n\'ai pas ce disque » : 1,25 → 2,5 → 5 kg', () => {
+  it("« Je n'ai pas ce disque » : 1,25 → 2,5 → 5 kg", () => {
     expect(disqueSuivant(1250)).toBe(2500);
     expect(disqueSuivant(2500)).toBe(5000);
     expect(disqueSuivant(5000)).toBe(5000);
@@ -119,12 +129,12 @@ describe('Plus petite charge et arrondis', () => {
     expect(baisserPourcent(barre(0), 10, HIP_THRUST_BARRE.equipement, M, true)).toBeNull();
     expect(baisserPourcent({ type: 'crans', machine: 'x', cran: 1 }, 10, CHEST_PRESS.equipement, M, true)).toBeNull();
   });
-  it('dropset : −30 %, sauté s\'il n\'y a pas plus léger', () => {
+  it("dropset : −30 %, sauté s'il n'y a pas plus léger", () => {
     expect(dropset(h(2000), RDL.equipement, M)).toEqual(h(1000));
     expect(dropset(h(1000), RDL.equipement, M)).toBeNull();
     expect(dropset({ type: 'crans', machine: 'x', cran: 10 }, CHEST_PRESS.equipement, M)).toEqual({ type: 'crans', machine: 'x', cran: 7 });
   });
-  it('séries d\'approche : 40 % et 80 %, jamais en dessous du plus léger', () => {
+  it("séries d'approche : 40 % et 80 %, jamais en dessous du plus léger", () => {
     expect(chargeApproche(h(5000), 40, RDL.equipement, M)).toEqual(h(2000));
     expect(chargeApproche(h(5000), 80, RDL.equipement, M)).toEqual(h(4000));
     expect(chargeApproche(h(1000), 40, RDL.equipement, M)).toEqual(h(1000));
@@ -133,7 +143,7 @@ describe('Plus petite charge et arrondis', () => {
 });
 
 describe('Vrais poids après un changement de réglage', () => {
-  it('une charge qui n\'existe plus est arrondie à la plus proche en dessous', () => {
+  it("une charge qui n'existe plus est arrondie à la plus proche en dessous", () => {
     const m = avecHalteres(M, [1000, 2000, 4000]);
     expect(normaliser(h(3000), RDL.equipement, m)).toEqual({ charge: h(2000), recalibrer: false });
     const m2 = avecPlusPetitDisque(M, 2500);

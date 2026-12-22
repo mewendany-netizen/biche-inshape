@@ -10,7 +10,11 @@ function maintenantLocal(): string {
 }
 
 /** Pendant la semaine d'essai : « Signaler un souci », avec une capture de l'écran pour Mewen. */
-export function BoutonSouci(p: { ecran: string; details: () => Record<string, string>; onGarder: (s: Omit<Souci, 'id' | 'date'>) => void }) {
+export function BoutonSouci(p: {
+  ecran: string;
+  details: () => Record<string, string>;
+  onGarder: (s: Omit<Souci, 'id' | 'date'>) => void;
+}) {
   const [etat, setEtat] = useState<'rien' | 'capture' | 'feuille' | 'garde'>('rien');
   const [image, setImage] = useState<string | null>(null);
   const [texte, setTexte] = useState('');
@@ -27,19 +31,31 @@ export function BoutonSouci(p: { ecran: string; details: () => Record<string, st
         disabled={etat === 'capture'}
         style="position: fixed; top: calc(3px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 25; height: 22px; padding: 0 10px; border: none; border-radius: 11px; background: rgba(252, 231, 168, .95); color: #4A3A00; font-size: 12px; font-weight: 800; white-space: nowrap"
       >
-        {etat === 'capture' ? 'Capture…' : etat === 'garde' ? 'Gardé pour Mewen ✓' : "Essai · Signaler un souci"}
+        {etat === 'capture' ? 'Capture…' : etat === 'garde' ? 'Gardé pour Mewen ✓' : 'Essai · Signaler un souci'}
       </button>
       {etat === 'feuille' && (
         <div data-pas-de-capture="">
           <Feuille label="Signaler un souci" onFermer={() => setEtat('rien')}>
             <h2 style="font-size: 24px">Un souci ?</h2>
             <span style="font-size: 15px; font-weight: 700; color: #4F5659">
-              {image ? "La capture de l'écran est gardée pour Mewen." : "La capture n'a pas marché, mais ton mot est gardé."} Dis en quelques mots ce qui ne va pas (facultatif).
+              {image ? "La capture de l'écran est gardée pour Mewen." : "La capture n'a pas marché, mais ton mot est gardé."} Dis en
+              quelques mots ce qui ne va pas (facultatif).
             </span>
-            {image && <img src={image} alt="Capture de l'écran" style="width: 96px; border-radius: 10px; border: 1px solid #E6E1DA; align-self: center" />}
+            {image && (
+              <img
+                src={image}
+                alt="Capture de l'écran"
+                style="width: 96px; border-radius: 10px; border: 1px solid #E6E1DA; align-self: center"
+              />
+            )}
             <label>
               <span class="visuellement-cache">Le souci en quelques mots</span>
-              <textarea value={texte} placeholder="Ex. : le chrono ne s'arrête pas" onInput={(e) => setTexte((e.currentTarget as HTMLTextAreaElement).value)} style="min-height: 80px" />
+              <textarea
+                value={texte}
+                placeholder="Ex. : le chrono ne s'arrête pas"
+                onInput={(e) => setTexte((e.currentTarget as HTMLTextAreaElement).value)}
+                style="min-height: 80px"
+              />
             </label>
             <BoutonPrincipal
               onClick={() => {

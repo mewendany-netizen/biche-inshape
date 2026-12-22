@@ -2,7 +2,24 @@ import { describe, expect, it } from 'vitest';
 import { regle } from '../src/moteur/bibliotheque';
 import { dureeEstimee } from '../src/moteur/duree';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
-import { type Etape, type Film, arreter, debutExo, demanderGene, dropsetFait, enregistrerFilm, etapeSuivante, etapesEchauffement, exosFaits, nouveauFilm, passerFinisher, remplacerDansFilm, repondre, serieTerminee, seriesFaites } from '../src/moteur/film';
+import {
+  type Etape,
+  type Film,
+  arreter,
+  debutExo,
+  demanderGene,
+  dropsetFait,
+  enregistrerFilm,
+  etapeSuivante,
+  etapesEchauffement,
+  exosFaits,
+  nouveauFilm,
+  passerFinisher,
+  remplacerDansFilm,
+  repondre,
+  serieTerminee,
+  seriesFaites,
+} from '../src/moteur/film';
 import { semaineType } from '../src/moteur/programme';
 import { nouvelEtat } from '../src/moteur/progression';
 import { niveauRecap, recapDeLaSemaine } from '../src/moteur/recap';
@@ -56,7 +73,7 @@ describe('Le petit film', () => {
     for (const x of a.journal[0]?.exos ?? []) expect(x.faites).toBe(x.prevues);
   });
 
-  it("superset : une série de chaque sans pause, puis 90 s de repos après la paire", () => {
+  it('superset : une série de chaque sans pause, puis 90 s de repos après la paire', () => {
     const app = nouvelleApp(DEPART);
     const s = seance(14, 'tirage');
     const f = nouveauFilm(app, s, 14, DEPART, 0);
@@ -102,7 +119,17 @@ describe('Le petit film', () => {
     const app0 = nouvelleApp(DEPART);
     const r = regle('abduction-machine', 14);
     // Abduction déjà calibrée, au cran 4 : une charge plus légère existe pour le dropset
-    const app: EtatApp = { ...app0, etats: { 'abduction-machine': { ...nouvelEtat(r, app0.materiel), charge: { type: 'crans', machine: 'abduction', cran: 4 }, cible: 15, phase: { nom: 'normal' } } } };
+    const app: EtatApp = {
+      ...app0,
+      etats: {
+        'abduction-machine': {
+          ...nouvelEtat(r, app0.materiel),
+          charge: { type: 'crans', machine: 'abduction', cran: 4 },
+          cible: 15,
+          phase: { nom: 'normal' },
+        },
+      },
+    };
     const s = seance(14, 'fessiers-b');
     const f = nouveauFilm(app, s, 14, DEPART, 0);
     const k = f.preparee.exos.findIndex((x) => x.item.exo === 'abduction-machine');
@@ -127,7 +154,7 @@ describe('Le petit film', () => {
     expect(exos.reduce((n, x) => n + x.faites, 0)).toBeLessThan(exos.reduce((n, x) => n + x.prevues, 0));
   });
 
-  it("remplacer : seulement avant la première série, même emplacement, mêmes séries", () => {
+  it('remplacer : seulement avant la première série, même emplacement, mêmes séries', () => {
     const app = nouvelleApp(DEPART);
     const s = seancesDeLaSemaine(app, DEPART)[0] as Seance;
     let f = nouveauFilm(app, s, 1, DEPART, 0);
@@ -227,4 +254,3 @@ describe('Calculs des écrans', () => {
     expect(new Set(CITATIONS).size).toBe(175);
   });
 });
-

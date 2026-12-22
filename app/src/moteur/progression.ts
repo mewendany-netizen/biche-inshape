@@ -183,9 +183,7 @@ export function demarrer(r: RegleExo, e: EtatExo, m: Materiel, ctx: Contexte): D
     series = Array.from({ length: n }, () => serie(a.charge, a.cible));
   } else if (ph.nom === 'montee') {
     const k = Math.min(ph.series, n);
-    series = Array.from({ length: n }, (_, i) =>
-      i < k ? serie(ph.nouvelle, r.bas, i === k - 1) : serie(e.charge, r.haut),
-    );
+    series = Array.from({ length: n }, (_, i) => (i < k ? serie(ph.nouvelle, r.bas, i === k - 1) : serie(e.charge, r.haut)));
   } else if (ph.nom === 'retour') {
     const cible = r.haut + (ph.seancesFaites === 0 ? 3 : 5);
     series = Array.from({ length: n }, () => serie(e.charge, cible));
@@ -336,7 +334,7 @@ export function cloturer(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement, r
     case 'montee': {
       if (dur || tropDur) break; // on garde le même nombre de séries à la nouvelle charge
       const iQuestion = d.series.findIndex((s) => s.question);
-      const rep = iQuestion >= 0 ? d.reponses[iQuestion] ?? null : null;
+      const rep = iQuestion >= 0 ? (d.reponses[iQuestion] ?? null) : null;
       if (rep === null) break;
       const k = Math.min(ph.series, d.series.length);
       if (rep === '0-1') {
@@ -359,7 +357,10 @@ export function cloturer(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement, r
       }
       etat = {
         ...etat,
-        phase: faites >= 2 ? { nom: 'montee', nouvelle: ph.nouvelle, series: 1 } : { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: faites },
+        phase:
+          faites >= 2
+            ? { nom: 'montee', nouvelle: ph.nouvelle, series: 1 }
+            : { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: faites },
       };
       progres = true;
       break;
@@ -398,7 +399,8 @@ export function appliquerMateriel(r: RegleExo, e: EtatExo, m: Materiel): EtatExo
   if (ph.nom === 'montee' || ph.nom === 'retour') {
     // Le pas visé est recalculé avec le nouveau matériel : toujours un seul pas au-dessus de la référence.
     const nv = suivante(n.charge, r.equipement, m);
-    if (nv === null || categoriePas(n.charge, nv, m) !== 'gros') etat = { ...etat, phase: { nom: 'normal' }, cible: Math.min(etat.cible, r.haut) };
+    if (nv === null || categoriePas(n.charge, nv, m) !== 'gros')
+      etat = { ...etat, phase: { nom: 'normal' }, cible: Math.min(etat.cible, r.haut) };
     else etat = { ...etat, phase: { ...ph, nouvelle: nv } };
   }
   if (ph.nom === 'calibrage' && ph.prochaine !== null) {

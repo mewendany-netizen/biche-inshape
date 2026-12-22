@@ -17,7 +17,11 @@ export function JourDeRepos({ entete }: { entete: string }) {
   const faiteAujourdhui = app.journal.some((j) => j.date === aujourdhui);
   const prochaine = prochaineSeance(app, aujourdhui);
   const titre = faiteAujourdhui ? 'Séance faite !' : 'Jour de repos';
-  const sous = faiteAujourdhui ? 'Ta biche est fière. Tes muscles grandissent.' : b.eveillee ? 'Ta biche est prête. Tes muscles aussi.' : 'Ta biche dort. Tes muscles grandissent.';
+  const sous = faiteAujourdhui
+    ? 'Ta biche est fière. Tes muscles grandissent.'
+    : b.eveillee
+      ? 'Ta biche est prête. Tes muscles aussi.'
+      : 'Ta biche dort. Tes muscles grandissent.';
   const dateProchaine = prochaine?.date ?? null;
   return (
     <div class="ecran" style="gap: 12px; padding-top: calc(24px + env(safe-area-inset-top))">
@@ -30,7 +34,11 @@ export function JourDeRepos({ entete }: { entete: string }) {
       </div>
       <div class="defile" style="gap: 12px">
         <Rappels />
-        <button onClick={() => aller({ nom: 'biche' })} aria-label="Voir ma biche" style="border: none; background: #DCEEFB; border-radius: 28px; padding: 14px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #2D3436">
+        <button
+          onClick={() => aller({ nom: 'biche' })}
+          aria-label="Voir ma biche"
+          style="border: none; background: #DCEEFB; border-radius: 28px; padding: 14px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #2D3436"
+        >
           <Biche palier={b.palier} dort={!b.eveillee && !faiteAujourdhui} taille={128} />
           <h2 style="font-size: 24px">{titre}</h2>
           <span style="font-size: 15px; font-weight: 700; color: #3D5A73; text-align: center">{sous}</span>
@@ -38,7 +46,10 @@ export function JourDeRepos({ entete }: { entete: string }) {
         <div style={`${CARTE_LEGERE}; padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 2px`}>
           <div style="display: flex; justify-content: space-between; align-items: center">
             <Surtitre>Prochaine séance</Surtitre>
-            <button onClick={() => aller({ nom: 'calendrier' })} style="border: none; background: none; color: #2A72B5; font-size: 14px; font-weight: 800; padding: 8px 0">
+            <button
+              onClick={() => aller({ nom: 'calendrier' })}
+              style="border: none; background: none; color: #2A72B5; font-size: 14px; font-weight: 800; padding: 8px 0"
+            >
               Calendrier
             </button>
           </div>

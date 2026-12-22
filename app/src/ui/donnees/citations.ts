@@ -6,7 +6,7 @@ export const CITATIONS: readonly string[] = [
   // Semaine 1 — Le début
   "Aujourd'hui, tu commences. C'est déjà énorme.",
   "Le plus dur, c'était de venir. C'est fait.",
-  'Petit pas aujourd\'hui, grande biche demain.',
+  "Petit pas aujourd'hui, grande biche demain.",
   'Personne ne commence fort. Tout le monde commence.',
   'Ton corps apprend. Laisse-lui le temps.',
   'Une séance de faite vaut mieux que dix de prévues.',
@@ -82,7 +82,7 @@ export const CITATIONS: readonly string[] = [
   'Tu ne fais pas ça pour être parfaite. Tu le fais pour toi.',
   'Un peu plus lourd, un peu plus fière.',
   "Chaque séance d'aujourd'hui construit la biche de demain.",
-  'Dix semaines. Rien ne t\'arrête.',
+  "Dix semaines. Rien ne t'arrête.",
   // Semaine 11 — Tenir
   "Ce n'est pas facile. C'est pour ça que c'est fort.",
   'Le travail paie toujours. Pas toujours tout de suite.',

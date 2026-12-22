@@ -19,12 +19,16 @@ export function AvantDepart() {
       <div style="background: #DCEEFB; border-radius: 28px; padding: 14px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 4px">
         <Biche palier={1} dort taille={128} />
         <h2 style="font-size: 24px; text-align: center">Le programme commence {nomDuJour(app.depart)}</h2>
-        <span style="font-size: 15px; font-weight: 700; color: #3D5A73; text-align: center">{dateLongue(app.depart)}. Ta biche t'attend.</span>
+        <span style="font-size: 15px; font-weight: 700; color: #3D5A73; text-align: center">
+          {dateLongue(app.depart)}. Ta biche t'attend.
+        </span>
       </div>
       <span style="font-size: 14px; font-weight: 700; color: #4F5659; text-align: center">La date se change dans les Réglages.</span>
       <div style={`${CARTE_LEGERE}; padding: 16px; display: flex; flex-direction: column; gap: 10px`}>
         <Surtitre>Semaine d'essai</Surtitre>
-        <span style="font-size: 15px; font-weight: 700; color: #4F5659">Teste l'app à la salle avant le vrai départ. Rien ne compte : tout est effacé le jour du départ.</span>
+        <span style="font-size: 15px; font-weight: 700; color: #4F5659">
+          Teste l'app à la salle avant le vrai départ. Rien ne compte : tout est effacé le jour du départ.
+        </span>
         <BoutonSecondaire onClick={commencerEssai}>Faire une semaine d'essai</BoutonSecondaire>
       </div>
       <BarreOnglets actif="accueil" />

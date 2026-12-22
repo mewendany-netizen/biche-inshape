@@ -32,7 +32,8 @@ function exosDeLaSeance(x: Seance): Set<string> {
  */
 export function remplacant(exo: string, semaine: number, dejaDansLaSeance: Set<string>, indisponibles: Set<string>): string | null {
   let candidats = exercice(exo).remplacants;
-  if (exo === 'hip-thrust-machine') candidats = semaine <= 2 ? ['pont-fessier-au-sol', 'hip-thrust-barre'] : ['hip-thrust-barre', 'pont-fessier-au-sol'];
+  if (exo === 'hip-thrust-machine')
+    candidats = semaine <= 2 ? ['pont-fessier-au-sol', 'hip-thrust-barre'] : ['hip-thrust-barre', 'pont-fessier-au-sol'];
   const vus = new Set<string>([exo]);
   const file = [...candidats];
   while (file.length > 0) {
@@ -45,7 +46,12 @@ export function remplacant(exo: string, semaine: number, dejaDansLaSeance: Set<s
   // En dernier recours : un exercice de la même zone qui vise un même muscle principal.
   const e = exercice(exo);
   const autre = EXERCICES.find(
-    (x) => x.id !== exo && x.zone === e.zone && x.muscles.some((m) => e.muscles.includes(m)) && !indisponibles.has(x.id) && !dejaDansLaSeance.has(x.id),
+    (x) =>
+      x.id !== exo &&
+      x.zone === e.zone &&
+      x.muscles.some((m) => e.muscles.includes(m)) &&
+      !indisponibles.has(x.id) &&
+      !dejaDansLaSeance.has(x.id),
   );
   return autre ? autre.id : null;
 }
@@ -78,7 +84,15 @@ export function appliquerIndisponibles(seances: Seance[], ctx: ContexteSemaine):
 }
 
 /** Ajoute 1 série au premier exercice ⭐ de la zone (dans l'ordre de la semaine) qui peut la recevoir. */
-export function ajouterSerie(seances: Seance[], zone: Zone, nb: number, ctx: ContexteSemaine, dejaServis: Set<string>, retirer: boolean, raison: string): { seances: Seance[]; servies: string[] } {
+export function ajouterSerie(
+  seances: Seance[],
+  zone: Zone,
+  nb: number,
+  ctx: ContexteSemaine,
+  dejaServis: Set<string>,
+  retirer: boolean,
+  raison: string,
+): { seances: Seance[]; servies: string[] } {
   const res = seances.map((x) => ({ ...x, blocs: x.blocs.map((b) => ({ ...b, items: b.items.map((i) => ({ ...i })) })) }));
   const servies: string[] = [];
   for (const x of res) {

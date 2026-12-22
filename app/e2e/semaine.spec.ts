@@ -151,7 +151,9 @@ test('P23 · fin du programme', async ({ page }) => {
   await bouton(page, 'Mon calendrier').click();
   await expect(page.getByText('Programme terminé · 25 semaines')).toBeVisible();
   await bouton(page, 'Mois précédent').click();
-  await bouton(page, /séance faite/).first().click();
+  await bouton(page, /séance faite/)
+    .first()
+    .click();
   await expect(page.getByText('Séance enregistrée.')).toBeVisible();
   await bouton(page, 'Retour').click();
   await bouton(page, 'Retour').click();
@@ -189,7 +191,11 @@ test('P25 · mon corps', async ({ page }) => {
 });
 
 test('P26 · rappel du dimanche', async ({ page }) => {
-  await ouvrir(page, { ...scenario('semaine-2-jeudi-repos'), date: '2026-12-13', etat: ecrireFichier(fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-12')) });
+  await ouvrir(page, {
+    ...scenario('semaine-2-jeudi-repos'),
+    date: '2026-12-13',
+    etat: ecrireFichier(fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-12')),
+  });
   await expect(page.getByText('pense à exporter une copie')).toBeVisible();
   await bouton(page, 'Exporter').click();
   await expect(page.getByRole('heading', { name: 'Réglages' })).toBeVisible();

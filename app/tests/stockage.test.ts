@@ -40,12 +40,12 @@ function troisSemaines(): EtatApp {
 }
 
 describe('Format des données', () => {
-  it('3 semaines de données : enregistrées puis relues à l\'identique', () => {
+  it("3 semaines de données : enregistrées puis relues à l'identique", () => {
     const app = troisSemaines();
     expect(app.journal.length).toBe(8);
     expect(lireFichier(ecrireFichier(app))).toEqual(app);
   });
-  it('données d\'une version précédente (version 0) : migrées, et l\'app continue', () => {
+  it("données d'une version précédente (version 0) : migrées, et l'app continue", () => {
     const app = troisSemaines();
     const ancien: Record<string, unknown> = { ...app, formule: 3 };
     for (const k of ['formules', 'joursDeSalle', 'decisions', 'remplacerOuvert', 'poids', 'notes', 'derniereCopie']) delete ancien[k];
@@ -56,10 +56,12 @@ describe('Format des données', () => {
     expect(formuleDeLaSemaine(lu, '2027-06-07')).toBe(3);
     expect(seancesDeLaSemaine(lu, jour(4)).length).toBe(3);
   });
-  it('fichier refusé s\'il n\'est pas une sauvegarde, ou s\'il vient d\'une version plus récente', () => {
+  it("fichier refusé s'il n'est pas une sauvegarde, ou s'il vient d'une version plus récente", () => {
     expect(() => lireFichier('bonjour')).toThrow("Ce fichier n'est pas une sauvegarde Biche InShape.");
     expect(() => lireFichier('{"app":"autre","version":1,"etat":{}}')).toThrow("n'est pas une sauvegarde");
-    expect(() => lireFichier(JSON.stringify({ app: 'biche-inshape', version: VERSION_DONNEES + 1, etat: { depart: DEPART } }))).toThrow('plus récente');
+    expect(() => lireFichier(JSON.stringify({ app: 'biche-inshape', version: VERSION_DONNEES + 1, etat: { depart: DEPART } }))).toThrow(
+      'plus récente',
+    );
   });
 });
 
@@ -91,7 +93,10 @@ describe('Magasins', () => {
   });
   it('localStorage (repli) et mémoire', async () => {
     const donnees = new Map<string, string>();
-    const ls = { getItem: (k: string) => donnees.get(k) ?? null, setItem: (k: string, v: string) => void donnees.set(k, v) } as unknown as Storage;
+    const ls = {
+      getItem: (k: string) => donnees.get(k) ?? null,
+      setItem: (k: string, v: string) => void donnees.set(k, v),
+    } as unknown as Storage;
     const app = troisSemaines();
     for (const m of [magasinLocalStorage(ls), magasinMemoire()]) {
       await enregistrer(m, app);
@@ -113,7 +118,11 @@ describe("Semaine d'essai et soucis signalés", () => {
     expect(await essai.lire()).toBeNull();
     expect(await reel.lire()).toBe('vrai');
     const ls = new Map<string, string>();
-    const faux = { getItem: (k: string) => ls.get(k) ?? null, setItem: (k: string, v: string) => void ls.set(k, v), removeItem: (k: string) => void ls.delete(k) } as unknown as Storage;
+    const faux = {
+      getItem: (k: string) => ls.get(k) ?? null,
+      setItem: (k: string, v: string) => void ls.set(k, v),
+      removeItem: (k: string) => void ls.delete(k),
+    } as unknown as Storage;
     const a = magasinLocalStorage(faux, 'essai');
     await a.ecrire('x');
     await a.effacer();
@@ -129,7 +138,12 @@ describe("Semaine d'essai et soucis signalés", () => {
     // Essai commencé un mercredi : aucune séance n'est prévue, donc manquée, lundi ou mardi.
     for (const p of planDeLaSemaine(e, '2026-12-30')) expect(p.date === null || p.date >= '2026-12-30', p.seance.nom).toBe(true);
     expect(e.journal).toEqual([]);
-    const e2 = { ...e, materiel: { ...e.materiel, plusPetitDisque: 5000 as const }, joursDeSalle: [0, 2, 4], notes: [{ id: 1, date: '2026-12-30', texte: 'essai' }] };
+    const e2 = {
+      ...e,
+      materiel: { ...e.materiel, plusPetitDisque: 5000 as const },
+      joursDeSalle: [0, 2, 4],
+      notes: [{ id: 1, date: '2026-12-30', texte: 'essai' }],
+    };
     expect(essaiFini(reel, '2027-01-03')).toBe(false);
     expect(essaiFini(reel, '2027-01-04')).toBe(true);
     const apres = reglagesDeLEssai(reel, e2);
@@ -142,8 +156,22 @@ describe("Semaine d'essai et soucis signalés", () => {
 
   it('les soucis : ajout, lecture, page pour Mewen (texte échappé)', () => {
     let l = lireSoucis(null);
-    l = ajouterSouci(l, { quand: '2026-12-30T18:02:00', date: '2026-12-30', ecran: 'seance', texte: 'Le <bouton> ne marche pas', image: null, details: { semaine: '1' } });
-    l = ajouterSouci(l, { quand: '2026-12-31T18:02:00', date: '2026-12-31', ecran: 'accueil', texte: '', image: 'data:image/png;base64,AAAA', details: {} });
+    l = ajouterSouci(l, {
+      quand: '2026-12-30T18:02:00',
+      date: '2026-12-30',
+      ecran: 'seance',
+      texte: 'Le <bouton> ne marche pas',
+      image: null,
+      details: { semaine: '1' },
+    });
+    l = ajouterSouci(l, {
+      quand: '2026-12-31T18:02:00',
+      date: '2026-12-31',
+      ecran: 'accueil',
+      texte: '',
+      image: 'data:image/png;base64,AAAA',
+      details: {},
+    });
     expect(l.map((s) => s.id)).toEqual([1, 2]);
     expect(lireSoucis(JSON.stringify(l))).toEqual(l);
     expect(lireSoucis('pas du json')).toEqual([]);

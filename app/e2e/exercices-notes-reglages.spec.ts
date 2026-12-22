@@ -39,7 +39,9 @@ test('P28 · fiche : changer la charge', async ({ page }) => {
 test('P29 · pas disponible, puis elle existe finalement', async ({ page }) => {
   await ouvrir(page, scenario('semaine-2-mercredi'));
   await onglet(page, 'Exercices');
-  await bouton(page, /Tirage vertical Dos/).first().click();
+  await bouton(page, /Tirage vertical Dos/)
+    .first()
+    .click();
   await bouton(page, 'Pas disponible dans ma salle').click();
   await expect(page.getByText("Indisponible dans ta salle : il n'est plus proposé.")).toBeVisible();
   await bouton(page, 'Retour').click();

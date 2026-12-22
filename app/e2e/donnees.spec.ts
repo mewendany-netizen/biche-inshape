@@ -2,7 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { type Page, expect, test } from '@playwright/test';
 import { attendreAccueil, bouton, ecouterErreurs, lire, lireBrut, ouvrir, scenario, recharger } from './outils';
 
-const importer = (page: Page, contenu: string) => page.locator('input[type=file]').setInputFiles({ name: 'copie.json', mimeType: 'application/json', buffer: Buffer.from(contenu) });
+const importer = (page: Page, contenu: string) =>
+  page.locator('input[type=file]').setInputFiles({ name: 'copie.json', mimeType: 'application/json', buffer: Buffer.from(contenu) });
 
 async function exporter(page: Page): Promise<string> {
   await bouton(page, 'Réglages').click();
@@ -18,7 +19,12 @@ for (const nom of ['semaine-2-mercredi', '12-mois']) {
     const copie = await exporter(page);
     const avant = await lire(page);
     expect(avant.journal.length).toBeGreaterThan(0);
-    for (const viewport of [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 402, height: 874 }, { width: 440, height: 956 }]) {
+    for (const viewport of [
+      { width: 360, height: 740 },
+      { width: 390, height: 844 },
+      { width: 402, height: 874 },
+      { width: 440, height: 956 },
+    ]) {
       const ctx = await browser.newContext({ baseURL: 'http://localhost:4173/', viewport });
       const neuf = await ctx.newPage();
       await neuf.goto(`?date=${s.date}`);
@@ -73,7 +79,18 @@ const MAUVAIS: [string, () => string][] = [
   ["d'une version future", () => JSON.stringify({ ...bon(), version: 99 })],
   ['journal abîmé', () => avec({ journal: null })],
   ['séance abîmée', () => avec({ journal: [{ date: '2026-12-07' }] })],
-  ['exercice inconnu', () => avec({ journal: [{ ...(bon().etat['journal'] as object[])[0], exos: [{ exo: 'inconnu', emplacement: 'x', prevues: 1, faites: 1, series: [], avis: null }] }] })],
+  [
+    'exercice inconnu',
+    () =>
+      avec({
+        journal: [
+          {
+            ...(bon().etat['journal'] as object[])[0],
+            exos: [{ exo: 'inconnu', emplacement: 'x', prevues: 1, faites: 1, series: [], avis: null }],
+          },
+        ],
+      }),
+  ],
   ['date impossible', () => avec({ depart: '2026-99-99' })],
   ['notes abîmées', () => avec({ notes: 'x' })],
   ['charge abîmée', () => avec({ etats: { 'rdl-halteres': { charge: 5 } } })],

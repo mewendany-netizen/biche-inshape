@@ -12,7 +12,10 @@ import { ecrireFilm, lireFilm } from '../stockage/souvenirs';
  * `reelRef` et `essaiRef` : toujours la dernière valeur, même quand deux changements se suivent avant l'affichage.
  */
 export function useDonnees(aujourdhui: DateISO, seanceRetrouvee: () => void) {
-  const magasins = useMemo(() => ({ reel: magasinDuTelephone('etat'), essai: magasinDuTelephone('essai'), soucis: magasinDuTelephone('soucis') }), []);
+  const magasins = useMemo(
+    () => ({ reel: magasinDuTelephone('etat'), essai: magasinDuTelephone('essai'), soucis: magasinDuTelephone('soucis') }),
+    [],
+  );
   const [reel, setReel] = useState<EtatApp | null>(null);
   const [essai, setEssai] = useState<EtatApp | null>(null);
   const reelRef = useRef<EtatApp | null>(null);
@@ -96,5 +99,19 @@ export function useDonnees(aujourdhui: DateISO, seanceRetrouvee: () => void) {
     }
   };
 
-  return { reel, essai, reelRef, essaiRef, film, soucis, erreur, sauvegardeKo, ecrireReel, ecrireEssai, ecrireSoucis, changerFilm, reparer };
+  return {
+    reel,
+    essai,
+    reelRef,
+    essaiRef,
+    film,
+    soucis,
+    erreur,
+    sauvegardeKo,
+    ecrireReel,
+    ecrireEssai,
+    ecrireSoucis,
+    changerFilm,
+    reparer,
+  };
 }

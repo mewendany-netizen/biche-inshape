@@ -33,7 +33,8 @@ export function Corps() {
   // travaillée (les pecs au cycle 1, c'est prévu).
   let info: { titre: string; texte: string } | null = null;
   const z = r.aRattraper[0];
-  if (r.seancesFaites === 0) info = { titre: 'Pas encore de séance cette semaine', texte: 'Les couleurs arrivent avec ta première séance.' };
+  if (r.seancesFaites === 0)
+    info = { titre: 'Pas encore de séance cette semaine', texte: 'Les couleurs arrivent avec ta première séance.' };
   else if (z) info = { titre: PLURIEL[z], texte: 'Quelques séries passées : +1 série la semaine prochaine.' };
   else if (r.niveaux.pecs === 3 && r.semaine <= 13) info = { titre: PLURIEL.pecs, texte: "C'est prévu : ils montent au cycle 2." };
   else info = { titre: 'Tout est dans le plan', texte: 'Continue comme ça.' };
@@ -44,14 +45,25 @@ export function Corps() {
           <h1 style="font-size: 30px">Mon corps</h1>
           <span style="font-size: 14px; font-weight: 700; color: #5F676B">Récap de la semaine {r.semaine}</span>
         </div>
-        <button onClick={() => aller({ nom: 'focus' })} style="height: 44px; padding: 0 16px; border: none; border-radius: 22px; background: #FCE7A8; color: #4A3A00; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-shrink: 0">
+        <button
+          onClick={() => aller({ nom: 'focus' })}
+          style="height: 44px; padding: 0 16px; border: none; border-radius: 22px; background: #FCE7A8; color: #4A3A00; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-shrink: 0"
+        >
           <Icone nom="cible" taille={18} epaisseur={2.2} />
           Focus du jour
         </button>
       </div>
       <div class="defile">
-        <div style={`${CARTE}; padding: 16px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; justify-items: center`}>
-          <Silhouettes couleurs={couleursDuRecap(r)} labelFace={labelRecap(r, 'face')} labelDos={labelRecap(r, 'dos')} titres hauteur={290} />
+        <div
+          style={`${CARTE}; padding: 16px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; justify-items: center`}
+        >
+          <Silhouettes
+            couleurs={couleursDuRecap(r)}
+            labelFace={labelRecap(r, 'face')}
+            labelDos={labelRecap(r, 'dos')}
+            titres
+            hauteur={290}
+          />
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden" aria-hidden="true">

@@ -1,4 +1,3 @@
-
 import { toPng } from 'html-to-image';
 
 /** Capture de l'écran tel qu'il est (sans le bouton lui-même). `null` si le navigateur ne sait pas la faire. */

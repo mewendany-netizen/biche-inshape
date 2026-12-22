@@ -33,7 +33,13 @@ export function Fin({ film, setFilm }: PropsSeance) {
   };
   return (
     <div class="ecran" style="align-items: center; gap: 18px">
-      <svg aria-hidden="true" width="390" height="260" viewBox="0 0 390 260" style="position: absolute; top: 0; left: 0; pointer-events: none">
+      <svg
+        aria-hidden="true"
+        width="390"
+        height="260"
+        viewBox="0 0 390 260"
+        style="position: absolute; top: 0; left: 0; pointer-events: none"
+      >
         <rect x="40" y="40" width="10" height="16" rx="3" fill="#8CC9A3" transform="rotate(20 45 48)" />
         <rect x="320" y="56" width="10" height="16" rx="3" fill="#9CC3E2" transform="rotate(-25 325 64)" />
         <rect x="96" y="120" width="8" height="14" rx="3" fill="#F7D46A" transform="rotate(40 100 127)" />
@@ -63,7 +69,16 @@ export function Fin({ film, setFilm }: PropsSeance) {
                 onClick={() => setRessenti(o.r)}
                 style={`min-height: 88px; border: ${actif ? '3px solid #2A72B5' : 'none'}; border-radius: 22px; background: ${o.fond}; color: ${o.c}; font-size: 16px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px`}
               >
-                <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <svg
+                  aria-hidden="true"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
                   <circle cx="12" cy="12" r="9" />
                   <path d={`M8.5 10h.01M15.5 10h.01${o.bouche}`} />
                 </svg>

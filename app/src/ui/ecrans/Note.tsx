@@ -7,7 +7,7 @@ import { jourMois } from '../dates';
 
 export function Note(p: { id: number | null }) {
   const { app, aujourdhui, maj, retour } = useCtx();
-  const note = p.id === null ? null : app.notes.find((n) => n.id === p.id) ?? null;
+  const note = p.id === null ? null : (app.notes.find((n) => n.id === p.id) ?? null);
   const [texte, setTexte] = useState(note?.texte ?? '');
   const [supprimer, setSupprimer] = useState(false);
   return (
@@ -15,7 +15,12 @@ export function Note(p: { id: number | null }) {
       <Entete titre={note ? jourMois(note.date) : 'Nouvelle note'} />
       <label style="display: flex; flex-direction: column; gap: 6px">
         <span class="visuellement-cache">Texte de la note</span>
-        <textarea autoFocus value={texte} placeholder="Forme, douleur, réglage d'une machine…" onInput={(ev) => setTexte((ev.currentTarget as HTMLTextAreaElement).value)} />
+        <textarea
+          autoFocus
+          value={texte}
+          placeholder="Forme, douleur, réglage d'une machine…"
+          onInput={(ev) => setTexte((ev.currentTarget as HTMLTextAreaElement).value)}
+        />
       </label>
       <BoutonPrincipal
         disabled={texte.trim() === ''}
@@ -27,7 +32,10 @@ export function Note(p: { id: number | null }) {
         Enregistrer
       </BoutonPrincipal>
       {note && (
-        <button onClick={() => setSupprimer(true)} style="align-self: center; min-height: 44px; border: none; background: none; color: #B3261E; font-size: 15px; font-weight: 800">
+        <button
+          onClick={() => setSupprimer(true)}
+          style="align-self: center; min-height: 44px; border: none; background: none; color: #B3261E; font-size: 15px; font-weight: 800"
+        >
           Supprimer la note
         </button>
       )}

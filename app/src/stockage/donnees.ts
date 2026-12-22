@@ -51,7 +51,8 @@ export function lireFichier(texte: string): EtatApp {
   if (!estObjet(brut) || brut.app !== 'biche-inshape' || !estObjet(brut.etat) || typeof brut.version !== 'number') {
     throw new Error("Ce fichier n'est pas une sauvegarde Biche InShape.");
   }
-  if (brut.version > VERSION_DONNEES) throw new Error("Cette sauvegarde vient d'une version plus récente de l'app. Ouvre l'app avec internet pour la mettre à jour.");
+  if (brut.version > VERSION_DONNEES)
+    throw new Error("Cette sauvegarde vient d'une version plus récente de l'app. Ouvre l'app avec internet pour la mettre à jour.");
   let e: Brut = brut.etat;
   for (let v = brut.version; v < VERSION_DONNEES; v++) {
     const migrer = MIGRATIONS[v];

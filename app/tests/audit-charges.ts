@@ -88,7 +88,15 @@ export function parcourir(profil: Profil, graine: number, materiel: Materiel = m
         if (!j || !dr) return;
         const ex = j.exos[k];
         const l = passages.get(id) ?? [];
-        l.push({ date: d, semaine: sr.semaineProgramme, test: dr.calibrage, allegee: prep.seance.allegee, leste: x.item.leste, ressenti, series: ex?.series ?? [] });
+        l.push({
+          date: d,
+          semaine: sr.semaineProgramme,
+          test: dr.calibrage,
+          allegee: prep.seance.allegee,
+          leste: x.item.leste,
+          ressenti,
+          series: ex?.series ?? [],
+        });
         passages.set(id, l);
       });
     }
@@ -128,7 +136,8 @@ export function verifier(pc: Parcours, m: Materiel): Probleme[] {
     for (const p of l) {
       for (const s of p.series) {
         const n = normaliser(s.charge, eq, m);
-        if (n.recalibrer || mesure(n.charge, m) !== mesure(s.charge, m)) pbs.push({ exo: id, date: p.date, quoi: `charge qui n'existe pas : ${JSON.stringify(s.charge)}` });
+        if (n.recalibrer || mesure(n.charge, m) !== mesure(s.charge, m))
+          pbs.push({ exo: id, date: p.date, quoi: `charge qui n'existe pas : ${JSON.stringify(s.charge)}` });
       }
       const c = plusLourde(p, m);
       if (avant && c && !p.test && !avant.test && !p.allegee && !avant.allegee && p.leste === avant.leste) {
@@ -137,11 +146,13 @@ export function verifier(pc: Parcours, m: Materiel): Probleme[] {
           // 6. une baisse (trop dur deux fois, plateau, 0 ou 1) : un pas au plus sous la charge la plus lourde
           const pas = precedente(ca, eq, m);
           // (une baisse de −10 %, semaine 13 ou plateau, est arrondie au pas juste en dessous : jamais plus de −20 %)
-          if ((!pas || mesure(c, m) < mesure(pas, m)) && mesure(c, m) < mesure(ca, m) * 0.8) pbs.push({ exo: id, date: p.date, quoi: `baisse de plus d'un pas (${mesure(ca, m)} → ${mesure(c, m)})` });
+          if ((!pas || mesure(c, m) < mesure(pas, m)) && mesure(c, m) < mesure(ca, m) * 0.8)
+            pbs.push({ exo: id, date: p.date, quoi: `baisse de plus d'un pas (${mesure(ca, m)} → ${mesure(c, m)})` });
         }
         if (ca && mesure(c, m) > mesure(ca, m)) {
           const pas = suivante(ca, eq, m);
-          if (!pas || mesure(c, m) > mesure(pas, m)) pbs.push({ exo: id, date: p.date, quoi: `saut de plus d'un pas (${mesure(ca, m)} → ${mesure(c, m)})` });
+          if (!pas || mesure(c, m) > mesure(pas, m))
+            pbs.push({ exo: id, date: p.date, quoi: `saut de plus d'un pas (${mesure(ca, m)} → ${mesure(c, m)})` });
           if (avant.ressenti === 'dur') pbs.push({ exo: id, date: p.date, quoi: 'hausse juste après une séance « dur »' });
           hausses.set(p.semaine, (hausses.get(p.semaine) ?? 0) + 1);
           if ((hausses.get(p.semaine) ?? 0) > 1) pbs.push({ exo: id, date: p.date, quoi: `deux hausses la même semaine (S${p.semaine})` });
@@ -150,7 +161,11 @@ export function verifier(pc: Parcours, m: Materiel): Probleme[] {
           const gros = !premierLest && mesure(c, m) > mesure(ca, m) * 1.25 + 1;
           const aLaNouvelle = p.series.filter((s) => mesure(s.charge, m) === mesure(c, m)).length;
           if (gros && aLaNouvelle > 1 && exercice(id).unite === 'reps' && eq.type !== 'elastique') {
-            pbs.push({ exo: id, date: p.date, quoi: `gros pas (${mesure(ca, m)} → ${mesure(c, m)} g) avec ${aLaNouvelle} séries d'un coup` });
+            pbs.push({
+              exo: id,
+              date: p.date,
+              quoi: `gros pas (${mesure(ca, m)} → ${mesure(c, m)} g) avec ${aLaNouvelle} séries d'un coup`,
+            });
           }
         }
       }

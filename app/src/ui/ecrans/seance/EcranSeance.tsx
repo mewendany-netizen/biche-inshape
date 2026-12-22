@@ -28,7 +28,9 @@ export function EcranSeance({ film, setFilm }: PropsSeance) {
     <Feuille label="Arrêter la séance" onFermer={() => setQuitter(false)}>
       <h2 style="font-size: 24px">Arrêter la séance ?</h2>
       <span style="font-size: 16px; font-weight: 700; color: #4F5659">
-        {seriesFaites(film) > 0 ? 'Ce qui est fait est gardé. Le reste est passé, sans rattrapage.' : "Rien n'a encore été fait : la séance n'est pas comptée."}
+        {seriesFaites(film) > 0
+          ? 'Ce qui est fait est gardé. Le reste est passé, sans rattrapage.'
+          : "Rien n'a encore été fait : la séance n'est pas comptée."}
       </span>
       <div style="display: flex; gap: 12px">
         <BoutonSecondaire onClick={() => setQuitter(false)} style="flex: 1">

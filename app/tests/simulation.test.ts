@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { type Charge, egales, mesure, suivante } from '../src/moteur/charges';
 import { avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres, materielParDefaut, reglageMachine } from '../src/moteur/materiel';
-import { type EtatExo, type RegleExo, type Reponse, appliquerMateriel, cloturer, demarrer, estTermine, nouvelEtat, serieCourante, valider } from '../src/moteur/progression';
+import {
+  type EtatExo,
+  type RegleExo,
+  type Reponse,
+  appliquerMateriel,
+  cloturer,
+  demarrer,
+  estTermine,
+  nouvelEtat,
+  serieCourante,
+  valider,
+} from '../src/moteur/progression';
 import { texteCharge } from '../src/moteur/textesCharges';
 import { TOUS } from './aides';
 import { estReelle } from './reel';
@@ -43,12 +54,29 @@ function simuler(r: RegleExo, graine: number, avecChangements: boolean): Bilan {
   for (let semaine = 1; semaine <= 52; semaine++) {
     const cycle: 1 | 2 = semaine <= 13 ? 1 : 2;
     const legere = semaine === 13 || rnd() < 0.05;
-    const nbSeances = choisir(rnd, [[1, 6], [2, 3], [0, 1]]);
+    const nbSeances = choisir(rnd, [
+      [1, 6],
+      [2, 3],
+      [0, 1],
+    ]);
 
     // Changements de réglage occasionnels (Réglages ou fiche de l'exo).
     if (avecChangements && rnd() < 0.06) {
-      const quoi = choisir(rnd, [['disque', 1], ['haltere', 1], ['machine', 1], ['vide', 1]]);
-      if (quoi === 'disque') m = avecPlusPetitDisque(m, choisir(rnd, [[1250, 1], [2500, 1], [5000, 1]]));
+      const quoi = choisir(rnd, [
+        ['disque', 1],
+        ['haltere', 1],
+        ['machine', 1],
+        ['vide', 1],
+      ]);
+      if (quoi === 'disque')
+        m = avecPlusPetitDisque(
+          m,
+          choisir(rnd, [
+            [1250, 1],
+            [2500, 1],
+            [5000, 1],
+          ]),
+        );
       if (quoi === 'haltere') {
         const liste = listeHalteres(m);
         const retire = liste[Math.floor(rnd() * liste.length)];
@@ -63,7 +91,11 @@ function simuler(r: RegleExo, graine: number, avecChangements: boolean): Bilan {
     }
 
     for (let k = 0; k < nbSeances; k++) {
-      const nbSeries = choisir(rnd, [[2, 2], [3, 5], [4, 2]]);
+      const nbSeries = choisir(rnd, [
+        [2, 2],
+        [3, 5],
+        [4, 2],
+      ]);
       let d = demarrer(r, e, m, { series: nbSeries, allegee: legere });
       while (!estTermine(d)) {
         const s = serieCourante(d);
@@ -82,11 +114,26 @@ function simuler(r: RegleExo, graine: number, avecChangements: boolean): Bilan {
         bilan.series++;
         // Yléna arrête parfois l'exercice en cours (bouton « Passer »).
         if (rnd() < 0.03) break;
-        const rep: Reponse | null = s.question ? choisir(rnd, [['5+', 2], ['2-4', 5], ['0-1', 2]]) : null;
+        const rep: Reponse | null = s.question
+          ? choisir(rnd, [
+              ['5+', 2],
+              ['2-4', 5],
+              ['0-1', 2],
+            ])
+          : null;
         d = valider(d, r, m, rep);
       }
-      const ressenti = choisir(rnd, [['facile', 3], ['bien', 5], ['dur', 2]] as const);
-      const avis = choisir(rnd, [[null, cycle === 1 ? 4 : 0], ['bien', 5], ['trop facile', 2], ['trop dur', 1]] as const);
+      const ressenti = choisir(rnd, [
+        ['facile', 3],
+        ['bien', 5],
+        ['dur', 2],
+      ] as const);
+      const avis = choisir(rnd, [
+        [null, cycle === 1 ? 4 : 0],
+        ['bien', 5],
+        ['trop facile', 2],
+        ['trop dur', 1],
+      ] as const);
       const avant = e;
       e = cloturer(r, e, m, d, { ressenti, avis, semaine, cycle });
 
@@ -135,7 +182,8 @@ describe('Simulation de 12 mois', () => {
 
   it('avec le matériel par défaut, aucune charge à virgule bizarre (ex. 6,5 kg aux haltères)', () => {
     const textes = new Set<string>();
-    for (const r of TOUS.filter((x) => x.equipement.type === 'halteres' || x.equipement.type === 'corps')) for (let graine = 1; graine <= 50; graine++) for (const t of simuler(r, graine, false).textes) textes.add(t);
+    for (const r of TOUS.filter((x) => x.equipement.type === 'halteres' || x.equipement.type === 'corps'))
+      for (let graine = 1; graine <= 50; graine++) for (const t of simuler(r, graine, false).textes) textes.add(t);
     for (const t of textes) expect(t).not.toMatch(/(^|× )\d+,5 kg$/); // haltères : toujours des kilos ronds
   });
 });

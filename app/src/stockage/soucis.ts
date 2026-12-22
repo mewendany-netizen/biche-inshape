@@ -20,7 +20,9 @@ export function lireSoucis(texte: string | null): Souci[] {
   if (!texte) return [];
   try {
     const l = JSON.parse(texte) as unknown;
-    return Array.isArray(l) ? (l as Souci[]).filter((s) => s && typeof s.quand === 'string' && typeof s.texte === 'string' && s.details) : [];
+    return Array.isArray(l)
+      ? (l as Souci[]).filter((s) => s && typeof s.quand === 'string' && typeof s.texte === 'string' && s.details)
+      : [];
   } catch {
     return [];
   }
@@ -47,7 +49,10 @@ export function pageSoucis(l: Souci[]): string {
       const details = Object.entries(s.details)
         .map(([k, v]) => `<li><b>${echapper(k)}</b> : ${echapper(v)}</li>`)
         .join('');
-      const image = s.image && s.image.startsWith('data:image/') ? `<img src="${echapper(s.image)}" alt="Capture de l'écran">` : '<p><i>Pas de capture.</i></p>';
+      const image =
+        s.image && s.image.startsWith('data:image/')
+          ? `<img src="${echapper(s.image)}" alt="Capture de l'écran">`
+          : '<p><i>Pas de capture.</i></p>';
       return `<section><h2>Souci n° ${s.id} · ${echapper(s.quand.replace('T', ' ').slice(0, 16))}</h2>
 <p class="mot">${s.texte.trim() ? echapper(s.texte) : '<i>Pas de mot.</i>'}</p>
 <p>Écran : <b>${echapper(s.ecran)}</b> · jour de l'app : ${echapper(s.date)}</p>${image}<ul>${details}</ul></section>`;

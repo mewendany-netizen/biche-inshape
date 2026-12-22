@@ -5,7 +5,8 @@ import { Icone, type NomIcone } from './icones';
 // ---------------------------------------------------------------------------------------------------------
 // Boutons
 
-const ROND = 'width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; box-shadow: 0 2px 8px rgba(45,52,54,.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0';
+const ROND =
+  'width: 44px; height: 44px; border-radius: 22px; border: none; background: #FFFFFF; box-shadow: 0 2px 8px rgba(45,52,54,.08); display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0';
 
 export function BoutonRond(p: { label: string; icone: NomIcone; onClick: () => void; style?: string }) {
   return (
@@ -20,7 +21,13 @@ export const STYLE_PRINCIPAL =
 export const STYLE_SECONDAIRE =
   'height: 56px; border: 2px solid #8CC9A3; border-radius: 28px; background: #FFFFFF; color: #2E6B45; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px';
 
-export function BoutonPrincipal(p: { children: ComponentChildren; onClick: () => void; disabled?: boolean; style?: string; label?: string }) {
+export function BoutonPrincipal(p: {
+  children: ComponentChildren;
+  onClick: () => void;
+  disabled?: boolean;
+  style?: string;
+  label?: string;
+}) {
   return (
     <button onClick={p.onClick} disabled={p.disabled} aria-label={p.label} style={`${STYLE_PRINCIPAL}; ${p.style ?? ''}`}>
       {p.children}
@@ -39,7 +46,10 @@ export function BoutonSecondaire(p: { children: ComponentChildren; onClick: () =
 /** Lien texte discret (souligné). */
 export function LienDiscret(p: { children: ComponentChildren; onClick: () => void; style?: string }) {
   return (
-    <button onClick={p.onClick} style={`align-self: center; min-height: 44px; border: none; background: none; color: #5F676B; font-size: 14px; font-weight: 700; text-decoration: underline; ${p.style ?? ''}`}>
+    <button
+      onClick={p.onClick}
+      style={`align-self: center; min-height: 44px; border: none; background: none; color: #5F676B; font-size: 14px; font-weight: 700; text-decoration: underline; ${p.style ?? ''}`}
+    >
       {p.children}
     </button>
   );
@@ -100,7 +110,13 @@ export function BarreOnglets(p: { actif: 'accueil' | 'corps' | 'exercices' | 'no
 /** Feuille qui monte du bas (séance manquée, Remplacer, confirmations). */
 export function Feuille(p: { children: ComponentChildren; onFermer?: () => void; label: string }) {
   return (
-    <div class="feuille-fond" role="dialog" aria-modal="true" aria-label={p.label} onClick={(e) => e.target === e.currentTarget && p.onFermer?.()}>
+    <div
+      class="feuille-fond"
+      role="dialog"
+      aria-modal="true"
+      aria-label={p.label}
+      onClick={(e) => e.target === e.currentTarget && p.onFermer?.()}
+    >
       <div class="feuille">
         <span class="poignee" />
         {p.children}
@@ -110,7 +126,13 @@ export function Feuille(p: { children: ComponentChildren; onFermer?: () => void;
 }
 
 export function Puce(p: { children: ComponentChildren; fond?: string; couleur?: string }) {
-  return <span style={`font-size: 14px; font-weight: 800; background: ${p.fond ?? '#E2F1E6'}; color: ${p.couleur ?? '#2E6B45'}; padding: 6px 12px; border-radius: 14px`}>{p.children}</span>;
+  return (
+    <span
+      style={`font-size: 14px; font-weight: 800; background: ${p.fond ?? '#E2F1E6'}; color: ${p.couleur ?? '#2E6B45'}; padding: 6px 12px; border-radius: 14px`}
+    >
+      {p.children}
+    </span>
+  );
 }
 
 /** Les 3 consignes d'un exercice, la première (consigne clé) en avant. */
@@ -119,7 +141,10 @@ export function Consignes(p: { liste: string[] }) {
   return (
     <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
       {p.liste.slice(0, 3).map((c, k) => (
-        <li key={k} style={`display: flex; align-items: center; gap: 10px; font-size: ${k === 0 ? 17 : 16}px; font-weight: ${k === 0 ? 800 : 700}; ${k === 0 ? 'color: #1D5488' : ''}`}>
+        <li
+          key={k}
+          style={`display: flex; align-items: center; gap: 10px; font-size: ${k === 0 ? 17 : 16}px; font-weight: ${k === 0 ? 800 : 700}; ${k === 0 ? 'color: #1D5488' : ''}`}
+        >
           <span style={`width: 10px; height: 10px; border-radius: 5px; background: ${puces[k]}; flex-shrink: 0`} />
           {c}
         </li>

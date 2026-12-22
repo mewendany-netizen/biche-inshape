@@ -1,5 +1,3 @@
-
-
 import { regle } from './bibliotheque';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement } from './echauffement';
 import type { EtatApp } from './etat';
@@ -52,7 +50,14 @@ export function etapesEchauffement(s: Seance): readonly EtapeEchauffement[] {
   return s.echauffement === 'fessiers' ? ECHAUFFEMENT_FESSIERS : ECHAUFFEMENT_HAUT;
 }
 
-export function nouveauFilm(app: EtatApp, seance: Seance, semaine: number, date: DateISO, maintenant: number, opts: { enPlus?: boolean; avertissement?: string | null } = {}): Film {
+export function nouveauFilm(
+  app: EtatApp,
+  seance: Seance,
+  semaine: number,
+  date: DateISO,
+  maintenant: number,
+  opts: { enPlus?: boolean; avertissement?: string | null } = {},
+): Film {
   const preparee = preparer(app, seance, semaine, date);
   return {
     date,
@@ -246,7 +251,11 @@ export function remplacerDansFilm(app: EtatApp, f: Film, k: number, motif: Motif
   if (!peutRemplacer(f, k)) return null;
   const r = remplacerMoteur(app, f.preparee, k, motif, f.date);
   if (r === null) return null;
-  const g: Film = { ...f, preparee: r.preparee, deroulements: f.deroulements.map((d, j) => (j === k ? (r.preparee.exos[k]?.deroulement ?? d) : d)) };
+  const g: Film = {
+    ...f,
+    preparee: r.preparee,
+    deroulements: f.deroulements.map((d, j) => (j === k ? (r.preparee.exos[k]?.deroulement ?? d) : d)),
+  };
   return { app: r.app, film: { ...g, etape: debutExo(g, k) } };
 }
 
@@ -257,7 +266,12 @@ export function demanderGene(f: Film): boolean {
 
 /** Enregistre la séance dans le journal (progression de chaque exercice). */
 export function enregistrerFilm(app: EtatApp, f: Film): EtatApp {
-  let a = terminer(app, f.preparee, { deroulements: f.deroulements, ressenti: f.ressenti, avis: f.avis, enPlus: f.enPlus, dureeMin: f.dureeMin }, f.date);
+  let a = terminer(
+    app,
+    f.preparee,
+    { deroulements: f.deroulements, ressenti: f.ressenti, avis: f.avis, enPlus: f.enPlus, dureeMin: f.dureeMin },
+    f.date,
+  );
   if (f.gene !== null) a = repondreGeneBasVentre(a, f.gene);
   return a;
 }

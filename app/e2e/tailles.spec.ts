@@ -18,8 +18,10 @@ for (const [taille, [width, height]] of Object.entries(TAILLES)) {
         for (const b of document.querySelectorAll<HTMLElement>('.ecran button, .feuille button')) {
           const r = b.getBoundingClientRect();
           if (r.width === 0) continue;
-          if (r.left < -1 || r.right > innerWidth + 1) if (!b.closest('[style*="overflow-x"]')) l.push(`bouton hors écran : ${b.innerText || b.ariaLabel}`);
-          if (!b.closest('.defile') && !b.closest('.feuille') && r.bottom > innerHeight + 1) l.push(`bouton sous l'écran : ${b.innerText || b.ariaLabel}`);
+          if (r.left < -1 || r.right > innerWidth + 1)
+            if (!b.closest('[style*="overflow-x"]')) l.push(`bouton hors écran : ${b.innerText || b.ariaLabel}`);
+          if (!b.closest('.defile') && !b.closest('.feuille') && r.bottom > innerHeight + 1)
+            l.push(`bouton sous l'écran : ${b.innerText || b.ariaLabel}`);
         }
         return l;
       });

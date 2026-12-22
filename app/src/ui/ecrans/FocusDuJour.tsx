@@ -17,7 +17,9 @@ export function FocusDuJour() {
     return (
       <div class="ecran" style="gap: 14px">
         <Entete titre="Focus du jour" />
-        <span style="font-size: 16px; font-weight: 700; color: #4F5659">Pas de séance prévue aujourd'hui. Le focus se choisit un jour de séance, avant de la démarrer.</span>
+        <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+          Pas de séance prévue aujourd'hui. Le focus se choisit un jour de séance, avant de la démarrer.
+        </span>
         <BoutonPrincipal onClick={retour} style="margin-top: auto">
           Compris
         </BoutonPrincipal>
@@ -49,11 +51,15 @@ export function FocusDuJour() {
       <div style="background: #DCEEFB; border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
         <span style="font-size: 15px; font-weight: 800; color: #24364A">Ce qui change</span>
         <span style="font-size: 14px; font-weight: 700; line-height: 1.4; color: #3D5A73">
-          {zone ? `1 ou 2 exercices ${zone === 'epaules' ? "d'épaules" : zone === 'abdos' ? "d'abdos" : `de ${NOM_ZONE_COURT[zone].toLowerCase()}`} ajoutés ou remplacés.` : 'Choisis une zone.'} La séance garde sa durée. Les règles de repos sont respectées.
+          {zone
+            ? `1 ou 2 exercices ${zone === 'epaules' ? "d'épaules" : zone === 'abdos' ? "d'abdos" : `de ${NOM_ZONE_COURT[zone].toLowerCase()}`} ajoutés ou remplacés.`
+            : 'Choisis une zone.'}{' '}
+          La séance garde sa durée. Les règles de repos sont respectées.
         </span>
       </div>
       <span style="font-size: 13px; font-weight: 700; color: #5F676B">
-        Facultatif. Tu peux aussi ne rien choisir.{possibles.length < PRIORITE_ZONES.length ? ' Grisé : pas possible aujourd’hui, à cause des règles de repos.' : ''}
+        Facultatif. Tu peux aussi ne rien choisir.
+        {possibles.length < PRIORITE_ZONES.length ? ' Grisé : pas possible aujourd’hui, à cause des règles de repos.' : ''}
       </span>
       <div style="margin-top: auto; display: flex; gap: 10px; align-items: center">
         <BoutonSecondaire onClick={retour} style="flex: 1">

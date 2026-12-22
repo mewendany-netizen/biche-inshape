@@ -11,10 +11,25 @@ import { INITIALES_JOURS, dateEntete, dateLongue } from '../../dates';
 import { envoyerSoucis, partagerFichier } from '../../partage';
 import { FeuilleDate } from './FeuilleDate';
 
-const LIGNE = 'padding: 11px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: none; background: none; color: #2D3436; text-align: left';
+const LIGNE =
+  'padding: 11px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; border: none; background: none; color: #2D3436; text-align: left';
 
 export function Reglages() {
-  const { app, aujourdhui, jourProgramme, maj, aller, reel, essai, soucis, terminerEssai, viderSoucis, majReel, importerCopie, toutEffacer } = useCtx();
+  const {
+    app,
+    aujourdhui,
+    jourProgramme,
+    maj,
+    aller,
+    reel,
+    essai,
+    soucis,
+    terminerEssai,
+    viderSoucis,
+    majReel,
+    importerCopie,
+    toutEffacer,
+  } = useCtx();
   const [disque, setDisque] = useState(false);
   const [arreterEssai, setArreterEssai] = useState(false);
   const [effacerSoucis, setEffacerSoucis] = useState(false);
@@ -60,7 +75,9 @@ export function Reglages() {
               );
             })}
           </div>
-          <span style="font-size: 13px; font-weight: 700; color: #4F5659">L'app place les séances sur ces jours, en respectant les règles de repos.</span>
+          <span style="font-size: 13px; font-weight: 700; color: #4F5659">
+            L'app place les séances sur ces jours, en respectant les règles de repos.
+          </span>
         </div>
         <div style={`${CARTE_LEGERE}; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px`}>
           <Surtitre>Séances dès la semaine 14</Surtitre>
@@ -77,7 +94,9 @@ export function Reglages() {
               </button>
             ))}
           </div>
-          <span style="font-size: 13px; font-weight: 700; color: #4F5659">Modifiable quand tu veux. Effet le lundi suivant, charges gardées.</span>
+          <span style="font-size: 13px; font-weight: 700; color: #4F5659">
+            Modifiable quand tu veux. Effet le lundi suivant, charges gardées.
+          </span>
         </div>
         <div style={`${CARTE_LEGERE}; padding: 4px 16px; display: flex; flex-direction: column`}>
           <button style={LIGNE} onClick={() => setDateOuverte(true)}>
@@ -86,7 +105,9 @@ export function Reglages() {
           </button>
           <button style={`${LIGNE}; border-top: 1px solid #EEEBE6`} onClick={() => aller({ nom: 'halteres' })}>
             <span style="font-size: 16px; font-weight: 800">Mes haltères</span>
-            <span style="font-size: 15px; font-weight: 700; color: #4F5659">{h.length ? `${kgSansUnite(h[0] as number)} à ${kg(h[h.length - 1] as number)}` : 'aucun'} ›</span>
+            <span style="font-size: 15px; font-weight: 700; color: #4F5659">
+              {h.length ? `${kgSansUnite(h[0] as number)} à ${kg(h[h.length - 1] as number)}` : 'aucun'} ›
+            </span>
           </button>
           <button style={`${LIGNE}; border-top: 1px solid #EEEBE6`} onClick={() => setDisque(true)}>
             <span style="font-size: 16px; font-weight: 800">Mon plus petit disque</span>
@@ -103,10 +124,14 @@ export function Reglages() {
             <span style="font-size: 13px; font-weight: 700; color: #2E6B2A">Auto sur ce téléphone</span>
           </div>
           <span style="font-size: 13px; font-weight: 700; color: #4F5659">
-            {reel.derniereCopie ? `Dernière copie : ${dateEntete(reel.derniereCopie).toLowerCase()}` : 'Aucune copie pour l’instant.'} Rappel chaque dimanche.
+            {reel.derniereCopie ? `Dernière copie : ${dateEntete(reel.derniereCopie).toLowerCase()}` : 'Aucune copie pour l’instant.'}{' '}
+            Rappel chaque dimanche.
           </span>
           <div style="display: flex; gap: 8px">
-            <button onClick={() => void exporterCopie()} style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800">
+            <button
+              onClick={() => void exporterCopie()}
+              style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800"
+            >
               Exporter
             </button>
             <label style="flex: 1; height: 46px; border: 2px solid #8CC9A3; border-radius: 23px; background: #FFFFFF; color: #2E6B45; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer">
@@ -137,7 +162,9 @@ export function Reglages() {
         {essai && (
           <div style={`${CARTE_LEGERE}; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px`}>
             <Surtitre>Semaine d'essai</Surtitre>
-            <span style="font-size: 13px; font-weight: 700; color: #4F5659">Rien ne compte. Tout est effacé le {dateLongue(reel.depart)}, jour du vrai départ. Les réglages de la salle sont gardés.</span>
+            <span style="font-size: 13px; font-weight: 700; color: #4F5659">
+              Rien ne compte. Tout est effacé le {dateLongue(reel.depart)}, jour du vrai départ. Les réglages de la salle sont gardés.
+            </span>
             <BoutonSecondaire onClick={() => setArreterEssai(true)} style="height: 46px; font-size: 15px">
               Arrêter l'essai maintenant
             </BoutonSecondaire>
@@ -148,17 +175,26 @@ export function Reglages() {
             <Surtitre>Soucis signalés · {soucis.length}</Surtitre>
             <span style="font-size: 13px; font-weight: 700; color: #4F5659">Une page avec les captures, à envoyer à Mewen.</span>
             <div style="display: flex; gap: 8px">
-              <button onClick={() => void envoyerSoucis(soucis, aujourdhui).then(setMessageSoucis)} style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800">
+              <button
+                onClick={() => void envoyerSoucis(soucis, aujourdhui).then(setMessageSoucis)}
+                style="flex: 1; height: 46px; border: none; border-radius: 23px; background: #2A72B5; color: #FFFFFF; font-size: 15px; font-weight: 800"
+              >
                 Envoyer à Mewen
               </button>
-              <button onClick={() => setEffacerSoucis(true)} style="flex: 1; height: 46px; border: 2px solid #8CC9A3; border-radius: 23px; background: #FFFFFF; color: #2E6B45; font-size: 15px; font-weight: 800">
+              <button
+                onClick={() => setEffacerSoucis(true)}
+                style="flex: 1; height: 46px; border: 2px solid #8CC9A3; border-radius: 23px; background: #FFFFFF; color: #2E6B45; font-size: 15px; font-weight: 800"
+              >
                 Effacer
               </button>
             </div>
             {messageSoucis && <span style="font-size: 13px; font-weight: 800; color: #2E6B45">{messageSoucis}</span>}
           </div>
         )}
-        <button onClick={() => setEffacement('question')} style="border: none; background: none; min-height: 44px; font-size: 14px; font-weight: 800; color: #4F5659; text-decoration: underline">
+        <button
+          onClick={() => setEffacement('question')}
+          style="border: none; background: none; min-height: 44px; font-size: 14px; font-weight: 800; color: #4F5659; text-decoration: underline"
+        >
           Tout effacer et repartir de zéro
         </button>
       </div>
@@ -168,7 +204,7 @@ export function Reglages() {
           <span style="font-size: 16px; font-weight: 700; color: #4F5659">
             {effacement === 'question'
               ? "Séances, charges, notes, biche et réglages : tout s'en va de ce téléphone. L'app sera comme au premier jour. Pour garder une trace, exporte d'abord une copie."
-              : "Dernière question. Sans copie exportée, on ne peut pas revenir en arrière."}
+              : 'Dernière question. Sans copie exportée, on ne peut pas revenir en arrière.'}
           </span>
           <BoutonPrincipal onClick={() => setEffacement(null)}>Garder mes données</BoutonPrincipal>
           <BoutonSecondaire
@@ -184,7 +220,10 @@ export function Reglages() {
       {arreterEssai && (
         <Feuille label="Arrêter l'essai" onFermer={() => setArreterEssai(false)}>
           <h2 style="font-size: 24px">Arrêter la semaine d'essai ?</h2>
-          <span style="font-size: 16px; font-weight: 700; color: #4F5659">Les séances, charges et notes de l'essai sont effacées. Les réglages de la salle sont gardés. Le vrai programme commence le {dateLongue(reel.depart)}.</span>
+          <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+            Les séances, charges et notes de l'essai sont effacées. Les réglages de la salle sont gardés. Le vrai programme commence le{' '}
+            {dateLongue(reel.depart)}.
+          </span>
           <div style="display: flex; gap: 10px; align-items: center">
             <BoutonSecondaire onClick={() => setArreterEssai(false)} style="flex: 1">
               Continuer l'essai
@@ -218,7 +257,9 @@ export function Reglages() {
       {disque && (
         <Feuille label="Mon plus petit disque" onFermer={() => setDisque(false)}>
           <h2 style="font-size: 24px">Mon plus petit disque</h2>
-          <span style="font-size: 15px; font-weight: 700; color: #4F5659">Le plus petit disque de ta salle, pour les barres et la presse. Toutes les hausses s'adaptent.</span>
+          <span style="font-size: 15px; font-weight: 700; color: #4F5659">
+            Le plus petit disque de ta salle, pour les barres et la presse. Toutes les hausses s'adaptent.
+          </span>
           <div style="display: flex; gap: 8px">
             {([1250, 2500, 5000] as TailleDisque[]).map((t) => {
               const actif = app.materiel.plusPetitDisque === t;
@@ -252,7 +293,9 @@ export function Reglages() {
           ) : (
             <>
               <h2 style="font-size: 24px">Tout remplacer par cette copie ?</h2>
-              <span style="font-size: 16px; font-weight: 700; color: #4F5659">Les données actuelles du téléphone sont remplacées par celles du fichier.</span>
+              <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+                Les données actuelles du téléphone sont remplacées par celles du fichier.
+              </span>
               <div style="display: flex; gap: 10px; align-items: center">
                 <BoutonSecondaire onClick={() => setAImporter(null)} style="flex: 1">
                   Annuler

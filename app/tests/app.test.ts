@@ -39,7 +39,7 @@ function semaineComplete(app: EtatApp, w: number, passer: string[] = []): EtatAp
   return app;
 }
 
-describe('L\'app entière', () => {
+describe("L'app entière", () => {
   it('semaine 1 : séance test de chaque exercice, puis progression la semaine suivante', () => {
     let app = nouvelleApp(DEPART);
     const p = preparer(app, seancesDeLaSemaine(app, jour(1))[0]!, 1, jour(1));
@@ -121,6 +121,8 @@ describe('Mon corps', () => {
     app = semaineComplete(app, 1);
     const m = seriesParMuscle(app, jour(1), jour(1, 6));
     // Semaine 1 : fessiers 8 (RDL, hip thrust machine, step-up, abduction), ischios 2 (RDL), quadriceps 2 (step-up)
-    expect([m.fessiers, m.ischios, m.quadriceps, m.biceps, m.triceps, m.dos, m.arriereEpaule, m.pecs, m.epaules, m.abdos]).toEqual([8, 2, 2, 3, 3, 4, 2, 2, 2, 2]);
+    expect([m.fessiers, m.ischios, m.quadriceps, m.biceps, m.triceps, m.dos, m.arriereEpaule, m.pecs, m.epaules, m.abdos]).toEqual([
+      8, 2, 2, 3, 3, 4, 2, 2, 2, 2,
+    ]);
   });
 });

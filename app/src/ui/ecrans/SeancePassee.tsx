@@ -36,38 +36,42 @@ function EntreePassee({ j, materiel }: { j: EntreeJournal; materiel: Materiel })
   const puce = 'font-size: 14px; font-weight: 800; background: #FFFFFF; color: #2E6B45; padding: 6px 12px; border-radius: 14px';
   return (
     <>
-        <div style="background: #E2F1E6; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
-          <h2 style="font-size: 26px">{NOM_SEANCE[j.seance]}</h2>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            {j.dureeMin ? <span style={puce}>{texteDureeReelle(j.dureeMin)}</span> : null}
-            <span style={puce}>
-              {series} série{series > 1 ? 's' : ''}
-            </span>
-            {j.ressenti && <span style={puce}>Ressenti : {j.ressenti}</span>}
-            {j.allegee && <span style={puce}>Allégée</span>}
-          </div>
+      <div style="background: #E2F1E6; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="font-size: 26px">{NOM_SEANCE[j.seance]}</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          {j.dureeMin ? <span style={puce}>{texteDureeReelle(j.dureeMin)}</span> : null}
+          <span style={puce}>
+            {series} série{series > 1 ? 's' : ''}
+          </span>
+          {j.ressenti && <span style={puce}>Ressenti : {j.ressenti}</span>}
+          {j.allegee && <span style={puce}>Allégée</span>}
         </div>
-        <div style={`${CARTE_LEGERE}; padding: 4px 16px; display: flex; flex-direction: column`}>
-          {j.exos.map((x, k) => {
-            const premiere = x.series[0];
-            const cibles = [...new Set(x.series.map((s) => s.cible))];
-            const droite = x.faites === 0 ? 'Passé' : cibles.length === 1 ? `${x.faites} × ${cibles[0]}` : x.series.map((s) => s.cible).join(', ');
-            const charge = premiere ? texteCharge(premiere.charge, materiel) : '';
-            const avis = x.avis ? ` · ${x.avis}` : '';
-            return (
-              <div key={k} style={`padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; ${k > 0 ? 'border-top: 1px solid #EEEBE6' : ''}`}>
-                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-                  <span style="font-size: 16px; font-weight: 800">{exercice(x.exo).nom}</span>
-                  <span style="font-size: 13px; font-weight: 700; color: #4F5659">
-                    {charge}
-                    {avis}
-                  </span>
+      </div>
+      <div style={`${CARTE_LEGERE}; padding: 4px 16px; display: flex; flex-direction: column`}>
+        {j.exos.map((x, k) => {
+          const premiere = x.series[0];
+          const cibles = [...new Set(x.series.map((s) => s.cible))];
+          const droite =
+            x.faites === 0 ? 'Passé' : cibles.length === 1 ? `${x.faites} × ${cibles[0]}` : x.series.map((s) => s.cible).join(', ');
+          const charge = premiere ? texteCharge(premiere.charge, materiel) : '';
+          const avis = x.avis ? ` · ${x.avis}` : '';
+          return (
+            <div
+              key={k}
+              style={`padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; ${k > 0 ? 'border-top: 1px solid #EEEBE6' : ''}`}
+            >
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                <span style="font-size: 16px; font-weight: 800">{exercice(x.exo).nom}</span>
+                <span style="font-size: 13px; font-weight: 700; color: #4F5659">
+                  {charge}
+                  {avis}
                 </span>
-                <span style="font-size: 14px; font-weight: 800; color: #2E6B45; white-space: nowrap">{droite}</span>
-              </div>
-            );
-          })}
-        </div>
+              </span>
+              <span style="font-size: 14px; font-weight: 800; color: #2E6B45; white-space: nowrap">{droite}</span>
+            </div>
+          );
+        })}
+      </div>
     </>
   );
 }

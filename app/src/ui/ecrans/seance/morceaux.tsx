@@ -37,7 +37,18 @@ export function Progression(p: { film: Film; onQuitter: () => void }) {
       <BoutonRond label="Quitter la séance" icone="croix" onClick={p.onQuitter} />
       <div style="flex: 1; display: flex; gap: 4px" aria-hidden="true">
         {Array.from({ length: total }, (_, k) => {
-          const c = e.t === 'echauffement' ? (k < fait ? '#2A72B5' : k === courant ? '#8CC9A3' : '#E6E1DA') : fini(f, k) ? '#2A72B5' : k === courant ? '#8CC9A3' : '#E6E1DA';
+          const c =
+            e.t === 'echauffement'
+              ? k < fait
+                ? '#2A72B5'
+                : k === courant
+                  ? '#8CC9A3'
+                  : '#E6E1DA'
+              : fini(f, k)
+                ? '#2A72B5'
+                : k === courant
+                  ? '#8CC9A3'
+                  : '#E6E1DA';
           return <span key={k} style={`flex: 1; height: 8px; border-radius: 4px; background: ${c}`} />;
         })}
       </div>
@@ -54,8 +65,16 @@ export function Tuile(p: { titre: string; valeur: string; jaune?: boolean; large
     <div
       style={`${p.jaune ? 'background: #FCE7A8' : 'background: #FFFFFF; box-shadow: 0 3px 10px rgba(45,52,54,.06)'}; border-radius: 20px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; ${p.large ? 'grid-column: 1 / -1' : ''}`}
     >
-      <span style={`font-size: 12px; font-weight: 800; color: ${p.jaune ? '#6B4E00' : '#6A7175'}; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap`}>{p.titre}</span>
-      <span style={`font-family: Fredoka, sans-serif; font-size: ${long ? 18 : 24}px; font-weight: 600; text-align: center; line-height: 1.15`}>{p.valeur}</span>
+      <span
+        style={`font-size: 12px; font-weight: 800; color: ${p.jaune ? '#6B4E00' : '#6A7175'}; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap`}
+      >
+        {p.titre}
+      </span>
+      <span
+        style={`font-family: Fredoka, sans-serif; font-size: ${long ? 18 : 24}px; font-weight: 600; text-align: center; line-height: 1.15`}
+      >
+        {p.valeur}
+      </span>
     </div>
   );
 }

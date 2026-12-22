@@ -18,7 +18,10 @@ export function Rappels() {
   return (
     <>
       {bilan && (
-        <button onClick={() => aller({ nom: 'bilan' })} style={`${CARTE_LEGERE}; border: none; padding: 14px 16px; display: flex; align-items: center; gap: 10px; text-align: left`}>
+        <button
+          onClick={() => aller({ nom: 'bilan' })}
+          style={`${CARTE_LEGERE}; border: none; padding: 14px 16px; display: flex; align-items: center; gap: 10px; text-align: left`}
+        >
           <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
             <Surtitre>Bilan · semaine 13</Surtitre>
             <span style="font-size: 16px; font-weight: 800">Sur quoi tu veux insister ?</span>
@@ -29,7 +32,9 @@ export function Rappels() {
       {dimanche && (
         <div style="background: #DCEEFB; border-radius: 20px; padding: 10px 14px; display: flex; align-items: center; gap: 10px">
           <Biche palier={b.palier} dort={!b.eveillee} taille={44} />
-          <span style="flex: 1; font-size: 14px; font-weight: 700; color: #24364A">Dimanche : pense à exporter une copie de tes données.</span>
+          <span style="flex: 1; font-size: 14px; font-weight: 700; color: #24364A">
+            Dimanche : pense à exporter une copie de tes données.
+          </span>
           <button
             onClick={() => {
               ecrireMemo({ ...lireMemo(), rappelVu: aujourdhui });

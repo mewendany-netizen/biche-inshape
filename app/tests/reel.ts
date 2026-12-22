@@ -10,7 +10,9 @@ function estReelle(c: Charge, r: RegleExo, m: Materiel): boolean {
     case 'barre':
       return eq.type === 'barre' && c.barre === eq.barre && c.parCote >= 0 && c.parCote % m.plusPetitDisque === 0;
     case 'disques':
-      return eq.type === 'machine' && reglageMachine(m, c.machine).type === 'disques' && c.parCote >= 0 && c.parCote % m.plusPetitDisque === 0;
+      return (
+        eq.type === 'machine' && reglageMachine(m, c.machine).type === 'disques' && c.parCote >= 0 && c.parCote % m.plusPetitDisque === 0
+      );
     case 'crans':
       return eq.type === 'machine' && reglageMachine(m, c.machine).type === 'crans' && Number.isInteger(c.cran) && c.cran >= 1;
     case 'corps':
@@ -21,4 +23,3 @@ function estReelle(c: Charge, r: RegleExo, m: Materiel): boolean {
       return eq.type === 'liste' && eq.valeurs.includes(c.g);
   }
 }
-

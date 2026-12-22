@@ -96,7 +96,8 @@ export function placerSemaine(
     const toutes = restantes.filter((_, k) => choix[k] !== null).length;
     let desordre = 0;
     const places = restantes.map((s, k) => ({ s, j: choix[k] })).filter((x) => x.j !== null) as { s: SeanceAPlacer; j: number }[];
-    for (let a = 0; a < places.length; a++) for (let b = a + 1; b < places.length; b++) if ((places[a] as { j: number }).j > (places[b] as { j: number }).j) desordre++;
+    for (let a = 0; a < places.length; a++)
+      for (let b = a + 1; b < places.length; b++) if ((places[a] as { j: number }).j > (places[b] as { j: number }).j) desordre++;
     const ecart = places.reduce((n, x) => n + Math.abs(x.j - x.s.jour), 0);
     const score = [-obligatoires, -toutes, desordre, ecart];
     if (meilleur === null || comparer(score, meilleur.score) < 0) meilleur = { poses: [...choix], score };

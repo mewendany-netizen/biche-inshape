@@ -12,12 +12,27 @@ const nombre: Test = (x) => typeof x === 'number' && Number.isFinite(x);
 const texte: Test = (x) => typeof x === 'string';
 const booleen: Test = (x) => typeof x === 'boolean';
 const exo: Test = (x) => EXOS.has(x);
-const ou = (...tests: Test[]): Test => (x) => tests.some((t) => t(x));
+const ou =
+  (...tests: Test[]): Test =>
+  (x) =>
+    tests.some((t) => t(x));
 const vide: Test = (x) => x === null || x === undefined;
-const parmi = (...l: unknown[]): Test => (x) => l.includes(x);
-const liste = (t: Test): Test => (x) => Array.isArray(x) && x.every(t);
-const table = (cle: Test, t: Test): Test => (x) => objet(x) && Object.entries(x).every(([k, v]) => cle(k) && t(v));
-const forme = (champs: Record<string, Test>): Test => (x) => objet(x) && Object.entries(champs).every(([k, t]) => t(x[k]));
+const parmi =
+  (...l: unknown[]): Test =>
+  (x) =>
+    l.includes(x);
+const liste =
+  (t: Test): Test =>
+  (x) =>
+    Array.isArray(x) && x.every(t);
+const table =
+  (cle: Test, t: Test): Test =>
+  (x) =>
+    objet(x) && Object.entries(x).every(([k, v]) => cle(k) && t(v));
+const forme =
+  (champs: Record<string, Test>): Test =>
+  (x) =>
+    objet(x) && Object.entries(champs).every(([k, t]) => t(x[k]));
 
 /** Un vrai jour du calendrier, « AAAA-MM-JJ » (le 31 février est refusé). */
 export const estDate: Test = (x) => {
@@ -111,7 +126,16 @@ export function filmUtilisable(x: unknown): x is Film {
   const bonneForme = forme({
     date: estDate,
     debut: nombre,
-    preparee: forme({ semaine: nombre, seance: forme({ id: seance, nom: texte, blocs: liste(forme({ emplacement: texte, items: Array.isArray })), ajustements: liste(texte) }), exos: liste(exoPrepare) }),
+    preparee: forme({
+      semaine: nombre,
+      seance: forme({
+        id: seance,
+        nom: texte,
+        blocs: liste(forme({ emplacement: texte, items: Array.isArray })),
+        ajustements: liste(texte),
+      }),
+      exos: liste(exoPrepare),
+    }),
     deroulements: liste(deroulement),
     passes: liste(booleen),
     avis: liste(avis),

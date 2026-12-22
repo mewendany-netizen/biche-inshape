@@ -30,15 +30,21 @@ export function FeuilleRemplacer(p: { film: Film; k: number; aller: (f: Film) =>
       <h2 style="font-size: 24px">Remplacer {nomExo(x)}</h2>
       {impossible ? (
         <>
-          <span style="font-size: 16px; font-weight: 700; color: #4F5659">Aucun exercice ne peut le remplacer aujourd'hui. Tu peux le passer.</span>
+          <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+            Aucun exercice ne peut le remplacer aujourd'hui. Tu peux le passer.
+          </span>
           <BoutonPrincipal onClick={passer}>Passer cet exercice</BoutonPrincipal>
         </>
       ) : (
         <>
-          <span style="font-size: 16px; font-weight: 700; color: #4F5659">L'app propose un exercice qui vise les mêmes muscles, avec les mêmes séries.</span>
+          <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+            L'app propose un exercice qui vise les mêmes muscles, avec les mêmes séries.
+          </span>
           <BoutonSecondaire onClick={() => choisir('prise')}>La machine est prise</BoutonSecondaire>
           <BoutonSecondaire onClick={() => choisir('douleur')}>J'ai mal</BoutonSecondaire>
-          {proposerPasDisponible(app, x.item.exo) && <BoutonSecondaire onClick={() => choisir('absent')}>Pas disponible dans ma salle</BoutonSecondaire>}
+          {proposerPasDisponible(app, x.item.exo) && (
+            <BoutonSecondaire onClick={() => choisir('absent')}>Pas disponible dans ma salle</BoutonSecondaire>
+          )}
         </>
       )}
     </Feuille>

@@ -16,10 +16,15 @@ export function ProgrammeFini() {
         </div>
         <BoutonReglages />
       </div>
-      <button onClick={() => aller({ nom: 'biche' })} style="border: none; background: #FCE7A8; border-radius: 28px; padding: 14px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+      <button
+        onClick={() => aller({ nom: 'biche' })}
+        style="border: none; background: #FCE7A8; border-radius: 28px; padding: 14px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 4px"
+      >
         <Biche palier={25} taille={140} />
         <h2 style="font-size: 24px">25 semaines, mission accomplie</h2>
-        <span style="font-size: 15px; font-weight: 700; color: #4A3A00; text-align: center">Ta biche est au sommet. Tout ton historique est gardé.</span>
+        <span style="font-size: 15px; font-weight: 700; color: #4A3A00; text-align: center">
+          Ta biche est au sommet. Tout ton historique est gardé.
+        </span>
       </button>
       <BoutonSecondaire onClick={() => aller({ nom: 'calendrier' })}>Mon calendrier</BoutonSecondaire>
       <BoutonSecondaire onClick={() => aller({ nom: 'en-plus' })}>+ Faire une séance en plus</BoutonSecondaire>

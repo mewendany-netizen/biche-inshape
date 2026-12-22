@@ -52,7 +52,7 @@ describe('Le programme avance en semaines faites', () => {
 });
 
 describe('La biche', () => {
-  it('grandit le dimanche d\'une semaine qui a compté ; palier = semaine du programme', () => {
+  it("grandit le dimanche d'une semaine qui a compté ; palier = semaine du programme", () => {
     const seances = [jour(1, 0)];
     expect(palierBiche(DEPART, seances, jour(1, 5))).toBe(1);
     expect(palierBiche(DEPART, seances, jour(1, 6))).toBe(2); // dimanche
@@ -61,7 +61,7 @@ describe('La biche', () => {
     expect(palierBiche(DEPART, seances, jour(2, 6))).toBe(2);
     expect(palierBiche(DEPART, seances, jour(3, 0))).toBe(2);
   });
-  it('palier toujours égal à la semaine du programme, sauf le dimanche d\'une semaine qui a compté', () => {
+  it("palier toujours égal à la semaine du programme, sauf le dimanche d'une semaine qui a compté", () => {
     const vides = new Set([4, 7, 8, 9, 10, 11]);
     const seances: string[] = [];
     for (let w = 1; w <= 30; w++) if (!vides.has(w)) seances.push(jour(w, 1));

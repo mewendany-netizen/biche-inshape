@@ -21,7 +21,7 @@ export default tseslint.config(
   },
   { files: ['src/moteur/**'], rules: interdit(['ui', 'stockage'], 'Le moteur ne connaît ni les écrans ni le téléphone.') },
   { files: ['src/stockage/**'], rules: interdit(['ui'], 'Le stockage ne connaît pas les écrans.') },
-  { files: ['src/ui/*.{ts,tsx}'], ignores: ['src/ui/App.tsx'], rules: interdit(['ecrans'], "Seul App.tsx ouvre les écrans.") },
+  { files: ['src/ui/*.{ts,tsx}'], ignores: ['src/ui/App.tsx'], rules: interdit(['ecrans'], 'Seul App.tsx ouvre les écrans.') },
   {
     files: ['src/ui/ecrans/*.tsx'],
     rules: { 'no-restricted-imports': ['error', { patterns: [{ group: ['./*'], message: "Un écran n'importe pas un autre écran." }] }] },

@@ -92,7 +92,19 @@ export function ecouterErreurs(page: Page): string[] {
   return l;
 }
 
-const SUITE = ['Suivant', 'Lancer le chrono', 'Fait', "C'est parti", 'Série terminée', '2 à 4', 'Terminé', 'Continuer', 'Valider', 'Non, aucune', "Retour à l'accueil"];
+const SUITE = [
+  'Suivant',
+  'Lancer le chrono',
+  'Fait',
+  "C'est parti",
+  'Série terminée',
+  '2 à 4',
+  'Terminé',
+  'Continuer',
+  'Valider',
+  'Non, aucune',
+  "Retour à l'accueil",
+];
 
 /** Déroule la séance en touchant les vrais boutons ; les chronos sont accélérés. Rend la liste des écrans vus. */
 export async function derouler(page: Page, jusqua?: RegExp): Promise<string[]> {

@@ -74,7 +74,13 @@ export interface Criteres {
   tractionsSansAide: boolean;
 }
 
-export const CRITERES_AUCUN: Criteres = { plancheLestee: false, developpeCoucheBarre: false, rowingBarre: false, rollOut: false, tractionsSansAide: false };
+export const CRITERES_AUCUN: Criteres = {
+  plancheLestee: false,
+  developpeCoucheBarre: false,
+  rowingBarre: false,
+  rollOut: false,
+  tractionsSansAide: false,
+};
 
 export interface ContexteSemaine {
   /** Semaine du programme, 1 à 25. */
@@ -108,9 +114,10 @@ export function reserve(semaine: number): string {
 /** « Dos · Bras · Épaules · Pecs · Abdos » : les zones de la séance, dans l'ordre où elles arrivent. */
 export function zonesDeLaSeance(s: Seance): Zone[] {
   const res: Zone[] = [];
-  for (const b of s.blocs) for (const i of b.items) {
-    const z = exercice(i.exo).zone;
-    if (!res.includes(z)) res.push(z);
-  }
+  for (const b of s.blocs)
+    for (const i of b.items) {
+      const z = exercice(i.exo).zone;
+      if (!res.includes(z)) res.push(z);
+    }
   return res;
 }

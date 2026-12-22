@@ -12,7 +12,15 @@ export function srcBiche(palier: number, dort: boolean): string {
 
 export function Biche(p: { palier: number; dort?: boolean; taille: number }) {
   const label = `La biche, palier ${p.palier} sur 25${p.dort ? ', endormie' : ''}`;
-  return <img src={srcBiche(p.palier, p.dort ?? false)} alt={label} width={p.taille} height={p.taille} style={`width: ${p.taille}px; height: ${p.taille}px; display: block`} />;
+  return (
+    <img
+      src={srcBiche(p.palier, p.dort ?? false)}
+      alt={label}
+      width={p.taille}
+      height={p.taille}
+      style={`width: ${p.taille}px; height: ${p.taille}px; display: block`}
+    />
+  );
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -111,7 +119,9 @@ export function Silhouettes(p: { couleurs: CouleursSilhouette; labelFace: string
   const w = Math.round((h * 140) / 300);
   const une = (titre: string, label: string, html: string) => (
     <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0">
-      {p.titres && <span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #5F676B">{titre}</span>}
+      {p.titres && (
+        <span style="font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #5F676B">{titre}</span>
+      )}
       <svg role="img" aria-label={label} width={w} height={h} viewBox={VIEWBOX_SILHOUETTE} dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   );

@@ -10,7 +10,11 @@ const rang = (z: Zone) => PRIORITE_ZONES.indexOf(z);
 
 export const items = (x: Seance) => x.blocs.flatMap((b) => b.items);
 
-const copie = (x: Seance): Seance => ({ ...x, ajustements: [...x.ajustements], blocs: x.blocs.map((b) => ({ ...b, items: b.items.map((i) => ({ ...i })) })) });
+const copie = (x: Seance): Seance => ({
+  ...x,
+  ajustements: [...x.ajustements],
+  blocs: x.blocs.map((b) => ({ ...b, items: b.items.map((i) => ({ ...i })) })),
+});
 
 function aDesExosDe(x: Seance, z: Zone): boolean {
   return items(x).some((i) => exercice(i.exo).zone === z);
@@ -21,11 +25,13 @@ function voisines(app: EtatApp, aujourdhui: DateISO): { date: DateISO; zones: Se
   const res: { date: DateISO; zones: Set<Zone> }[] = [];
   const proches = [ajouterJours(aujourdhui, -1), ajouterJours(aujourdhui, 1)];
   for (const j of app.journal) {
-    if (proches.includes(j.date)) res.push({ date: j.date, zones: new Set(j.exos.filter((x) => x.faites > 0).map((x) => exercice(x.exo).zone)) });
+    if (proches.includes(j.date))
+      res.push({ date: j.date, zones: new Set(j.exos.filter((x) => x.faites > 0).map((x) => exercice(x.exo).zone)) });
   }
   for (const p of planDeLaSemaine(app, aujourdhui)) {
     if (p.statut !== 'a-venir' || p.date === null) continue;
-    if (p.date === ajouterJours(aujourdhui, 1)) res.push({ date: p.date, zones: new Set(items(p.seance).map((i) => exercice(i.exo).zone)) });
+    if (p.date === ajouterJours(aujourdhui, 1))
+      res.push({ date: p.date, zones: new Set(items(p.seance).map((i) => exercice(i.exo).zone)) });
   }
   return res;
 }
@@ -56,9 +62,14 @@ function egalesSeances(a: Seance, b: Seance): boolean {
 export function appliquerFocus(app: EtatApp, seance: Seance, z: Zone, aujourdhui: DateISO): Seance {
   const x = copie(seance);
   const semaine = semaineDuProgramme(app, aujourdhui);
-  const fessiers = () => items(x).filter((i) => exercice(i.exo).zone === 'fessiers').reduce((n, i) => n + i.series, 0);
+  const fessiers = () =>
+    items(x)
+      .filter((i) => exercice(i.exo).zone === 'fessiers')
+      .reduce((n, i) => n + i.series, 0);
   if (aDesExosDe(x, z)) {
-    const cibles = items(x).filter((i) => exercice(i.exo).zone === z).sort((a, b) => Number(exercice(b.exo).incontournable) - Number(exercice(a.exo).incontournable));
+    const cibles = items(x)
+      .filter((i) => exercice(i.exo).zone === z)
+      .sort((a, b) => Number(exercice(b.exo).incontournable) - Number(exercice(a.exo).incontournable));
     const cible = cibles[0];
     if (!cible) return seance;
     const blocDe = (i: Item) => x.blocs.find((b) => b.items.includes(i)) as Bloc;
@@ -81,9 +92,16 @@ export function appliquerFocus(app: EtatApp, seance: Seance, z: Zone, aujourdhui
   }
   // Exercices de la zone : ceux de la semaine d'abord (⭐ en premier), puis ceux du plan de la bibliothèque.
   const presents = new Set(items(x).map((i) => i.exo));
-  const semaineZ = seancesDeReference(app, aujourdhui).flatMap(items).map((i) => exercice(i.exo)).filter((e) => e.zone === z);
+  const semaineZ = seancesDeReference(app, aujourdhui)
+    .flatMap(items)
+    .map((i) => exercice(i.exo))
+    .filter((e) => e.zone === z);
   const candidats: Exercice[] = [];
-  for (const e of [...semaineZ.filter((e) => e.incontournable), ...semaineZ, ...EXERCICES.filter((e) => e.zone === z && e.statut === 'plan')]) {
+  for (const e of [
+    ...semaineZ.filter((e) => e.incontournable),
+    ...semaineZ,
+    ...EXERCICES.filter((e) => e.zone === z && e.statut === 'plan'),
+  ]) {
     if (!presents.has(e.id) && !app.indisponibles.includes(e.id) && !candidats.includes(e)) candidats.push(e);
   }
   // Exercices remplacés : jamais les abdos ni un superset ; d'abord les non incontournables, des zones les moins

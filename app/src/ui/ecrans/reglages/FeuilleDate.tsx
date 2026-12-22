@@ -20,7 +20,11 @@ export function FeuilleDate(p: { onFermer: () => void }) {
         <span class="visuellement-cache">Date de départ</span>
         <input type="date" value={d} min={min} max={max} onInput={(ev) => setD((ev.currentTarget as HTMLInputElement).value)} />
       </label>
-      {dejaCommence && <span style="font-size: 14px; font-weight: 700; color: #6B4E00">Attention : les semaines du programme sont recomptées depuis cette date.</span>}
+      {dejaCommence && (
+        <span style="font-size: 14px; font-weight: 700; color: #6B4E00">
+          Attention : les semaines du programme sont recomptées depuis cette date.
+        </span>
+      )}
       <BoutonPrincipal
         disabled={!valable}
         onClick={() => {

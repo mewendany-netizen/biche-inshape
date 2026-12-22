@@ -1,8 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import type { Charge } from '../src/moteur/charges';
 import { avecHalteres, avecMachine, materielParDefaut } from '../src/moteur/materiel';
-import { type EtatExo, appliquerMateriel, cloturer, corrigerCharge, demarrer, nouvelEtat, pasPlusFin, serieCourante, valider } from '../src/moteur/progression';
-import { ABDUCTION, CHEST_PRESS, ELEVATIONS, GAINAGE_LATERAL, HIP_THRUST_BARRE, PLANCHE_LESTEE, RDL, RETOUR_BIEN, ROWING, SQUAT_GOBELET, TRACTIONS, faire, seance } from './aides';
+import {
+  type EtatExo,
+  appliquerMateriel,
+  cloturer,
+  corrigerCharge,
+  demarrer,
+  nouvelEtat,
+  pasPlusFin,
+  serieCourante,
+  valider,
+} from '../src/moteur/progression';
+import {
+  ABDUCTION,
+  CHEST_PRESS,
+  ELEVATIONS,
+  GAINAGE_LATERAL,
+  HIP_THRUST_BARRE,
+  PLANCHE_LESTEE,
+  RDL,
+  RETOUR_BIEN,
+  ROWING,
+  SQUAT_GOBELET,
+  TRACTIONS,
+  faire,
+  seance,
+} from './aides';
 
 const M = materielParDefaut();
 const h = (gr: number, nb: 1 | 2 = 2): Charge => ({ type: 'halteres', nb, g: gr });
@@ -50,7 +74,7 @@ describe('Séance test (calibrage)', () => {
     d = valider(d, ELEVATIONS, M, '0-1');
     expect(serieCourante(d)).toMatchObject({ charge: h(1000), cible: 6 });
   });
-  it('les tractions et les gainages n\'ont pas de séance test à questions', () => {
+  it("les tractions et les gainages n'ont pas de séance test à questions", () => {
     expect(nouvelEtat(TRACTIONS, M).phase).toEqual({ nom: 'normal' });
     expect(nouvelEtat(GAINAGE_LATERAL, M).phase).toEqual({ nom: 'normal' });
     expect(demarrer(TRACTIONS, nouvelEtat(TRACTIONS, M), M, { series: 3, allegee: false }).series.every((s) => !s.question)).toBe(true);
@@ -59,7 +83,7 @@ describe('Séance test (calibrage)', () => {
 
 describe('Progression double', () => {
   const e0 = calibre(nouvelEtat(RDL, M), h(3000), 10);
-  it('+1 répétition par séance tant qu\'il n\'y a ni « dur » ni « trop dur »', () => {
+  it("+1 répétition par séance tant qu'il n'y a ni « dur » ni « trop dur »", () => {
     expect(seance(RDL, e0, M).cible).toBe(11);
     expect(seance(RDL, e0, M, { ressenti: 'dur' }).cible).toBe(10);
     expect(seance(RDL, e0, M, { avis: 'trop dur' }).cible).toBe(10);
@@ -70,7 +94,7 @@ describe('Progression double', () => {
     expect(seance(ELEVATIONS, e, M).cible).toBe(12);
     expect(seance(ELEVATIONS, { ...e, cible: 19 }, M).cible).toBe(20); // jamais au-dessus du haut
   });
-  it('« trop dur » deux fois de suite : charge baissée d\'un pas', () => {
+  it("« trop dur » deux fois de suite : charge baissée d'un pas", () => {
     const e = calibre(nouvelEtat(RDL, M), h(4000), 11);
     const a = seance(RDL, e, M, { avis: 'trop dur' });
     expect(a.charge).toEqual(h(4000));
@@ -87,7 +111,7 @@ describe('Progression double', () => {
     expect(b.charge).toEqual(h(1000));
     expect(b.cible).toBe(8);
   });
-  it('cycle 2 : les répétitions n\'augmentent que sur « bien » ou « trop facile »', () => {
+  it("cycle 2 : les répétitions n'augmentent que sur « bien » ou « trop facile »", () => {
     expect(seance(RDL, e0, M, { cycle: 2, avis: null }).cible).toBe(10);
     expect(seance(RDL, e0, M, { cycle: 2, avis: 'bien' }).cible).toBe(11);
     expect(seance(RDL, e0, M, { cycle: 2, avis: 'trop facile' }).cible).toBe(11);
@@ -115,7 +139,7 @@ describe('Hausse de charge : pas de 10 % ou moins', () => {
 });
 
 describe('Hausse de charge : pas de 10 à 25 %', () => {
-  it('8-12 → monte jusqu\'à 15, puis le pas, puis repart du bas', () => {
+  it("8-12 → monte jusqu'à 15, puis le pas, puis repart du bas", () => {
     const e = calibre(nouvelEtat(ROWING, M), h(5000, 1), 12);
     let s = seance(ROWING, e, M, { semaine: 6 });
     expect(s.phase).toEqual({ nom: 'depassement' });
@@ -128,7 +152,7 @@ describe('Hausse de charge : pas de 10 à 25 %', () => {
     expect(s.cible).toBe(8);
     expect(s.phase).toEqual({ nom: 'normal' });
   });
-  it('10-20 → monte jusqu\'à 25 sur les fourchettes larges', () => {
+  it("10-20 → monte jusqu'à 25 sur les fourchettes larges", () => {
     const e = calibre(nouvelEtat(ELEVATIONS, M), h(5000), 20);
     let s = e;
     for (let i = 0; i < 3; i++) s = seance(ELEVATIONS, s, M, { semaine: 10 + i });
@@ -148,7 +172,7 @@ describe('Hausse de charge : pas de 10 à 25 %', () => {
 
 describe('Hausse de charge : pas de plus de 25 % (montée série par série)', () => {
   const e = calibre(nouvelEtat(ELEVATIONS, M), h(1000), 20);
-  it('seule la 1re série passe à la nouvelle charge, au bas ; les autres restent à l\'ancienne, au haut', () => {
+  it("seule la 1re série passe à la nouvelle charge, au bas ; les autres restent à l'ancienne, au haut", () => {
     const a = seance(ELEVATIONS, e, M, { semaine: 4 });
     expect(a.phase).toEqual({ nom: 'montee', nouvelle: h(2000), series: 1 });
     const d = demarrer(ELEVATIONS, a, M, { series: 3, allegee: false });
@@ -158,7 +182,7 @@ describe('Hausse de charge : pas de plus de 25 % (montée série par série)', (
       [h(1000), 20, false],
     ]);
   });
-  it('« 2 ou plus » : une série de plus à la nouvelle charge, jusqu\'à ce que toutes y soient', () => {
+  it("« 2 ou plus » : une série de plus à la nouvelle charge, jusqu'à ce que toutes y soient", () => {
     let s = seance(ELEVATIONS, e, M, { semaine: 4 });
     s = seance(ELEVATIONS, s, M, { semaine: 4 }, {}, ['2-4']); // même semaine : ce n'est pas une nouvelle hausse
     expect(s.phase).toEqual({ nom: 'montee', nouvelle: h(2000), series: 2 });
@@ -169,12 +193,16 @@ describe('Hausse de charge : pas de plus de 25 % (montée série par série)', (
     expect(s.charge).toEqual(h(2000));
     expect(s.cible).toBe(10);
   });
-  it('« 0 ou 1 » : retour à l\'ancienne charge pour 2 séances, jusqu\'à 5 au-dessus du haut, puis nouvel essai', () => {
+  it("« 0 ou 1 » : retour à l'ancienne charge pour 2 séances, jusqu'à 5 au-dessus du haut, puis nouvel essai", () => {
     let s = seance(ELEVATIONS, e, M, { semaine: 4 });
     s = seance(ELEVATIONS, s, M, { semaine: 5 }, {}, ['0-1']);
     expect(s.phase).toEqual({ nom: 'retour', nouvelle: h(2000), seancesFaites: 0 });
     let d = demarrer(ELEVATIONS, s, M, { series: 3, allegee: false });
-    expect(d.series.map((x) => [x.charge, x.cible])).toEqual([[h(1000), 23], [h(1000), 23], [h(1000), 23]]);
+    expect(d.series.map((x) => [x.charge, x.cible])).toEqual([
+      [h(1000), 23],
+      [h(1000), 23],
+      [h(1000), 23],
+    ]);
     s = seance(ELEVATIONS, s, M, { semaine: 5 });
     d = demarrer(ELEVATIONS, s, M, { series: 3, allegee: false });
     expect(d.series[0]?.cible).toBe(25);
@@ -187,13 +215,15 @@ describe('Hausse de charge : pas de plus de 25 % (montée série par série)', (
     s = seance(ELEVATIONS, s, M, { semaine: 5 }); // 1re séance de retour (haut + 3)
     s = seance(ELEVATIONS, s, M, { semaine: 6, ressenti: 'dur' }); // 2e séance de retour, ressenti « dur »
     expect(s.phase).toEqual({ nom: 'retour', nouvelle: h(2000), seancesFaites: 1 });
-    expect(demarrer(ELEVATIONS, s, M, { series: 3, allegee: false }).series.every((x) => x.charge.type === 'halteres' && x.charge.g === 1000)).toBe(true);
+    expect(
+      demarrer(ELEVATIONS, s, M, { series: 3, allegee: false }).series.every((x) => x.charge.type === 'halteres' && x.charge.g === 1000),
+    ).toBe(true);
     s = seance(ELEVATIONS, s, M, { semaine: 7, avis: 'trop dur' }); // « trop dur » : toujours pas
     expect(s.phase.nom).toBe('retour');
     s = seance(ELEVATIONS, s, M, { semaine: 8 }); // une séance « bien » : le nouvel essai revient
     expect(s.phase).toEqual({ nom: 'montee', nouvelle: h(2000), series: 1 });
   });
-  it('« trop dur » deux fois pendant la montée : retour à l\'ancienne charge, jamais un pas en dessous', () => {
+  it("« trop dur » deux fois pendant la montée : retour à l'ancienne charge, jamais un pas en dessous", () => {
     let s = seance(ELEVATIONS, e, M, { semaine: 4 }); // montée vers 2 kg, ancienne charge 1 kg
     s = { ...s, charge: h(2000), phase: { nom: 'montee', nouvelle: h(3000), series: 1 }, cible: 20 };
     s = seance(ELEVATIONS, s, M, { semaine: 5, avis: 'trop dur' }, {}, ['2-4']);
@@ -203,7 +233,7 @@ describe('Hausse de charge : pas de plus de 25 % (montée série par série)', (
     const d = demarrer(ELEVATIONS, s, M, { series: 3, allegee: false });
     expect(d.series.every((x) => x.charge.type === 'halteres' && x.charge.g === 2000)).toBe(true);
   });
-  it('ressenti « dur » pendant la montée : on n\'ajoute pas de série', () => {
+  it("ressenti « dur » pendant la montée : on n'ajoute pas de série", () => {
     let s = seance(ELEVATIONS, e, M, { semaine: 4 });
     s = seance(ELEVATIONS, s, M, { semaine: 5, ressenti: 'dur' }, {}, ['5+']);
     expect(s.phase).toEqual({ nom: 'montee', nouvelle: h(2000), series: 1 });
@@ -237,7 +267,10 @@ describe('Séance allégée (semaine 13, semaine légère)', () => {
   it('charges −10 %, mêmes répétitions', () => {
     const e = calibre(nouvelEtat(RDL, M), h(10000), 11);
     const d = demarrer(RDL, e, M, { series: 2, allegee: true });
-    expect(d.series.map((s) => [s.charge, s.cible])).toEqual([[h(9000), 11], [h(9000), 11]]);
+    expect(d.series.map((s) => [s.charge, s.cible])).toEqual([
+      [h(9000), 11],
+      [h(9000), 11],
+    ]);
   });
   it('plus petite charge ou garde-fou : la charge reste, répétitions −2', () => {
     const e = calibre(nouvelEtat(ELEVATIONS, M), h(2000), 14);
@@ -272,7 +305,7 @@ describe('Plateau (cycle 2, anti-stagnation)', () => {
   });
 });
 
-describe('Tractions à l\'élastique', () => {
+describe("Tractions à l'élastique", () => {
   const e = nouvelEtat(TRACTIONS, M);
   it('à 3 × 10, élastique plus fin et retour à 6 répétitions', () => {
     let s = e;
@@ -282,7 +315,7 @@ describe('Tractions à l\'élastique', () => {
     expect(s.charge).toEqual({ type: 'elastique', niveau: 1 });
     expect(s.cible).toBe(6);
   });
-  it('« Je n\'ai pas plus fin » : élastique d\'avant, au haut, et la question ne revient plus', () => {
+  it("« Je n'ai pas plus fin » : élastique d'avant, au haut, et la question ne revient plus", () => {
     const s = pasPlusFin(TRACTIONS, { ...e, charge: { type: 'elastique', niveau: 1 }, cible: 6 }, true);
     expect(s.charge).toEqual({ type: 'elastique', niveau: 0 });
     expect(s.cible).toBe(10);
@@ -291,7 +324,7 @@ describe('Tractions à l\'élastique', () => {
 });
 
 describe('Gainages', () => {
-  it('+5 s par séance jusqu\'au haut de la fourchette', () => {
+  it("+5 s par séance jusqu'au haut de la fourchette", () => {
     let s = nouvelEtat(GAINAGE_LATERAL, M);
     expect(s.cible).toBe(20);
     for (let i = 0; i < 6; i++) s = seance(GAINAGE_LATERAL, s, M, { semaine: i });
@@ -316,7 +349,7 @@ describe('Réglages modifiés en cours de route', () => {
     expect(a.phase).toEqual({ nom: 'calibrage', prochaine: null });
     expect(a.charge).toEqual({ type: 'disques', machine: 'chest-press', parCote: 0 });
   });
-  it('correction libre depuis la fiche de l\'exo', () => {
+  it("correction libre depuis la fiche de l'exo", () => {
     const e = calibre(nouvelEtat(RDL, M), h(3000), 11);
     expect(corrigerCharge(RDL, e, M, h(6500)).charge).toEqual(h(6000)); // jamais 6,5 kg
   });

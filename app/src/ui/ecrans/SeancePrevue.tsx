@@ -19,7 +19,12 @@ export function SeancePrevue(p: { seance: IdSeance }) {
   const { app, aujourdhui, demarrer, focus } = useCtx();
   const plan = planDeLaSemaine(app, aujourdhui);
   const sp = plan.find((x) => x.seance.id === p.seance) ?? null;
-  if (!sp) return <div class="ecran"><Entete titre="Séance" /></div>;
+  if (!sp)
+    return (
+      <div class="ecran">
+        <Entete titre="Séance" />
+      </div>
+    );
   const s = seanceDuJour(app, sp.seance, focus, aujourdhui);
   const semaine = semaineReelle(app, aujourdhui).semaineProgramme;
   const prep = preparer(app, s, semaine, aujourdhui);
@@ -52,7 +57,10 @@ export function SeancePrevue(p: { seance: IdSeance }) {
             const d = x.deroulement;
             const s1 = d.series[d.series.length - 1] ?? d.series[0];
             return (
-              <div key={k} style={`padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; ${k > 0 ? 'border-top: 1px solid #EEEBE6' : ''}`}>
+              <div
+                key={k}
+                style={`padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; ${k > 0 ? 'border-top: 1px solid #EEEBE6' : ''}`}
+              >
                 <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
                   <span style="font-size: 16px; font-weight: 800">
                     {exercice(x.item.exo).nom}
@@ -72,12 +80,14 @@ export function SeancePrevue(p: { seance: IdSeance }) {
         </div>
         <span style="font-size: 14px; font-weight: 700; color: #4F5659">Prévue · peut encore changer.</span>
       </div>
-      {(sp.statut === 'aujourdhui' || sp.statut === 'a-venir' || sp.statut === 'a-placer') && sp.date !== null && sp.date < ajouterJours(lundiDe(aujourdhui), 7) && (
-        <BoutonPrincipal onClick={() => demarrer(sp.seance)} style="flex-shrink: 0">
-          <IconePlay />
-          {sp.statut === 'aujourdhui' ? 'Démarrer' : 'La faire maintenant'}
-        </BoutonPrincipal>
-      )}
+      {(sp.statut === 'aujourdhui' || sp.statut === 'a-venir' || sp.statut === 'a-placer') &&
+        sp.date !== null &&
+        sp.date < ajouterJours(lundiDe(aujourdhui), 7) && (
+          <BoutonPrincipal onClick={() => demarrer(sp.seance)} style="flex-shrink: 0">
+            <IconePlay />
+            {sp.statut === 'aujourdhui' ? 'Démarrer' : 'La faire maintenant'}
+          </BoutonPrincipal>
+        )}
       {sp.statut === 'a-placer' && (
         <BoutonPrincipal onClick={() => demarrer(sp.seance)} style="flex-shrink: 0">
           <IconePlay />

@@ -35,7 +35,14 @@ export function Courbe(p: { points: { date: string; g: number }[] }) {
       <text x="0" y="114" font-size="11" fill="#5F676B" font-family="Nunito, sans-serif" font-weight="700">
         {dec(min)}
       </text>
-      <polyline points={pts.map((q, k) => `${x(k)},${y(q.g)}`).join(' ')} fill="none" stroke="#2A72B5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+      <polyline
+        points={pts.map((q, k) => `${x(k)},${y(q.g)}`).join(' ')}
+        fill="none"
+        stroke="#2A72B5"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
       {pts.map((q, k) => (
         <circle key={k} cx={x(k)} cy={y(q.g)} r="5" fill="#2A72B5" stroke="#FFFFFF" stroke-width="2" />
       ))}
@@ -43,7 +50,16 @@ export function Courbe(p: { points: { date: string; g: number }[] }) {
         const q = pts[k];
         if (!q) return null;
         return (
-          <text key={k} x={x(k)} y="134" font-size="11" fill="#5F676B" font-family="Nunito, sans-serif" font-weight="700" text-anchor="middle">
+          <text
+            key={k}
+            x={x(k)}
+            y="134"
+            font-size="11"
+            fill="#5F676B"
+            font-family="Nunito, sans-serif"
+            font-weight="700"
+            text-anchor="middle"
+          >
             {i === 0 ? jourEtMois(q.date) : String(Number(q.date.slice(8)))}
           </text>
         );

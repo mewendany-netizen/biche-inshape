@@ -50,7 +50,9 @@ export function EtapeChronometree(p: {
       <div class="ecran" style="gap: 16px">
         {p.children}
         <BoutonPrincipal onClick={() => setPhase('compte')} style="margin-top: auto">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4l13 8-13 8z" /></svg>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF">
+            <path d="M7 4l13 8-13 8z" />
+          </svg>
           Lancer le chrono · {duree >= 60 ? minSec(duree) : `${duree} s`}
         </BoutonPrincipal>
         {p.feuilleQuitter}
@@ -60,7 +62,14 @@ export function EtapeChronometree(p: {
   return (
     <div class="ecran" style="gap: 14px">
       {phase === 'compte' && <CompteARebours haut={enTete(p.cote ? 'Côté droit' : p.titre)} onFin={() => setPhase('droit')} />}
-      {phase === 'droit' && <Chrono duree={duree} haut={enTete(p.cote ? 'Côté droit' : p.titre)} ensuite={p.cote ? 'change de côté' : null} onFin={() => (p.cote ? setPhase('change') : p.onFini())} />}
+      {phase === 'droit' && (
+        <Chrono
+          duree={duree}
+          haut={enTete(p.cote ? 'Côté droit' : p.titre)}
+          ensuite={p.cote ? 'change de côté' : null}
+          onFin={() => (p.cote ? setPhase('change') : p.onFini())}
+        />
+      )}
       {phase === 'change' && <ChangeCote haut={p.haut} onFin={() => setPhase('gauche')} />}
       {phase === 'gauche' && <Chrono duree={duree} haut={enTete('Côté gauche')} ensuite={null} onFin={p.onFini} />}
       {p.feuilleQuitter}

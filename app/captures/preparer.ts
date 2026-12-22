@@ -10,6 +10,14 @@ const DATE = new Date('2026-12-01T00:00:00Z');
 mkdirSync(dossier, { recursive: true });
 for (const [nom, s] of Object.entries(SCENARIOS)) {
   const etat = s.etat();
-  writeFileSync(join(dossier, `${nom}.json`), JSON.stringify({ date: s.date, fichier: ecrireFichier(etat, DATE), film: s.film?.(etat) ?? null, essai: s.essai ? ecrireFichier(s.essai(), DATE) : null }));
+  writeFileSync(
+    join(dossier, `${nom}.json`),
+    JSON.stringify({
+      date: s.date,
+      fichier: ecrireFichier(etat, DATE),
+      film: s.film?.(etat) ?? null,
+      essai: s.essai ? ecrireFichier(s.essai(), DATE) : null,
+    }),
+  );
 }
 writeFileSync(join(dossier, 'ecrans.json'), JSON.stringify(ECRANS));

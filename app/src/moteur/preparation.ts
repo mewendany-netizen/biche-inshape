@@ -45,7 +45,15 @@ function derniereFois(app: EtatApp, exo: string): DateISO | null {
 }
 
 /** Prépare un exercice de la séance (charges, approche, dropset, repos). */
-export function preparerItem(app: EtatApp, item: Item, bloc: Bloc, paire: number | null, allegee: boolean, semaine: number, aujourdhui: DateISO): ExoPrepare {
+export function preparerItem(
+  app: EtatApp,
+  item: Item,
+  bloc: Bloc,
+  paire: number | null,
+  allegee: boolean,
+  semaine: number,
+  aujourdhui: DateISO,
+): ExoPrepare {
   const r = regle(item.exo, semaine);
   const e = etatPourItem(app, item, semaine);
   const d = demarrer(r, e, app.materiel, { series: item.series, allegee });
@@ -111,11 +119,26 @@ export function terminer(app: EtatApp, p: SeancePreparee, fin: FinDeSeance, aujo
     });
     if (faitesTotal === 0) return; // exercice passé : il garde sa charge et reprendra là où il en était
     if (estTermine(d)) {
-      const apres = cloturer(r, avant, app.materiel, d, { ressenti: fin.ressenti, avis, semaine: p.semaine, cycle, sansAugmentation: x.sansAugmentation });
+      const apres = cloturer(r, avant, app.materiel, d, {
+        ressenti: fin.ressenti,
+        avis,
+        semaine: p.semaine,
+        cycle,
+        sansAugmentation: x.sansAugmentation,
+      });
       // Rien n'a changé (séance allégée, retour sans augmentation) : l'état enregistré reste tel quel.
       if (apres !== avant) etats[x.item.exo] = apres;
     }
   });
-  const entree: EntreeJournal = { date: aujourdhui, semaine: p.semaine, seance: p.seance.id, enPlus: fin.enPlus ?? false, allegee: p.seance.allegee, ressenti: fin.ressenti, exos, dureeMin: fin.dureeMin ?? null };
+  const entree: EntreeJournal = {
+    date: aujourdhui,
+    semaine: p.semaine,
+    seance: p.seance.id,
+    enPlus: fin.enPlus ?? false,
+    allegee: p.seance.allegee,
+    ressenti: fin.ressenti,
+    exos,
+    dureeMin: fin.dureeMin ?? null,
+  };
   return { ...app, etats, journal: [...app.journal, entree] };
 }

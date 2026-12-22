@@ -27,7 +27,16 @@ test('P05 · la première séance, du début à la fin', async ({ page }) => {
   await ouvrir(page, { date: DEPART, etat: ecrireFichier(nouvelleApp(DEPART)) });
   await bouton(page, 'Démarrer').click();
   const vus = (await derouler(page)).join('\n');
-  for (const t of ['Échauffement', 'Série terminée', 'Tu aurais pu en faire combien de plus', 'Souffle un peu', "Comment c'était", 'Et chaque exo', 'Muscles travaillés aujourd’hui'.replace('’', "'")]) expect(vus.toLowerCase()).toContain(t.toLowerCase());
+  for (const t of [
+    'Échauffement',
+    'Série terminée',
+    'Tu aurais pu en faire combien de plus',
+    'Souffle un peu',
+    "Comment c'était",
+    'Et chaque exo',
+    'Muscles travaillés aujourd’hui'.replace('’', "'"),
+  ])
+    expect(vus.toLowerCase()).toContain(t.toLowerCase());
   await attendreAccueil(page);
   await expect(page.getByText('Séance faite !')).toBeVisible();
   const e = await lire(page);
@@ -122,7 +131,7 @@ async function poserHeure(page: Page, ms: number) {
   await page.goto(url);
 }
 
-test("P07 · app fermée puis rouverte pendant le repos : le chrono ne repart pas de zéro", async ({ page }) => {
+test('P07 · app fermée puis rouverte pendant le repos : le chrono ne repart pas de zéro', async ({ page }) => {
   await horloge(page, '2026-12-16');
   await ouvrir(page, scenario('en-seance'));
   await bouton(page, 'Série terminée').click();
@@ -154,7 +163,11 @@ test('P08 · gainage latéral : un côté puis l’autre, tout seul', async ({ p
   const date = '2026-12-18';
   const a = fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-17');
   await horloge(page, date);
-  await ouvrir(page, { date, etat: ecrireFichier(a), film: enCours(a, date, 'fessiers-b', 2, (f) => ({ t: 'serie', exo: rang(f, 'gainage-lateral') })) });
+  await ouvrir(page, {
+    date,
+    etat: ecrireFichier(a),
+    film: enCours(a, date, 'fessiers-b', 2, (f) => ({ t: 'serie', exo: rang(f, 'gainage-lateral') })),
+  });
   await bouton(page, /Lancer le chrono/).click();
   await expect(page.getByText('Prête ?')).toBeVisible();
   await page.clock.runFor(3100);
@@ -242,7 +255,11 @@ test('P10 · rouverte le lendemain : enregistrée une seule fois', async ({ page
   expect(j[3]).toMatchObject({ date: '2026-12-16', seance: 'haut-du-corps' });
 });
 
-for (const [motif, nom] of [['prise', 'La machine est prise'], ['douleur', "J'ai mal"], ['absent', 'Pas disponible dans ma salle']] as const) {
+for (const [motif, nom] of [
+  ['prise', 'La machine est prise'],
+  ['douleur', "J'ai mal"],
+  ['absent', 'Pas disponible dans ma salle'],
+] as const) {
   test(`P11 · remplacer un exercice (${motif})`, async ({ page }) => {
     await ouvrir(page, scenario('en-seance'));
     const avant = await page.locator('h1').first().innerText();
@@ -309,7 +326,11 @@ test('P13 · « Je n’ai pas d’élastique plus fin »', async ({ page }) => {
   }
   expect(trouve, 'un élastique plus fin est proposé un jour').not.toBeNull();
   const t = trouve!;
-  await ouvrir(page, { date: t.date, etat: ecrireFichier(a), film: enCours(a, t.date, t.id, t.semaine, (f) => ({ t: 'serie', exo: rang(f, 'tractions-elastique') })) });
+  await ouvrir(page, {
+    date: t.date,
+    etat: ecrireFichier(a),
+    film: enCours(a, t.date, t.id, t.semaine, (f) => ({ t: 'serie', exo: rang(f, 'tractions-elastique') })),
+  });
   const avant = await page.locator('#app').innerText();
   await bouton(page, "Je n'ai pas d'élastique plus fin").click();
   await expect.poll(() => page.locator('#app').innerText()).not.toBe(avant);

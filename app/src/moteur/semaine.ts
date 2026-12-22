@@ -17,7 +17,12 @@ export function semaineReelle(app: EtatApp, aujourdhui: DateISO): SemaineReelle 
 }
 
 function tenu(app: EtatApp, exo: string, avant: DateISO | null, ok: (x: ExoJournal) => boolean): boolean {
-  return app.journal.some((j) => (avant === null || j.date < avant) && !j.allegee && j.exos.some((x) => x.exo === exo && x.faites >= 3 && x.faites === x.prevues && ok(x)));
+  return app.journal.some(
+    (j) =>
+      (avant === null || j.date < avant) &&
+      !j.allegee &&
+      j.exos.some((x) => x.exo === exo && x.faites >= 3 && x.faites === x.prevues && ok(x)),
+  );
 }
 
 function toutesLesSeries(x: ExoJournal, f: (s: { charge: Charge; cible: number }) => boolean): boolean {
@@ -37,13 +42,26 @@ export function criteres(app: EtatApp, aujourdhui: DateISO): Criteres {
     plancheLestee: tenu(app, 'planche', null, (x) => toutesLesSeries(x, (s) => s.cible >= 45)),
     developpeCoucheBarre:
       debutBloc3 !== null &&
-      ['developpe-incline-halteres', 'developpe-couche-halteres'].some((id) => tenu(app, id, debutBloc3, (x) => toutesLesSeries(x, (s) => s.cible >= 10 && g(s.charge) >= 8000))),
-    rowingBarre: debutBloc3 !== null && tenu(app, 'rowing-haltere-un-bras', debutBloc3, (x) => toutesLesSeries(x, (s) => s.cible >= 12 && g(s.charge) >= 10000)),
+      ['developpe-incline-halteres', 'developpe-couche-halteres'].some((id) =>
+        tenu(app, id, debutBloc3, (x) => toutesLesSeries(x, (s) => s.cible >= 10 && g(s.charge) >= 8000)),
+      ),
+    rowingBarre:
+      debutBloc3 !== null &&
+      tenu(app, 'rowing-haltere-un-bras', debutBloc3, (x) => toutesLesSeries(x, (s) => s.cible >= 12 && g(s.charge) >= 10000)),
     rollOut: app.plancheSansGene,
     tractionsSansAide:
       tractions !== undefined &&
       tractions.pasPlusFin &&
-      tenu(app, 'tractions-elastique', null, (x) => toutesLesSeries(x, (s) => s.cible >= 8 && s.charge.type === 'elastique' && tractions.charge.type === 'elastique' && s.charge.niveau === tractions.charge.niveau)),
+      tenu(app, 'tractions-elastique', null, (x) =>
+        toutesLesSeries(
+          x,
+          (s) =>
+            s.cible >= 8 &&
+            s.charge.type === 'elastique' &&
+            tractions.charge.type === 'elastique' &&
+            s.charge.niveau === tractions.charge.niveau,
+        ),
+      ),
   };
 }
 
@@ -112,7 +130,9 @@ export function semaineDuProgramme(app: EtatApp, aujourdhui: DateISO): number {
 /** Les séances de référence de la semaine (celles de la semaine 25 une fois le programme fini). */
 export function seancesDeReference(app: EtatApp, aujourdhui: DateISO): Seance[] {
   const l = seancesDeLaSemaine(app, aujourdhui);
-  return l.length > 0 ? l : semaineType(contexte(25, { formule: contexteDeLaSemaine(app, aujourdhui).formule, indisponibles: app.indisponibles }));
+  return l.length > 0
+    ? l
+    : semaineType(contexte(25, { formule: contexteDeLaSemaine(app, aujourdhui).formule, indisponibles: app.indisponibles }));
 }
 
 /** Le questionnaire de la semaine 13 s'affiche à l'accueil tant qu'il n'a pas de réponse. */

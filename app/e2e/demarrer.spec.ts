@@ -49,7 +49,9 @@ test("P03 · semaine d'essai commencée un mercredi, puis vrai départ", async (
   await bouton(page, "Faire une semaine d'essai").click();
   await attendreAccueil(page);
   await expect(page.getByText(/n'a pas été faite/), "rien n'est manqué : l'essai vient de commencer").toHaveCount(0);
-  await bouton(page, /^Démarrer|^Maintenant/).first().click();
+  await bouton(page, /^Démarrer|^Maintenant/)
+    .first()
+    .click();
   await derouler(page);
   await expect.poll(async () => (await lire(page, 'essai')).journal.length).toBe(1);
   expect((await lire(page)).journal).toEqual([]);
@@ -105,7 +107,12 @@ test("P04 · l'envoi est refusé par le téléphone : un message le dit", async 
   });
   const erreurs = ecouterErreurs(page);
   const s = scenario('essai-en-cours');
-  await ouvrir(page, { ...s, soucis: JSON.stringify([{ id: 1, quand: '2026-12-02T10:00:00', date: '2026-12-02', ecran: 'accueil', texte: 'x', image: null, details: {} }]) });
+  await ouvrir(page, {
+    ...s,
+    soucis: JSON.stringify([
+      { id: 1, quand: '2026-12-02T10:00:00', date: '2026-12-02', ecran: 'accueil', texte: 'x', image: null, details: {} },
+    ]),
+  });
   await bouton(page, 'Réglages').click();
   await bouton(page, 'Envoyer à Mewen').click();
   await expect(page.getByText(/pas pu/)).toBeVisible();

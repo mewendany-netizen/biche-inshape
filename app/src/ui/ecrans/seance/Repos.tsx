@@ -16,7 +16,10 @@ function ensuite(f: Film, e: Etape, charge: (c: Charge) => string): { titre: str
     if (e.t === 'finisher') return { titre: 'Dernier effort !', detail: '≈ 7 min' };
     if (e.t === 'approche') return { titre: `${nomExo(x)} · approche`, detail: `6 reps · ${charge(x.approche[e.i] as Charge)}` };
     const s = serieCourante(d);
-    return { titre: `${nomExo(x)} · série ${texteSerie(f, e.exo)}`, detail: s ? `${texteCible(x.item.exo, s.cible)} · ${charge(s.charge)}` : '' };
+    return {
+      titre: `${nomExo(x)} · série ${texteSerie(f, e.exo)}`,
+      detail: s ? `${texteCible(x.item.exo, s.cible)} · ${charge(s.charge)}` : '',
+    };
   }
   if (e.t === 'essai-traction') return { titre: 'Essai bonus', detail: '1 traction sans aide' };
   return { titre: 'Fin de la séance', detail: 'Bravo, tu y es presque !' };

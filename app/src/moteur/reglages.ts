@@ -24,7 +24,11 @@ export function corrigerChargeExo(app: EtatApp, exo: string, c: Charge, aujourdh
 
 /** « Je n'ai pas ce disque » : « Mon plus petit disque » passe à la taille suivante, la séance continue. */
 export function jeNaiPasCeDisque(app: EtatApp, aujourdhui: DateISO): EtatApp {
-  return changerMateriel(app, { ...app.materiel, plusPetitDisque: disqueSuivant(app.materiel.plusPetitDisque) }, semaineDuProgramme(app, aujourdhui));
+  return changerMateriel(
+    app,
+    { ...app.materiel, plusPetitDisque: disqueSuivant(app.materiel.plusPetitDisque) },
+    semaineDuProgramme(app, aujourdhui),
+  );
 }
 
 /** Changement de « Mes haltères », « Mon plus petit disque » ou « Mon matériel » depuis les Réglages ou la fiche. */

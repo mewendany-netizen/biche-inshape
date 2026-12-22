@@ -8,12 +8,18 @@ self.addEventListener('install', (e) => {
   // « reload » : tout est repris du site. Sans cela, le téléphone peut ressortir un fichier de l'ancienne version
   // (l'hébergeur autorise à les garder 10 minutes) et mélanger deux versions : écran blanc.
   const frais = FICHIERS.map((f) => new Request(f, { cache: 'reload' }));
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(frais)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.addAll(frais))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys()
+    caches
+      .keys()
       .then((cles) => Promise.all(cles.filter((k) => k.startsWith('biche-inshape-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );

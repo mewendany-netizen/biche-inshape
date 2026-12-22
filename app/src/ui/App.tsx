@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'preact/hooks';
 import { commencerEssai, essaiFini, reglagesDeLEssai } from '../moteur/essai';
 import { type EtatApp, nouvelleApp } from '../moteur/etat';
@@ -123,7 +122,10 @@ export function App() {
         />
       )}
       {donnees.sauvegardeKo && (
-        <div role="alert" style="position: fixed; left: 12px; right: 12px; bottom: calc(90px + env(safe-area-inset-bottom)); background: #B3261E; color: #FFFFFF; border-radius: 16px; padding: 10px 14px; font-size: 14px; font-weight: 800; z-index: 30">
+        <div
+          role="alert"
+          style="position: fixed; left: 12px; right: 12px; bottom: calc(90px + env(safe-area-inset-bottom)); background: #B3261E; color: #FFFFFF; border-radius: 16px; padding: 10px 14px; font-size: 14px; font-weight: 800; z-index: 30"
+        >
           La sauvegarde n'a pas marché. Exporte une copie dans les Réglages.
         </div>
       )}

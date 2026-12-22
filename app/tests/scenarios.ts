@@ -29,7 +29,8 @@ export function faire(app: EtatApp, date: DateISO, s: Seance, ressenti: Ressenti
 export function fairePlan(app: EtatApp, du: DateISO, au: DateISO, ressenti: Ressenti = 'bien'): EtatApp {
   let a = app;
   for (let d = du; d <= au; d = ajouterJours(d, 1)) {
-    for (const p of planDeLaSemaine(a, d)) if (p.date === d && p.statut === 'aujourdhui' && !p.seance.facultative) a = faire(a, d, p.seance, ressenti);
+    for (const p of planDeLaSemaine(a, d))
+      if (p.date === d && p.statut === 'aujourdhui' && !p.seance.facultative) a = faire(a, d, p.seance, ressenti);
   }
   return a;
 }
@@ -58,7 +59,19 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
     etat: () => {
       let a = nouvelleApp('2026-12-07');
       a = fairePlan(a, '2026-12-07', '2026-12-15');
-      a = { ...a, poids: [{ date: '2026-12-07', g: 45000 }, { date: '2026-12-10', g: 45300 }, { date: '2026-12-14', g: 45200 }], notes: [{ id: 2, date: '2026-12-14', texte: 'Hip thrust : mettre le coussin plus haut sur la barre.' }, { id: 1, date: '2026-12-11', texte: 'Machine à tirage n° 4, siège sur 5.' }], derniereCopie: '2026-12-13' };
+      a = {
+        ...a,
+        poids: [
+          { date: '2026-12-07', g: 45000 },
+          { date: '2026-12-10', g: 45300 },
+          { date: '2026-12-14', g: 45200 },
+        ],
+        notes: [
+          { id: 2, date: '2026-12-14', texte: 'Hip thrust : mettre le coussin plus haut sur la barre.' },
+          { id: 1, date: '2026-12-11', texte: 'Machine à tirage n° 4, siège sur 5.' },
+        ],
+        derniereCopie: '2026-12-13',
+      };
       return a;
     },
   },
@@ -87,7 +100,8 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
     etat: () => {
       let a = fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2027-03-23');
       for (const [id, e] of Object.entries(a.etats)) {
-        if (e.charge.type === 'halteres' && e.charge.nb === 2) a = { ...a, etats: { ...a.etats, [id]: { ...e, charge: { ...e.charge, g: 22500 } } } };
+        if (e.charge.type === 'halteres' && e.charge.nb === 2)
+          a = { ...a, etats: { ...a.etats, [id]: { ...e, charge: { ...e.charge, g: 22500 } } } };
         if (e.charge.type === 'barre') a = { ...a, etats: { ...a.etats, [id]: { ...e, charge: { ...e.charge, parCote: 21250 } } } };
       }
       return { ...a, materiel: { ...a.materiel, halteres: [...a.materiel.halteres, 22500], plusPetitDisque: 1250 } };
@@ -97,13 +111,25 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
   'charges-lourdes-barre': {
     date: '2027-03-24',
     etat: () => SCENARIOS['charges-lourdes']!.etat(),
-    film: (a) => enSeance(a, '2027-03-24', (f) => ({ ...f, etape: { t: 'serie', exo: f.preparee.exos.findIndex((x) => x.item.exo === 'hip-thrust-barre') } }), 'fessiers-a'),
+    film: (a) =>
+      enSeance(
+        a,
+        '2027-03-24',
+        (f) => ({ ...f, etape: { t: 'serie', exo: f.preparee.exos.findIndex((x) => x.item.exo === 'hip-thrust-barre') } }),
+        'fessiers-a',
+      ),
   },
   // Nom d'exercice le plus long (cycle 2, superset de la séance Tirage)
   'nom-long': {
     date: '2027-03-08',
     etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2027-03-07'),
-    film: (a) => enSeance(a, '2027-03-08', (f) => ({ ...f, etape: { t: 'serie', exo: f.preparee.exos.findIndex((x) => x.item.exo === 'extension-haltere-assise') } }), 'tirage'),
+    film: (a) =>
+      enSeance(
+        a,
+        '2027-03-08',
+        (f) => ({ ...f, etape: { t: 'serie', exo: f.preparee.exos.findIndex((x) => x.item.exo === 'extension-haltere-assise') } }),
+        'tirage',
+      ),
   },
   // Chrono de repos à 10:00
   'repos-10-min': {

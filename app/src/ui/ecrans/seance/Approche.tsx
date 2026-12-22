@@ -21,8 +21,16 @@ export function Approche({ film, aller, haut, feuilleQuitter }: PropsEtape) {
       <ZoneDessin id={x.item.illustration} souple />
       <div class="defile" style="gap: 16px; flex: 0 1 auto">
         <h1 style="font-size: 24px; line-height: 1.1">{nomExo(x)}</h1>
-        <Tuiles charge={charge(x.approche[e.i] as Charge)} titreReps="Reps" reps="6" titreSerie="Approche" serie={`${e.i + 1}/${x.approche.length}`} />
-        <span style="font-size: 15px; font-weight: 700; color: #4F5659">Série d'approche, non comptée : pour préparer la charge de travail.</span>
+        <Tuiles
+          charge={charge(x.approche[e.i] as Charge)}
+          titreReps="Reps"
+          reps="6"
+          titreSerie="Approche"
+          serie={`${e.i + 1}/${x.approche.length}`}
+        />
+        <span style="font-size: 15px; font-weight: 700; color: #4F5659">
+          Série d'approche, non comptée : pour préparer la charge de travail.
+        </span>
       </div>
       <BoutonPrincipal onClick={() => aller(etapeSuivante(film))} style="margin-top: auto">
         <Icone nom="check" taille={22} couleur="#FFFFFF" epaisseur={3} />

@@ -2,7 +2,12 @@
 
 /** « 2,5 » → 2500 g ; `null` si illisible. */
 export function lireKg(t: string, max = 200): number | null {
-  const n = Number(t.trim().replace(',', '.').replace(/\s*kg$/i, ''));
+  const n = Number(
+    t
+      .trim()
+      .replace(',', '.')
+      .replace(/\s*kg$/i, ''),
+  );
   if (!Number.isFinite(n) || n < 0 || n > max) return null;
   return Math.round(n * 1000);
 }

@@ -13,7 +13,9 @@ export function EnPlus() {
   return (
     <div class="ecran" style="gap: 14px">
       <Entete titre="Séance en plus" />
-      <span style="font-size: 16px; font-weight: 700; color: #4F5659">Quelle partie du corps ? L'app prépare la séance avec tes charges. Elle compte dans ta semaine.</span>
+      <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+        Quelle partie du corps ? L'app prépare la séance avec tes charges. Elle compte dans ta semaine.
+      </span>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
         {CHOIX_EN_PLUS.map((c) => {
           const actif = choix === c.choix;
@@ -34,10 +36,14 @@ export function EnPlus() {
           <span style="font-size: 15px; font-weight: 800; color: #24364A">
             {seance.blocs.reduce((n, b) => n + b.items.length, 0)} exercices · {texteDuree(dureeEstimee(seance, 1, 4))}
           </span>
-          <span style="font-size: 14px; font-weight: 700; line-height: 1.4; color: #3D5A73">Échauffement compris. Les règles de repos ne bloquent jamais : à toi de sentir.</span>
+          <span style="font-size: 14px; font-weight: 700; line-height: 1.4; color: #3D5A73">
+            Échauffement compris. Les règles de repos ne bloquent jamais : à toi de sentir.
+          </span>
         </div>
       )}
-      {vide && <span style="font-size: 15px; font-weight: 700; color: #6B4E00">Pas d'exercice disponible pour cette zone cette semaine.</span>}
+      {vide && (
+        <span style="font-size: 15px; font-weight: 700; color: #6B4E00">Pas d'exercice disponible pour cette zone cette semaine.</span>
+      )}
       <BoutonPrincipal disabled={!seance || vide} onClick={() => seance && demarrer(seance, true)} style="margin-top: auto">
         Démarrer
       </BoutonPrincipal>

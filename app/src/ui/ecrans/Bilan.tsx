@@ -18,7 +18,9 @@ export function Bilan() {
         Bravo, cycle 1 terminé !<br />
         Sur quoi tu veux insister ?
       </h1>
-      <span style="font-size: 16px; font-weight: 700; color: #4F5659">Choisis 1 ou 2 zones. Chacune aura 2 séries de plus par semaine pendant le cycle 2.</span>
+      <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+        Choisis 1 ou 2 zones. Chacune aura 2 séries de plus par semaine pendant le cycle 2.
+      </span>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
         {PRIORITE_ZONES.map((z) => {
           const actif = zones.includes(z);
@@ -34,7 +36,9 @@ export function Bilan() {
           );
         })}
       </div>
-      <div style="background: #DCEEFB; border-radius: 22px; padding: 14px 16px; font-size: 14px; font-weight: 700; line-height: 1.4; color: #24364A">Pas de réponse ? Le cycle 2 suit le plan prévu.</div>
+      <div style="background: #DCEEFB; border-radius: 22px; padding: 14px 16px; font-size: 14px; font-weight: 700; line-height: 1.4; color: #24364A">
+        Pas de réponse ? Le cycle 2 suit le plan prévu.
+      </div>
       <div style="margin-top: auto; display: flex; gap: 10px; align-items: center">
         <BoutonSecondaire onClick={retour} style="flex: 1">
           Plus tard

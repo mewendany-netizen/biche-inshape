@@ -44,7 +44,9 @@ export function BicheEcran() {
           <Etoile haut={70} droite={30} taille={11} couleur="#FFFFFF" />
           <Biche palier={vue} dort={vue === b.palier && !b.eveillee} taille={170} />
           <span style="font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600">Palier {vue} sur 25</span>
-          <span style="font-size: 15px; font-weight: 700; color: #4F5659; text-align: center">{vue === b.palier ? phrase : `Semaine ${vue}, déjà atteinte.`}</span>
+          <span style="font-size: 15px; font-weight: 700; color: #4F5659; text-align: center">
+            {vue === b.palier ? phrase : `Semaine ${vue}, déjà atteinte.`}
+          </span>
         </div>
         <div style={`${CARTE_LEGERE}; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px`}>
           <h2 style="margin-left: 6px; font-size: 18px">Son évolution</h2>
@@ -77,7 +79,8 @@ export function BicheEcran() {
           <div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px">
             {Array.from({ length: 25 }, (_, k) => {
               const n = k + 1;
-              const base = 'height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; padding: 0';
+              const base =
+                'height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; padding: 0';
               if (n > b.palier)
                 return (
                   <div key={n} aria-label={`Semaine ${n}, pas encore atteinte`} style={`${base}; background: #EEEBE6; color: #5F676B`}>

@@ -15,8 +15,10 @@ const sources = readdirSync(DOSSIER)
 
 const chaine = `(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`;
 const dessins = new Map<string, string>();
-for (const m of sources.matchAll(new RegExp(`id: '([a-z0-9-]+)',\\s*nom: ${chaine}`, 'g'))) dessins.set(m[1] as string, (m[2] ?? m[3]) as string);
-for (const m of sources.matchAll(new RegExp(`pressExo\\('([a-z0-9-]+)', ${chaine}`, 'g'))) dessins.set(m[1] as string, (m[2] ?? m[3]) as string);
+for (const m of sources.matchAll(new RegExp(`id: '([a-z0-9-]+)',\\s*nom: ${chaine}`, 'g')))
+  dessins.set(m[1] as string, (m[2] ?? m[3]) as string);
+for (const m of sources.matchAll(new RegExp(`pressExo\\('([a-z0-9-]+)', ${chaine}`, 'g')))
+  dessins.set(m[1] as string, (m[2] ?? m[3]) as string);
 
 describe('Moteur ↔ dessins', () => {
   it('les 92 dessins sont lus', () => {
@@ -37,7 +39,7 @@ describe('Moteur ↔ dessins', () => {
       }
     }
   });
-  it('chaque étape d\'échauffement a son dessin, sous le même nom', () => {
+  it("chaque étape d'échauffement a son dessin, sous le même nom", () => {
     for (const e of [...ECHAUFFEMENT_FESSIERS, ...ECHAUFFEMENT_HAUT]) {
       expect(dessins.has(e.illustration), e.illustration).toBe(true);
       expect(dessins.get(e.illustration), e.illustration).toBe(e.nom);

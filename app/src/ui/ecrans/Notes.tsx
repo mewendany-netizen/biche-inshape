@@ -22,20 +22,36 @@ export function Notes() {
             <Surtitre>Mon poids</Surtitre>
             <span style="font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600">{dernier ? poidsTexte(dernier.g) : '—'}</span>
           </div>
-          {app.poids.length > 0 ? <Courbe points={app.poids} /> : <span style="font-size: 14px; font-weight: 700; color: #4F5659">Ajoute ton poids quand tu veux : la courbe apparaît ici.</span>}
+          {app.poids.length > 0 ? (
+            <Courbe points={app.poids} />
+          ) : (
+            <span style="font-size: 14px; font-weight: 700; color: #4F5659">Ajoute ton poids quand tu veux : la courbe apparaît ici.</span>
+          )}
           <BoutonSecondaire onClick={() => setAjout(true)} style="height: 48px">
             + Ajouter un poids
           </BoutonSecondaire>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center">
           <Surtitre>Mes notes</Surtitre>
-          <button aria-label="Nouvelle note" onClick={() => aller({ nom: 'note', id: null })} style="width: 44px; height: 44px; border: none; border-radius: 22px; background: #2A72B5; color: #FFFFFF; font-size: 26px; font-weight: 800; padding: 0">
+          <button
+            aria-label="Nouvelle note"
+            onClick={() => aller({ nom: 'note', id: null })}
+            style="width: 44px; height: 44px; border: none; border-radius: 22px; background: #2A72B5; color: #FFFFFF; font-size: 26px; font-weight: 800; padding: 0"
+          >
             +
           </button>
         </div>
-        {app.notes.length === 0 && <span style="font-size: 15px; font-weight: 700; color: #4F5659">Forme, douleur, réglage d'une machine… tout ce que tu veux retenir.</span>}
+        {app.notes.length === 0 && (
+          <span style="font-size: 15px; font-weight: 700; color: #4F5659">
+            Forme, douleur, réglage d'une machine… tout ce que tu veux retenir.
+          </span>
+        )}
         {app.notes.map((n) => (
-          <button key={n.id} onClick={() => aller({ nom: 'note', id: n.id })} style={`${CARTE_LEGERE}; border: none; text-align: left; color: #2D3436; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px`}>
+          <button
+            key={n.id}
+            onClick={() => aller({ nom: 'note', id: n.id })}
+            style={`${CARTE_LEGERE}; border: none; text-align: left; color: #2D3436; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px`}
+          >
             <span style="font-size: 13px; font-weight: 800; color: #5F676B">{jourMois(n.date)}</span>
             <span style="font-size: 15px; font-weight: 700; white-space: pre-wrap; overflow-wrap: anywhere">{n.texte}</span>
           </button>
@@ -47,7 +63,14 @@ export function Notes() {
           <h2 style="font-size: 24px">Mon poids aujourd'hui</h2>
           <label style="display: flex; align-items: center; gap: 10px">
             <span class="visuellement-cache">Poids en kilos</span>
-            <input type="text" inputMode="decimal" autoFocus placeholder="45,2" value={saisie} onInput={(ev) => setSaisie((ev.currentTarget as HTMLInputElement).value)} />
+            <input
+              type="text"
+              inputMode="decimal"
+              autoFocus
+              placeholder="45,2"
+              value={saisie}
+              onInput={(ev) => setSaisie((ev.currentTarget as HTMLInputElement).value)}
+            />
             <span style="font-size: 18px; font-weight: 800">kg</span>
           </label>
           <BoutonPrincipal

@@ -36,7 +36,9 @@ export function planDeLaSemaine(app: EtatApp, aujourdhui: DateISO): SeancePlanif
 /** La prochaine séance à faire : cette semaine (jour prévu ou à placer), sinon la semaine suivante. */
 export function prochaineSeance(app: EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {
   const plan = planDeLaSemaine(app, aujourdhui);
-  const aVenir = plan.filter((p) => p.statut === 'a-venir' && p.date !== null).sort((a, b) => ((a.date as string) < (b.date as string) ? -1 : 1));
+  const aVenir = plan
+    .filter((p) => p.statut === 'a-venir' && p.date !== null)
+    .sort((a, b) => ((a.date as string) < (b.date as string) ? -1 : 1));
   const ici = aVenir[0] ?? plan.find((p) => p.statut === 'a-placer') ?? null;
   if (ici) return ici;
   const lundiSuivant = ajouterJours(lundiDe(aujourdhui), 7);

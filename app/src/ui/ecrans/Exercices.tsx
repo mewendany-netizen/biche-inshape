@@ -19,7 +19,10 @@ const COULEUR_ZONE: Record<Zone, { fond: string; texte: string }> = {
 };
 
 function sansAccents(t: string): string {
-  return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 }
 
 function Ligne(p: { e: Exercice; meta: string; onClick: () => void; grise?: boolean }) {
@@ -28,7 +31,9 @@ function Ligne(p: { e: Exercice; meta: string; onClick: () => void; grise?: bool
       onClick={p.onClick}
       style={`border: none; text-align: left; color: #2D3436; background: #FFFFFF; border-radius: 20px; padding: 8px 12px 8px 8px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(45,52,54,.05); opacity: ${p.grise ? 0.65 : 1}`}
     >
-      <span style={`width: 52px; height: 52px; border-radius: 16px; background: ${COULEUR_ZONE[p.e.zone].fond}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden`}>
+      <span
+        style={`width: 52px; height: 52px; border-radius: 16px; background: ${COULEUR_ZONE[p.e.zone].fond}; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden`}
+      >
         <Dessin id={p.e.illustration} pose={1} mini label="" />
       </span>
       <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
@@ -54,8 +59,12 @@ export function Exercices() {
   const filtre = (e: Exercice) => (zone === null || e.zone === zone) && (q === '' || sansAccents(e.nom).includes(q));
   const indispo = new Set(app.indisponibles);
   const ordre = (a: Exercice, b: Exercice) => PRIORITE_ZONES.indexOf(a.zone) - PRIORITE_ZONES.indexOf(b.zone);
-  const miens = EXERCICES.filter((e) => !indispo.has(e.id) && (app.etats[e.id] !== undefined || duPlan.has(e.id))).filter(filtre).sort(ordre);
-  const autres = EXERCICES.filter((e) => !indispo.has(e.id) && app.etats[e.id] === undefined && !duPlan.has(e.id)).filter(filtre).sort(ordre);
+  const miens = EXERCICES.filter((e) => !indispo.has(e.id) && (app.etats[e.id] !== undefined || duPlan.has(e.id)))
+    .filter(filtre)
+    .sort(ordre);
+  const autres = EXERCICES.filter((e) => !indispo.has(e.id) && app.etats[e.id] === undefined && !duPlan.has(e.id))
+    .filter(filtre)
+    .sort(ordre);
   const indisponibles = EXERCICES.filter((e) => indispo.has(e.id)).filter(filtre);
   const meta = (e: Exercice) => {
     const et = app.etats[e.id];
@@ -109,7 +118,9 @@ export function Exercices() {
         {indisponibles.map((e) => (
           <Ligne key={e.id} e={e} meta="Pas dans ta salle" grise onClick={() => aller({ nom: 'fiche', exo: e.id })} />
         ))}
-        {miens.length + autres.length + indisponibles.length === 0 && <span style="font-size: 15px; font-weight: 700; color: #4F5659">Aucun exercice ne correspond.</span>}
+        {miens.length + autres.length + indisponibles.length === 0 && (
+          <span style="font-size: 15px; font-weight: 700; color: #4F5659">Aucun exercice ne correspond.</span>
+        )}
       </div>
       <BarreOnglets actif="exercices" />
     </div>

@@ -24,7 +24,11 @@ function volume(seances: Seance[], avecFacultatives = false) {
   return v;
 }
 const ids = (x: Seance) => x.blocs.flatMap((b) => b.items.map((i) => i.exo));
-const fessiersParSeance = (x: Seance) => x.blocs.flatMap((b) => b.items).filter((i) => exercice(i.exo).zone === 'fessiers').reduce((n, i) => n + i.series, 0);
+const fessiersParSeance = (x: Seance) =>
+  x.blocs
+    .flatMap((b) => b.items)
+    .filter((i) => exercice(i.exo).zone === 'fessiers')
+    .reduce((n, i) => n + i.series, 0);
 
 describe('Bibliothèque', () => {
   it('76 exercices : 20 fessiers, 14 bras, 12 dos, 9 épaules, 9 pecs, 12 abdos', () => {
@@ -54,9 +58,12 @@ describe('Bibliothèque', () => {
 });
 
 describe('Cycle 1 : séances et volumes des tableaux', () => {
-  it('semaine 1 : 2 séances, Fessiers A avec l\'abduction', () => {
+  it("semaine 1 : 2 séances, Fessiers A avec l'abduction", () => {
     const s = semaineType(contexte(1));
-    expect(s.map((x) => [x.id, x.jour])).toEqual([['fessiers-a', 'lundi'], ['haut-du-corps', 'vendredi']]);
+    expect(s.map((x) => [x.id, x.jour])).toEqual([
+      ['fessiers-a', 'lundi'],
+      ['haut-du-corps', 'vendredi'],
+    ]);
     expect(ids(s[0] as Seance)).toEqual(['rdl-halteres', 'hip-thrust-machine', 'step-up-banc-bas', 'abduction-machine']);
     expect(volume(s)).toEqual({ fessiers: 8, biceps: 3, triceps: 3, dos: 4, arriere: 2, pecs: 2, cote: 2, developpe: 0, abdos: 2 });
     expect((s[1] as Seance).blocs.flatMap((b) => b.items).reduce((n, i) => n + i.series, 0)).toBe(18);
@@ -69,20 +76,55 @@ describe('Cycle 1 : séances et volumes des tableaux', () => {
   it('semaines 3-8 : fessiers 20, bras 7 + 7, dos 8, épaules 4, abdos 5 ; Haut du corps à 26 séries', () => {
     for (const w of [3, 4, 5, 6, 7, 8]) {
       const s = semaineType(contexte(w));
-      expect(volume(s), `S${w}`).toEqual({ fessiers: 20, biceps: 7, triceps: 7, dos: 8, arriere: 2, pecs: 3, cote: 4, developpe: 0, abdos: 5 });
+      expect(volume(s), `S${w}`).toEqual({
+        fessiers: 20,
+        biceps: 7,
+        triceps: 7,
+        dos: 8,
+        arriere: 2,
+        pecs: 3,
+        cote: 4,
+        developpe: 0,
+        abdos: 5,
+      });
       expect((s[1] as Seance).blocs.flatMap((b) => b.items).reduce((n, i) => n + i.series, 0)).toBe(26);
       for (const x of s) expect(fessiersParSeance(x)).toBeLessThanOrEqual(12);
     }
   });
   it('semaines 9-12 : fessiers 24, dos 11, élévations 7', () => {
     for (const w of [9, 10, 11, 12]) {
-      expect(volume(semaineType(contexte(w))), `S${w}`).toEqual({ fessiers: 24, biceps: 7, triceps: 7, dos: 11, arriere: 2, pecs: 3, cote: 7, developpe: 0, abdos: 5 });
+      expect(volume(semaineType(contexte(w))), `S${w}`).toEqual({
+        fessiers: 24,
+        biceps: 7,
+        triceps: 7,
+        dos: 11,
+        arriere: 2,
+        pecs: 3,
+        cote: 7,
+        developpe: 0,
+        abdos: 5,
+      });
     }
   });
-  it('blocs d\'exercices : S1-2, S3-4, S5-8, S9-12', () => {
-    expect(ids(semaineType(contexte(4))[0] as Seance).slice(0, 4)).toEqual(['rdl-halteres', 'hip-thrust-barre', 'step-up-banc-bas', 'kickback-poulie']);
-    expect(ids(semaineType(contexte(5))[2] as Seance).slice(0, 4)).toEqual(['squat-machine', 'kas-glute-bridge', 'split-squat-bulgare', 'abduction-machine']);
-    expect(ids(semaineType(contexte(9))[2] as Seance).slice(0, 4)).toEqual(['presse-pieds-hauts', 'hip-thrust-machine', 'split-squat-bulgare', 'abduction-machine']);
+  it("blocs d'exercices : S1-2, S3-4, S5-8, S9-12", () => {
+    expect(ids(semaineType(contexte(4))[0] as Seance).slice(0, 4)).toEqual([
+      'rdl-halteres',
+      'hip-thrust-barre',
+      'step-up-banc-bas',
+      'kickback-poulie',
+    ]);
+    expect(ids(semaineType(contexte(5))[2] as Seance).slice(0, 4)).toEqual([
+      'squat-machine',
+      'kas-glute-bridge',
+      'split-squat-bulgare',
+      'abduction-machine',
+    ]);
+    expect(ids(semaineType(contexte(9))[2] as Seance).slice(0, 4)).toEqual([
+      'presse-pieds-hauts',
+      'hip-thrust-machine',
+      'split-squat-bulgare',
+      'abduction-machine',
+    ]);
   });
   it('tractions les semaines impaires dès la semaine 3, tirage vertical les semaines paires', () => {
     expect([1, 2, 3, 4, 5, 13, 14, 15].map(semaineTractions)).toEqual([false, false, true, false, true, true, false, true]);
@@ -93,7 +135,8 @@ describe('Cycle 1 : séances et volumes des tableaux', () => {
     for (let w = 3; w <= 25; w++) {
       for (const f of [3, 4] as const) {
         const tous = semaineType(contexte(w, { formule: f })).flatMap(ids);
-        for (const b of ['curl-incline-halteres', 'curl-pupitre-haltere', 'extension-haltere-assise', 'extension-poulie-corde']) expect(tous, `S${w} F${f} ${b}`).toContain(b);
+        for (const b of ['curl-incline-halteres', 'curl-pupitre-haltere', 'extension-haltere-assise', 'extension-poulie-corde'])
+          expect(tous, `S${w} F${f} ${b}`).toContain(b);
       }
     }
   });
@@ -126,13 +169,43 @@ describe('Cycle 2', () => {
     ]);
   });
   it('volumes du tableau « Volume direct par semaine » (formule 4), sans et avec bonus', () => {
-    expect(volume(semaineType(contexte(14)))).toEqual({ fessiers: 24, biceps: 8, triceps: 8, dos: 11, arriere: 3, pecs: 6, cote: 4, developpe: 3, abdos: 8 });
-    expect(volume(semaineType(contexte(18)))).toEqual({ fessiers: 26, biceps: 8, triceps: 8, dos: 11, arriere: 3, pecs: 6, cote: 4, developpe: 3, abdos: 8 });
-    expect(volume(semaineType(contexte(22)))).toEqual({ fessiers: 26, biceps: 8, triceps: 8, dos: 11, arriere: 3, pecs: 7, cote: 4, developpe: 3, abdos: 8 });
+    expect(volume(semaineType(contexte(14)))).toEqual({
+      fessiers: 24,
+      biceps: 8,
+      triceps: 8,
+      dos: 11,
+      arriere: 3,
+      pecs: 6,
+      cote: 4,
+      developpe: 3,
+      abdos: 8,
+    });
+    expect(volume(semaineType(contexte(18)))).toEqual({
+      fessiers: 26,
+      biceps: 8,
+      triceps: 8,
+      dos: 11,
+      arriere: 3,
+      pecs: 6,
+      cote: 4,
+      developpe: 3,
+      abdos: 8,
+    });
+    expect(volume(semaineType(contexte(22)))).toEqual({
+      fessiers: 26,
+      biceps: 8,
+      triceps: 8,
+      dos: 11,
+      arriere: 3,
+      pecs: 7,
+      cote: 4,
+      developpe: 3,
+      abdos: 8,
+    });
     const bonus = volume(semaineType(contexte(14)), true);
     expect([bonus.biceps, bonus.triceps, bonus.cote, bonus.abdos]).toEqual([14, 14, 7, 11]);
   });
-  it('formule 3 : volumes de l\'onglet principal (dos 11, bras 8, pecs 3, épaules 4 + 3, abdos 5)', () => {
+  it("formule 3 : volumes de l'onglet principal (dos 11, bras 8, pecs 3, épaules 4 + 3, abdos 5)", () => {
     for (const w of [14, 18, 22]) {
       const v = volume(semaineType(contexte(w, { formule: 3 })));
       expect(v, `S${w}`).toMatchObject({ biceps: 8, triceps: 8, dos: 11, arriere: 3, pecs: 3, cote: 4, developpe: 3, abdos: 5 });
@@ -146,8 +219,11 @@ describe('Cycle 2', () => {
       for (const id of semaineType(contexte(w, { formule: 3 })).flatMap(ids)) expect(f4.has(id), `S${w} ${id}`).toBe(true);
     }
   });
-  it('techniques : tempo lent au hip thrust en bloc 2, dropset sur l\'abduction en blocs 1 et 3, versions lestées', () => {
-    const it = (w: number, id: string) => semaineType(contexte(w)).flatMap((x) => x.blocs.flatMap((b) => b.items)).find((i) => i.exo === id);
+  it("techniques : tempo lent au hip thrust en bloc 2, dropset sur l'abduction en blocs 1 et 3, versions lestées", () => {
+    const it = (w: number, id: string) =>
+      semaineType(contexte(w))
+        .flatMap((x) => x.blocs.flatMap((b) => b.items))
+        .find((i) => i.exo === id);
     expect(it(18, 'hip-thrust-barre')?.tempoLent).toBe(true);
     expect(it(14, 'hip-thrust-barre')?.tempoLent).toBe(false);
     expect(it(14, 'abduction-machine')?.dropset).toBe(true);
@@ -156,7 +232,7 @@ describe('Cycle 2', () => {
     expect(it(14, 'step-up-banc-bas')).toMatchObject({ leste: true, illustration: 'step-up-leste' });
     expect(it(22, 'split-squat-bulgare')).toMatchObject({ leste: true, illustration: 'split-squat-bulgare-leste', series: 3 });
   });
-  it('exos à critère : sinon l\'exo du bloc précédent', () => {
+  it("exos à critère : sinon l'exo du bloc précédent", () => {
     const tous = (w: number, c = CRITERES_AUCUN) => semaineType(contexte(w, { criteres: c })).flatMap(ids);
     expect(tous(22)).toContain('tirage-machine-prise-large');
     expect(tous(22, { ...CRITERES_AUCUN, rowingBarre: true })).toContain('rowing-barre-buste-penche');
@@ -198,7 +274,7 @@ describe('Bilan de la semaine 13 et récap', () => {
 });
 
 describe('Matériel absent de la salle', () => {
-  it('l\'incontournable passe à sa variante : hip thrust machine → pont fessier (S1-2), hip thrust barre ensuite', () => {
+  it("l'incontournable passe à sa variante : hip thrust machine → pont fessier (S1-2), hip thrust barre ensuite", () => {
     expect(ids(semaineType(contexte(1, { indisponibles: ['hip-thrust-machine'] }))[0] as Seance)).toContain('pont-fessier-au-sol');
     expect(ids(semaineType(contexte(9, { indisponibles: ['hip-thrust-machine'] }))[2] as Seance)).toContain('hip-thrust-barre');
   });

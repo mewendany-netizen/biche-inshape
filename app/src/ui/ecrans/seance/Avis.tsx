@@ -33,7 +33,9 @@ export function AvisParExo({ film, setFilm }: PropsSeance) {
         <h1 style="flex: 1; font-size: 28px">Et chaque exo ?</h1>
       </div>
       <span style="font-size: 15px; font-weight: 700; color: #4F5659; margin-top: -6px">
-        {cycle2 ? "Une réponse par exo. L'app s'en sert pour la séance suivante." : "Facultatif en cycle 1. L'app s'en sert pour la séance suivante."}
+        {cycle2
+          ? "Une réponse par exo. L'app s'en sert pour la séance suivante."
+          : "Facultatif en cycle 1. L'app s'en sert pour la séance suivante."}
       </span>
       <div class="defile">
         {faits.map((k) => {

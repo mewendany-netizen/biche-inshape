@@ -4,7 +4,18 @@
  * (cycle 1), onglet Cycle 2, onglets des zones.
  */
 import { NOM_ZONE, ajouterSerie, allegerSeance, appliquerIndisponibles } from './ajustements';
-import { type Bloc, type ContexteSemaine, type Criteres, type Formule, type IdSeance, type Item, type Jour, type Seance, reserve, NOM_SEANCE } from './seances';
+import {
+  type Bloc,
+  type ContexteSemaine,
+  type Criteres,
+  type Formule,
+  type IdSeance,
+  type Item,
+  type Jour,
+  type Seance,
+  reserve,
+  NOM_SEANCE,
+} from './seances';
 
 function item(exo: string, series: number, o: Partial<Omit<Item, 'exo' | 'series'>> = {}): Item {
   return { exo, series, illustration: o.illustration ?? exo, leste: false, dropset: false, tempoLent: false, approche: [], ...o };
@@ -128,7 +139,11 @@ function hautDuCorps1(s: number): Bloc[] {
 function fessiersA2(s: number, formule: Formule): Bloc[] {
   const b = blocCycle2(s);
   const unilateral =
-    b === 1 ? item('step-up-banc-bas', 2, { leste: true, illustration: 'step-up-leste' }) : b === 2 ? item('presse-une-jambe', 3) : item('hip-thrust-une-jambe', 3);
+    b === 1
+      ? item('step-up-banc-bas', 2, { leste: true, illustration: 'step-up-leste' })
+      : b === 2
+        ? item('presse-une-jambe', 3)
+        : item('hip-thrust-une-jambe', 3);
   const blocs = [
     seul('fa-etirement', item('rdl-halteres', 3, { approche: APPROCHE_RDL })),
     seul('fa-contraction', item('hip-thrust-barre', 4, { approche: APPROCHE_HIP_THRUST, tempoLent: b === 2 })),
@@ -142,14 +157,17 @@ function fessiersA2(s: number, formule: Formule): Bloc[] {
 function fessiersB2(s: number, formule: Formule): Bloc[] {
   const b = blocCycle2(s);
   const unilateral =
-    b === 2 ? item('rdl-une-jambe', 3) : item('split-squat-bulgare', b === 1 ? 2 : 3, { leste: true, illustration: 'split-squat-bulgare-leste' });
+    b === 2
+      ? item('rdl-une-jambe', 3)
+      : item('split-squat-bulgare', b === 1 ? 2 : 3, { leste: true, illustration: 'split-squat-bulgare-leste' });
   const blocs = [
     seul('fb-etirement', item(b === 2 ? 'presse-pieds-hauts' : 'squat-machine', 3)),
     seul('fb-contraction', item(b === 2 ? 'hip-thrust-machine' : 'kas-glute-bridge', 4, { approche: APPROCHE_HIP_THRUST })),
     seul('fb-unilateral', unilateral),
     seul('fb-isolation', item('abduction-machine', 3, { dropset: b !== 2 })),
   ];
-  if (formule === 3) blocs.push(paire('fb-superset-dos-epaules', item('rowing-haltere-un-bras', 4), item('elevations-laterales-halteres', 4)));
+  if (formule === 3)
+    blocs.push(paire('fb-superset-dos-epaules', item('rowing-haltere-un-bras', 4), item('elevations-laterales-halteres', 4)));
   blocs.push(seul('fb-gainage', item('gainage-lateral', 2), 'abdos'));
   return blocs;
 }
@@ -178,7 +196,8 @@ function tirage2(s: number, c: Criteres): Bloc[] {
 function poussee2(s: number, c: Criteres): Bloc[] {
   const b = blocCycle2(s);
   const pecs2 = b === 1 ? 'chest-press-machine' : b === 3 && c.developpeCoucheBarre ? 'developpe-couche-barre' : 'ecarte-poulie-bas-haut';
-  const abdos = b === 1 ? (c.plancheLestee ? 'planche-lestee' : 'planche') : b === 3 && c.rollOut ? 'roll-out-genoux' : 'releve-jambes-allongee';
+  const abdos =
+    b === 1 ? (c.plancheLestee ? 'planche-lestee' : 'planche') : b === 3 && c.rollOut ? 'roll-out-genoux' : 'releve-jambes-allongee';
   return [
     seul('po-pecs-haut', item('developpe-incline-halteres', b === 3 ? 4 : 3, { approche: APPROCHE_HAUT })),
     seul('po-pecs-2', item(pecs2, 3)),
@@ -192,7 +211,11 @@ function poussee2(s: number, c: Criteres): Bloc[] {
 function bonus2(s: number): Bloc[] {
   const b = blocCycle2(s);
   const ss1: [string, string] =
-    b === 1 ? ['curl-barre-ez', 'barre-au-front-halteres'] : b === 2 ? ['curl-bayesien-poulie', 'extension-tete-poulie-corde'] : ['curl-marteau-halteres', 'dips-assistes-machine'];
+    b === 1
+      ? ['curl-barre-ez', 'barre-au-front-halteres']
+      : b === 2
+        ? ['curl-bayesien-poulie', 'extension-tete-poulie-corde']
+        : ['curl-marteau-halteres', 'dips-assistes-machine'];
   return [
     seul('bo-cote', item(b === 2 ? 'elevation-laterale-penchee' : 'elevations-laterales-poulie', 3, { approche: APPROCHE_HAUT })),
     paire('bo-superset-1', item(ss1[0], 3), item(ss1[1], 3)),
@@ -278,7 +301,8 @@ export function semaineType(ctx: ContexteSemaine): Seance[] {
   const s = ctx.semaine;
   if (s >= 14) {
     const servis = new Set<string>();
-    for (const z of ctx.zonesBilan.slice(0, 2)) seances = ajouterSerie(seances, z, 2, ctx, servis, true, `tu as choisi d'insister sur ${NOM_ZONE[z]}`).seances;
+    for (const z of ctx.zonesBilan.slice(0, 2))
+      seances = ajouterSerie(seances, z, 2, ctx, servis, true, `tu as choisi d'insister sur ${NOM_ZONE[z]}`).seances;
   }
   const allegee = ctx.allegee || s === 13;
   if (!allegee) {
@@ -289,9 +313,11 @@ export function semaineType(ctx: ContexteSemaine): Seance[] {
     }
   }
   if (allegee) {
-    const pourquoi =
-      s === 13 ? 'Semaine de transition' : ctx.raisonAllegee === 'reprise' ? 'Reprise en douceur' : 'Semaine légère';
-    seances = seances.map((x) => ({ ...allegerSeance(x), ajustements: [...x.ajustements, `${pourquoi} : moitié des séries, charges un peu plus légères.`] }));
+    const pourquoi = s === 13 ? 'Semaine de transition' : ctx.raisonAllegee === 'reprise' ? 'Reprise en douceur' : 'Semaine légère';
+    seances = seances.map((x) => ({
+      ...allegerSeance(x),
+      ajustements: [...x.ajustements, `${pourquoi} : moitié des séries, charges un peu plus légères.`],
+    }));
   }
   if (ctx.criteres.tractionsSansAide && semaineTractions(s)) {
     seances = seances.map((x) => (x.id === 'tirage' || (x.id === 'haut-du-corps' && s >= 14) ? { ...x, essaiTractionSansAide: true } : x));

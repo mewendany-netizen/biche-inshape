@@ -1,4 +1,3 @@
-
 const ICONES = {
   retour: <path d="M15 5l-7 7 7 7" />,
   croix: <path d="M6 6l12 12M18 6L6 18" />,
@@ -57,7 +56,18 @@ export type NomIcone = keyof typeof ICONES;
 export function Icone(p: { nom: NomIcone; taille?: number; couleur?: string; epaisseur?: number; style?: string }) {
   const t = p.taille ?? 22;
   return (
-    <svg aria-hidden="true" width={t} height={t} viewBox="0 0 24 24" fill="none" stroke={p.couleur ?? 'currentColor'} stroke-width={p.epaisseur ?? 2} stroke-linecap="round" stroke-linejoin="round" style={p.style}>
+    <svg
+      aria-hidden="true"
+      width={t}
+      height={t}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={p.couleur ?? 'currentColor'}
+      stroke-width={p.epaisseur ?? 2}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      style={p.style}
+    >
       {ICONES[p.nom]}
     </svg>
   );
@@ -91,4 +101,3 @@ export function Etoile(p: { haut: number; gauche?: number; droite?: number; tail
     </svg>
   );
 }
-

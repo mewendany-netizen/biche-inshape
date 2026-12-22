@@ -28,7 +28,9 @@ export function FeuilleInfos(p: { x: ExoPrepare; reserve: string; onFermer: () =
           {ex.cote === 'jambe' ? ' par jambe' : ex.cote === 'bras' ? ' par bras' : ex.cote === 'cote' ? ' par côté' : ''}.
         </li>
         <li>Repos : {minSec(p.x.repos)}.</li>
-        <li>Garde {p.reserve} répétition{p.reserve === '1' ? '' : 's'} en réserve.</li>
+        <li>
+          Garde {p.reserve} répétition{p.reserve === '1' ? '' : 's'} en réserve.
+        </li>
         {p.x.item.tempoLent && <li>Tempo lent : descente en 3 secondes.</li>}
         <li>Souffle pendant l'effort.</li>
         <li>Douleur articulaire : arrête et appuie sur « Remplacer ».</li>

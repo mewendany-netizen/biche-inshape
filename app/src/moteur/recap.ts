@@ -73,7 +73,7 @@ export function recapDeLaSemaine(app: EtatApp, aujourdhui: DateISO): Recap {
   const prevues = seriesPrevuesParMuscle(seancesDeLaSemaine(app, aujourdhui));
   const niveaux = {} as Record<Muscle, number>;
   for (const m of MUSCLES) niveaux[m] = niveauRecap(m, faites[m] ?? 0, prevues[m] ?? 0);
-    return {
+  return {
     niveaux,
     semaine: semaineReelle(app, aujourdhui).semaineProgramme,
     faites,

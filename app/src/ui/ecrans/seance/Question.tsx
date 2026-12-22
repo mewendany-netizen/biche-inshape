@@ -28,7 +28,8 @@ export function Question({ film, aller, haut, feuilleQuitter }: PropsEtape) {
       <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px">
         <Surtitre couleur="#2F6E9E">{test ? `Séance test · ${nomExo(x)}` : nomExo(x)}</Surtitre>
         <span style="font-size: 16px; font-weight: 700; color: #4F5659">
-          {texteSerie(film, e.exo) === 'À vide' ? 'Série à vide finie' : `Série ${texteSerie(film, e.exo)} finie`} · {charge(s.charge)} · {texteCible(x.item.exo, s.cible)}
+          {texteSerie(film, e.exo) === 'À vide' ? 'Série à vide finie' : `Série ${texteSerie(film, e.exo)} finie`} · {charge(s.charge)} ·{' '}
+          {texteCible(x.item.exo, s.cible)}
         </span>
       </div>
       <div style="background: #DCEEFB; border-radius: 28px; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px">
@@ -42,7 +43,11 @@ export function Question({ film, aller, haut, feuilleQuitter }: PropsEtape) {
             onClick={() => aller(repondre(film, app, c.r))}
             style="min-height: 76px; border: none; border-radius: 24px; background: #FFFFFF; box-shadow: 0 4px 14px rgba(45,52,54,.08); display: flex; align-items: center; gap: 14px; padding: 0 20px; text-align: left"
           >
-            <span style={`width: 48px; height: 48px; border-radius: 24px; background: ${c.fond}; color: ${c.c}; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0`}>{c.badge}</span>
+            <span
+              style={`width: 48px; height: 48px; border-radius: 24px; background: ${c.fond}; color: ${c.c}; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0`}
+            >
+              {c.badge}
+            </span>
             <span style="display: flex; flex-direction: column; gap: 2px">
               <span style="font-size: 18px; font-weight: 800; color: #2D3436">{c.titre}</span>
               <span style="font-size: 14px; font-weight: 700; color: #4F5659">{c.sous}</span>
@@ -50,7 +55,9 @@ export function Question({ film, aller, haut, feuilleQuitter }: PropsEtape) {
           </button>
         ))}
       </div>
-      <span style="margin-top: auto; text-align: center; font-size: 14px; font-weight: 700; color: #4F5659">L'app ajuste la charge de la série suivante.</span>
+      <span style="margin-top: auto; text-align: center; font-size: 14px; font-weight: 700; color: #4F5659">
+        L'app ajuste la charge de la série suivante.
+      </span>
       {feuilleQuitter}
     </div>
   );

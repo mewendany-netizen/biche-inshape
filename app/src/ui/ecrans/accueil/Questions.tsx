@@ -39,16 +39,25 @@ function SeanceManquee({ manquee }: { manquee: NonNullable<ReturnType<typeof sea
             <BoutonSecondaire style="flex: 1" onClick={() => maj((a) => deciderSeanceManquee(a, aujourdhui, manquee.seance.id, null))}>
               Non
             </BoutonSecondaire>
-            <BoutonPrincipal style="flex: 1.4" onClick={() => maj((a) => deciderSeanceManquee(a, aujourdhui, manquee.seance.id, manquee.propose))}>
+            <BoutonPrincipal
+              style="flex: 1.4"
+              onClick={() => maj((a) => deciderSeanceManquee(a, aujourdhui, manquee.seance.id, manquee.propose))}
+            >
               Oui
             </BoutonPrincipal>
           </div>
-          <span style="font-size: 13px; font-weight: 700; color: #4F5659">Non : la séance est sautée, le reste de la semaine ne bouge pas.</span>
+          <span style="font-size: 13px; font-weight: 700; color: #4F5659">
+            Non : la séance est sautée, le reste de la semaine ne bouge pas.
+          </span>
         </>
       ) : (
         <>
-          <span style="font-size: 17px; font-weight: 700; color: #4F5659">Plus de jour libre cette semaine : elle est sautée, le programme continue.</span>
-          <BoutonPrincipal onClick={() => maj((a) => deciderSeanceManquee(a, aujourdhui, manquee.seance.id, null))}>D'accord</BoutonPrincipal>
+          <span style="font-size: 17px; font-weight: 700; color: #4F5659">
+            Plus de jour libre cette semaine : elle est sautée, le programme continue.
+          </span>
+          <BoutonPrincipal onClick={() => maj((a) => deciderSeanceManquee(a, aujourdhui, manquee.seance.id, null))}>
+            D'accord
+          </BoutonPrincipal>
         </>
       )}
     </Feuille>
@@ -61,12 +70,11 @@ function SemaineLegere({ refuser }: { refuser: () => void }) {
     <Feuille label="Semaine légère">
       <Surtitre>Semaine légère</Surtitre>
       <h2 style="font-size: 26px; line-height: 1.2">3 séances dures de suite. On souffle un peu ?</h2>
-      <span style="font-size: 16px; font-weight: 700; color: #4F5659">La semaine prochaine : moitié des séries, charges −10 %, mêmes répétitions. Elle compte comme une semaine du programme.</span>
+      <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+        La semaine prochaine : moitié des séries, charges −10 %, mêmes répétitions. Elle compte comme une semaine du programme.
+      </span>
       <div style="display: flex; gap: 10px; align-items: center">
-        <BoutonSecondaire
-          style="flex: 1"
-          onClick={refuser}
-        >
+        <BoutonSecondaire style="flex: 1" onClick={refuser}>
           Non merci
         </BoutonSecondaire>
         <BoutonPrincipal style="flex: 1.4" onClick={() => maj((a) => accepterSemaineLegere(a, aujourdhui))}>

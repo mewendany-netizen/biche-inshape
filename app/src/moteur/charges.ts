@@ -3,14 +3,7 @@
  * Cahier des charges, onglet Semaine type : « Un pas de charge », « Presse, barre et vrais poids »,
  * « Plus petite charge et arrondis ».
  */
-import {
-  type Grammes,
-  type Materiel,
-  listeHalteres,
-  poidsBarre,
-  reglageMachine,
-  videMachine,
-} from './materiel';
+import { type Grammes, type Materiel, listeHalteres, poidsBarre, reglageMachine, videMachine } from './materiel';
 
 /** Le matériel d'un exercice (donnée de la bibliothèque). */
 export type Equipement =
@@ -245,13 +238,7 @@ export function egales(a: Charge, b: Charge): boolean {
  * Avec `gardeFou` (baisses de 10 %) : si l'arrondi fait baisser de plus de 20 %, la baisse est refusée
  * (`null`) : la charge reste et les répétitions baissent de 2.
  */
-export function baisserPourcent(
-  c: Charge,
-  pourcent: number,
-  eq: Equipement,
-  m: Materiel,
-  gardeFou: boolean,
-): Charge | null {
+export function baisserPourcent(c: Charge, pourcent: number, eq: Equipement, m: Materiel, gardeFou: boolean): Charge | null {
   if (c.type === 'elastique') return null; // un élastique plus épais n'est pas une baisse en %
   const depart = mesure(c, m);
   // cible = depart × (100 − pourcent) / 100, comparée en entiers : mesure × 100 ≤ depart × (100 − pourcent)

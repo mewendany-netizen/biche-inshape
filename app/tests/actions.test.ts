@@ -12,7 +12,14 @@ import { changerJoursDeSalle, corrigerChargeExo, jeNaiPasCeDisque } from '../src
 import { elleExisteFinalement, ouvrirRemplacer, proposerPasDisponible, remplacer } from '../src/moteur/remplacement';
 import { ajouterJours, chronologie } from '../src/moteur/rythme';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
-import { accepterSemaineLegere, bilanAProposer, contexteDeLaSemaine, programmeFini, repondreBilan, seancesDeLaSemaine } from '../src/moteur/semaine';
+import {
+  accepterSemaineLegere,
+  bilanAProposer,
+  contexteDeLaSemaine,
+  programmeFini,
+  repondreBilan,
+  seancesDeLaSemaine,
+} from '../src/moteur/semaine';
 
 const DEPART = '2027-01-04';
 const jour = (semaineReelle: number, j = 0) => ajouterJours(DEPART, (semaineReelle - 1) * 7 + j);
@@ -57,7 +64,10 @@ describe('Séance en plus', () => {
       let app = nouvelleApp(DEPART);
       for (let k = 1; k < w; k++) app = semaineComplete(app, k);
       const s = seanceEnPlus(app, jour(w, 3), 'haut-du-corps');
-      expect(ids(s).every((id) => exercice(id).zone !== 'fessiers'), `S${w}`).toBe(true);
+      expect(
+        ids(s).every((id) => exercice(id).zone !== 'fessiers'),
+        `S${w}`,
+      ).toBe(true);
       expect(series(s)).toBeLessThanOrEqual(26);
       expect(series(s)).toBeGreaterThan(10);
     }
@@ -67,7 +77,13 @@ describe('Séance en plus', () => {
     const s = seanceEnPlus(app, jour(1, 2), 'bras');
     const p = preparer(app, s, 1, jour(1, 2));
     app = terminer(app, p, { ...faireTout(app, p), enPlus: true }, jour(1, 2));
-    expect(chronologie(DEPART, app.journal.map((j) => j.date), jour(2))[0]?.statut).toBe('comptee');
+    expect(
+      chronologie(
+        DEPART,
+        app.journal.map((j) => j.date),
+        jour(2),
+      )[0]?.statut,
+    ).toBe('comptee');
     expect(biche(app, jour(1, 6)).palier).toBe(2);
   });
 });
@@ -91,7 +107,7 @@ describe('Focus du jour', () => {
     expect(ajoutes.length).toBeLessThanOrEqual(2);
     expect(series(f)).toBe(series(hc));
   });
-  it('règles de repos respectées : pas de fessiers ajoutés le lendemain d\'une séance fessiers', () => {
+  it("règles de repos respectées : pas de fessiers ajoutés le lendemain d'une séance fessiers", () => {
     let app = nouvelleApp(DEPART);
     for (let w = 1; w <= 4; w++) app = semaineComplete(app, w);
     const fa = seancesDeLaSemaine(app, jour(5)).find((x) => x.id === 'fessiers-a')!;
@@ -134,7 +150,13 @@ describe('Remplacer', () => {
     expect(proposerPasDisponible(app, 'oiseau-machine')).toBe(false);
     const hc = seancesDeLaSemaine(app, jour(1)).find((x) => x.id === 'haut-du-corps')!;
     const p = preparer(app, hc, 1, jour(1, 4));
-    const r = remplacer(app, p, p.exos.findIndex((e) => e.item.exo === 'oiseau-machine'), 'absent', jour(1, 4))!;
+    const r = remplacer(
+      app,
+      p,
+      p.exos.findIndex((e) => e.item.exo === 'oiseau-machine'),
+      'absent',
+      jour(1, 4),
+    )!;
     expect(r.app.indisponibles).toEqual(['oiseau-machine']);
     expect(seancesDeLaSemaine(r.app, jour(2)).flatMap(ids)).not.toContain('oiseau-machine');
     expect(seancesDeLaSemaine(elleExisteFinalement(r.app, 'oiseau-machine'), jour(2)).flatMap(ids)).toContain('oiseau-machine');
@@ -167,7 +189,7 @@ describe('Semaine, séance manquée, réglages', () => {
     const plan = planDeLaSemaine(app, jour(3));
     expect(plan.map((p) => p.date)).toEqual([jour(3, 1), jour(3, 3), jour(3, 5)]);
   });
-  it('« Je n\'ai pas ce disque » : 1,25 → 2,5 kg, charges arrondies en dessous', () => {
+  it("« Je n'ai pas ce disque » : 1,25 → 2,5 kg, charges arrondies en dessous", () => {
     let app = nouvelleApp(DEPART, avecPlusPetitDisque(nouvelleApp(DEPART).materiel, 1250));
     app = corrigerChargeExo(app, 'hip-thrust-barre', { type: 'barre', barre: 'droite', parCote: 1250 }, jour(1));
     app = jeNaiPasCeDisque(app, jour(1));
@@ -197,7 +219,7 @@ describe('Semaine, séance manquée, réglages', () => {
     expect(biche(app, jour(1, 0)).eveillee).toBe(true);
     expect(biche(app, jour(1, 1)).eveillee).toBe(false);
   });
-  it('fin du programme : plus de séance du programme, l\'historique reste', () => {
+  it("fin du programme : plus de séance du programme, l'historique reste", () => {
     let app = nouvelleApp(DEPART);
     for (let w = 1; w <= 25; w++) app = semaineComplete(app, w);
     expect(programmeFini(app, jour(26))).toBe(true);
@@ -213,7 +235,10 @@ describe('Notes', () => {
     app = ajouterPoids(app, jour(1), 45200);
     app = ajouterPoids(app, jour(2), 45400);
     app = ajouterPoids(app, jour(1), 45100);
-    expect(app.poids).toEqual([{ date: jour(1), g: 45100 }, { date: jour(2), g: 45400 }]);
+    expect(app.poids).toEqual([
+      { date: jour(1), g: 45100 },
+      { date: jour(2), g: 45400 },
+    ]);
     app = ajouterNote(app, jour(1), ' Machine à tirage n° 4 ');
     app = ajouterNote(app, jour(2), 'Hip thrust : coussin plus haut');
     expect(app.notes.map((n) => n.texte)).toEqual(['Hip thrust : coussin plus haut', 'Machine à tirage n° 4']);

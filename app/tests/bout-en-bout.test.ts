@@ -34,7 +34,7 @@ interface Bilan {
 
 function simuler(graine: number): Bilan {
   const rnd = hasard(graine);
-  const pick = <T,>(l: readonly T[]): T => l[Math.floor(rnd() * l.length)] as T;
+  const pick = <T>(l: readonly T[]): T => l[Math.floor(rnd() * l.length)] as T;
   let app: EtatApp = nouvelleApp(DEPART);
   const bilan: Bilan = { seances: 0, semaineMax: 1, calibrages: new Map() };
   const coupure = new Set([18, 19, 20, 21, 22]);
@@ -50,9 +50,24 @@ function simuler(graine: number): Bilan {
       if (quoi === 'disque') app = changerMateriel(app, avecPlusPetitDisque(app.materiel, pick([1250, 2500, 5000] as const)), sem);
       if (quoi === 'haltere') {
         const l = listeHalteres(app.materiel);
-        app = changerMateriel(app, avecHalteres(app.materiel, l.length > 4 ? l.filter((x) => x !== pick(l)) : [1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000]), sem);
+        app = changerMateriel(
+          app,
+          avecHalteres(
+            app.materiel,
+            l.length > 4 ? l.filter((x) => x !== pick(l)) : [1000, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000],
+          ),
+          sem,
+        );
       }
-      if (quoi === 'machine') app = changerMateriel(app, avecMachine(app.materiel, pick(['squat-machine', 'hip-thrust-machine', 'chest-press', 'abduction']), { type: pick(['crans', 'disques'] as const), vide: null }), sem);
+      if (quoi === 'machine')
+        app = changerMateriel(
+          app,
+          avecMachine(app.materiel, pick(['squat-machine', 'hip-thrust-machine', 'chest-press', 'abduction']), {
+            type: pick(['crans', 'disques'] as const),
+            vide: null,
+          }),
+          sem,
+        );
       if (quoi === 'formule') app = choisirFormule(app, rnd() < 0.5 ? 3 : 4, ajouterJours(lundi, Math.floor(rnd() * 7)));
     }
     if (rnd() < 0.03) {
@@ -61,7 +76,8 @@ function simuler(graine: number): Bilan {
     }
 
     const ctx = contexteDeLaSemaine(app, lundi);
-    if (ctx.semaine === 13 && app.zonesBilan.length === 0) app = { ...app, zonesBilan: [pick(['fessiers', 'bras', 'dos', 'epaules', 'abdos', 'pecs'] as Zone[])] };
+    if (ctx.semaine === 13 && app.zonesBilan.length === 0)
+      app = { ...app, zonesBilan: [pick(['fessiers', 'bras', 'dos', 'epaules', 'abdos', 'pecs'] as Zone[])] };
     const seances = seancesDeLaSemaine(app, lundi);
     const semaine = ctx.semaine;
     bilan.semaineMax = Math.max(bilan.semaineMax, semaine);
@@ -71,12 +87,18 @@ function simuler(graine: number): Bilan {
       const ids = x.blocs.flatMap((b) => b.items.map((i) => i.exo));
       expect(new Set(ids).size, `S${semaine} ${x.id} doublon`).toBe(ids.length);
       for (const id of ids) expect(app.indisponibles).not.toContain(id);
-      const fessiers = x.blocs.flatMap((b) => b.items).filter((i) => exercice(i.exo).zone === 'fessiers').reduce((n, i) => n + i.series, 0);
+      const fessiers = x.blocs
+        .flatMap((b) => b.items)
+        .filter((i) => exercice(i.exo).zone === 'fessiers')
+        .reduce((n, i) => n + i.series, 0);
       expect(fessiers, `S${semaine} ${x.id} plafond`).toBeLessThanOrEqual(plafondFessiers(semaine));
     }
 
     // Yléna fait 1 à toutes les séances, dans l'ordre qu'elle veut.
-    const aFaire = seances.filter((x) => !x.facultative || rnd() < 0.4).sort(() => rnd() - 0.5).slice(0, 1 + Math.floor(rnd() * seances.length));
+    const aFaire = seances
+      .filter((x) => !x.facultative || rnd() < 0.4)
+      .sort(() => rnd() - 0.5)
+      .slice(0, 1 + Math.floor(rnd() * seances.length));
     if (rnd() < 0.1) aFaire.push(seanceEnPlus(app, ajouterJours(lundi, 6), pick(CHOIX_EN_PLUS).choix));
     let j = 0;
     for (const prevue of aFaire) {
@@ -103,11 +125,13 @@ function simuler(graine: number): Bilan {
       expect(new Set(ids).size, 'pas de doublon après remplacement').toBe(ids.length);
       const deroulements = p.exos.map((e) => {
         const avant = app.etats[e.item.exo];
-        if (e.deroulement.calibrage && (avant === undefined || avant.phase.nom === 'calibrage')) bilan.calibrages.set(e.item.exo, (bilan.calibrages.get(e.item.exo) ?? 0) + (e.deroulement.series[0]?.echauffement ? 1 : 0));
+        if (e.deroulement.calibrage && (avant === undefined || avant.phase.nom === 'calibrage'))
+          bilan.calibrages.set(e.item.exo, (bilan.calibrages.get(e.item.exo) ?? 0) + (e.deroulement.series[0]?.echauffement ? 1 : 0));
         let d = e.deroulement;
         const r = regle(e.item.exo, semaine);
         // Toute charge proposée existe dans le matériel d'Yléna, approche et dropset compris.
-        for (const c of [...e.approche, ...(e.dropset ? [e.dropset] : [])]) expect(estReelle(c, r, app.materiel), `${e.item.exo} ${JSON.stringify(c)}`).toBe(true);
+        for (const c of [...e.approche, ...(e.dropset ? [e.dropset] : [])])
+          expect(estReelle(c, r, app.materiel), `${e.item.exo} ${JSON.stringify(c)}`).toBe(true);
         const passer = rnd() < 0.04;
         while (!estTermine(d)) {
           const s = serieCourante(d);
@@ -133,9 +157,12 @@ function simuler(graine: number): Bilan {
       );
       bilan.seances++;
       // Séance allégée : aucune charge ne change.
-      if (p.seance.allegee) for (const e of p.exos) if (avant.etats[e.item.exo] && !e.deroulement.calibrage) expect(app.etats[e.item.exo]).toEqual(avant.etats[e.item.exo]);
+      if (p.seance.allegee)
+        for (const e of p.exos)
+          if (avant.etats[e.item.exo] && !e.deroulement.calibrage) expect(app.etats[e.item.exo]).toEqual(avant.etats[e.item.exo]);
       // Toutes les charges retenues existent.
-      for (const [id, e] of Object.entries(app.etats)) expect(estReelle(e.charge, regle(id, semaine), app.materiel), `${id} état`).toBe(true);
+      for (const [id, e] of Object.entries(app.etats))
+        expect(estReelle(e.charge, regle(id, semaine), app.materiel), `${id} état`).toBe(true);
     }
     if (semaineLegereAProposer(app)) app = { ...app, semainesLegeres: [...app.semainesLegeres, ajouterJours(lundi, 7)] };
   }
