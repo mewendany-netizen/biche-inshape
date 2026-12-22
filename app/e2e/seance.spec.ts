@@ -1,9 +1,11 @@
 import { type Page, expect, test } from '@playwright/test';
-import { type EtatApp, nouvelleApp, preparer, semaineReelle } from '../src/moteur/app';
 import { EXERCICES } from '../src/moteur/bibliotheque';
+import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import { type Film, nouveauFilm } from '../src/moteur/film';
 import { planDeLaSemaine } from '../src/moteur/plan';
+import { preparer } from '../src/moteur/preparation';
 import { ajouterJours } from '../src/moteur/rythme';
+import { semaineReelle } from '../src/moteur/semaine';
 import { ecrireFichier } from '../src/stockage/donnees';
 import { faire, fairePlan } from '../tests-visuels/scenarios';
 import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, recharger, rouvrirLe, scenario } from './outils';

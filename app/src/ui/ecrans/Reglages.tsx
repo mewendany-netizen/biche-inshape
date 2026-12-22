@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks';
-import { choisirFormule } from '../../moteur/app';
 import { EXERCICES } from '../../moteur/bibliotheque';
 import { type Materiel, type TailleDisque, BARRE_DROITE_DEFAUT, BARRE_EZ_DEFAUT, MACHINE_PRESSE, VIDE_INCONNU, avecBarre, avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres, reglageMachine } from '../../moteur/materiel';
 import { changerDateDeDepart, changerJoursDeSalle, changerReglagesMateriel } from '../../moteur/reglages';
 import { ajouterJours } from '../../moteur/rythme';
+import { choisirFormule } from '../../moteur/semaine';
 import { kg } from '../../moteur/textesCharges';
 import { exporter, importer } from '../../stockage/donnees';
 import { BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../composants';

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
-import { type ExoPrepare, preparerItem } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
 import type { Charge } from '../../moteur/charges';
 import { type Etape, type Film, arreter, commence, cycleDe, demanderGene, dropsetFait, enregistrer, estFinisher, etapeSuivante, etapesEchauffement, exosFaits, fini, passerFinisher, peutRemplacer, remplacerDansFilm, repondre, serieTerminee, seriesFaites } from '../../moteur/film';
 import { biche } from '../../moteur/plan';
+import { type ExoPrepare, preparerItem } from '../../moteur/preparation';
 import { type Avis, type Reponse, type Ressenti, serieCourante } from '../../moteur/progression';
 import { jeNaiPasCeDisque, jeNaiPasPlusFin } from '../../moteur/reglages';
 import { type MotifRemplacement, ouvrirRemplacer, proposerPasDisponible } from '../../moteur/remplacement';

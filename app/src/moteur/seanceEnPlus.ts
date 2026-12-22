@@ -1,10 +1,9 @@
-/** Séance en plus : Yléna choisit une partie du corps (cahier des charges, onglet principal). */
-import { type EtatApp, contexteDeLaSemaine } from './app';
 import { type Zone, exercice } from './bibliotheque';
 import { JOURS } from './calendrier';
+import type { EtatApp } from './etat';
 import { type Bloc, type Seance, plafondFessiers } from './programme';
 import { type DateISO, jourDeLaSemaine } from './rythme';
-import { seancesDeReference, semaineDuProgramme } from './semaine';
+import { contexteDeLaSemaine, seancesDeReference, semaineDuProgramme } from './semaine';
 
 export type ChoixEnPlus = Zone | 'haut-du-corps';
 

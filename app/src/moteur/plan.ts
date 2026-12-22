@@ -1,9 +1,8 @@
-/** Le plan de la semaine : jours proposés, séances faites, manquées, décalées ; biche et citation du jour. */
-import { type EntreeJournal, type EtatApp, seancesDeLaSemaine } from './app';
 import { type SeanceAPlacer, avertissement, placerSemaine, respecteLesRegles, versAPlacer } from './calendrier';
-import { type IdSeance, type Seance } from './programme';
+import type { EntreeJournal, EtatApp } from './etat';
+import type { IdSeance, Seance } from './programme';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe, numeroCitation, palierBiche } from './rythme';
-import { semaineDuProgramme } from './semaine';
+import { seancesDeLaSemaine, semaineDuProgramme } from './semaine';
 
 export type StatutPlan = 'faite' | 'aujourdhui' | 'a-venir' | 'manquee' | 'sautee' | 'a-placer';
 

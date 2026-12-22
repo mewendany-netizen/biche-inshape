@@ -1,6 +1,5 @@
-/** Focus du jour (cahier des charges, onglet principal « Adaptations » et onglet Zone fessiers « Adaptations »). */
-import { type EtatApp } from './app';
 import { type Exercice, type Zone, EXERCICES, PRIORITE_ZONES, exercice } from './bibliotheque';
+import type { EtatApp } from './etat';
 import { planDeLaSemaine } from './plan';
 import { type Bloc, type IdSeance, type Item, type Seance, plafondFessiers } from './programme';
 import { type DateISO, ajouterJours } from './rythme';

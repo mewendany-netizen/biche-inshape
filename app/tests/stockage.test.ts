@@ -1,12 +1,14 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
-import { type EtatApp, type FinDeSeance, contexteDeLaSemaine, formuleDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, terminer } from '../src/moteur/app';
 import { regle } from '../src/moteur/bibliotheque';
 import { commencerEssai, essaiFini, essaiPossible, reglagesDeLEssai } from '../src/moteur/essai';
+import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import { ajouterNote, ajouterPoids } from '../src/moteur/notes';
 import { planDeLaSemaine } from '../src/moteur/plan';
+import { type FinDeSeance, preparer, terminer } from '../src/moteur/preparation';
 import { estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { ajouterJours } from '../src/moteur/rythme';
+import { contexteDeLaSemaine, formuleDeLaSemaine, seancesDeLaSemaine } from '../src/moteur/semaine';
 import { VERSION_DONNEES, ecrireFichier, exporter, importer, lireFichier, rappelSauvegarde } from '../src/stockage/donnees';
 import { charger, enregistrer, magasinIndexedDB, magasinLocalStorage, magasinMemoire } from '../src/stockage/magasin';
 import { ajouterSouci, lireSoucis, pageSoucis } from '../src/stockage/soucis';

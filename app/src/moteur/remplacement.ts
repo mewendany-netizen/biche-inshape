@@ -1,8 +1,8 @@
-/** « Remplacer » pendant la séance, et matériel absent de la salle. */
-import { type EtatApp, type SeancePreparee, preparerItem } from './app';
 import { EXERCICES, exercice } from './bibliotheque';
+import type { EtatApp } from './etat';
+import { type SeancePreparee, preparerItem } from './preparation';
 import { type Bloc, type Item, remplacant } from './programme';
-import { type DateISO } from './rythme';
+import type { DateISO } from './rythme';
 
 export type MotifRemplacement = 'prise' | 'douleur' | 'absent';
 

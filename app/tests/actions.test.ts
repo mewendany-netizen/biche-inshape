@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { type EtatApp, type FinDeSeance, type SeancePreparee, contexteDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, terminer } from '../src/moteur/app';
 import { exercice, regle } from '../src/moteur/bibliotheque';
+import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import { appliquerFocus, zonesFocusPossibles } from '../src/moteur/focus';
 import { avecPlusPetitDisque } from '../src/moteur/materiel';
 import { ajouterNote, ajouterPoids, modifierNote } from '../src/moteur/notes';
 import { biche, deciderSeanceManquee, planDeLaSemaine, seanceManquee } from '../src/moteur/plan';
+import { type FinDeSeance, type SeancePreparee, preparer, terminer } from '../src/moteur/preparation';
 import { plafondFessiers } from '../src/moteur/programme';
 import { estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { changerJoursDeSalle, corrigerChargeExo, jeNaiPasCeDisque } from '../src/moteur/reglages';
 import { elleExisteFinalement, ouvrirRemplacer, proposerPasDisponible, remplacer } from '../src/moteur/remplacement';
 import { ajouterJours, chronologie } from '../src/moteur/rythme';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
-import { accepterSemaineLegere, bilanAProposer, programmeFini, repondreBilan } from '../src/moteur/semaine';
+import { accepterSemaineLegere, bilanAProposer, contexteDeLaSemaine, programmeFini, repondreBilan, seancesDeLaSemaine } from '../src/moteur/semaine';
 
 const DEPART = '2027-01-04';
 const jour = (semaineReelle: number, j = 0) => ajouterJours(DEPART, (semaineReelle - 1) * 7 + j);

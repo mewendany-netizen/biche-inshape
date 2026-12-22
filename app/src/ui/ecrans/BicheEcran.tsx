@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
-import { semaineReelle } from '../../moteur/app';
 import { biche } from '../../moteur/plan';
 import { ajouterJours, jourDeLaSemaine, lundiDe } from '../../moteur/rythme';
+import { semaineReelle } from '../../moteur/semaine';
 import { CARTE_LEGERE, Entete, Etoile } from '../composants';
 import { useCtx } from '../contexte';
 import { Biche } from '../images';

@@ -1,5 +1,6 @@
-import { type EtatApp, type SeancePreparee, preparer, terminer } from './app';
 import { regle } from './bibliotheque';
+import type { EtatApp } from './etat';
+import { type SeancePreparee, preparer, terminer } from './preparation';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement, type Seance } from './programme';
 import { type Avis, type Deroulement, type Reponse, type Ressenti, estTermine, serieCourante, valider } from './progression';
 import { repondreGeneBasVentre } from './reglages';

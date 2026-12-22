@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { type EtatApp, type FinDeSeance, type SeancePreparee, choisirFormule, contexteDeLaSemaine, formuleDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, terminer, zonesARattraper, seriesParMuscle } from '../src/moteur/app';
 import { regle } from '../src/moteur/bibliotheque';
+import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
+import { type FinDeSeance, type SeancePreparee, preparer, terminer } from '../src/moteur/preparation';
 import { estTermine, serieCourante, valider } from '../src/moteur/progression';
+import { seriesParMuscle } from '../src/moteur/recap';
 import { ajouterJours } from '../src/moteur/rythme';
+import { choisirFormule, contexteDeLaSemaine, formuleDeLaSemaine, seancesDeLaSemaine, zonesARattraper } from '../src/moteur/semaine';
 
 const DEPART = '2027-01-04';
 const jour = (semaineReelle: number, j = 0) => ajouterJours(DEPART, (semaineReelle - 1) * 7 + j);

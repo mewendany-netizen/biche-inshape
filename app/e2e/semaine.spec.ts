@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { nouvelleApp } from '../src/moteur/app';
+import { nouvelleApp } from '../src/moteur/etat';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { ecrireFichier } from '../src/stockage/donnees';
 import { faire, fairePlan } from '../tests-visuels/scenarios';

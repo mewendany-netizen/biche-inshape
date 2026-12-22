@@ -1,9 +1,9 @@
 import { useState } from 'preact/hooks';
-import { semaineLegereAProposer, semaineReelle } from '../../moteur/app';
+import type { EtatApp } from '../../moteur/etat';
 import { seanceDuJour } from '../../moteur/focus';
 import { type SeancePlanifiee, biche, citationDuJour, deciderSeanceManquee, planDeLaSemaine, seanceManquee } from '../../moteur/plan';
 import { type DateISO, ajouterJours, lundiDe } from '../../moteur/rythme';
-import { accepterSemaineLegere, bilanAProposer, programmeFini } from '../../moteur/semaine';
+import { accepterSemaineLegere, bilanAProposer, programmeFini, semaineLegereAProposer, semaineReelle } from '../../moteur/semaine';
 import { rappelSauvegarde } from '../../stockage/donnees';
 import { ecrireMemo, lireMemo } from '../../stockage/souvenirs';
 import { BarreOnglets, BoutonPrincipal, BoutonRond, BoutonSecondaire, CARTE, CARTE_LEGERE, Etoile, Feuille, Icone, IconePlay, STYLE_SECONDAIRE, Surtitre } from '../composants';
@@ -14,7 +14,7 @@ import { Biche } from '../images';
 import { NOM_ZONE_COURT, dureeDe, texteDuree, zonesDeLaSeance } from '../logique';
 
 /** La prochaine séance à faire : cette semaine (jour prévu ou à placer), sinon la semaine suivante. */
-export function prochaineSeance(app: import('../../moteur/app').EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {
+export function prochaineSeance(app: EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {
   const plan = planDeLaSemaine(app, aujourdhui);
   const aVenir = plan.filter((p) => p.statut === 'a-venir' && p.date !== null).sort((a, b) => ((a.date as string) < (b.date as string) ? -1 : 1));
   const ici = aVenir[0] ?? plan.find((p) => p.statut === 'a-placer') ?? null;

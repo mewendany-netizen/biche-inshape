@@ -1,11 +1,18 @@
 /** Ce que les réglages et la fiche d'un exercice changent : charge, matériel, jours, date de départ. */
-import { type EtatApp, changerMateriel } from './app';
 import { regle } from './bibliotheque';
-import type { Charge } from './charges';
+import { type Charge } from './charges';
+import { EtatApp } from './etat';
 import { type Materiel, disqueSuivant } from './materiel';
-import { corrigerCharge, nouvelEtat, pasPlusFin } from './progression';
+import { type EtatExo, appliquerMateriel, corrigerCharge, nouvelEtat, pasPlusFin } from './progression';
 import { type DateISO } from './rythme';
 import { semaineDuProgramme } from './semaine';
+
+/** Changement de « Mes haltères », « Mon plus petit disque » ou « Mon matériel » : toutes les charges suivent. */
+export function changerMateriel(app: EtatApp, m: Materiel, semaine: number): EtatApp {
+  const etats: Record<string, EtatExo> = {};
+  for (const [id, e] of Object.entries(app.etats)) etats[id] = appliquerMateriel(regle(id, semaine), e, m);
+  return { ...app, materiel: m, etats };
+}
 
 /** Charge actuelle modifiable dans la fiche de l'exercice. */
 export function corrigerChargeExo(app: EtatApp, exo: string, c: Charge, aujourdhui: DateISO): EtatApp {

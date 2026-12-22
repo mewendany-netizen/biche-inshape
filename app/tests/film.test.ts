@@ -1,29 +1,12 @@
-/** Le petit film d'une séance (src/ui/film.ts) et les calculs des écrans (src/ui/logique.ts). */
 import { describe, expect, it } from 'vitest';
-import { type EtatApp, nouvelleApp, seancesDeLaSemaine, semaineReelle } from '../src/moteur/app';
-import { contexte, semaineType, type Seance } from '../src/moteur/programme';
 import { regle } from '../src/moteur/bibliotheque';
+import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
+import { type Etape, type Film, arreter, debutExo, demanderGene, dropsetFait, enregistrer, etapeSuivante, etapesEchauffement, exosFaits, nouveauFilm, passerFinisher, remplacerDansFilm, repondre, serieTerminee, seriesFaites } from '../src/moteur/film';
+import { type Seance, contexte, semaineType } from '../src/moteur/programme';
 import { nouvelEtat } from '../src/moteur/progression';
-import {
-  type Etape,
-  type Film,
-  arreter,
-  debutExo,
-  demanderGene,
-  dropsetFait,
-  enregistrer,
-  etapeSuivante,
-  etapesEchauffement,
-  exosFaits,
-  nouveauFilm,
-  passerFinisher,
-  remplacerDansFilm,
-  repondre,
-  serieTerminee,
-  seriesFaites,
-} from '../src/moteur/film';
-import { dureeEstimee, niveauRecap, recapDeLaSemaine, texteCible, texteDuree, zonesDeLaSeance } from '../src/ui/logique';
+import { seancesDeLaSemaine, semaineReelle } from '../src/moteur/semaine';
 import { CITATIONS, citation } from '../src/ui/donnees/citations';
+import { dureeEstimee, niveauRecap, recapDeLaSemaine, texteCible, texteDuree, zonesDeLaSeance } from '../src/ui/logique';
 import { fairePlan } from '../tests-visuels/scenarios';
 
 const DEPART = '2026-12-07';

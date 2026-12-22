@@ -1,9 +1,5 @@
-/**
- * Vérifie que des données lues (téléphone ou fichier importé) ont bien la forme attendue par l'app.
- * Sans cela, un fichier abîmé remplacerait les bonnes données et l'app ne s'ouvrirait plus.
- */
-import type { EtatApp } from '../moteur/app';
 import { EXERCICES } from '../moteur/bibliotheque';
+import type { EtatApp } from '../moteur/etat';
 import type { Film } from '../moteur/film';
 
 type Objet = Record<string, unknown>;

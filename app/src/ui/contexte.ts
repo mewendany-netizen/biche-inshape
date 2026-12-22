@@ -1,6 +1,6 @@
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
-import type { EtatApp } from '../moteur/app';
+import type { EtatApp } from '../moteur/etat';
 import type { Focus } from '../moteur/focus';
 import type { IdSeance, Seance } from '../moteur/programme';
 import type { DateISO } from '../moteur/rythme';

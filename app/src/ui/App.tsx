@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { type EtatApp, nouvelleApp, semaineReelle } from '../moteur/app';
 import { commencerEssai, essaiFini, reglagesDeLEssai } from '../moteur/essai';
+import { type EtatApp, nouvelleApp } from '../moteur/etat';
 import { type Film, enregistrer as enregistrerFilm, nouveauFilm, seriesFaites } from '../moteur/film';
 import { type Focus, seanceDuJour } from '../moteur/focus';
 import { avertissementDuJour } from '../moteur/plan';
 import type { Seance } from '../moteur/programme';
 import { type DateISO, ajouterJours, jourDeLaSemaine } from '../moteur/rythme';
+import { semaineReelle } from '../moteur/semaine';
 import { lireFichier } from '../stockage/donnees';
 import { charger, demanderStockagePersistant, enregistrer, magasinDuTelephone } from '../stockage/magasin';
 import { type Souci, ajouterSouci, lireSoucis } from '../stockage/soucis';

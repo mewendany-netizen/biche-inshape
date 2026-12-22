@@ -1,8 +1,4 @@
-/**
- * Où les données vivent : IndexedDB dans le navigateur (repli sur localStorage), mémoire pour les tests.
- * La sauvegarde est automatique : l'app appelle `enregistrer` après chaque action.
- */
-import type { EtatApp } from '../moteur/app';
+import type { EtatApp } from '../moteur/etat';
 import { ecrireFichier, lireFichier } from './donnees';
 
 export interface Magasin {

@@ -1,9 +1,4 @@
-/**
- * Les données d'Yléna sur le téléphone : format versionné, migrations, export et import.
- * Cahier des charges, onglet principal, « Format technique » : sauvegarde automatique à chaque action, données
- * seulement dans le téléphone, Exporter / Importer, chaque version sait lire les données des versions précédentes.
- */
-import { type EtatApp, nouvelleApp } from '../moteur/app';
+import { type EtatApp, nouvelleApp } from '../moteur/etat';
 import { materielParDefaut } from '../moteur/materiel';
 import { estDate, verifierEtat } from './verification';
 

@@ -1,11 +1,11 @@
 import { useState } from 'preact/hooks';
-import { seancesDeLaSemaine, semaineReelle } from '../../moteur/app';
 import { EXERCICES, PRIORITE_ZONES, exercice, regle, type Exercice, type Zone } from '../../moteur/bibliotheque';
 import { categoriePas, precedente, suivante } from '../../moteur/charges';
 import { reglageMachine, type Materiel } from '../../moteur/materiel';
 import { nouvelEtat, type EtatExo, type RegleExo } from '../../moteur/progression';
 import { corrigerChargeExo, jeNaiPasPlusFin } from '../../moteur/reglages';
 import { elleExisteFinalement, pasDisponible } from '../../moteur/remplacement';
+import { seancesDeLaSemaine, semaineReelle } from '../../moteur/semaine';
 import { texteCharge } from '../../moteur/textesCharges';
 import { BarreOnglets, BoutonPrincipal, CARTE_LEGERE, Entete, Icone, LienDiscret, Surtitre } from '../composants';
 import { useCtx } from '../contexte';

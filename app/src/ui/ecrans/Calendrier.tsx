@@ -1,11 +1,13 @@
 import { useState } from 'preact/hooks';
-import { type EntreeJournal, preparer, semaineReelle } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
+import type { EntreeJournal } from '../../moteur/etat';
 import { seanceDuJour } from '../../moteur/focus';
 import type { Materiel } from '../../moteur/materiel';
 import { planDeLaSemaine } from '../../moteur/plan';
+import { preparer } from '../../moteur/preparation';
 import type { IdSeance } from '../../moteur/programme';
 import { type DateISO, ajouterJours, chronologie, lundiDe } from '../../moteur/rythme';
+import { semaineReelle } from '../../moteur/semaine';
 import { texteCharge } from '../../moteur/textesCharges';
 import { BoutonPrincipal, CARTE_LEGERE, Entete, Icone, IconePlay, Surtitre } from '../composants';
 import { useCtx } from '../contexte';

@@ -1,6 +1,5 @@
-/** Notes : poids corporel et notes libres. */
-import { type EtatApp } from './app';
-import { type DateISO } from './rythme';
+import type { EtatApp } from './etat';
+import type { DateISO } from './rythme';
 
 export function ajouterPoids(app: EtatApp, date: DateISO, g: number): EtatApp {
   if (!Number.isInteger(g) || g <= 0) return app;

@@ -1,10 +1,4 @@
-/**
- * Semaine d'essai (cahier des charges, Format technique) : avant le vrai départ, Yléna teste l'app à la salle.
- * Ses données sont rangées à part et effacées ensuite ; elles ne comptent pas dans le programme.
- * Option la plus simple : les réglages de la salle (matériel, haltères, plus petit disque, jours de salle, exercices
- * indisponibles, formule) découverts pendant l'essai sont gardés ; tout le reste (séances, charges, notes) est effacé.
- */
-import { type EtatApp, nouvelleApp } from './app';
+import { type EtatApp, nouvelleApp } from './etat';
 import { type DateISO, lundiDe } from './rythme';
 
 /** L'essai est possible avant le vrai départ. */

@@ -1,6 +1,5 @@
-/** Outils des tests de bout en bout : poser des données dans le téléphone, les relire, dérouler une séance. */
 import { type Page, expect } from '@playwright/test';
-import type { EtatApp } from '../src/moteur/app';
+import type { EtatApp } from '../src/moteur/etat';
 import { ecrireFichier } from '../src/stockage/donnees';
 import { SCENARIOS } from '../tests-visuels/scenarios';
 

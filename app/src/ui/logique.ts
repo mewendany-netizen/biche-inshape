@@ -1,13 +1,11 @@
-/**
- * Calculs propres aux écrans (sans affichage) : durée estimée, zones d'une séance, couleurs du récap,
- * textes des répétitions. Le moteur de règles reste dans src/moteur.
- */
-import { type EtatApp, formuleDeLaSemaine, seancesDeLaSemaine, semaineReelle, seriesParMuscle, zonesARattraper } from '../moteur/app';
 import { type Muscle, type Zone, exercice } from '../moteur/bibliotheque';
+import type { EtatApp } from '../moteur/etat';
 import type { Seance } from '../moteur/programme';
+import { seriesParMuscle } from '../moteur/recap';
 import { type DateISO, ajouterJours, lundiDe } from '../moteur/rythme';
-import type { CouleursSilhouette } from './silhouettes';
+import { formuleDeLaSemaine, seancesDeLaSemaine, semaineReelle, zonesARattraper } from '../moteur/semaine';
 import { BLEU_MUSCLE, GRIS_MUSCLE, NIVEAUX } from './images';
+import type { CouleursSilhouette } from './silhouettes';
 
 export const NOM_ZONE_COURT: Record<Zone, string> = {
   fessiers: 'Fessiers',
