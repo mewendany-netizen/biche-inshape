@@ -1,0 +1,44 @@
+# À chaque envoi sur GitHub : types, tests, construction, puis tous les parcours dans deux vrais navigateurs.
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: app
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm audit --audit-level=high
+  parcours:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # iphone = WebKit, le moteur de Safari, avec les réglages d'un iPhone SE
+        navigateur: [{ projet: chromium, moteur: chromium }, { projet: iphone, moteur: webkit }]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.navigateur.moteur }}
+      - run: npm run build
+      - run: npx playwright test --project=${{ matrix.navigateur.projet }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: echecs-${{ matrix.navigateur.projet }}, path: app/test-results, retention-days: 7 }

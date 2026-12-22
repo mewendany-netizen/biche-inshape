@@ -6,14 +6,22 @@ Tous les poids sont en grammes (nombres entiers) : aucune erreur d'arrondi possi
 
 ## Commandes
 
-- `npm install` : une seule fois.
+- `npm ci` : une seule fois.
 - `npm run check` : vérifie les types et lance tous les tests (dont 12 mois simulés).
 - `npm run dev` : l'app sur l'ordinateur, qui se recharge à chaque modification. Ajouter `?date=2026-12-16` à
   l'adresse pour se placer à une autre date.
 - `npm run build` : construit l'app dans `dist/` (avec le service worker hors connexion).
 - `npm run apercu` : montre comment les charges montent sur 25 semaines, dans le cas le plus rapide.
 
-## Tests dans le navigateur (`tests-visuels/`)
+## Tests des parcours (`e2e/`)
+
+`npm run build`, puis `npm run e2e` : un test par parcours de `../VALIDATION.md`, dans Chromium, à la taille de l'iPhone SE.
+La première fois : `npx playwright install chromium`. Dans WebKit (Safari) : `npx playwright install webkit`, puis
+`npx playwright test --project=iphone`. Un seul parcours : `npm run e2e -- -g P07`.
+
+## Captures d'écran (`tests-visuels/`)
+
+Il faut Python 3 avec `pip install selenium pillow playwright`.
 
 Avant : `npm run build`, puis `npx tsx tests-visuels/scenarios.ts tests-visuels/donnees` (données de test faites
 avec le vrai moteur).

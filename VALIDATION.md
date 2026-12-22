@@ -9,15 +9,15 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | --- | --- | --- | --- |
 | **Démarrer** | | | |
 | P01 | Ouvrir l'app pour la première fois | App vierge, « Le programme commence lundi », aucune séance, biche au palier 1 | OK |
-| P02 | Changer la date de départ, y compris un autre jour que lundi | L'accueil suit la date ; aucune séance « manquée » avant le départ ; date vide ou absurde refusée | KO |
-| P03 | Faire une semaine d'essai (n'importe quel jour) | Séance proposée, rien de « manqué » avant le début de l'essai ; tout s'efface au vrai départ, réglages gardés | KO |
-| P04 | Signaler un souci pendant l'essai, l'envoyer | Capture et mot gardés, page HTML créée, effaçable | KO |
+| P02 | Changer la date de départ, y compris un autre jour que lundi | L'accueil suit la date ; aucune séance « manquée » avant le départ ; date vide ou absurde refusée | OK |
+| P03 | Faire une semaine d'essai (n'importe quel jour) | Séance proposée, rien de « manqué » avant le début de l'essai ; tout s'efface au vrai départ, réglages gardés | OK |
+| P04 | Signaler un souci pendant l'essai, l'envoyer | Capture et mot gardés, page HTML créée, effaçable | OK |
 | **Faire une séance** | | | |
 | P05 | Faire la première séance en entier (séance test) | Échauffement, séries, « combien de plus ? », repos, ressenti, avis, muscles ; enregistrée une seule fois | OK |
 | P06 | Faire une séance avec approche, superset, planche, finisher, dropset | Va jusqu'au bout, toutes les séries comptées, question « gêne » posée | OK |
-| P07 | Repos : attendre, pause, passer | Passe tout seul à zéro ; la pause arrête le temps ; reste juste si le téléphone dort | KO |
+| P07 | Repos : attendre, pause, passer | Passe tout seul à zéro ; la pause arrête le temps ; reste juste si le téléphone dort | OK |
 | P08 | Exercice en secondes, un côté puis l'autre | 3, 2, 1, côté droit, change de côté, côté gauche, suite toute seule | OK |
-| P09 | Arrêter la séance (avant, pendant, pendant un chrono) | Confirmation aussitôt ; ce qui est fait est gardé ; rien de fait = pas comptée | KO |
+| P09 | Arrêter la séance (avant, pendant, pendant un chrono) | Confirmation aussitôt ; ce qui est fait est gardé ; rien de fait = pas comptée | OK |
 | P10 | Fermer l'app en pleine séance, la rouvrir | Même jour : reprise au même endroit ; autre jour : ce qui est fait est enregistré une fois | OK |
 | P11 | Remplacer un exercice (prise, mal, pas disponible) | Un autre exercice, mêmes séries ; « pas disponible » = plus jamais proposé | OK |
 | P12 | Ouvrir le « i » pendant la séance | Positions, consignes, texte, séries, repos | OK |
@@ -26,13 +26,13 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | **Ma semaine** | | | |
 | P15 | Jour de repos : voir la prochaine séance, la faire maintenant | Séance démarrée, avec un avertissement si jour déconseillé | OK |
 | P16 | Séance manquée : Oui, Non | Oui = décalée ; Non = sautée ; la question ne revient pas | OK |
-| P17 | Calendrier : mois, séance passée, séance prévue | Toutes les séances faites sont consultables, même deux le même jour | KO |
+| P17 | Calendrier : mois, séance passée, séance prévue | Toutes les séances faites sont consultables, même deux le même jour | OK |
 | P18 | Séance en plus | Séance de la zone choisie, comptée dans la semaine | OK |
-| P19 | Focus du jour | Séance changée comme annoncé, visible aussi dans le détail de la séance | KO |
+| P19 | Focus du jour | Séance changée comme annoncé, visible aussi dans le détail de la séance | OK |
 | P20 | Ma biche | Palier du jour, paliers atteints visibles, la suite cachée | OK |
 | P21 | Bilan de la semaine 13 | 1 ou 2 zones, réponse gardée, question qui disparaît | OK |
-| P22 | Semaine légère proposée après 3 séances dures : Oui, Non | La question ne revient pas ; Oui = semaine suivante allégée | KO |
-| P23 | Fin du programme | « Mission accomplie », historique gardé, app utilisable | KO |
+| P22 | Semaine légère proposée après 3 séances dures : Oui, Non | La question ne revient pas ; Oui = semaine suivante allégée | OK |
+| P23 | Fin du programme | « Mission accomplie », historique gardé, app utilisable | OK |
 | P24 | Revenir après 5 semaines | Semaine de reprise allégée, aucun reproche | OK |
 | P25 | Mon corps | Couleurs selon les séances faites | OK |
 | P26 | Rappel du dimanche | Mène à l'export ; disparaît une fois vu | OK |
@@ -50,14 +50,16 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P35 | Mon plus petit disque, Mon matériel | Gardé, charges recalculées ; mauvaise saisie refusée | OK |
 | **Mes données** | | | |
 | P36 | Exporter, importer sur un autre téléphone | Données identiques | OK |
-| P37 | Importer un mauvais fichier (vide, texte, abîmé, version future) | Refusé avec un message, rien ne change | KO |
+| P37 | Importer un mauvais fichier (vide, texte, abîmé, version future) | Refusé avec un message, rien ne change | OK |
 | P38 | Tout effacer | 2 confirmations, app identique au premier jour | OK |
-| P39 | Données abîmées dans le téléphone (données, essai, séance en cours) | Jamais d'écran blanc ; ce qui est sain est gardé ; import possible | KO |
+| P39 | Données abîmées dans le téléphone (données, essai, séance en cours) | Jamais d'écran blanc ; ce qui est sain est gardé ; import possible | OK |
 | P40 | Le téléphone refuse d'enregistrer | Message visible, l'app continue | OK |
 | **App installée** | | | |
 | P41 | Ouvrir sans réseau | Tout marche, dessins compris | OK |
-| P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | KO |
+| P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | OK |
 | P43 | Autres tailles de téléphone | Rien ne dépasse, bouton principal visible | OK |
+
+Statuts après corrections (22/12) : 43 parcours OK sur 43, 90 tests. Avant : 12 KO.
 
 ## Premier passage (22/12, avant toute correction)
 
@@ -90,7 +92,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G5 | P19 | Focus choisi : le détail de la séance montre encore l'ancienne séance. | corrigé |
 | G6 | P04 | Envoi des soucis refusé par le téléphone : aucun message. | corrigé |
 | G7 | P02 | Une date de départ absurde (an 2) est acceptée. | corrigé |
-| G8 | — | README à la racine vide ; outils des tests navigateur pas expliqués : impossible de tout relancer en le suivant. | à corriger |
+| G8 | — | README à la racine vide ; outils des tests navigateur pas expliqués : impossible de tout relancer en le suivant. | corrigé |
 | G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | corrigé |
 
 ### Cosmétiques (notés, pas corrigés)
