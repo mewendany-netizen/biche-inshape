@@ -6,3 +6,5 @@ app/dist/
 app/public/illustrations/
 app/tests-visuels/resultats/
 app/tests-visuels/donnees/
+app/test-results/
+app/playwright-report/

@@ -1,0 +1,194 @@
+import { expect, test } from '@playwright/test';
+import { attendreAccueil, bouton, ecouterErreurs, lire, ouvrir, scenario } from './outils';
+import { nouvelleApp } from '../src/moteur/app';
+import { seanceEnPlus } from '../src/moteur/actions';
+import { ecrireFichier } from '../src/stockage/donnees';
+import { faire, fairePlan } from '../tests-visuels/scenarios';
+
+const DEPART = '2026-12-07';
+
+test('P15 · jour de repos : faire la prochaine séance maintenant', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-jeudi-repos'));
+  await expect(page.getByText('Jour de repos')).toBeVisible();
+  await expect(page.getByText('Ven 18 · Fessiers B')).toBeVisible();
+  await bouton(page, 'Maintenant').click();
+  await expect(page.getByText(/Échauffement/).first()).toBeVisible();
+});
+
+test('P15 · jour déconseillé : avertie, jamais bloquée', async ({ page }) => {
+  await ouvrir(page, { date: '2026-12-15', etat: ecrireFichier(fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-14')) });
+  await bouton(page, 'Calendrier').click();
+  await bouton(page, /Fessiers B/).click();
+  await bouton(page, 'La faire maintenant').click();
+  await expect(page.getByText('Fessiers deux jours de suite : vas-y doucement.')).toBeVisible();
+});
+
+test('P16 · séance manquée : décalée', async ({ page }) => {
+  await ouvrir(page, scenario('seance-manquee'));
+  await expect(page.getByText("Fessiers B n'a pas été faite vendredi.")).toBeVisible();
+  await bouton(page, 'Oui').click();
+  await expect(bouton(page, 'Démarrer')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(/n'a pas été faite/)).toHaveCount(0);
+  expect((await lire(page)).decisions).toEqual([{ lundi: '2026-12-14', seance: 'fessiers-b', date: '2026-12-19' }]);
+});
+
+test('P16 · séance manquée : sautée', async ({ page }) => {
+  await ouvrir(page, scenario('seance-manquee'));
+  await bouton(page, 'Non').click();
+  await page.reload();
+  await attendreAccueil(page);
+  await expect(page.getByText(/n'a pas été faite/)).toHaveCount(0);
+  await bouton(page, 'Calendrier').click();
+  await expect(page.getByText('Sautée, sans rattrapage')).toBeVisible();
+});
+
+test('P17 · calendrier : mois, séance passée, séance prévue', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  await bouton(page, 'Tout voir').click();
+  await expect(page.getByRole('heading', { name: 'Décembre 2026' })).toBeVisible();
+  await bouton(page, 'Lun 14 déc. : séance faite').click();
+  await expect(page.getByText('Séance enregistrée. Elle ne change plus.')).toBeVisible();
+  await expect(page.getByText('Ressenti : bien')).toBeVisible();
+  await bouton(page, 'Retour').click();
+  await bouton(page, 'Mois suivant').click();
+  await expect(page.getByRole('heading', { name: 'Janvier 2027' })).toBeVisible();
+  await bouton(page, 'Mois précédent').click();
+  await bouton(page, /Fessiers B/).click();
+  await expect(page.getByText('Prévue · peut encore changer.')).toBeVisible();
+});
+
+test('P17 · deux séances le même jour : les deux restent consultables, même le mois suivant', async ({ page }) => {
+  let a = fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-14');
+  a = faire(a, '2026-12-14', seanceEnPlus(a, '2026-12-14', 'bras'), 'facile', '2-4', true);
+  a = faire(a, '2026-12-14', seanceEnPlus(a, '2026-12-14', 'dos'), 'dur', '2-4', true);
+  await ouvrir(page, { date: '2026-12-15', etat: ecrireFichier(a) });
+  await bouton(page, 'Calendrier').click();
+  await bouton(page, 'Lun 14 déc. : séance faite').click();
+  await expect(page.getByText('Fessiers A')).toBeVisible();
+  await expect(page.getByText('Ressenti : facile')).toBeVisible();
+  await expect(page.getByText('Ressenti : dur')).toBeVisible();
+});
+
+test('P18 · séance en plus', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-jeudi-repos'));
+  await bouton(page, '+ Faire une séance en plus').click();
+  await expect(bouton(page, 'Démarrer')).toBeDisabled();
+  await bouton(page, 'Bras').click();
+  await expect(page.getByText(/2 exercices/)).toBeVisible();
+  await bouton(page, 'Démarrer').click();
+  await expect(page.getByText(/Échauffement/).first()).toBeVisible();
+  await bouton(page, 'Quitter la séance').click();
+  await bouton(page, 'Arrêter', true).click();
+  await attendreAccueil(page);
+  expect((await lire(page)).journal).toHaveLength(4);
+});
+
+test('P19 · focus du jour : annoncé partout, appliqué à la séance', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  await page.getByRole('navigation').getByText('Mon corps').click();
+  await bouton(page, 'Focus du jour').click();
+  await bouton(page, 'Dos', true).click();
+  await bouton(page, 'Valider').click();
+  await page.getByRole('navigation').getByText('Accueil').click();
+  await bouton(page, /Séance ajustée/).click();
+  const texte = await page.getByRole('dialog').getByRole('listitem').innerText();
+  expect(texte).toMatch(/^Focus du jour : /);
+  await bouton(page, 'Compris').click();
+  // Le détail de la séance montre la même chose que l'accueil
+  await page.getByRole('heading', { name: 'Haut du corps' }).click();
+  await expect(page.getByText(texte)).toBeVisible();
+  await bouton(page, 'Démarrer').click();
+  const film = await page.evaluate(() => localStorage.getItem('biche-inshape:seance-en-cours'));
+  expect(film).toContain('Focus du jour');
+});
+
+test('P20 · ma biche', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  await bouton(page, 'Voir ma biche').click();
+  await expect(page.getByText('Palier 2 sur 25')).toBeVisible();
+  await bouton(page, 'Voir la biche de la semaine 1').click();
+  await expect(page.getByText('Semaine 1, déjà atteinte.')).toBeVisible();
+  await expect(page.getByLabel('Semaine 3, pas encore atteinte')).toBeVisible();
+  await expect(bouton(page, 'Voir la biche de la semaine 3')).toHaveCount(0);
+});
+
+test('P21 · bilan de la semaine 13', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-13'));
+  await bouton(page, /Sur quoi tu veux insister/).click();
+  await expect(bouton(page, 'Valider')).toBeDisabled();
+  await bouton(page, 'Bras').click();
+  await bouton(page, 'Dos', true).click();
+  await bouton(page, 'Abdos').click(); // une 3e zone n'est pas prise
+  await bouton(page, 'Valider').click();
+  await expect(page.getByText('Sur quoi tu veux insister ?')).toHaveCount(0);
+  expect((await lire(page)).zonesBilan).toEqual(['bras', 'dos']);
+});
+
+for (const oui of [true, false]) {
+  test(`P22 · semaine légère proposée : ${oui ? 'Oui' : 'Non merci'}`, async ({ page }) => {
+    const a = fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-16', 'dur');
+    await ouvrir(page, { date: '2026-12-17', etat: ecrireFichier(a) });
+    await expect(page.getByText('3 séances dures de suite. On souffle un peu ?')).toBeVisible();
+    await bouton(page, oui ? 'Oui' : 'Non merci').click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.reload();
+    await attendreAccueil(page);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expect((await lire(page)).semainesLegeres).toEqual(oui ? ['2026-12-21'] : []);
+    await page.goto('?date=2026-12-21');
+    await page.getByRole('heading', { name: 'Fessiers A' }).or(page.getByRole('dialog')).first().waitFor();
+    await expect(page.getByRole('dialog'), 'la question ne revient pas le lundi').toHaveCount(0);
+    await page.getByRole('heading', { name: 'Fessiers A' }).click();
+    await expect(page.getByText('Allégée')).toHaveCount(oui ? 1 : 0);
+  });
+}
+
+test('P23 · fin du programme', async ({ page }) => {
+  const erreurs = ecouterErreurs(page);
+  await ouvrir(page, scenario('12-mois'));
+  await expect(page.getByText('25 semaines, mission accomplie')).toBeVisible();
+  await bouton(page, 'Mon calendrier').click();
+  await expect(page.getByText('Programme terminé · 25 semaines')).toBeVisible();
+  await bouton(page, 'Mois précédent').click();
+  await bouton(page, /séance faite/).first().click();
+  await expect(page.getByText('Séance enregistrée.')).toBeVisible();
+  await bouton(page, 'Retour').click();
+  await bouton(page, 'Retour').click();
+  for (const onglet of ['Mon corps', 'Exercices', 'Notes', 'Accueil']) await page.getByRole('navigation').getByText(onglet).click();
+  expect(erreurs).toEqual([]);
+});
+
+test('P23 · après le programme, la séance en plus reste possible', async ({ page }) => {
+  await ouvrir(page, scenario('12-mois'));
+  await bouton(page, /séance en plus/i).click();
+  await bouton(page, 'Fessiers').click();
+  await bouton(page, 'Démarrer').click();
+  await expect(page.getByText(/Échauffement/).first()).toBeVisible();
+});
+
+test('P24 · retour après 5 semaines', async ({ page }) => {
+  await ouvrir(page, scenario('pause-5-semaines'));
+  await expect(page.getByText(/retard|rattrap/i)).toHaveCount(0);
+  await page.getByRole('heading', { name: 'Fessiers A' }).click();
+  await expect(page.getByText('Allégée')).toBeVisible();
+});
+
+test('P25 · mon corps', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  await page.getByRole('navigation').getByText('Mon corps').click();
+  await expect(page.getByText('Récap de la semaine 2')).toBeVisible();
+  await expect(page.getByRole('img', { name: /Silhouette de dos : fessiers (très sollicités|bien|moyen)/ })).toBeVisible();
+  await ouvrir(page, scenario('avant-depart'));
+  await page.getByRole('navigation').getByText('Mon corps').click();
+  await expect(page.getByText('Le récap commence avec ta première séance.')).toBeVisible();
+});
+
+test('P26 · rappel du dimanche', async ({ page }) => {
+  await ouvrir(page, { ...scenario('semaine-2-jeudi-repos'), date: '2026-12-13', etat: ecrireFichier(fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-12')) });
+  await expect(page.getByText('pense à exporter une copie')).toBeVisible();
+  await bouton(page, 'Exporter').click();
+  await expect(page.getByRole('heading', { name: 'Réglages' })).toBeVisible();
+  await bouton(page, 'Retour').click();
+  await expect(page.getByText('pense à exporter une copie')).toHaveCount(0);
+});

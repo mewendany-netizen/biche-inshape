@@ -16,6 +16,7 @@
     "bilan-charges": "tsx scripts/bilan-charges.ts"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^22.20.8",
     "fake-indexeddb": "^6.2.9",

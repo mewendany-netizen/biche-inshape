@@ -1,0 +1,102 @@
+# Biche InShape — validation
+
+« Fini » veut dire : chaque parcours ci-dessous est OK, prouvé par un test automatique dans un vrai navigateur.
+Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le numéro est dans le nom du test).
+
+## Parcours
+
+| N° | Action | Résultat attendu | Statut |
+| --- | --- | --- | --- |
+| **Démarrer** | | | |
+| P01 | Ouvrir l'app pour la première fois | App vierge, « Le programme commence lundi », aucune séance, biche au palier 1 | OK |
+| P02 | Changer la date de départ, y compris un autre jour que lundi | L'accueil suit la date ; aucune séance « manquée » avant le départ ; date vide ou absurde refusée | KO |
+| P03 | Faire une semaine d'essai (n'importe quel jour) | Séance proposée, rien de « manqué » avant le début de l'essai ; tout s'efface au vrai départ, réglages gardés | KO |
+| P04 | Signaler un souci pendant l'essai, l'envoyer | Capture et mot gardés, page HTML créée, effaçable | KO |
+| **Faire une séance** | | | |
+| P05 | Faire la première séance en entier (séance test) | Échauffement, séries, « combien de plus ? », repos, ressenti, avis, muscles ; enregistrée une seule fois | OK |
+| P06 | Faire une séance avec approche, superset, planche, finisher, dropset | Va jusqu'au bout, toutes les séries comptées, question « gêne » posée | OK |
+| P07 | Repos : attendre, pause, passer | Passe tout seul à zéro ; la pause arrête le temps ; reste juste si le téléphone dort | KO |
+| P08 | Exercice en secondes, un côté puis l'autre | 3, 2, 1, côté droit, change de côté, côté gauche, suite toute seule | OK |
+| P09 | Arrêter la séance (avant, pendant, pendant un chrono) | Confirmation aussitôt ; ce qui est fait est gardé ; rien de fait = pas comptée | KO |
+| P10 | Fermer l'app en pleine séance, la rouvrir | Même jour : reprise au même endroit ; autre jour : ce qui est fait est enregistré une fois | OK |
+| P11 | Remplacer un exercice (prise, mal, pas disponible) | Un autre exercice, mêmes séries ; « pas disponible » = plus jamais proposé | OK |
+| P12 | Ouvrir le « i » pendant la séance | Positions, consignes, texte, séries, repos | OK |
+| P13 | « Je n'ai pas ce disque », « Je n'ai pas d'élastique plus fin » | La charge change tout de suite pour une charge possible | OK |
+| P14 | Passer le finisher | La séance continue, les séries passées ne sont pas comptées | OK |
+| **Ma semaine** | | | |
+| P15 | Jour de repos : voir la prochaine séance, la faire maintenant | Séance démarrée, avec un avertissement si jour déconseillé | OK |
+| P16 | Séance manquée : Oui, Non | Oui = décalée ; Non = sautée ; la question ne revient pas | OK |
+| P17 | Calendrier : mois, séance passée, séance prévue | Toutes les séances faites sont consultables, même deux le même jour | KO |
+| P18 | Séance en plus | Séance de la zone choisie, comptée dans la semaine | OK |
+| P19 | Focus du jour | Séance changée comme annoncé, visible aussi dans le détail de la séance | KO |
+| P20 | Ma biche | Palier du jour, paliers atteints visibles, la suite cachée | OK |
+| P21 | Bilan de la semaine 13 | 1 ou 2 zones, réponse gardée, question qui disparaît | OK |
+| P22 | Semaine légère proposée après 3 séances dures : Oui, Non | La question ne revient pas ; Oui = semaine suivante allégée | KO |
+| P23 | Fin du programme | « Mission accomplie », historique gardé, app utilisable | KO |
+| P24 | Revenir après 5 semaines | Semaine de reprise allégée, aucun reproche | OK |
+| P25 | Mon corps | Couleurs selon les séances faites | OK |
+| P26 | Rappel du dimanche | Mène à l'export ; disparaît une fois vu | OK |
+| **Exercices** | | | |
+| P27 | Chercher, filtrer par zone | Bons résultats, avec ou sans accents ; message si rien | OK |
+| P28 | Fiche : lire, monter et baisser la charge | Charge possible, gardée | OK |
+| P29 | « Pas disponible dans ma salle », puis « Elle existe finalement » | Exercice retiré partout, puis revenu | OK |
+| **Notes** | | | |
+| P30 | Ajouter un poids | Affiché et gardé ; vide, lettres ou poids absurde refusés | OK |
+| P31 | Ajouter, modifier, supprimer une note | Gardée ; vide refusée ; suppression confirmée | OK |
+| **Réglages** | | | |
+| P32 | Changer les jours de salle (même aucun) | Les séances suivent ; l'app marche encore sans aucun jour | OK |
+| P33 | Choisir 3 ou 4 séances | Gardé, effet le lundi suivant | OK |
+| P34 | Mes haltères | Poids ajouté ou retiré ; mauvaise saisie refusée ; au moins un poids reste | OK |
+| P35 | Mon plus petit disque, Mon matériel | Gardé, charges recalculées ; mauvaise saisie refusée | OK |
+| **Mes données** | | | |
+| P36 | Exporter, importer sur un autre téléphone | Données identiques | OK |
+| P37 | Importer un mauvais fichier (vide, texte, abîmé, version future) | Refusé avec un message, rien ne change | KO |
+| P38 | Tout effacer | 2 confirmations, app identique au premier jour | OK |
+| P39 | Données abîmées dans le téléphone (données, essai, séance en cours) | Jamais d'écran blanc ; ce qui est sain est gardé ; import possible | KO |
+| P40 | Le téléphone refuse d'enregistrer | Message visible, l'app continue | OK |
+| **App installée** | | | |
+| P41 | Ouvrir sans réseau | Tout marche, dessins compris | OK |
+| P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | KO |
+| P43 | Autres tailles de téléphone | Rien ne dépasse, bouton principal visible | OK |
+
+## Premier passage (22/12, avant toute correction)
+
+Installation propre (clone neuf), en suivant `app/README.md` : `npm install`, `npm run check` (187 tests OK), `npm run build` OK.
+Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 échecs**. 12 parcours KO sur 43.
+(Des échecs venus de mes tests eux-mêmes, pas de l'app, ont été corrigés dans les tests avant ce compte.)
+
+## Problèmes trouvés
+
+### Bloquants (plantage, perte de données, faille, parcours KO)
+
+| N° | Parcours | Problème | État |
+| --- | --- | --- | --- |
+| B1 | P42 | Mise à jour : le téléphone peut mélanger l'ancienne page et les nouveaux fichiers. L'ancienne version reste, puis écran blanc possible sans réseau. | à corriger |
+| B2 | P37 | Un fichier de sauvegarde abîmé est accepté : il remplace les bonnes données, puis écran blanc à chaque ouverture. | à corriger |
+| B3 | P39 | Données de l'essai abîmées : les vraies données, saines, deviennent inaccessibles. | à corriger |
+| B4 | P39 | Séance en cours abîmée ou venue d'une autre version : écran blanc à chaque ouverture. | à corriger |
+| B5 | P22 | Semaine légère : après « Oui », la question revient aussitôt, sans fin. Seul « Non merci » en sort. | à corriger |
+| B6 | P23 | Après la semaine 25, aucun bouton ne mène à la séance en plus, pourtant prévue (PLAN 1.13). | à corriger |
+| B7 | P02, P03 | Départ ou essai commencé en milieu de semaine : l'app annonce « séance pas faite lundi » alors que rien n'avait commencé. | à corriger |
+
+### Gênants (ça marche, mais mal)
+
+| N° | Parcours | Problème | État |
+| --- | --- | --- | --- |
+| G1 | P09 | Pendant un chrono, la croix « Quitter » ne répond pas ; la question surgit après le chrono. | à corriger |
+| G2 | P07 | Téléphone endormi pendant le repos : le chrono s'arrête et prend du retard. | à corriger |
+| G3 | P07 | App fermée puis rouverte pendant le repos : le repos repart de zéro. | à corriger |
+| G4 | P17 | Deux séances le même jour : le calendrier n'en montre qu'une ; deux séances en plus le même jour : la 2e est introuvable. | à corriger |
+| G5 | P19 | Focus choisi : le détail de la séance montre encore l'ancienne séance. | à corriger |
+| G6 | P04 | Envoi des soucis refusé par le téléphone : aucun message. | à corriger |
+| G7 | P02 | Une date de départ absurde (an 2) est acceptée. | à corriger |
+| G8 | — | README à la racine vide ; outils des tests navigateur pas expliqués : impossible de tout relancer en le suivant. | à corriger |
+| G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | à corriger |
+
+### Cosmétiques (notés, pas corrigés)
+
+- C1 : une note commencée puis quittée par « Retour » est perdue sans question.
+- C2 : dans « Mon matériel », une saisie refusée (« abc ») revient à l'ancienne valeur sans dire pourquoi.
+- C3 : double appui sur « Valider » (avis) : l'écran des muscles peut être sauté. La séance est bien enregistrée une seule fois.
+- C4 : séance passée faite à la barre : si le poids de la barre est corrigé plus tard, le total affiché suit.
+- C5 : une barre à 0 kg est acceptée dans « Mon matériel ».
