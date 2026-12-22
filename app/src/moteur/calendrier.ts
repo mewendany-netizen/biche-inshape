@@ -11,7 +11,8 @@ import type { IdSeance, Jour, Seance } from './programme';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe } from './rythme';
 
 /** 0 = lundi … 6 = dimanche. */
-export const NUMERO_JOUR: Record<Jour, number> = { lundi: 0, mardi: 1, mercredi: 2, vendredi: 4, samedi: 5 };
+export const NUMERO_JOUR: Record<Jour, number> = { lundi: 0, mardi: 1, mercredi: 2, jeudi: 3, vendredi: 4, samedi: 5, dimanche: 6 };
+export const JOURS: readonly Jour[] = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 
 /** Jours de salle par défaut : lundi, mardi, mercredi, vendredi, samedi. */
 export const JOURS_DE_SALLE_DEFAUT: readonly number[] = [0, 1, 2, 4, 5];

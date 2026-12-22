@@ -16,7 +16,8 @@ import {
   estTermine,
   nouvelEtat,
 } from './progression';
-import { type ContexteSemaine, type Criteres, type Formule, type IdSeance, type Item, type Seance, semaineType } from './programme';
+import { type Bloc, type ContexteSemaine, type Criteres, type Formule, type IdSeance, type Item, type Seance, semaineType } from './programme';
+import { JOURS_DE_SALLE_DEFAUT } from './calendrier';
 import { type DateISO, type SemaineReelle, ajouterJours, chronologie, lundiDe } from './rythme';
 
 export interface ExoJournal {
@@ -59,10 +60,34 @@ export interface EtatApp {
   semainesLegeres: DateISO[];
   /** Séances passées, figées comme un journal. */
   journal: EntreeJournal[];
+  /** Jours de salle (0 = lundi … 6 = dimanche). */
+  joursDeSalle: number[];
+  /** Séances manquées : décalées (`date`) ou sautées (`date: null`), par semaine réelle. */
+  decisions: { lundi: DateISO; seance: IdSeance; date: DateISO | null }[];
+  /** Nombre de fois où « Remplacer » a été ouvert, par exercice (« Pas disponible » les 3 premières fois). */
+  remplacerOuvert: Record<string, number>;
+  /** Notes : poids corporel (grammes) et notes libres. */
+  poids: { date: DateISO; g: number }[];
+  notes: { id: number; date: DateISO; texte: string }[];
 }
 
 export function nouvelleApp(depart: DateISO, materiel: Materiel = materielParDefaut()): EtatApp {
-  return { depart, materiel, formules: [], etats: {}, indisponibles: [], zonesBilan: [], plancheSansGene: false, semainesLegeres: [], journal: [] };
+  return {
+    depart,
+    materiel,
+    formules: [],
+    etats: {},
+    indisponibles: [],
+    zonesBilan: [],
+    plancheSansGene: false,
+    semainesLegeres: [],
+    journal: [],
+    joursDeSalle: [...JOURS_DE_SALLE_DEFAUT],
+    decisions: [],
+    remplacerOuvert: {},
+    poids: [],
+    notes: [],
+  };
 }
 
 function datesDesSeances(app: EtatApp): DateISO[] {
@@ -156,11 +181,14 @@ export function contexteDeLaSemaine(app: EtatApp, aujourdhui: DateISO): Contexte
     zonesBilan: s.semaineProgramme >= 14 ? app.zonesBilan : [],
     zonesRecap: precedente && precedente.statut === 'comptee' ? zonesARattraper(app, precedente.lundi) : [],
     allegee: s.reprise || legere,
+    ...(s.reprise ? { raisonAllegee: 'reprise' as const } : legere ? { raisonAllegee: 'legere' as const } : {}),
     indisponibles: app.indisponibles,
   };
 }
 
+/** Les séances du programme de la semaine en cours (aucune après la fin du programme). */
 export function seancesDeLaSemaine(app: EtatApp, aujourdhui: DateISO): Seance[] {
+  if (semaineReelle(app, aujourdhui).statut === 'fin') return [];
   return semaineType(contexteDeLaSemaine(app, aujourdhui));
 }
 
@@ -210,30 +238,37 @@ function derniereFois(app: EtatApp, exo: string): DateISO | null {
   return d;
 }
 
+/** Prépare un exercice de la séance (charges, approche, dropset, repos). */
+export function preparerItem(app: EtatApp, item: Item, bloc: Bloc, paire: number | null, allegee: boolean, semaine: number, aujourdhui: DateISO): ExoPrepare {
+  const r = regle(item.exo, semaine);
+  const e = etatPourItem(app, item, semaine);
+  const d = demarrer(r, e, app.materiel, { series: item.series, allegee });
+  const travail = d.series[0]?.charge ?? e.charge;
+  const approche = d.calibrage
+    ? []
+    : item.approche
+        .map((p) => chargeApproche(travail, p, r.equipement, app.materiel))
+        .filter((c, i, l) => i === 0 || mesure(c, app.materiel) > mesure(l[i - 1] as Charge, app.materiel));
+  const derniere = d.series[d.series.length - 1]?.charge ?? e.charge;
+  const der = derniereFois(app, item.exo);
+  return {
+    item,
+    emplacement: bloc.emplacement,
+    paire,
+    deroulement: d,
+    approche,
+    dropset: item.dropset && !d.calibrage ? dropset(derniere, r.equipement, app.materiel) : null,
+    repos: bloc.type === 'superset' ? 90 : exercice(item.exo).repos,
+    sansAugmentation: der !== null && der <= ajouterJours(aujourdhui, -21),
+  };
+}
+
 export function preparer(app: EtatApp, seance: Seance, semaine: number, aujourdhui: DateISO): SeancePreparee {
   const exos: ExoPrepare[] = [];
   let paires = 0;
   for (const b of seance.blocs) {
     const paire = b.type === 'superset' ? ++paires : null;
-    for (const item of b.items) {
-      const r = regle(item.exo, semaine);
-      const e = etatPourItem(app, item, semaine);
-      const d = demarrer(r, e, app.materiel, { series: item.series, allegee: seance.allegee });
-      const travail = d.series[0]?.charge ?? e.charge;
-      const approche = d.calibrage ? [] : item.approche.map((p) => chargeApproche(travail, p, r.equipement, app.materiel)).filter((c, i, l) => i === 0 || mesure(c, app.materiel) > mesure(l[i - 1] as Charge, app.materiel));
-      const derniere = d.series[d.series.length - 1]?.charge ?? e.charge;
-      const der = derniereFois(app, item.exo);
-      exos.push({
-        item,
-        emplacement: b.emplacement,
-        paire,
-        deroulement: d,
-        approche,
-        dropset: item.dropset && !d.calibrage ? dropset(derniere, r.equipement, app.materiel) : null,
-        repos: b.type === 'superset' ? 90 : exercice(item.exo).repos,
-        sansAugmentation: der !== null && der <= ajouterJours(aujourdhui, -21),
-      });
-    }
+    for (const item of b.items) exos.push(preparerItem(app, item, b, paire, seance.allegee, semaine, aujourdhui));
   }
   return { seance, semaine, exos };
 }

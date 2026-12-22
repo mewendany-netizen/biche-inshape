@@ -13,6 +13,11 @@ import {
   avecMachine,
   avecPlusPetitDisque,
   changerMateriel,
+  CHOIX_EN_PLUS,
+  appliquerFocus,
+  remplacer,
+  seanceEnPlus,
+  zonesFocusPossibles,
   choisirFormule,
   contexteDeLaSemaine,
   estTermine,
@@ -95,11 +100,30 @@ function simuler(graine: number): Bilan {
 
     // Yléna fait 1 à toutes les séances, dans l'ordre qu'elle veut.
     const aFaire = seances.filter((x) => !x.facultative || rnd() < 0.4).sort(() => rnd() - 0.5).slice(0, 1 + Math.floor(rnd() * seances.length));
+    if (rnd() < 0.1) aFaire.push(seanceEnPlus(app, ajouterJours(lundi, 6), pick(CHOIX_EN_PLUS).choix));
     let j = 0;
-    for (const x of aFaire) {
+    for (const prevue of aFaire) {
       const aujourdhui = ajouterJours(lundi, Math.min(6, j));
       j += 1 + Math.floor(rnd() * 2);
-      const p = preparer(app, x, semaine, aujourdhui);
+      // Focus du jour de temps en temps.
+      let x = prevue;
+      if (rnd() < 0.1) {
+        const zones = zonesFocusPossibles(app, x, aujourdhui);
+        if (zones.length > 0) x = appliquerFocus(app, x, pick(zones), aujourdhui);
+      }
+      const total = (s: typeof x) => s.blocs.flatMap((b) => b.items).reduce((n, i) => n + i.series, 0);
+      expect(total(x), 'le focus garde la durée').toBe(total(prevue));
+      let p = preparer(app, x, semaine, aujourdhui);
+      // « Remplacer » de temps en temps (machine prise, douleur, matériel absent).
+      if (rnd() < 0.1 && p.exos.length > 0) {
+        const r = remplacer(app, p, Math.floor(rnd() * p.exos.length), pick(['prise', 'douleur', 'absent'] as const), aujourdhui);
+        if (r) {
+          app = r.app;
+          p = r.preparee;
+        }
+      }
+      const ids = p.exos.map((e) => e.item.exo);
+      expect(new Set(ids).size, 'pas de doublon après remplacement').toBe(ids.length);
       const deroulements = p.exos.map((e) => {
         const avant = app.etats[e.item.exo];
         if (e.deroulement.calibrage && (avant === undefined || avant.phase.nom === 'calibrage')) bilan.calibrages.set(e.item.exo, (bilan.calibrages.get(e.item.exo) ?? 0) + (e.deroulement.series[0]?.echauffement ? 1 : 0));
@@ -125,13 +149,14 @@ function simuler(graine: number): Bilan {
         {
           deroulements,
           ressenti: pick(['facile', 'bien', 'bien', 'dur'] as const),
+          enPlus: p.seance.id === 'en-plus',
           avis: p.exos.map(() => pick([null, 'bien', 'bien', 'trop facile', 'trop dur'] as const)),
         },
         aujourdhui,
       );
       bilan.seances++;
       // Séance allégée : aucune charge ne change.
-      if (x.allegee) for (const e of p.exos) if (avant.etats[e.item.exo] && !e.deroulement.calibrage) expect(app.etats[e.item.exo]).toEqual(avant.etats[e.item.exo]);
+      if (p.seance.allegee) for (const e of p.exos) if (avant.etats[e.item.exo] && !e.deroulement.calibrage) expect(app.etats[e.item.exo]).toEqual(avant.etats[e.item.exo]);
       // Toutes les charges retenues existent.
       for (const [id, e] of Object.entries(app.etats)) expect(estReelle(e.charge, regle(id, semaine), app.materiel), `${id} état`).toBe(true);
     }

@@ -22,19 +22,17 @@ Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
 - ✅ 1.5 Rythme libre (`rythme.ts`) : semaines faites, semaine refaite, reprise, biche, citations.
 - ✅ 1.6 Calendrier (`calendrier.ts`) : règles de repos, séance manquée.
 - ✅ 1.7 App reliée (`app.ts`) : préparer et terminer une séance, journal, critères, récap, Mon corps, formule, matériel.
-- ⬜ 1.8 Séance en plus : Yléna choisit une partie du corps, l'app génère une séance adaptée à ses charges ; elle compte
+- ✅ 1.8 Séance en plus : Yléna choisit une partie du corps, l'app génère une séance adaptée à ses charges ; elle compte
   dans le récap et comme séance de la semaine.
-- ⬜ 1.9 Focus du jour : 1 ou 2 exercices ajoutés ou remplacés, durée gardée (règle fessiers de l'onglet Zone fessiers).
-- 🟡 1.10 « Remplacer » pendant la séance (machine prise), « Pas disponible dans ma salle » (3 premières fois dans
-  « Remplacer », puis lien discret), « Elle existe finalement » : la recherche du remplaçant existe (`remplacant`), pas
-  encore les actions de l'app.
-- ⬜ 1.11 Badge « séance ajustée » : chaque changement expliqué (récap, bilan, allègement, focus, remplacement).
-- 🟡 1.12 Actions de l'app encore à relier : correction de charge depuis la fiche, « Je n'ai pas ce disque »,
+- ✅ 1.9 Focus du jour : 1 ou 2 exercices ajoutés ou remplacés, durée gardée (règle fessiers de l'onglet Zone fessiers).
+- ✅ 1.10 « Remplacer » pendant la séance (machine prise), « Pas disponible dans ma salle » (3 premières fois dans
+  « Remplacer », puis lien discret), « Elle existe finalement » (`actions.ts`).
+- ✅ 1.11 Badge « séance ajustée » : chaque changement expliqué (récap, bilan, allègement, focus, remplacement).
+- ✅ 1.12 Actions de l'app encore à relier : correction de charge depuis la fiche, « Je n'ai pas ce disque »,
   « Je n'ai pas plus fin », réponse au questionnaire de la semaine 13, semaine légère acceptée, réponse « gêne au
-  bas-ventre », jours de salle, séance manquée (décaler oui / non), palier de la biche et citation depuis l'état.
-- 🟡 1.13 Après la semaine 25 : la chronologie marque « fin » ; l'app doit afficher la fin du programme, ne plus
-  proposer de séance du programme et garder l'historique.
-- ⬜ 1.14 Notes : poids corporel (avec courbe), notes libres.
+  bas-ventre », jours de salle, séance manquée (décaler oui / non), palier de la biche et citation (`actions.ts`).
+- ✅ 1.13 Après la semaine 25 : plus de séance du programme, l'historique reste, la séance en plus reste possible.
+- ✅ 1.14 Notes : poids corporel (avec courbe), notes libres.
 
 ## Étape 2 — Stockage local ⬜
 

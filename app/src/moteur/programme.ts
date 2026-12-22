@@ -3,11 +3,11 @@
  * Cahier des charges : onglet principal (« Le programme en 25 semaines », « Formule 3 séances »,
  * « Questionnaire de bilan »), onglet Semaine type (cycle 1), onglet Cycle 2, onglets des zones.
  */
-import { type Zone, PRIORITE_ZONES, exercice } from './bibliotheque';
+import { type Zone, EXERCICES, PRIORITE_ZONES, exercice } from './bibliotheque';
 
 export type Formule = 3 | 4;
-export type IdSeance = 'fessiers-a' | 'fessiers-b' | 'haut-du-corps' | 'tirage' | 'poussee' | 'bonus';
-export type Jour = 'lundi' | 'mardi' | 'mercredi' | 'vendredi' | 'samedi';
+export type IdSeance = 'fessiers-a' | 'fessiers-b' | 'haut-du-corps' | 'tirage' | 'poussee' | 'bonus' | 'en-plus';
+export type Jour = 'lundi' | 'mardi' | 'mercredi' | 'jeudi' | 'vendredi' | 'samedi' | 'dimanche';
 
 export interface Item {
   /** Exercice qui porte la charge (bibliothèque). */
@@ -48,6 +48,8 @@ export interface Seance {
   /** Proposer 1 essai de traction sans aide en fin de séance. */
   essaiTractionSansAide: boolean;
   blocs: Bloc[];
+  /** Badge « séance ajustée » : une phrase par changement (vide si la séance est celle du plan). */
+  ajustements: string[];
 }
 
 /** Critères des exos à critère (onglet Cycle 2). Décidés par l'app au début du bloc (planche : à tout moment). */
@@ -78,6 +80,8 @@ export interface ContexteSemaine {
   zonesRecap: Zone[];
   /** Semaine légère ou semaine de reprise : séances allégées comme la semaine 13. */
   allegee: boolean;
+  /** Pourquoi la semaine est allégée (pour le badge « séance ajustée »). */
+  raisonAllegee?: 'legere' | 'reprise';
   /** Exercices « Pas disponible dans ma salle ». */
   indisponibles: string[];
 }
@@ -315,6 +319,7 @@ function seance(id: IdSeance, jour: Jour, blocs: Bloc[], s: number, o: Partial<S
     tirage: 'Tirage',
     poussee: 'Poussée',
     bonus: 'Bonus',
+    'en-plus': 'Séance en plus',
   };
   const fessiers = id === 'fessiers-a' || id === 'fessiers-b';
   return {
@@ -327,6 +332,7 @@ function seance(id: IdSeance, jour: Jour, blocs: Bloc[], s: number, o: Partial<S
     allegee: false,
     essaiTractionSansAide: false,
     blocs,
+    ajustements: [],
     ...o,
   };
 }
@@ -370,6 +376,16 @@ function semaineDeBase(ctx: ContexteSemaine): Seance[] {
 // ---------------------------------------------------------------------------------------------------------
 // Ajustements : matériel absent, bilan de la semaine 13, récap du dimanche, semaine allégée
 
+/** Nom d'une zone dans une phrase (« insister sur les bras »). */
+export const NOM_ZONE: Record<Zone, string> = {
+  fessiers: 'les fessiers',
+  bras: 'les bras',
+  dos: 'le dos',
+  epaules: 'les épaules',
+  abdos: 'les abdos',
+  pecs: 'les pecs',
+};
+
 /** Plafond de séries fessiers par séance : 12 au cycle 1, 14 au cycle 2. */
 export function plafondFessiers(semaine: number): number {
   return semaine <= 13 ? 12 : 14;
@@ -400,7 +416,12 @@ export function remplacant(exo: string, semaine: number, dejaDansLaSeance: Set<s
     if (!indisponibles.has(c) && !dejaDansLaSeance.has(c)) return c;
     file.push(...exercice(c).remplacants); // remplaçant du remplaçant, si besoin
   }
-  return null;
+  // En dernier recours : un exercice de la même zone qui vise un même muscle principal.
+  const e = exercice(exo);
+  const autre = EXERCICES.find(
+    (x) => x.id !== exo && x.zone === e.zone && x.muscles.some((m) => e.muscles.includes(m)) && !indisponibles.has(x.id) && !dejaDansLaSeance.has(x.id),
+  );
+  return autre ? autre.id : null;
 }
 
 function appliquerIndisponibles(seances: Seance[], ctx: ContexteSemaine): Seance[] {
@@ -408,22 +429,30 @@ function appliquerIndisponibles(seances: Seance[], ctx: ContexteSemaine): Seance
   if (indispo.size === 0) return seances;
   return seances.map((x) => {
     const presents = exosDeLaSeance(x);
-    const blocs = x.blocs.map((b) => ({
-      ...b,
-      items: b.items.map((i) => {
-        if (!indispo.has(i.exo)) return i;
-        const r = remplacant(i.exo, ctx.semaine, presents, indispo);
-        if (r === null) return i; // aucun remplaçant possible : l'exercice reste (cas théorique)
-        presents.add(r);
-        return { ...i, exo: r, illustration: r, leste: false };
-      }),
-    }));
-    return { ...x, blocs };
+    const ajust: string[] = [];
+    const blocs = x.blocs
+      .map((b) => {
+        const items = b.items.flatMap((i) => {
+          if (!indispo.has(i.exo)) return [i];
+          const r = remplacant(i.exo, ctx.semaine, presents, indispo);
+          if (r === null) {
+            // Plus aucun exercice possible pour ces muscles : l'exercice n'est plus jamais proposé.
+            ajust.push(`${exercice(i.exo).nom} retiré : pas disponible dans ta salle.`);
+            return [];
+          }
+          presents.add(r);
+          ajust.push(`${exercice(r).nom} remplace ${exercice(i.exo).nom}, pas disponible dans ta salle.`);
+          return [{ ...i, exo: r, illustration: r, leste: false }];
+        });
+        return { ...b, type: items.length === 2 ? b.type : ('exo' as const), items };
+      })
+      .filter((b) => b.items.length > 0);
+    return { ...x, blocs, ajustements: [...x.ajustements, ...ajust] };
   });
 }
 
 /** Ajoute 1 série au premier exercice ⭐ de la zone (dans l'ordre de la semaine) qui peut la recevoir. */
-function ajouterSerie(seances: Seance[], zone: Zone, nb: number, ctx: ContexteSemaine, dejaServis: Set<string>, retirer: boolean): { seances: Seance[]; servies: string[] } {
+function ajouterSerie(seances: Seance[], zone: Zone, nb: number, ctx: ContexteSemaine, dejaServis: Set<string>, retirer: boolean, raison: string): { seances: Seance[]; servies: string[] } {
   const res = seances.map((x) => ({ ...x, blocs: x.blocs.map((b) => ({ ...b, items: b.items.map((i) => ({ ...i })) })) }));
   const servies: string[] = [];
   for (const x of res) {
@@ -434,6 +463,7 @@ function ajouterSerie(seances: Seance[], zone: Zone, nb: number, ctx: ContexteSe
         if (e.zone !== zone || !e.incontournable || dejaServis.has(i.exo)) continue;
         if (zone === 'fessiers' && seriesZone(x, 'fessiers') + 1 > plafondFessiers(ctx.semaine)) continue;
         i.series += 1;
+        x.ajustements = [...x.ajustements, `+1 série de ${e.nom} : ${raison}.`];
         servies.push(i.exo);
         dejaServis.add(i.exo);
         // Bilan : pour garder la durée, 1 série de moins à la zone la moins prioritaire de la séance.
@@ -473,17 +503,21 @@ export function semaineType(ctx: ContexteSemaine): Seance[] {
   const s = ctx.semaine;
   if (s >= 14) {
     const servis = new Set<string>();
-    for (const z of ctx.zonesBilan.slice(0, 2)) seances = ajouterSerie(seances, z, 2, ctx, servis, true).seances;
+    for (const z of ctx.zonesBilan.slice(0, 2)) seances = ajouterSerie(seances, z, 2, ctx, servis, true, `tu as choisi d'insister sur ${NOM_ZONE[z]}`).seances;
   }
   const allegee = ctx.allegee || s === 13;
   if (!allegee) {
     const servis = new Set<string>();
     for (const z of ctx.zonesRecap) {
       if (z === 'pecs') continue; // jamais pour les pecs, les cuisses ni les mollets
-      seances = ajouterSerie(seances, z, 1, ctx, servis, false).seances;
+      seances = ajouterSerie(seances, z, 1, ctx, servis, false, `rattrapage de la semaine dernière (${NOM_ZONE[z]})`).seances;
     }
   }
-  if (allegee) seances = seances.map(allegerSeance);
+  if (allegee) {
+    const pourquoi =
+      s === 13 ? 'Semaine de transition' : ctx.raisonAllegee === 'reprise' ? 'Reprise en douceur' : 'Semaine légère';
+    seances = seances.map((x) => ({ ...allegerSeance(x), ajustements: [...x.ajustements, `${pourquoi} : moitié des séries, charges un peu plus légères.`] }));
+  }
   if (ctx.criteres.tractionsSansAide && semaineTractions(s)) {
     seances = seances.map((x) => (x.id === 'tirage' || (x.id === 'haut-du-corps' && s >= 14) ? { ...x, essaiTractionSansAide: true } : x));
   }

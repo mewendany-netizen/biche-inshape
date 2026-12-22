@@ -7,3 +7,4 @@ export * from './programme';
 export * from './rythme';
 export * from './app';
 export * from './calendrier';
+export * from './actions';
