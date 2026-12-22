@@ -14,7 +14,7 @@ import { ecrireFilm, ecrireMemo, lireFilm, lireMemo } from '../stockage/souvenir
 import { BoutonPrincipal } from './composants';
 import { type Contexte, Ctx, type Ecran } from './contexte';
 import { dateLocale } from './dates';
-import { Accueil } from './ecrans/Accueil';
+import { Accueil } from './ecrans/accueil/Accueil';
 import { BicheEcran } from './ecrans/BicheEcran';
 import { Bilan } from './ecrans/Bilan';
 import { Calendrier } from './ecrans/Calendrier';
