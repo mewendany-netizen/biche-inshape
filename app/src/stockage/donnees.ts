@@ -5,6 +5,7 @@
  */
 import { type EtatApp, nouvelleApp } from '../moteur/app';
 import { materielParDefaut } from '../moteur/materiel';
+import { estDate, verifierEtat } from './verification';
 
 /** Version actuelle du format des données. À augmenter à chaque changement de forme, avec sa migration. */
 export const VERSION_DONNEES = 1;
@@ -37,10 +38,10 @@ function estObjet(x: unknown): x is Brut {
 
 /** Complète un état avec les valeurs par défaut des champs absents (données anciennes ou partielles). */
 function completer(e: Brut): EtatApp {
-  const depart = typeof e.depart === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.depart) ? e.depart : null;
-  if (depart === null) throw new Error('date de départ absente');
+  if (!estDate(e.depart)) throw new Error('Cette sauvegarde est abîmée (date de départ). Essaie avec une autre copie.');
+  const depart = e.depart as string;
   const base = nouvelleApp(depart);
-  const m = estObjet(e.materiel) ? { ...materielParDefaut(), ...(e.materiel as Brut) } : base.materiel;
+  const m = e.materiel === undefined ? base.materiel : estObjet(e.materiel) ? { ...materielParDefaut(), ...e.materiel } : e.materiel;
   return { ...base, ...(e as Partial<EtatApp>), depart, materiel: m as EtatApp['materiel'] };
 }
 
@@ -62,7 +63,9 @@ export function lireFichier(texte: string): EtatApp {
     if (!migrer) throw new Error(`migration manquante depuis la version ${v}`);
     e = migrer(e);
   }
-  return completer(e);
+  const etat = completer(e);
+  verifierEtat(etat);
+  return etat;
 }
 
 export function ecrireFichier(etat: EtatApp, maintenant: Date = new Date()): string {

@@ -72,7 +72,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | N° | Parcours | Problème | État |
 | --- | --- | --- | --- |
 | B1 | P42 | Mise à jour : le téléphone peut mélanger l'ancienne page et les nouveaux fichiers. L'ancienne version reste, puis écran blanc possible sans réseau. | corrigé |
-| B2 | P37 | Un fichier de sauvegarde abîmé est accepté : il remplace les bonnes données, puis écran blanc à chaque ouverture. | à corriger |
+| B2 | P37 | Un fichier de sauvegarde abîmé est accepté : il remplace les bonnes données, puis écran blanc à chaque ouverture. | corrigé |
 | B3 | P39 | Données de l'essai abîmées : les vraies données, saines, deviennent inaccessibles. | à corriger |
 | B4 | P39 | Séance en cours abîmée ou venue d'une autre version : écran blanc à chaque ouverture. | à corriger |
 | B5 | P22 | Semaine légère : après « Oui », la question revient aussitôt, sans fin. Seul « Non merci » en sort. | à corriger |

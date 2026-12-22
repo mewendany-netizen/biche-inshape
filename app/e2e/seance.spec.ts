@@ -77,14 +77,15 @@ test('P07 · repos : pause, fin toute seule, passer', async ({ page }) => {
   await ouvrir(page, s);
   const chrono = page.getByRole('timer');
   await expect(chrono).toHaveText(/^(10:00|9:5\d)$/);
-  await page.clock.runFor(60_000);
+  await page.clock.fastForward(60_000);
   await expect(chrono).toHaveText(/^(9:00|8:5\d)$/);
   await bouton(page, 'Pause').click();
   const fige = await chrono.innerText();
-  await page.clock.runFor(120_000);
+  await page.clock.fastForward(120_000);
   await expect(chrono).toHaveText(fige);
   await bouton(page, 'Reprendre').click();
-  await page.clock.runFor(9 * 60_000 + 1000);
+  await page.clock.runFor(500); // le chrono repart
+  await page.clock.fastForward(9 * 60_000 + 1000);
   await expect(bouton(page, 'Série terminée')).toBeVisible();
   await bouton(page, 'Série terminée').click();
   await bouton(page, 'Passer').click();

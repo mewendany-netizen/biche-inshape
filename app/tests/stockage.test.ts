@@ -161,3 +161,19 @@ describe("Semaine d'essai et soucis signalés", () => {
     expect(p).toContain('Soucis signalés (2)');
   });
 });
+
+describe('Données abîmées', () => {
+  const bon = () => JSON.parse(ecrireFichier(troisSemaines())) as { etat: Record<string, unknown> };
+  it('de vraies données passent, chaque champ abîmé est refusé', () => {
+    expect(() => lireFichier(JSON.stringify(bon()))).not.toThrow();
+    for (const champ of Object.keys(bon().etat)) {
+      for (const mauvais of [5, 'x', { a: 1 }, [{ a: 1 }]]) {
+        const b = bon();
+        b.etat[champ] = mauvais;
+        // Un objet incomplet est permis ici : « remplacerOuvert » est une table libre, « materiel » reprend ses valeurs par défaut.
+        const permis = ['remplacerOuvert', 'materiel'].includes(champ) && typeof mauvais === 'object' && !Array.isArray(mauvais);
+        if (!permis) expect(() => lireFichier(JSON.stringify(b)), `${champ} = ${JSON.stringify(mauvais)}`).toThrow(/abîmée/);
+      }
+    }
+  });
+});
