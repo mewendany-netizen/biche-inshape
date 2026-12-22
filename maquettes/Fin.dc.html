@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fin de séance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 375px; height: 667px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 28px 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; overflow: hidden">
+  <svg aria-hidden="true" width="390" height="260" viewBox="0 0 390 260" style="position: absolute; top: 0; left: 0">
+    <rect x="40" y="40" width="10" height="16" rx="3" fill="#8CC9A3" transform="rotate(20 45 48)"></rect>
+    <rect x="320" y="56" width="10" height="16" rx="3" fill="#9CC3E2" transform="rotate(-25 325 64)"></rect>
+    <rect x="96" y="120" width="8" height="14" rx="3" fill="#F7D46A" transform="rotate(40 100 127)"></rect>
+    <rect x="290" y="150" width="8" height="14" rx="3" fill="#2A72B5" transform="rotate(-10 294 157)"></rect>
+    <circle cx="200" cy="30" r="5" fill="#F7D46A"></circle>
+    <circle cx="350" cy="200" r="5" fill="#8CC9A3"></circle>
+    <circle cx="30" cy="210" r="5" fill="#9CC3E2"></circle>
+    <path d="M250 96l2.2 7.8L260 106l-7.8 2.2L250 116l-2.2-7.8L240 106l7.8-2.2z" fill="#F7D46A"></path>
+    <path d="M150 70l1.6 5.4L157 77l-5.4 1.6L150 84l-1.6-5.4L143 77l5.4-1.6z" fill="#8CC9A3"></path>
+  </svg>
+
+  <div style="position: relative; margin-top: 4px">
+    <dc-import name="BicheFig" palier="2" size="120" hint-size="120px,120px"></dc-import>
+  </div>
+
+  <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center">
+    <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 32px; font-weight: 600">Séance finie !</h1>
+    <span style="font-size: 16px; font-weight: 700; color: #4F5659">Fessiers A · 46 min</span>
+  </div>
+
+  <div style="align-self: stretch; background: #FFFFFF; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 20px rgba(45,52,54,.08)">
+    <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600; text-align: center">Comment c'était ?</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <button style="min-height: 88px; border: none; border-radius: 22px; background: #DCEEFB; color: #24577E; font-size: 16px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 10h.01M15.5 10h.01M8 14q4 3 8 0"></path></svg>
+        Facile
+      </button>
+      <button aria-pressed="true" style="min-height: 88px; border: 3px solid #2A72B5; border-radius: 22px; background: #E2F1E6; color: #2E6B45; font-size: 16px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 10h.01M15.5 10h.01M9 14.5h6"></path></svg>
+        Bien
+      </button>
+      <button style="min-height: 88px; border: none; border-radius: 22px; background: #FFF1C9; color: #6B4E00; font-size: 16px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px">
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 10h.01M15.5 10h.01M8 16q4-3 8 0"></path></svg>
+        Dur
+      </button>
+    </div>
+  </div>
+
+  <div style="align-self: stretch; background: #FCE7A8; border-radius: 24px; padding: 14px 18px; display: flex; align-items: center; gap: 12px">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" style="flex-shrink: 0"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#E0A800"></path></svg>
+    <span style="font-size: 15px; font-weight: 700; line-height: 1.35; color: #4A3A00">1re séance de la semaine. Ta biche est fière.</span>
+  </div>
+
+  <a href="AvisExos.dc.html" style="text-decoration: none; display: flex; align-items: center; justify-content: center; align-self: stretch; margin-top: auto; height: 64px; border: none; border-radius: 32px; background: #2A72B5; color: #FFFFFF; font-size: 20px; font-weight: 800; box-shadow: 0 6px 0 #1D5488">Continuer</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":667}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

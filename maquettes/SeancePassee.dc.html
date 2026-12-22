@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Séance passée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5488}a:hover{color:#2E6B45}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 375px; height: 667px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 28px 16px 14px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Calendrier.dc.html" aria-label="Retour" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(45,52,54,.08); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2D3436" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 style="margin: 0; flex: 1; font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600">Lun 14 déc.</h1>
+  </div>
+  <div style="background: #E2F1E6; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px">Fessiers A</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <span style="font-size: 14px; font-weight: 800; background: #FFFFFF; color: #2E6B45; padding: 6px 12px; border-radius: 14px">46 min</span>
+      <span style="font-size: 14px; font-weight: 800; background: #FFFFFF; color: #2E6B45; padding: 6px 12px; border-radius: 14px">8 séries</span>
+      <span style="font-size: 14px; font-weight: 800; background: #FFFFFF; color: #2E6B45; padding: 6px 12px; border-radius: 14px">Ressenti : bien</span>
+    </div>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); padding: 4px 16px; display: flex; flex-direction: column">
+    <div style="padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EEEBE6">
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">RDL haltères</span><span style="font-size: 13px; font-weight: 700; color: #4F5659">2 × 6 kg · bien</span></span>
+      <span style="font-size: 14px; font-weight: 800; color: #2E6B45; white-space: nowrap">2 × 11</span>
+    </div>
+    <div style="padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EEEBE6">
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">Hip thrust machine</span><span style="font-size: 13px; font-weight: 700; color: #4F5659">15 kg · trop facile</span></span>
+      <span style="font-size: 14px; font-weight: 800; color: #2E6B45; white-space: nowrap">2 × 10</span>
+    </div>
+    <div style="padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EEEBE6">
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">Step-up</span><span style="font-size: 13px; font-weight: 700; color: #4F5659">poids du corps · bien</span></span>
+      <span style="font-size: 14px; font-weight: 800; color: #2E6B45; white-space: nowrap">2 × 10</span>
+    </div>
+    <div style="padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EEEBE6">
+      <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">Kickback poulie</span><span style="font-size: 13px; font-weight: 700; color: #4F5659">cran 2 · trop dur</span></span>
+      <span style="font-size: 14px; font-weight: 800; color: #2E6B45; white-space: nowrap">2 × 12</span>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #4F5659">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F676B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+    Séance enregistrée. Elle ne change plus.
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":667}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche exercice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5488}a:hover{color:#2E6B45}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 375px; height: 667px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 24px 16px 10px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Exercices.dc.html" aria-label="Retour" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 22px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(45,52,54,.08); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2D3436" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 style="margin: 0; flex: 1; font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600">RDL haltères</h1>
+  </div>
+  <div style="background: #DCEEFB; border-radius: 28px; height: 220px; display: flex; align-items: center; justify-content: center; position: relative">
+    <svg role="img" aria-label="Animation : position de départ puis d'arrivée" width="190" height="190" viewBox="0 0 240 240">
+      <g stroke="#9CC3E2" stroke-width="10" stroke-linecap="round" fill="none"><circle cx="120" cy="40" r="16" fill="#9CC3E2" stroke="none"></circle><path d="M120 58v70M120 128l-14 80M120 128l14 80M120 70l-10 60"></path></g>
+      <g stroke="#2F6E9E" stroke-width="10" stroke-linecap="round" fill="none"><circle cx="64" cy="96" r="16" fill="#2F6E9E" stroke="none"></circle><path d="M78 104l50 26M128 130l-10 78M128 130l6 78M90 112l-4 58"></path></g>
+    </svg>
+    <span style="position: absolute; bottom: 12px; right: 14px; font-size: 12px; font-weight: 800; background: #FFFFFF; color: #24577E; padding: 4px 10px; border-radius: 10px">Photos départ → arrivée</span>
+  </div>
+  <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+    <li style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; color: #1D5488"><span style="width: 10px; height: 10px; border-radius: 5px; background: #2A72B5"></span>Dos plat</li>
+    <li style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 5px; background: #9CC3E2"></span>Fesses vers l'arrière</li>
+    <li style="display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700"><span style="width: 10px; height: 10px; border-radius: 5px; background: #F7D46A"></span>Haltères près des jambes</li>
+  </ul>
+  <details style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); padding: 14px 16px">
+    <summary style="font-size: 16px; font-weight: 800; color: #2E6B45; cursor: pointer">i · Plus de détails</summary>
+    <p style="margin: 8px 0 0; font-size: 15px; font-weight: 600; line-height: 1.45; color: #4F5659">Debout, pieds largeur de hanches, genoux souples. Descends les haltères le long des jambes en poussant les fesses vers l'arrière, jusqu'à sentir l'étirement derrière les cuisses. Remonte en serrant les fessiers.</p>
+  </details>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #5F676B">Ma charge</span>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button aria-label="Baisser la charge" style="width: 52px; height: 52px; border: none; border-radius: 26px; background: #F3F1EE; font-size: 26px; font-weight: 800; color: #2D3436">−</button>
+      <span style="font-family: Fredoka, sans-serif; font-size: 30px; font-weight: 600">2 × 6 kg</span>
+      <button aria-label="Monter la charge" style="width: 52px; height: 52px; border: none; border-radius: 26px; background: #E2F1E6; font-size: 26px; font-weight: 800; color: #2E6B45">+</button>
+    </div>
+    <span style="font-size: 13px; font-weight: 700; color: #4F5659">Prochaine hausse : 2 × 7 kg, après 15 répétitions. Haltères de ta salle : Réglages.</span>
+  </div>
+  <button style="align-self: center; min-height: 44px; border: none; background: none; color: #5F676B; font-size: 14px; font-weight: 700; text-decoration: underline">Pas disponible dans ma salle</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":667}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

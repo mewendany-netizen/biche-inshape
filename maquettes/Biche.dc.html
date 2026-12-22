@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ma biche — paliers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 375px; height: 667px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 28px 16px 14px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Main.dc.html" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 2px 8px rgba(45,52,54,.08); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2D3436" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600">Ma biche</h1>
+  </div>
+
+  <div style="background: #E2F1E6; border-radius: 28px; padding: 16px 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; overflow: hidden">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="position: absolute; top: 20px; left: 24px"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#F7D46A"></path></svg>
+    <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" style="position: absolute; top: 70px; right: 30px"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFFFFF"></path></svg>
+    <dc-import name="BicheFig" palier="2" size="170" hint-size="170px,170px"></dc-import>
+    <span style="font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600">Palier 2 sur 25</span>
+    <span style="font-size: 15px; font-weight: 700; color: #4F5659">Dimanche, elle prend encore du muscle.</span>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 14px rgba(45,52,54,.06)">
+    <h2 style="margin: 0 0 0 6px; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">Son évolution</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: end">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 2px"><dc-import name="BicheFig" palier="1" size="72" hint-size="72px,72px"></dc-import><span style="font-size: 12px; font-weight: 800; color: #4F5659">Sem. 1</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 2px"><dc-import name="BicheFig" palier="2" size="72" hint-size="72px,72px"></dc-import><span style="font-size: 12px; font-weight: 800; color: #2E6B45">Sem. 2</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 2px"><div aria-label="Semaine 3, surprise" style="width: 64px; height: 64px; margin: 4px; border-radius: 20px; border: 2px dashed #A9D3B9; background: #F1F8F3; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600; color: #1D5488">?</div><span style="font-size: 12px; font-weight: 800; color: #4F5659">Dimanche</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 2px"><div aria-label="Semaines suivantes, surprise" style="width: 64px; height: 64px; margin: 4px; border-radius: 20px; border: 2px dashed #E4E0DA; background: #F6F4F1; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600; color: #5F676B">?</div><span style="font-size: 12px; font-weight: 800; color: #4F5659">À venir</span></div>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(45,52,54,.06)">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 18px; font-weight: 600">Un palier par semaine</h2>
+      <span style="font-size: 13px; font-weight: 700; color: #4F5659">dès 1 séance</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{weeks}}" as="w" hint-placeholder-count="25">
+        <div style="{{w.style}}">{{w.n}}</div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":667}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = 'height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; box-sizing: border-box;';
+    const weeks = [];
+    for (let i = 1; i <= 25; i++) {
+      let s;
+      if (i < 2) s = base + 'background: #2A72B5; color: #FFFFFF;';
+      else if (i === 2) s = base + 'background: #FFFFFF; color: #2E6B45; border: 2px solid #2A72B5;';
+      else s = base + 'background: #EEEBE6; color: #5F676B;';
+      weeks.push({ n: i, style: s });
+    }
+    return { weeks };
+  }
+}
+</script>
+</body>
+</html>

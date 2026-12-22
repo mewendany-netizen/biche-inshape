@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Repos — chrono</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 375px; height: 667px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 28px 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 20px; position: relative; overflow: hidden">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="position: absolute; top: 150px; left: 36px"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#F7D46A"></path></svg>
+  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="position: absolute; top: 420px; right: 34px"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#9CC3E2"></path></svg>
+  <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" style="position: absolute; top: 200px; right: 60px"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#8CC9A3"></path></svg>
+
+  <span style="align-self: stretch; text-align: center; font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #2F6E9E">Repos</span>
+  <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 30px; font-weight: 600">Souffle un peu</h1>
+
+  <div style="width: 270px; height: 270px; position: relative; display: flex; align-items: center; justify-content: center; margin-top: 8px">
+    <svg aria-hidden="true" width="270" height="270" viewBox="0 0 270 270" style="position: absolute; inset: 0">
+      <circle cx="135" cy="135" r="118" fill="#FFFFFF" stroke="#DCEEFB" stroke-width="22"></circle>
+      <circle cx="135" cy="135" r="118" fill="none" stroke="#7FB3DD" stroke-width="22" stroke-linecap="round" stroke-dasharray="741" stroke-dashoffset="222" transform="rotate(-90 135 135)"></circle>
+      <circle cx="252" cy="122" r="9" fill="#FFFFFF" stroke="#7FB3DD" stroke-width="4"></circle>
+    </svg>
+    <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px">
+      <span style="font-family: Fredoka, sans-serif; font-size: 68px; font-weight: 600; line-height: 1; color: #24577E">1:24</span>
+      <span style="font-size: 14px; font-weight: 700; color: #4F5659">sur 2:00</span>
+    </div>
+  </div>
+
+  <div style="align-self: stretch; background: #FFFFFF; border-radius: 24px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 14px rgba(45,52,54,.06)">
+    <span style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1D5488">Ensuite</span>
+    <span style="font-family: Fredoka, sans-serif; font-size: 20px; font-weight: 600">RDL haltères · série 2/2</span>
+    <span style="font-size: 15px; font-weight: 700; color: #4F5659">11 reps · 2 × 6 kg</span>
+  </div>
+
+  <div style="align-self: stretch; margin-top: auto; display: flex; gap: 12px">
+    <button style="flex: 1; height: 64px; border: 2px solid #9CC3E2; border-radius: 32px; background: #FFFFFF; color: #24577E; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#24577E"><rect x="6" y="4" width="4" height="16" rx="1.5"></rect><rect x="14" y="4" width="4" height="16" rx="1.5"></rect></svg>
+      Pause
+    </button>
+    <button style="flex: 1.4; height: 64px; border: none; border-radius: 32px; background: #2A72B5; color: #FFFFFF; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 0 #1D5488">
+      Passer
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"></path></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":667}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

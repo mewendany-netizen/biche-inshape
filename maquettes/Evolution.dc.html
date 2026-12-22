@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Biche — les 25 semaines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1000px; height: 1240px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 40px; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 36px; font-weight: 600">La biche, semaine par semaine</h1>
+    <span style="font-size: 16px; font-weight: 700; color: #5F676B">Référence pour Mewen uniquement. Jamais montrée dans l'app : Yléna découvre chaque palier le dimanche.</span>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{weeks}}" as="w" hint-placeholder-count="25">
+      <div style="background: #FFFFFF; border-radius: 20px; padding: 8px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 2px 8px rgba(45,52,54,.06)">
+        <img src="{{w.src}}" alt="{{w.alt}}" style="width: 160px; height: 160px; display: block">
+        <span style="font-size: 14px; font-weight: 800; color: #2E6B45">{{w.label}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const SRC = ['/_blob/c8d7f22d516a35d50c62fdbf013b205b','/_blob/713aa2e5fd0c3f422832b31cbf12d8bc','/_blob/fd02b04e70b23c09a84e7f09934755ef','/_blob/c1d6dd29be85aa7974ecd6d4e4b38750','/_blob/8e57fc089b86dba0e6413848fd3181d1','/_blob/415ab24f5bdb594b04df1ecfed73f55e','/_blob/ed59d7a381ee993923d2d1dfab6a5529','/_blob/064b29233a21401ca1a43f377ade8ff4','/_blob/c8ba5dc244cf1d7838cb6d86c29ae45f','/_blob/06a81c9a9fc822cd21a38b5d17f2f3d4','/_blob/1f1468a5bedeafef38d2dc024e0e1c27','/_blob/916c7a7ef20f2e6b311d000283fc97a3','/_blob/e4cd9ad619ae1ead497db4c419f8008b','/_blob/fab33e45e5aa107a9393bb2be6cf40d3','/_blob/a7aac08d50f1e2de1b1369656892e281','/_blob/70990b7322062e135a04384343e3603f','/_blob/4eefbdea97041ae3fabe825d4311595b','/_blob/0720a5115f611919b1d5d09b97f5baaa','/_blob/889c75ec885c995576c77c4860c44c98','/_blob/53010f97226933f328f1bad0e4b5618d','/_blob/3ba3ad5b6f90fdf93beb78ebb87c0c8a','/_blob/c0591424f8d2e792b01e1176199912d5','/_blob/829c0eac306baaf900d04e880d363b7b','/_blob/096d517cdabd167be2035c18fd19ec27','/_blob/8ed3851d9624ccccd12b4eb1c07c9cde'];
+    const weeks = [];
+    for (let i = 1; i <= 25; i++) {
+      weeks.push({ src: SRC[i - 1], alt: 'La biche, semaine ' + i, label: 'Semaine ' + i });
+    }
+    return { weeks };
+  }
+}
+</script>
+</body>
+</html>

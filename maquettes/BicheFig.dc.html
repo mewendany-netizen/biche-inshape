@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Biche</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{w}}px; height: {{w}}px">
+  <img src="{{src}}" alt="{{label}}" style="width: 100%; height: 100%; display: block">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palier":{"editor":"range","min":1,"max":25,"step":1,"default":1},"size":{"editor":"int","default":200},"dort":{"editor":"boolean","default":false},"$preview":{"width":200,"height":200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = Math.min(25, Math.max(1, Math.round(Number(this.props.palier ?? 1) || 1)));
+    const w = Number(this.props.size ?? 200) || 200;
+    const SRC = ['/_blob/c8d7f22d516a35d50c62fdbf013b205b','/_blob/713aa2e5fd0c3f422832b31cbf12d8bc','/_blob/fd02b04e70b23c09a84e7f09934755ef','/_blob/c1d6dd29be85aa7974ecd6d4e4b38750','/_blob/8e57fc089b86dba0e6413848fd3181d1','/_blob/415ab24f5bdb594b04df1ecfed73f55e','/_blob/ed59d7a381ee993923d2d1dfab6a5529','/_blob/064b29233a21401ca1a43f377ade8ff4','/_blob/c8ba5dc244cf1d7838cb6d86c29ae45f','/_blob/06a81c9a9fc822cd21a38b5d17f2f3d4','/_blob/1f1468a5bedeafef38d2dc024e0e1c27','/_blob/916c7a7ef20f2e6b311d000283fc97a3','/_blob/e4cd9ad619ae1ead497db4c419f8008b','/_blob/fab33e45e5aa107a9393bb2be6cf40d3','/_blob/a7aac08d50f1e2de1b1369656892e281','/_blob/70990b7322062e135a04384343e3603f','/_blob/4eefbdea97041ae3fabe825d4311595b','/_blob/0720a5115f611919b1d5d09b97f5baaa','/_blob/889c75ec885c995576c77c4860c44c98','/_blob/53010f97226933f328f1bad0e4b5618d','/_blob/3ba3ad5b6f90fdf93beb78ebb87c0c8a','/_blob/c0591424f8d2e792b01e1176199912d5','/_blob/829c0eac306baaf900d04e880d363b7b','/_blob/096d517cdabd167be2035c18fd19ec27','/_blob/8ed3851d9624ccccd12b4eb1c07c9cde'];
+    const DORT = ['/_blob/0dff5bb2461c518ad3bcd3db697fde56','/_blob/3df06b9d44a244e4b02a831e549ed84d','/_blob/ac3240833645c23c9445b3deeb1bc2a8','/_blob/09bc42b6772d8da8ae46d3af2d578e8d','/_blob/1b3078ee588daf49773aefffa83f63fd','/_blob/daaf247d65cd25dc106e349f5af0f205','/_blob/32d10059a0efcbdaeefea8cbd281c99d','/_blob/bb4b1baa20233edc428eb98bf7f79f6a','/_blob/26691780634f29e8d16210bef7e9ba5b','/_blob/d00ab27ca140b01b6228be6b62d5662b','/_blob/4e8236481f6327e2e62523b7c3179c0e','/_blob/4c2c6cb8bff9996b1701168aebf84d78','/_blob/ebaeffc909aca99b1b8dbee2a68b378b','/_blob/ebd6c9927f2c6fc3f88936826cce09ef','/_blob/4796559ddf4d8ff0d31ba632541f1147','/_blob/6b8da726b25c2ed50e56d7cb8422157e','/_blob/04755220727d679bdcf80ec7dd8b98f4','/_blob/6913db5633335e633e52fb6a92558d8d','/_blob/33a4eff4c6aef84e54820248fe3404a5','/_blob/ff008b3eafbce48dabca33ee689daac4','/_blob/f73341a3814b86deac18e5c26b9b25f1','/_blob/a491e79e6d3c86ae330eb95b617c5206','/_blob/850818fc5f0b43ef1bbb5067cfc1d895','/_blob/5184cc8b5f1670234906dfdd36fb1537','/_blob/6ce71d72fca826d07c194af8e19a8326'];
+    const dort = this.props.dort === true || this.props.dort === 'true';
+    return { w: w, src: (dort ? DORT : SRC)[p - 1], label: 'La biche, semaine ' + p + ' sur 25' + (dort ? ', endormie' : '') };
+  }
+}
+</script>
+</body>
+</html>

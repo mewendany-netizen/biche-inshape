@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Notes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5488}a:hover{color:#2E6B45}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 375px; height: 667px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 28px 16px 14px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden">
+  <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px">Notes</h1>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1D5488">Mon poids</span>
+      <span style="font-family: Fredoka, sans-serif; font-size: 28px; font-weight: 600">45,2 kg</span>
+    </div>
+    <svg role="img" aria-label="Courbe du poids : 45,0 kg le 7 déc., 45,3 kg le 10, 45,2 kg le 14" width="310" height="140" viewBox="0 0 310 140">
+      <path d="M24 30H300M24 70H300M24 110H300" stroke="#EEEBE6" stroke-width="1.5"></path>
+      <text x="0" y="34" font-size="11" fill="#5F676B" font-family="Nunito, sans-serif" font-weight="700">45,4</text>
+      <text x="0" y="114" font-size="11" fill="#5F676B" font-family="Nunito, sans-serif" font-weight="700">44,8</text>
+      <polyline points="24,83 136,43 286,57" fill="none" stroke="#2A72B5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>
+      <circle cx="24" cy="83" r="5" fill="#2A72B5" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="136" cy="43" r="5" fill="#2A72B5" stroke="#FFFFFF" stroke-width="2"></circle><circle cx="286" cy="57" r="5" fill="#2A72B5" stroke="#FFFFFF" stroke-width="2"></circle>
+      <text x="24" y="134" font-size="11" fill="#5F676B" font-family="Nunito, sans-serif" font-weight="700" text-anchor="middle">7 déc.</text>
+      <text x="136" y="134" font-size="11" fill="#5F676B" font-family="Nunito, sans-serif" font-weight="700" text-anchor="middle">10</text>
+      <text x="286" y="134" font-size="11" fill="#5F676B" font-family="Nunito, sans-serif" font-weight="700" text-anchor="middle">14</text>
+    </svg>
+    <button style="height: 56px; border: 2px solid #8CC9A3; border-radius: 28px; background: #FFFFFF; color: #2E6B45; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px">+ Ajouter un poids</button>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <span style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1D5488">Mes notes</span>
+    <button aria-label="Nouvelle note" style="width: 44px; height: 44px; border: none; border-radius: 22px; background: #2A72B5; color: #FFFFFF; font-size: 26px; font-weight: 800">+</button>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 800; color: #5F676B">Lun 14 déc.</span><span style="font-size: 15px; font-weight: 700">Hip thrust : mettre le coussin plus haut sur la barre.</span></div>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); padding: 12px 16px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 800; color: #5F676B">Ven 11 déc.</span><span style="font-size: 15px; font-weight: 700">Machine à tirage n° 4, siège sur 5.</span></div>
+  <nav style="margin-top: auto; background: #FFFFFF; border-radius: 28px; padding: 8px; display: flex; justify-content: space-between; box-shadow: 0 4px 16px rgba(45,52,54,.08)">
+    <a href="Main.dc.html" style="flex: 1; min-height: 52px; border-radius: 22px; color: #4F5659; font-weight: 700; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Accueil</a>
+    <a href="Corps.dc.html" style="flex: 1; min-height: 52px; border-radius: 22px; color: #4F5659; font-weight: 700; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"></circle><path d="M8 10h8l-1 6h-2l-1 6-1-6H9z"></path></svg>Mon corps</a>
+    <a href="Exercices.dc.html" style="flex: 1; min-height: 52px; border-radius: 22px; color: #4F5659; font-weight: 700; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"></path></svg>Exercices</a>
+    <a href="Notes.dc.html" style="flex: 1; min-height: 52px; border-radius: 22px; background: #E2F1E6; color: #2E6B45; font-weight: 800; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"></path><path d="M9 9h6M9 13h6M9 17h3"></path></svg>Notes</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":667}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

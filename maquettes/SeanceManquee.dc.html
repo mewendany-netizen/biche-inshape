@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Séance manquée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1D5488}a:hover{color:#2E6B45}
+button,input,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 375px; height: 667px; box-sizing: border-box; background: #FFF8F0; font-family: Nunito, sans-serif; color: #2D3436; padding: 28px 16px 14px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden">
+  <div style="display: flex; flex-direction: column; gap: 2px; opacity: .45">
+    <span style="font-size: 14px; font-weight: 700; color: #5F676B">Sam. 19 déc. · Semaine 2</span>
+    <h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px">Coucou Yléna</h1>
+  </div>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); height: 200px; opacity: .45"></div>
+  <div style="background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06); height: 160px; opacity: .45"></div>
+  <div style="position: absolute; inset: 0; background: rgba(45,52,54,.35)"></div>
+  <div role="dialog" aria-label="Séance manquée" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFF8F0; border-radius: 32px 32px 0 0; padding: 26px 22px 30px; display: flex; flex-direction: column; gap: 14px">
+    <span style="align-self: center; width: 44px; height: 5px; border-radius: 3px; background: #E4E0DA"></span>
+    <span style="font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1D5488">Séance manquée</span>
+    <h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.2">Fessiers B n'a pas été faite vendredi.</h2>
+    <span style="font-size: 17px; font-weight: 700; color: #4F5659">La décaler à aujourd'hui, samedi 19 ?</span>
+    <div style="display: flex; gap: 10px; margin-top: 6px">
+      <button style="flex: 1; height: 56px; border: 2px solid #8CC9A3; border-radius: 28px; background: #FFFFFF; color: #2E6B45; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px">Non</button>
+      <button style="flex: 1.4; height: 64px; border: none; border-radius: 32px; background: #2A72B5; color: #FFFFFF; font-size: 20px; font-weight: 800; box-shadow: 0 6px 0 #1D5488; display: flex; align-items: center; justify-content: center; gap: 10px">Oui</button>
+    </div>
+    <span style="font-size: 13px; font-weight: 700; color: #4F5659">Non : la séance est sautée, le reste de la semaine ne bouge pas.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":375,"height":667}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
