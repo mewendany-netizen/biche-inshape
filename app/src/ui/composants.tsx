@@ -1,5 +1,5 @@
 /** Petits morceaux communs à tous les écrans (styles repris des maquettes). */
-import type { ComponentChildren, JSX } from 'preact';
+import type { ComponentChildren } from 'preact';
 import { useCtx, type Ecran } from './contexte';
 
 // ---------------------------------------------------------------------------------------------------------
@@ -205,30 +205,7 @@ export function Feuille(p: { children: ComponentChildren; onFermer?: () => void;
   );
 }
 
-/** Groupe de choix (boutons à bascule) : jours de salle, ressenti, avis… */
-export function Choix<T extends string | number>(p: {
-  options: { valeur: T; label: string }[];
-  valeur: T | null;
-  onChoix: (v: T) => void;
-  style?: (actif: boolean, v: T) => string;
-}) {
-  return (
-    <>
-      {p.options.map((o) => {
-        const actif = o.valeur === p.valeur;
-        return (
-          <button key={String(o.valeur)} aria-pressed={actif} onClick={() => p.onChoix(o.valeur)} style={p.style?.(actif, o.valeur)}>
-            {o.label}
-          </button>
-        );
-      })}
-    </>
-  );
-}
-
 export function Puce(p: { children: ComponentChildren; fond?: string; couleur?: string }) {
   return <span style={`font-size: 14px; font-weight: 800; background: ${p.fond ?? '#E2F1E6'}; color: ${p.couleur ?? '#2E6B45'}; padding: 6px 12px; border-radius: 14px`}>{p.children}</span>;
 }
 
-export type Enfants = ComponentChildren;
-export type Style = JSX.CSSProperties | string;

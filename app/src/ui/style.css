@@ -95,3 +95,12 @@ input:focus, textarea:focus { border-color: var(--bleu); }
 textarea { resize: none; min-height: 110px; line-height: 1.4; }
 
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Écran tenu en vertical : l'iPhone ignore le verrouillage du manifest, alors en paysage on demande de tourner. */
+.tourne { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .tourne {
+    display: flex; position: fixed; inset: 0; z-index: 50; background: var(--fond); align-items: center;
+    justify-content: center; text-align: center; padding: 24px; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600;
+  }
+}

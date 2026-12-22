@@ -22,6 +22,7 @@ import {
   Surtitre,
 } from '../composants';
 import { useCtx } from '../contexte';
+import { useEcranAllume } from '../ecranAllume';
 import { minSec } from '../dates';
 import {
   type Etape,
@@ -157,6 +158,7 @@ function ensuite(f: Film, e: Etape, charge: (c: Charge) => string): { titre: str
 // L'écran
 
 export function EcranSeance({ film, setFilm }: PropsSeance) {
+  useEcranAllume();
   const { app, maj, remplacerPar } = useCtx();
   const [quitter, setQuitter] = useState(false);
   const [infos, setInfos] = useState(false);

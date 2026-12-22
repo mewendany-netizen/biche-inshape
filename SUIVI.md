@@ -15,6 +15,8 @@
 - 22/12 — Étape 3 terminée : tous les écrans des maquettes (Vite + Preact, `app/src/ui/`), Mon matériel, séance en
   plus, 50 images de la biche, silhouettes blondes, 175 citations. 165 tests verts ; une séance complète jouée dans
   le navigateur sans erreur, captures de 31 écrans relues.
+- 22/12 — Étape 4 terminée : manifest, icône, service worker (testé hors connexion), écran allumé pendant la séance,
+  mise en ligne GitHub Pages préparée mais pas activée.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
 ## Choix pris (détails manquants)
@@ -86,6 +88,10 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
   - Quand un écran est trop haut (texte agrandi, petit écran), la partie du milieu défile, avec un fondu en bas ;
     les boutons d'action et la barre d'onglets restent visibles. Pendant une série, le dessin rapetisse au besoin.
 
+- Web app (étape 4) : une nouvelle version prend la place de l'ancienne dès qu'elle est téléchargée, sans recharger
+  l'écran ouvert ; elle sert à la prochaine ouverture (une séance en cours n'est jamais coupée). Hébergement choisi :
+  GitHub Pages (le dépôt y est déjà). Le fichier de mise en ligne se lance à la main seulement.
+
 ## Problèmes restants
 
 - Fiche exercice : le cahier des charges prévoit « réglages et erreurs fréquentes » derrière le bouton « i », mais ne
@@ -95,4 +101,5 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 ## Pas testable ici
 
 - La semaine d'essai réelle avec Yléna.
-- Le comportement exact de Safari sur iPhone (stockage persistant, installation sur l'écran d'accueil) : simulé avec WebKit.
+- Le comportement exact de Safari sur iPhone (stockage persistant, installation sur l'écran d'accueil, écran qui reste
+  allumé, mise à jour de l'app) : simulé dans le navigateur, à vérifier sur le téléphone pendant la semaine d'essai.

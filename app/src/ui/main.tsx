@@ -12,3 +12,12 @@ import { App } from './App';
 
 const racine = document.getElementById('app');
 if (racine) render(<App />, racine);
+
+// Hors connexion : le service worker garde l'app dans le téléphone (seulement dans la version construite).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // sans service worker, l'app marche quand même avec le réseau
+    });
+  });
+}

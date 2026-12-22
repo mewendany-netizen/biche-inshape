@@ -73,12 +73,15 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 - ✅ Tests : film de la séance et calculs des écrans (`tests/film.test.ts`) ; parcours complet dans le navigateur
   (`tests-visuels/parcours.py`) et captures (`tests-visuels/captures.py`).
 
-## Étape 4 — Web app hors ligne ⬜
+## Étape 4 — Web app hors ligne ✅
 
-- ⬜ Manifest, icône (maquette Icone), plein écran, mode clair forcé, portrait.
-- ⬜ Service worker : tout fonctionne sans réseau ; mise à jour seule à la prochaine ouverture avec internet.
-- ⬜ Écran allumé pendant la séance (Wake Lock).
-- ⬜ Configuration de l'hébergement (GitHub Pages) préparée. La mise en ligne elle-même attend l'accord de Mewen.
+- ✅ Manifest, icône (maquette Icone, `outils/icone.py`), plein écran, mode clair forcé ; en paysage, un écran demande
+  de tourner le téléphone (l'iPhone ignore le verrouillage du manifest).
+- ✅ Service worker (`scripts/service-worker.mjs`) : tout fonctionne sans réseau ; une nouvelle version s'installe
+  seule et sert dès la prochaine ouverture. Testé : app chargée une fois, puis ouverte sans réseau.
+- ✅ Écran allumé pendant la séance (Wake Lock, repris au retour dans l'app).
+- ✅ Configuration de l'hébergement (GitHub Pages) préparée dans `outils/github-pages.yml`, pas activée :
+  la mise en ligne attend l'accord de Mewen.
 
 ## Étape 5 — Tests d'affichage ⬜
 
