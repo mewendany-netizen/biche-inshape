@@ -1,8 +1,9 @@
+import { remplacant } from './ajustements';
 import { EXERCICES, exercice } from './bibliotheque';
 import type { EtatApp } from './etat';
 import { type SeancePreparee, preparerItem } from './preparation';
-import { type Bloc, type Item, remplacant } from './programme';
 import type { DateISO } from './rythme';
+import type { Bloc, Item } from './seances';
 
 export type MotifRemplacement = 'prise' | 'douleur' | 'absent';
 

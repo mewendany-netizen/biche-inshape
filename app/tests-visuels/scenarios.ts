@@ -6,10 +6,10 @@ import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import { type Film, debutExo, nouveauFilm } from '../src/moteur/film';
 import { planDeLaSemaine } from '../src/moteur/plan';
 import { preparer, terminer } from '../src/moteur/preparation';
-import type { Seance } from '../src/moteur/programme';
 import { type Reponse, type Ressenti, estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { type DateISO, ajouterJours } from '../src/moteur/rythme';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
+import type { Seance } from '../src/moteur/seances';
 import { semaineReelle } from '../src/moteur/semaine';
 import { ecrireFichier } from '../src/stockage/donnees';
 

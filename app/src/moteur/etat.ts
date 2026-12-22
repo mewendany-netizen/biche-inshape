@@ -1,11 +1,10 @@
-/** Les données d'Yléna : leur forme, l'état vierge, le journal des séances. Tout est pur : une action rend un nouvel état. */
 import { type Zone, regle } from './bibliotheque';
 import { JOURS_DE_SALLE_DEFAUT } from './calendrier';
-import { type Charge } from './charges';
+import type { Charge } from './charges';
 import { type Materiel, materielParDefaut } from './materiel';
-import { type Formule, type IdSeance } from './programme';
 import { type Avis, type EtatExo, type Ressenti, nouvelEtat } from './progression';
-import { type DateISO } from './rythme';
+import type { DateISO } from './rythme';
+import type { Formule, IdSeance } from './seances';
 
 export interface ExoJournal {
   exo: string;

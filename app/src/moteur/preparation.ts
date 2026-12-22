@@ -1,10 +1,9 @@
-/** Préparer une séance (charges, approche, dropset, repos), puis l'enregistrer (journal et progression). */
 import { exercice, regle } from './bibliotheque';
 import { type Charge, chargeApproche, dropset, mesure, suivante } from './charges';
 import { EntreeJournal, EtatApp, ExoJournal, etatDe } from './etat';
-import { type Bloc, type Item, type Seance } from './programme';
 import { type Avis, type Deroulement, type EtatExo, type Ressenti, cloturer, demarrer, estTermine } from './progression';
 import { type DateISO, ajouterJours } from './rythme';
+import type { Bloc, Item, Seance } from './seances';
 
 export interface ExoPrepare {
   item: Item;

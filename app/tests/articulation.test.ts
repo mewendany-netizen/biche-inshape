@@ -3,7 +3,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { EXERCICES } from '../src/moteur/bibliotheque';
-import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, contexte, semaineType } from '../src/moteur/programme';
+import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT } from '../src/moteur/echauffement';
+import { semaineType } from '../src/moteur/programme';
+import { contexte } from '../src/moteur/seances';
 
 const DOSSIER = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'illustrations');
 const sources = readdirSync(DOSSIER)

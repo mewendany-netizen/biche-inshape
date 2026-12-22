@@ -1,9 +1,9 @@
-/** La semaine en cours : semaine du programme, formule 3 ou 4 séances, critères, rattrapage, semaine légère, bilan. */
 import { type Zone, exercice } from './bibliotheque';
-import { type Charge } from './charges';
+import type { Charge } from './charges';
 import { EtatApp, ExoJournal } from './etat';
-import { type ContexteSemaine, type Criteres, type Formule, type Seance, contexte, semaineType } from './programme';
+import { semaineType } from './programme';
 import { type DateISO, type SemaineReelle, ajouterJours, chronologie, lundiDe } from './rythme';
+import { type ContexteSemaine, type Criteres, type Formule, type Seance, contexte } from './seances';
 
 function datesDesSeances(app: EtatApp): DateISO[] {
   return app.journal.map((j) => j.date);

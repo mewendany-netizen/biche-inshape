@@ -1,8 +1,9 @@
+import { plafondFessiers } from './ajustements';
 import { type Exercice, type Zone, EXERCICES, PRIORITE_ZONES, exercice } from './bibliotheque';
 import type { EtatApp } from './etat';
 import { planDeLaSemaine } from './plan';
-import { type Bloc, type IdSeance, type Item, type Seance, plafondFessiers } from './programme';
 import { type DateISO, ajouterJours } from './rythme';
+import type { Bloc, IdSeance, Item, Seance } from './seances';
 import { seancesDeReference, semaineDuProgramme } from './semaine';
 
 const rang = (z: Zone) => PRIORITE_ZONES.indexOf(z);

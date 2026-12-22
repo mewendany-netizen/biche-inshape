@@ -1,8 +1,8 @@
 import { type Muscle, type Zone, exercice } from '../moteur/bibliotheque';
 import type { EtatApp } from '../moteur/etat';
-import type { Seance } from '../moteur/programme';
 import { seriesParMuscle } from '../moteur/recap';
 import { type DateISO, ajouterJours, lundiDe } from '../moteur/rythme';
+import type { Seance } from '../moteur/seances';
 import { formuleDeLaSemaine, seancesDeLaSemaine, semaineReelle, zonesARattraper } from '../moteur/semaine';
 import { BLEU_MUSCLE, GRIS_MUSCLE, NIVEAUX } from './images';
 import type { CouleursSilhouette } from './silhouettes';

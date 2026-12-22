@@ -1,8 +1,9 @@
+import { plafondFessiers } from './ajustements';
 import { type Zone, exercice } from './bibliotheque';
 import { JOURS } from './calendrier';
 import type { EtatApp } from './etat';
-import { type Bloc, type Seance, plafondFessiers } from './programme';
 import { type DateISO, jourDeLaSemaine } from './rythme';
+import type { Bloc, Seance } from './seances';
 import { contexteDeLaSemaine, seancesDeReference, semaineDuProgramme } from './semaine';
 
 export type ChoixEnPlus = Zone | 'haut-du-corps';

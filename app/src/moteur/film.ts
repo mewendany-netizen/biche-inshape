@@ -1,11 +1,12 @@
 import { regle } from './bibliotheque';
+import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement } from './echauffement';
 import type { EtatApp } from './etat';
 import { type SeancePreparee, preparer, terminer } from './preparation';
-import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement, type Seance } from './programme';
 import { type Avis, type Deroulement, type Reponse, type Ressenti, estTermine, serieCourante, valider } from './progression';
 import { repondreGeneBasVentre } from './reglages';
 import { type MotifRemplacement, remplacer as remplacerMoteur } from './remplacement';
 import type { DateISO } from './rythme';
+import type { Seance } from './seances';
 
 export type Etape =
   | { t: 'echauffement'; i: number }

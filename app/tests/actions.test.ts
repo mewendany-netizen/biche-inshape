@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { plafondFessiers } from '../src/moteur/ajustements';
 import { exercice, regle } from '../src/moteur/bibliotheque';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import { appliquerFocus, zonesFocusPossibles } from '../src/moteur/focus';
@@ -6,7 +7,6 @@ import { avecPlusPetitDisque } from '../src/moteur/materiel';
 import { ajouterNote, ajouterPoids, modifierNote } from '../src/moteur/notes';
 import { biche, deciderSeanceManquee, planDeLaSemaine, seanceManquee } from '../src/moteur/plan';
 import { type FinDeSeance, type SeancePreparee, preparer, terminer } from '../src/moteur/preparation';
-import { plafondFessiers } from '../src/moteur/programme';
 import { estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { changerJoursDeSalle, corrigerChargeExo, jeNaiPasCeDisque } from '../src/moteur/reglages';
 import { elleExisteFinalement, ouvrirRemplacer, proposerPasDisponible, remplacer } from '../src/moteur/remplacement';

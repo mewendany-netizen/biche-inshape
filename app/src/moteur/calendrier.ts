@@ -1,14 +1,6 @@
-/**
- * Placement des séances dans la semaine (onglet Semaine type, « Règles du calendrier ») :
- * 1. jamais deux séances fessiers deux jours de suite ;
- * 2. au moins 48 h entre deux séances qui travaillent directement les bras (finishers compris) ;
- * 3. jamais Tirage et Poussée le même jour.
- * Séance manquée : décalage proposé au prochain jour de salle libre de la même semaine (jusqu'au dimanche), en
- * respectant les règles ; sinon, la séance est sautée. Ces règles proposent, elles ne bloquent jamais.
- */
 import { exercice } from './bibliotheque';
-import type { IdSeance, Jour, Seance } from './programme';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe } from './rythme';
+import type { IdSeance, Jour, Seance } from './seances';
 
 /** 0 = lundi … 6 = dimanche. */
 export const NUMERO_JOUR: Record<Jour, number> = { lundi: 0, mardi: 1, mercredi: 2, jeudi: 3, vendredi: 4, samedi: 5, dimanche: 6 };

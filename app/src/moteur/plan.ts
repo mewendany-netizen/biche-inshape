@@ -1,7 +1,7 @@
 import { type SeanceAPlacer, avertissement, placerSemaine, respecteLesRegles, versAPlacer } from './calendrier';
 import type { EntreeJournal, EtatApp } from './etat';
-import type { IdSeance, Seance } from './programme';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe, numeroCitation, palierBiche } from './rythme';
+import type { IdSeance, Seance } from './seances';
 import { seancesDeLaSemaine, semaineDuProgramme } from './semaine';
 
 export type StatutPlan = 'faite' | 'aujourdhui' | 'a-venir' | 'manquee' | 'sautee' | 'a-placer';

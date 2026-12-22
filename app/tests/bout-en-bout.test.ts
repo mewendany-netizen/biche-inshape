@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { plafondFessiers } from '../src/moteur/ajustements';
 import { type Zone, exercice, regle } from '../src/moteur/bibliotheque';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import { appliquerFocus, zonesFocusPossibles } from '../src/moteur/focus';
 import { avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres } from '../src/moteur/materiel';
 import { preparer, terminer } from '../src/moteur/preparation';
-import { plafondFessiers } from '../src/moteur/programme';
 import { type Reponse, estTermine, serieCourante, valider } from '../src/moteur/progression';
 import { changerMateriel } from '../src/moteur/reglages';
 import { remplacer } from '../src/moteur/remplacement';

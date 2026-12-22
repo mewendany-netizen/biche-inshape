@@ -1,105 +1,20 @@
 /**
  * Le programme : les séances de chaque semaine du programme (1 à 25), en formule 3 ou 4 séances.
- * Cahier des charges : onglet principal (« Le programme en 25 semaines », « Formule 3 séances »,
- * « Questionnaire de bilan »), onglet Semaine type (cycle 1), onglet Cycle 2, onglets des zones.
+ * Cahier des charges : onglet principal (« Le programme en 25 semaines », « Formule 3 séances »), onglet Semaine type
+ * (cycle 1), onglet Cycle 2, onglets des zones.
  */
-import { type Zone, EXERCICES, PRIORITE_ZONES, exercice } from './bibliotheque';
-
-export type Formule = 3 | 4;
-export type IdSeance = 'fessiers-a' | 'fessiers-b' | 'haut-du-corps' | 'tirage' | 'poussee' | 'bonus' | 'en-plus';
-export type Jour = 'lundi' | 'mardi' | 'mercredi' | 'jeudi' | 'vendredi' | 'samedi' | 'dimanche';
-
-export interface Item {
-  /** Exercice qui porte la charge (bibliothèque). */
-  exo: string;
-  series: number;
-  /** Dessin à montrer (différent pour les versions lestées). */
-  illustration: string;
-  /** Version lestée (step-up, bulgare) : jamais au poids du corps. */
-  leste: boolean;
-  /** Dropset sur la dernière série. */
-  dropset: boolean;
-  /** Tempo lent (descente 3 s). */
-  tempoLent: boolean;
-  /** Séries d'approche avant l'exercice, en % de la charge de travail (6 répétitions chacune). */
-  approche: number[];
-}
-
-export interface Bloc {
-  /** Clé stable de l'emplacement (sert aux remplacements et au suivi). */
-  emplacement: string;
-  /** `exo` : un exercice ; `superset` : 1 série de chaque, sans pause, repos de 90 s après la paire. */
-  type: 'exo' | 'superset';
-  /** `finisher` : finisher bras des semaines 3-8 (bouton « Passer », 2 répétitions en réserve). */
-  role: 'principal' | 'finisher' | 'superset' | 'abdos';
-  items: Item[];
-}
-
-export interface Seance {
-  id: IdSeance;
-  nom: string;
-  jour: Jour;
-  facultative: boolean;
-  echauffement: 'fessiers' | 'haut';
-  /** Répétitions en réserve visées. */
-  reserve: string;
-  /** Séance allégée : moitié des séries (arrondie au-dessus) et charges −10 %. */
-  allegee: boolean;
-  /** Proposer 1 essai de traction sans aide en fin de séance. */
-  essaiTractionSansAide: boolean;
-  blocs: Bloc[];
-  /** Badge « séance ajustée » : une phrase par changement (vide si la séance est celle du plan). */
-  ajustements: string[];
-}
-
-/** Critères des exos à critère (onglet Cycle 2). Décidés par l'app au début du bloc (planche : à tout moment). */
-export interface Criteres {
-  /** Planche : 3 × 45 s tenues. */
-  plancheLestee: boolean;
-  /** Développé haltères : 3 × 10 avec 2 × 8 kg. */
-  developpeCoucheBarre: boolean;
-  /** Rowing haltère : 3 × 12 avec 10 kg ou plus. */
-  rowingBarre: boolean;
-  /** Aucune gêne au bas-ventre pendant la planche. */
-  rollOut: boolean;
-  /** Tractions : 3 × 8 avec l'élastique le plus fin. */
-  tractionsSansAide: boolean;
-}
-
-export const CRITERES_AUCUN: Criteres = { plancheLestee: false, developpeCoucheBarre: false, rowingBarre: false, rollOut: false, tractionsSansAide: false };
-
-export interface ContexteSemaine {
-  /** Semaine du programme, 1 à 25. */
-  semaine: number;
-  /** Choix « Séances dès la semaine 14 » (sans effet avant la semaine 14). */
-  formule: Formule;
-  criteres: Criteres;
-  /** Questionnaire de la semaine 13 : 1 ou 2 zones (cycle 2). */
-  zonesBilan: Zone[];
-  /** Récap du dimanche : zones qui gagnent +1 série cette semaine, sur leur premier exercice ⭐. */
-  zonesRecap: Zone[];
-  /** Semaine légère ou semaine de reprise : séances allégées comme la semaine 13. */
-  allegee: boolean;
-  /** Pourquoi la semaine est allégée (pour le badge « séance ajustée »). */
-  raisonAllegee?: 'legere' | 'reprise';
-  /** Exercices « Pas disponible dans ma salle ». */
-  indisponibles: string[];
-}
-
-export function contexte(semaine: number, partiel: Partial<ContexteSemaine> = {}): ContexteSemaine {
-  return { semaine, formule: 4, criteres: CRITERES_AUCUN, zonesBilan: [], zonesRecap: [], allegee: false, indisponibles: [], ...partiel };
-}
-
-// ---------------------------------------------------------------------------------------------------------
-// Petits constructeurs
+import { NOM_ZONE, ajouterSerie, allegerSeance, appliquerIndisponibles } from './ajustements';
+import { Bloc, ContexteSemaine, Criteres, Formule, IdSeance, Item, Jour, Seance, reserve } from './seances';
 
 function item(exo: string, series: number, o: Partial<Omit<Item, 'exo' | 'series'>> = {}): Item {
   return { exo, series, illustration: o.illustration ?? exo, leste: false, dropset: false, tempoLent: false, approche: [], ...o };
 }
+
 function seul(emplacement: string, i: Item, role: Bloc['role'] = 'principal'): Bloc {
   return { emplacement, type: 'exo', role, items: [i] };
 }
-function paire(emplacement: string, a: Item, b: Item, role: Bloc['role'] = 'superset'): Bloc {
+
+export function paire(emplacement: string, a: Item, b: Item, role: Bloc['role'] = 'superset'): Bloc {
   return { emplacement, type: 'superset', role, items: [a, b] };
 }
 
@@ -113,21 +28,12 @@ export function semaineTractions(semaine: number): boolean {
   return semaine >= 3 && semaine % 2 === 1;
 }
 
-function reserve(semaine: number): string {
-  if (semaine <= 2) return '3';
-  if (semaine <= 8) return '2';
-  if (semaine <= 12) return '1 à 2';
-  if (semaine === 13) return '3 à 4';
-  return '1 à 2';
-}
-
 // Séries d'approche : RDL 40 % puis 80 % ; hip thrust 1 série à environ 60 % ; premier exo du haut du corps 40 % puis 80 %.
 const APPROCHE_RDL = [40, 80];
-const APPROCHE_HIP_THRUST = [60];
-const APPROCHE_HAUT = [40, 80];
 
-// ---------------------------------------------------------------------------------------------------------
-// Cycle 1 (semaines 1 à 12 ; la semaine 13 reprend la semaine 12)
+const APPROCHE_HIP_THRUST = [60];
+
+const APPROCHE_HAUT = [40, 80];
 
 function fessiersA1(s: number): Bloc[] {
   if (s <= 2) {
@@ -214,9 +120,6 @@ function hautDuCorps1(s: number): Bloc[] {
     ...abdos,
   ];
 }
-
-// ---------------------------------------------------------------------------------------------------------
-// Cycle 2 (semaines 14 à 25)
 
 function fessiersA2(s: number, formule: Formule): Bloc[] {
   const b = blocCycle2(s);
@@ -309,8 +212,6 @@ function hautDuCorps2(s: number, c: Criteres): Bloc[] {
   ];
 }
 
-// ---------------------------------------------------------------------------------------------------------
-
 function seance(id: IdSeance, jour: Jour, blocs: Bloc[], s: number, o: Partial<Seance> = {}): Seance {
   const noms: Record<IdSeance, string> = {
     'fessiers-a': 'Fessiers A',
@@ -373,127 +274,6 @@ function semaineDeBase(ctx: ContexteSemaine): Seance[] {
   ];
 }
 
-// ---------------------------------------------------------------------------------------------------------
-// Ajustements : matériel absent, bilan de la semaine 13, récap du dimanche, semaine allégée
-
-/** Nom d'une zone dans une phrase (« insister sur les bras »). */
-export const NOM_ZONE: Record<Zone, string> = {
-  fessiers: 'les fessiers',
-  bras: 'les bras',
-  dos: 'le dos',
-  epaules: 'les épaules',
-  abdos: 'les abdos',
-  pecs: 'les pecs',
-};
-
-/** Plafond de séries fessiers par séance : 12 au cycle 1, 14 au cycle 2. */
-export function plafondFessiers(semaine: number): number {
-  return semaine <= 13 ? 12 : 14;
-}
-
-function seriesZone(x: Seance, zone: Zone): number {
-  return x.blocs.flatMap((b) => b.items).reduce((n, i) => n + (exercice(i.exo).zone === zone ? i.series : 0), 0);
-}
-
-function exosDeLaSeance(x: Seance): Set<string> {
-  return new Set(x.blocs.flatMap((b) => b.items.map((i) => i.exo)));
-}
-
-/**
- * Remplaçant d'un exercice : un exercice qui vise les mêmes muscles, au même emplacement.
- * Incontournable ⭐ : sa variante (hip thrust machine → pont fessier en semaines 1-2, hip thrust barre ensuite).
- * Jamais un exercice déjà présent dans la séance, ni un exercice indisponible.
- */
-export function remplacant(exo: string, semaine: number, dejaDansLaSeance: Set<string>, indisponibles: Set<string>): string | null {
-  let candidats = exercice(exo).remplacants;
-  if (exo === 'hip-thrust-machine') candidats = semaine <= 2 ? ['pont-fessier-au-sol', 'hip-thrust-barre'] : ['hip-thrust-barre', 'pont-fessier-au-sol'];
-  const vus = new Set<string>([exo]);
-  const file = [...candidats];
-  while (file.length > 0) {
-    const c = file.shift() as string;
-    if (vus.has(c)) continue;
-    vus.add(c);
-    if (!indisponibles.has(c) && !dejaDansLaSeance.has(c)) return c;
-    file.push(...exercice(c).remplacants); // remplaçant du remplaçant, si besoin
-  }
-  // En dernier recours : un exercice de la même zone qui vise un même muscle principal.
-  const e = exercice(exo);
-  const autre = EXERCICES.find(
-    (x) => x.id !== exo && x.zone === e.zone && x.muscles.some((m) => e.muscles.includes(m)) && !indisponibles.has(x.id) && !dejaDansLaSeance.has(x.id),
-  );
-  return autre ? autre.id : null;
-}
-
-function appliquerIndisponibles(seances: Seance[], ctx: ContexteSemaine): Seance[] {
-  const indispo = new Set(ctx.indisponibles);
-  if (indispo.size === 0) return seances;
-  return seances.map((x) => {
-    const presents = exosDeLaSeance(x);
-    const ajust: string[] = [];
-    const blocs = x.blocs
-      .map((b) => {
-        const items = b.items.flatMap((i) => {
-          if (!indispo.has(i.exo)) return [i];
-          const r = remplacant(i.exo, ctx.semaine, presents, indispo);
-          if (r === null) {
-            // Plus aucun exercice possible pour ces muscles : l'exercice n'est plus jamais proposé.
-            ajust.push(`${exercice(i.exo).nom} retiré : pas disponible dans ta salle.`);
-            return [];
-          }
-          presents.add(r);
-          ajust.push(`${exercice(r).nom} remplace ${exercice(i.exo).nom}, pas disponible dans ta salle.`);
-          return [{ ...i, exo: r, illustration: r, leste: false }];
-        });
-        return { ...b, type: items.length === 2 ? b.type : ('exo' as const), items };
-      })
-      .filter((b) => b.items.length > 0);
-    return { ...x, blocs, ajustements: [...x.ajustements, ...ajust] };
-  });
-}
-
-/** Ajoute 1 série au premier exercice ⭐ de la zone (dans l'ordre de la semaine) qui peut la recevoir. */
-function ajouterSerie(seances: Seance[], zone: Zone, nb: number, ctx: ContexteSemaine, dejaServis: Set<string>, retirer: boolean, raison: string): { seances: Seance[]; servies: string[] } {
-  const res = seances.map((x) => ({ ...x, blocs: x.blocs.map((b) => ({ ...b, items: b.items.map((i) => ({ ...i })) })) }));
-  const servies: string[] = [];
-  for (const x of res) {
-    for (const b of x.blocs) {
-      for (const i of b.items) {
-        if (servies.length >= nb) return { seances: res, servies };
-        const e = exercice(i.exo);
-        if (e.zone !== zone || !e.incontournable || dejaServis.has(i.exo)) continue;
-        if (zone === 'fessiers' && seriesZone(x, 'fessiers') + 1 > plafondFessiers(ctx.semaine)) continue;
-        i.series += 1;
-        x.ajustements = [...x.ajustements, `+1 série de ${e.nom} : ${raison}.`];
-        servies.push(i.exo);
-        dejaServis.add(i.exo);
-        // Bilan : pour garder la durée, 1 série de moins à la zone la moins prioritaire de la séance.
-        if (retirer) retirerUneSerie(x, zone);
-      }
-    }
-  }
-  return { seances: res, servies };
-}
-
-function retirerUneSerie(x: Seance, zoneAjoutee: Zone): void {
-  const rang = (z: Zone) => PRIORITE_ZONES.indexOf(z);
-  const candidats = x.blocs
-    .filter((b) => b.type === 'exo') // jamais dans un superset, pour garder les paires égales
-    .flatMap((b) => b.items)
-    .filter((i) => rang(exercice(i.exo).zone) > rang(zoneAjoutee) && i.series >= 2)
-    .sort((a, b) => rang(exercice(b.exo).zone) - rang(exercice(a.exo).zone) || b.series - a.series);
-  const c = candidats[0];
-  if (c) c.series -= 1;
-}
-
-function allegerSeance(x: Seance): Seance {
-  return {
-    ...x,
-    allegee: true,
-    reserve: reserve(13),
-    blocs: x.blocs.map((b) => ({ ...b, items: b.items.map((i) => ({ ...i, series: Math.ceil(i.series / 2), dropset: false })) })),
-  };
-}
-
 /**
  * Les séances d'une semaine du programme, prêtes à être faites.
  * Ordre des ajustements : matériel absent, bilan (cycle 2), récap, allègement.
@@ -523,34 +303,3 @@ export function semaineType(ctx: ContexteSemaine): Seance[] {
   }
   return seances;
 }
-
-// ---------------------------------------------------------------------------------------------------------
-// Échauffements (onglets Zone fessiers et Zone épaules)
-
-export interface EtapeEchauffement {
-  illustration: string;
-  nom: string;
-  dose: string;
-  /** Durée en secondes pour les étapes chronométrées. */
-  chrono: number | null;
-}
-
-export const ECHAUFFEMENT_FESSIERS: readonly EtapeEchauffement[] = [
-  { illustration: 'echauf-montee-jambe-mur', nom: 'Montée de jambe tendue, assise dos au mur', dose: '10 par jambe', chrono: null },
-  { illustration: 'echauf-90-90-genoux-dresses', nom: 'Passage 90/90 vers genoux dressés', dose: '5 par côté, tenir 3 s en haut', chrono: null },
-  { illustration: 'echauf-90-90-jambe-arriere', nom: 'Levé de la jambe arrière en position 90/90', dose: '10 par côté', chrono: null },
-  { illustration: 'echauf-rock-back', nom: 'Rock back adducteurs', dose: '10 par côté', chrono: null },
-  { illustration: 'echauf-papillon-leste', nom: 'Papillon lesté', dose: '45 s', chrono: 45 },
-  { illustration: 'echauf-passage-jambe-halteres', nom: 'Passage de jambe tendue par-dessus deux haltères', dose: '5 par jambe', chrono: null },
-  { illustration: 'echauf-pont-fessier', nom: 'Pont fessier au poids du corps', dose: '15', chrono: null },
-];
-
-export const ECHAUFFEMENT_HAUT: readonly EtapeEchauffement[] = [
-  { illustration: 'echauf-cercles-bras', nom: 'Cercles de bras et de poignets', dose: '20 s', chrono: 20 },
-  { illustration: 'echauf-rotation-buste-4-pattes', nom: 'Rotation du buste à quatre pattes, main derrière la tête', dose: '8 par côté', chrono: null },
-  { illustration: 'echauf-pompes-scapulaires', nom: 'Pompes scapulaires, mains sur un banc', dose: '10', chrono: null },
-  { illustration: 'echauf-ecartes-elastique', nom: "Écartés à l'élastique, bras tendus", dose: '15', chrono: null },
-  { illustration: 'echauf-rotations-externes', nom: "Rotations externes à l'élastique, coude collé au corps", dose: '12 par bras', chrono: null },
-  { illustration: 'echauf-tirage-haut-elastique', nom: "Tirage haut à l'élastique vers le visage", dose: '12', chrono: null },
-  { illustration: 'echauf-bird-dog', nom: 'Bird dog', dose: '5 par côté', chrono: null },
-];
