@@ -2,10 +2,12 @@ import { useState } from 'preact/hooks';
 import { type Zone, PRIORITE_ZONES } from '../../moteur/bibliotheque';
 import { zonesFocusPossibles } from '../../moteur/focus';
 import { planDeLaSemaine } from '../../moteur/plan';
+import { recapDeLaSemaine } from '../../moteur/recap';
 import { BarreOnglets, BoutonPrincipal, BoutonSecondaire, CARTE, Entete, Icone } from '../composants';
 import { useCtx } from '../contexte';
-import { NIVEAUX, Silhouettes } from '../images';
-import { NOM_ZONE_COURT, labelRecap, recapDeLaSemaine } from '../logique';
+import { NIVEAUX, couleursDuRecap } from '../couleurs';
+import { Silhouettes } from '../images';
+import { NOM_ZONE_COURT, labelRecap } from '../textes';
 
 const PLURIEL: Record<Zone, string> = {
   fessiers: 'Fessiers un peu moins travaillés',
@@ -50,7 +52,7 @@ export function Corps() {
       </div>
       <div class="defile">
         <div style={`${CARTE}; padding: 16px 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; justify-items: center`}>
-          <Silhouettes couleurs={r.couleurs} labelFace={labelRecap(r, 'face')} labelDos={labelRecap(r, 'dos')} titres hauteur={290} />
+          <Silhouettes couleurs={couleursDuRecap(r)} labelFace={labelRecap(r, 'face')} labelDos={labelRecap(r, 'dos')} titres hauteur={290} />
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <div style="display: flex; height: 14px; border-radius: 7px; overflow: hidden" aria-hidden="true">

@@ -1,5 +1,5 @@
 /** Ce qu'est une séance : exercices, blocs, et ce qui la fait varier (semaine, formule, critères). */
-import { type Zone } from './bibliotheque';
+import { type Zone, exercice } from './bibliotheque';
 
 export type Formule = 3 | 4;
 
@@ -94,4 +94,13 @@ export function reserve(semaine: number): string {
   if (semaine <= 12) return '1 à 2';
   if (semaine === 13) return '3 à 4';
   return '1 à 2';
+}
+/** « Dos · Bras · Épaules · Pecs · Abdos » : les zones de la séance, dans l'ordre où elles arrivent. */
+export function zonesDeLaSeance(s: Seance): Zone[] {
+  const res: Zone[] = [];
+  for (const b of s.blocs) for (const i of b.items) {
+    const z = exercice(i.exo).zone;
+    if (!res.includes(z)) res.push(z);
+  }
+  return res;
 }

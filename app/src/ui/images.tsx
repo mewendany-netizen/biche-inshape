@@ -106,11 +106,6 @@ export function ZoneDessin(p: { id: string; hauteur?: number; label?: string; so
 // ---------------------------------------------------------------------------------------------------------
 // Silhouettes face et dos
 
-/** Couleurs du récap (cahier des charges : rouge foncé = très sollicité, dégradé, vert clair = pas assez). */
-export const NIVEAUX = ['#B3261E', '#EF7D57', '#F7D46A', '#B8E3B0'] as const;
-export const GRIS_MUSCLE = '#E4E0DA';
-export const BLEU_MUSCLE = '#2A72B5';
-
 export function Silhouettes(p: { couleurs: CouleursSilhouette; labelFace: string; labelDos: string; titres?: boolean; hauteur?: number }) {
   const h = p.hauteur ?? 300;
   const w = Math.round((h * 140) / 300);

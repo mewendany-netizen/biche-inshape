@@ -3,7 +3,7 @@ import { type Zone, PRIORITE_ZONES } from '../../moteur/bibliotheque';
 import { repondreBilan } from '../../moteur/semaine';
 import { BoutonPrincipal, BoutonSecondaire, Etoile, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
-import { NOM_ZONE_COURT } from '../logique';
+import { NOM_ZONE_COURT } from '../textes';
 
 export function Bilan() {
   const { app, maj, retour } = useCtx();

@@ -12,7 +12,7 @@ import { useCtx } from '../contexte';
 import { minSec } from '../dates';
 import { detail } from '../donnees/details';
 import { Dessin, ZoneDessin, consignes } from '../images';
-import { NOM_MUSCLE, NOM_ZONE_COURT } from '../logique';
+import { NOM_MUSCLE, NOM_ZONE_COURT } from '../textes';
 
 const COULEUR_ZONE: Record<Zone, { fond: string; texte: string }> = {
   fessiers: { fond: '#E2F1E6', texte: '#2E6B45' },

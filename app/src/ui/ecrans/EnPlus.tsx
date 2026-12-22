@@ -1,8 +1,9 @@
 import { useState } from 'preact/hooks';
+import { dureeEstimee } from '../../moteur/duree';
 import { CHOIX_EN_PLUS, type ChoixEnPlus, seanceEnPlus } from '../../moteur/seanceEnPlus';
 import { BoutonPrincipal, Entete } from '../composants';
 import { useCtx } from '../contexte';
-import { dureeEstimee, texteDuree } from '../logique';
+import { texteDuree } from '../textes';
 
 export function EnPlus() {
   const { app, aujourdhui, demarrer } = useCtx();

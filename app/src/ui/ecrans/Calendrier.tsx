@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { exercice } from '../../moteur/bibliotheque';
+import { dureeDe } from '../../moteur/duree';
 import type { EntreeJournal } from '../../moteur/etat';
 import { seanceDuJour } from '../../moteur/focus';
 import type { Materiel } from '../../moteur/materiel';
@@ -12,7 +13,7 @@ import { texteCharge } from '../../moteur/textesCharges';
 import { BoutonPrincipal, CARTE_LEGERE, Entete, Icone, IconePlay, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { INITIALES_JOURS, jourCourt, jourMois, moisAnnee } from '../dates';
-import { dureeDe, texteCible, texteDuree, texteDureeReelle } from '../logique';
+import { texteCible, texteDuree, texteDureeReelle } from '../textes';
 import { nomSeanceJournal } from './Accueil';
 
 function joursDuMois(a: number, m: number): DateISO[] {

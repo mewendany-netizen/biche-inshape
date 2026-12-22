@@ -1,8 +1,10 @@
 import { useState } from 'preact/hooks';
+import { dureeDe } from '../../moteur/duree';
 import type { EtatApp } from '../../moteur/etat';
 import { seanceDuJour } from '../../moteur/focus';
 import { type SeancePlanifiee, biche, citationDuJour, deciderSeanceManquee, planDeLaSemaine, seanceManquee } from '../../moteur/plan';
 import { type DateISO, ajouterJours, lundiDe } from '../../moteur/rythme';
+import { zonesDeLaSeance } from '../../moteur/seances';
 import { accepterSemaineLegere, bilanAProposer, programmeFini, semaineLegereAProposer, semaineReelle } from '../../moteur/semaine';
 import { rappelSauvegarde } from '../../stockage/donnees';
 import { ecrireMemo, lireMemo } from '../../stockage/souvenirs';
@@ -11,7 +13,7 @@ import { useCtx } from '../contexte';
 import { dateEntete, dateLongue, jourCourt, jourNomme, nomDuJour } from '../dates';
 import { citation } from '../donnees/citations';
 import { Biche } from '../images';
-import { NOM_ZONE_COURT, dureeDe, texteDuree, zonesDeLaSeance } from '../logique';
+import { NOM_ZONE_COURT, texteDuree } from '../textes';
 
 /** La prochaine séance à faire : cette semaine (jour prévu ou à placer), sinon la semaine suivante. */
 export function prochaineSeance(app: EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {

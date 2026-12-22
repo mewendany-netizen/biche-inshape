@@ -5,6 +5,7 @@ import { type Etape, type Film, arreter, commence, cycleDe, demanderGene, dropse
 import { biche } from '../../moteur/plan';
 import { type ExoPrepare, preparerItem } from '../../moteur/preparation';
 import { type Avis, type Reponse, type Ressenti, serieCourante } from '../../moteur/progression';
+import { musclesTravailles } from '../../moteur/recap';
 import { jeNaiPasCeDisque, jeNaiPasPlusFin } from '../../moteur/reglages';
 import { type MotifRemplacement, ouvrirRemplacer, proposerPasDisponible } from '../../moteur/remplacement';
 import { lundiDe } from '../../moteur/rythme';
@@ -12,11 +13,12 @@ import { texteCharge } from '../../moteur/textesCharges';
 import { ChangeCote, Chrono, CompteARebours, EcranRepos } from '../chrono';
 import { BoutonPrincipal, BoutonRond, BoutonSecondaire, CARTE, CARTE_LEGERE, Etoile, Feuille, Icone, LienDiscret, Puce, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
+import { couleursDuJour } from '../couleurs';
 import { minSec } from '../dates';
 import { detail } from '../donnees/details';
 import { useEcranAllume } from '../ecranAllume';
 import { Biche, Dessin, Silhouettes, ZoneDessin, consignes } from '../images';
-import { NOM_MUSCLE, couleursDuJour, musclesTravailles, texteCible, texteDureeReelle, valeurCible } from '../logique';
+import { NOM_MUSCLE, texteCible, texteDureeReelle, valeurCible } from '../textes';
 
 export interface PropsSeance {
   film: Film;

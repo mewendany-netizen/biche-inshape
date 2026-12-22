@@ -35,6 +35,8 @@ const APPROCHE_HIP_THRUST = [60];
 
 const APPROCHE_HAUT = [40, 80];
 
+// ----- Cycle 1 (semaines 1 à 12 ; la semaine 13 reprend la semaine 12)
+
 function fessiersA1(s: number): Bloc[] {
   if (s <= 2) {
     return [
@@ -120,6 +122,8 @@ function hautDuCorps1(s: number): Bloc[] {
     ...abdos,
   ];
 }
+
+// ----- Cycle 2 (semaines 14 à 25)
 
 function fessiersA2(s: number, formule: Formule): Bloc[] {
   const b = blocCycle2(s);
