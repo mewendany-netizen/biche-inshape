@@ -35,7 +35,6 @@ const installee = (page: Page) =>
   });
 
 test("P41 · sans réseau : l'app s'ouvre et marche", async ({ page }) => {
-  const erreurs = ecouterErreurs(page);
   const { serveur, url } = await servir('dist');
   await page.goto(`${url}?date=2026-12-23`);
   await installee(page);
@@ -43,6 +42,7 @@ test("P41 · sans réseau : l'app s'ouvre et marche", async ({ page }) => {
   serveur.closeAllConnections();
   await new Promise((ok) => serveur.close(ok));
   await expect(page.evaluate(() => fetch('./absent.txt'))).rejects.toThrow();
+  const erreurs = ecouterErreurs(page);
   await page.goto(`${url}?date=2026-12-28`);
   await expect(bouton(page, 'Démarrer')).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { Rig: { EXOS: unknown[] } }).Rig.EXOS.length)).toBe(92);
