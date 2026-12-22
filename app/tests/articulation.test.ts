@@ -1,12 +1,9 @@
-/**
- * Vérifie que le moteur et les dessins (dossier illustrations/) s'articulent : mêmes identifiants, mêmes noms
- * officiels, et chaque dessin demandé par le programme existe.
- */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, EXERCICES, contexte, semaineType } from '../src/moteur';
+import { EXERCICES } from '../src/moteur/bibliotheque';
+import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, contexte, semaineType } from '../src/moteur/programme';
 
 const DOSSIER = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'illustrations');
 const sources = readdirSync(DOSSIER)

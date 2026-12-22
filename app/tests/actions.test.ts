@@ -1,44 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import {
-  type EtatApp,
-  type FinDeSeance,
-  type SeancePreparee,
-  accepterSemaineLegere,
-  ajouterJours,
-  ajouterNote,
-  ajouterPoids,
-  appliquerFocus,
-  avecPlusPetitDisque,
-  biche,
-  bilanAProposer,
-  changerJoursDeSalle,
-  chronologie,
-  contexteDeLaSemaine,
-  corrigerChargeExo,
-  deciderSeanceManquee,
-  elleExisteFinalement,
-  estTermine,
-  exercice,
-  jeNaiPasCeDisque,
-  modifierNote,
-  nouvelleApp,
-  ouvrirRemplacer,
-  planDeLaSemaine,
-  plafondFessiers,
-  preparer,
-  programmeFini,
-  proposerPasDisponible,
-  regle,
-  remplacer,
-  repondreBilan,
-  seanceEnPlus,
-  seanceManquee,
-  seancesDeLaSemaine,
-  serieCourante,
-  terminer,
-  valider,
-  zonesFocusPossibles,
-} from '../src/moteur';
+import { accepterSemaineLegere, ajouterNote, ajouterPoids, appliquerFocus, biche, bilanAProposer, changerJoursDeSalle, corrigerChargeExo, deciderSeanceManquee, elleExisteFinalement, jeNaiPasCeDisque, modifierNote, ouvrirRemplacer, planDeLaSemaine, programmeFini, proposerPasDisponible, remplacer, repondreBilan, seanceEnPlus, seanceManquee, zonesFocusPossibles } from '../src/moteur/actions';
+import { type EtatApp, type FinDeSeance, type SeancePreparee, contexteDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, terminer } from '../src/moteur/app';
+import { exercice, regle } from '../src/moteur/bibliotheque';
+import { avecPlusPetitDisque } from '../src/moteur/materiel';
+import { plafondFessiers } from '../src/moteur/programme';
+import { estTermine, serieCourante, valider } from '../src/moteur/progression';
+import { ajouterJours, chronologie } from '../src/moteur/rythme';
 
 const DEPART = '2027-01-04';
 const jour = (semaineReelle: number, j = 0) => ajouterJours(DEPART, (semaineReelle - 1) * 7 + j);

@@ -1,15 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  JOURS_DE_SALLE_DEFAUT,
-  NUMERO_JOUR,
-  ajouterJours,
-  contexte,
-  jourDeLaSemaine,
-  placerSemaine,
-  respecteLesRegles,
-  semaineType,
-  versAPlacer,
-} from '../src/moteur';
+import { JOURS_DE_SALLE_DEFAUT, NUMERO_JOUR, placerSemaine, respecteLesRegles, versAPlacer } from '../src/moteur/calendrier';
+import { contexte, semaineType } from '../src/moteur/programme';
+import { ajouterJours, jourDeLaSemaine } from '../src/moteur/rythme';
 
 const LUNDI = '2027-03-01';
 

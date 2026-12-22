@@ -1,26 +1,13 @@
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
-import {
-  type EtatApp,
-  type FinDeSeance,
-  ajouterJours,
-  ajouterNote,
-  ajouterPoids,
-  contexteDeLaSemaine,
-  estTermine,
-  formuleDeLaSemaine,
-  nouvelleApp,
-  planDeLaSemaine,
-  preparer,
-  regle,
-  seancesDeLaSemaine,
-  serieCourante,
-  terminer,
-  valider,
-} from '../src/moteur';
+import { ajouterNote, ajouterPoids, planDeLaSemaine } from '../src/moteur/actions';
+import { type EtatApp, type FinDeSeance, contexteDeLaSemaine, formuleDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, terminer } from '../src/moteur/app';
+import { regle } from '../src/moteur/bibliotheque';
+import { commencerEssai, essaiFini, essaiPossible, reglagesDeLEssai } from '../src/moteur/essai';
+import { estTermine, serieCourante, valider } from '../src/moteur/progression';
+import { ajouterJours } from '../src/moteur/rythme';
 import { VERSION_DONNEES, ecrireFichier, exporter, importer, lireFichier, rappelSauvegarde } from '../src/stockage/donnees';
 import { charger, enregistrer, magasinIndexedDB, magasinLocalStorage, magasinMemoire } from '../src/stockage/magasin';
-import { commencerEssai, essaiFini, essaiPossible, reglagesDeLEssai } from '../src/moteur/essai';
 import { ajouterSouci, lireSoucis, pageSoucis } from '../src/stockage/soucis';
 
 const DEPART = '2027-01-04';

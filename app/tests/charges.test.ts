@@ -1,23 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import {
-  type Charge,
-  avecBarre,
-  avecHalteres,
-  avecMachine,
-  avecPlusPetitDisque,
-  baisserPourcent,
-  categoriePas,
-  chargeApproche,
-  chargeDepart,
-  disqueSuivant,
-  dropset,
-  kg,
-  materielParDefaut,
-  normaliser,
-  precedente,
-  suivante,
-  texteCharge,
-} from '../src/moteur';
+import { type Charge, baisserPourcent, categoriePas, chargeApproche, chargeDepart, dropset, normaliser, precedente, suivante } from '../src/moteur/charges';
+import { avecBarre, avecHalteres, avecMachine, avecPlusPetitDisque, disqueSuivant, materielParDefaut } from '../src/moteur/materiel';
+import { kg, texteCharge } from '../src/moteur/textesCharges';
 import { CHEST_PRESS, CURL_EZ, ELEVATIONS, HIP_THRUST_BARRE, PLANCHE_LESTEE, PRESSE, RDL, SQUAT_GOBELET } from './aides';
 
 const M = materielParDefaut();

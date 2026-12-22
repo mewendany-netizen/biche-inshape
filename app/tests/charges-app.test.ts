@@ -1,9 +1,6 @@
-/**
- * Les charges sur le programme entier, avec l'app complète : 4 profils de réponses (tout va bien, trop facile,
- * réaliste au hasard, souvent dur) et 3 réglages de « Mon plus petit disque ». Voir tests/audit-charges.ts.
- */
 import { describe, expect, it } from 'vitest';
-import { type TailleDisque, avecPlusPetitDisque, materielParDefaut, mesure } from '../src/moteur';
+import { mesure } from '../src/moteur/charges';
+import { type TailleDisque, avecPlusPetitDisque, materielParDefaut } from '../src/moteur/materiel';
 import { PROFILS, parcourir, plusLourde, verifier } from './audit-charges';
 
 describe('Charges sur les 25 semaines, app complète', () => {

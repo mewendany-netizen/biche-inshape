@@ -1,8 +1,5 @@
-/**
- * Bilan lisible : la charge de travail de quelques exercices au fil des 25 semaines, avec l'app complète.
- * Lancer : npm run bilan-charges
- */
-import { materielParDefaut, texteCharge } from '../src/moteur';
+import { materielParDefaut } from '../src/moteur/materiel';
+import { texteCharge } from '../src/moteur/textesCharges';
 import { PROFILS, parcourir } from '../tests/audit-charges';
 
 const EXOS: [string, string][] = [

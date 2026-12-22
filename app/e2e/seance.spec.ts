@@ -1,9 +1,11 @@
 import { type Page, expect, test } from '@playwright/test';
 import { attendreAccueil, bouton, derouler, ecouterErreurs, lire, ouvrir, scenario, recharger, rouvrirLe } from './outils';
-import { type EtatApp, nouvelleApp } from '../src/moteur/app';
+import { type EtatApp, nouvelleApp, preparer, semaineReelle } from '../src/moteur/app';
+import { EXERCICES } from '../src/moteur/bibliotheque';
+import { ajouterJours } from '../src/moteur/rythme';
 import { planDeLaSemaine } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
-import { fairePlan } from '../tests-visuels/scenarios';
+import { faire, fairePlan } from '../tests-visuels/scenarios';
 import { nouveauFilm } from '../src/moteur/film';
 import type { Film } from '../src/moteur/film';
 
@@ -55,7 +57,7 @@ for (const [nom, date, id, semaine, attendu] of [
   test(`P06 · séance complète avec ${nom}`, async ({ page }) => {
     test.setTimeout(120_000);
     const erreurs = ecouterErreurs(page);
-    const a = fairePlan(nouvelleApp(DEPART), DEPART, (await import('../src/moteur/rythme')).ajouterJours(date, -1));
+    const a = fairePlan(nouvelleApp(DEPART), DEPART, ajouterJours(date, -1));
     await horloge(page, date);
     await ouvrir(page, { date, etat: ecrireFichier(a) });
     expect(duPlan(a, date, id)).toBeTruthy();
@@ -256,7 +258,6 @@ for (const [motif, nom] of [['prise', 'La machine est prise'], ['douleur', "J'ai
 
 test('P11 · plus aucun remplaçant : on peut passer l’exercice', async ({ page }) => {
   const s = scenario('en-seance');
-  const { EXERCICES } = await import('../src/moteur/bibliotheque');
   const a = { ...s.app, indisponibles: EXERCICES.filter((e) => e.zone === 'dos' && e.id !== 'tirage-vertical').map((e) => e.id) };
   await ouvrir(page, { ...s, etat: ecrireFichier(a) });
   await bouton(page, 'Remplacer').click();
@@ -287,15 +288,12 @@ test('P13 · « Je n’ai pas ce disque »', async ({ page }) => {
 
 test('P13 · « Je n’ai pas d’élastique plus fin »', async ({ page }) => {
   // On avance jusqu'à la première séance qui propose un élastique plus fin que la fois d'avant.
-  const { ajouterJours } = await import('../src/moteur/rythme');
-  const { faire } = await import('../tests-visuels/scenarios');
   let a = nouvelleApp(DEPART);
   let trouve: { date: string; id: string; semaine: number } | null = null;
   let precedent = -1;
   for (let d = DEPART; d < '2027-06-30' && !trouve; d = ajouterJours(d, 1)) {
     for (const p of planDeLaSemaine(a, d)) {
       if (p.statut !== 'aujourdhui') continue;
-      const { preparer, semaineReelle } = await import('../src/moteur/app');
       const semaine = semaineReelle(a, d).semaineProgramme;
       const c = preparer(a, p.seance, semaine, d).exos.find((x) => x.item.exo === 'tractions-elastique')?.deroulement.series[0]?.charge;
       if (c?.type === 'elastique') {

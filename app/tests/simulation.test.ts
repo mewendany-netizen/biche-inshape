@@ -1,32 +1,8 @@
-/**
- * Simulation : 12 mois de séances pour chaque exercice type, avec des réponses, des ressentis, des avis et
- * des changements de matériel tirés au hasard (graine fixe, donc toujours la même simulation).
- * Vérifie à chaque série et à chaque fin de séance les règles qui ne doivent jamais être cassées.
- */
 import { describe, expect, it } from 'vitest';
-import {
-  type Charge,
-  type EtatExo,
-  type Reponse,
-  type RegleExo,
-  appliquerMateriel,
-  avecHalteres,
-  avecMachine,
-  avecPlusPetitDisque,
-  cloturer,
-  demarrer,
-  egales,
-  estTermine,
-  listeHalteres,
-  materielParDefaut,
-  mesure,
-  nouvelEtat,
-  reglageMachine,
-  serieCourante,
-  suivante,
-  texteCharge,
-  valider,
-} from '../src/moteur';
+import { type Charge, egales, mesure, suivante } from '../src/moteur/charges';
+import { avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres, materielParDefaut, reglageMachine } from '../src/moteur/materiel';
+import { type EtatExo, type RegleExo, type Reponse, appliquerMateriel, cloturer, demarrer, estTermine, nouvelEtat, serieCourante, valider } from '../src/moteur/progression';
+import { texteCharge } from '../src/moteur/textesCharges';
 import { TOUS } from './aides';
 import { estReelle } from './reel';
 

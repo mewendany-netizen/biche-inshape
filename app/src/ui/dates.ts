@@ -52,7 +52,6 @@ export function moisAnnee(a: number, m: number): string {
   return `${n.charAt(0).toUpperCase()}${n.slice(1)} ${a}`;
 }
 export const INITIALES_JOURS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-export const JOURS_COURTS_LISTE = JOURS_COURTS;
 
 /** Date du jour du téléphone (heure locale). */
 export function dateLocale(maintenant: Date = new Date()): DateISO {

@@ -1,18 +1,6 @@
-/** Exercices types et petits outils pour les tests. Fourchettes et départs : bibliothèques du cahier des charges. */
-import type { Charge, RegleExo } from '../src/moteur';
-import {
-  type Contexte,
-  type Deroulement,
-  type EtatExo,
-  type Materiel,
-  type Reponse,
-  type Retour,
-  cloturer,
-  demarrer,
-  estTermine,
-  serieCourante,
-  valider,
-} from '../src/moteur';
+import type { Charge } from '../src/moteur/charges';
+import type { Materiel } from '../src/moteur/materiel';
+import { type Contexte, type Deroulement, type EtatExo, type RegleExo, type Reponse, type Retour, cloturer, demarrer, estTermine, serieCourante, valider } from '../src/moteur/progression';
 
 const base = { unite: 'reps' as const, incrementLarge: false, depassementLarge: false, grosExo: false };
 

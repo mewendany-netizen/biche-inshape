@@ -1,9 +1,6 @@
-/**
- * Aperçu lisible : comment les charges montent sur 25 semaines dans le cas le plus rapide
- * (Yléna répond toujours « bien » et « 2 ou plus »). Lancer : npm run apercu
- */
-import { type EtatExo, type RegleExo, cloturer, demarrer, estTermine, materielParDefaut, nouvelEtat, serieCourante, texteCharge, valider } from '../src/moteur';
-
+import { materielParDefaut } from '../src/moteur/materiel';
+import { type EtatExo, type RegleExo, cloturer, demarrer, estTermine, nouvelEtat, serieCourante, valider } from '../src/moteur/progression';
+import { texteCharge } from '../src/moteur/textesCharges';
 const M = materielParDefaut();
 const base = { unite: 'reps' as const, incrementLarge: false, depassementLarge: false, grosExo: false };
 const exos: [string, RegleExo, number, (s: number) => number][] = [

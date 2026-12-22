@@ -1,16 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  CRITERES_AUCUN,
-  EXERCICES,
-  type Seance,
-  type Zone,
-  contexte,
-  exercice,
-  regle,
-  remplacant,
-  semaineTractions,
-  semaineType,
-} from '../src/moteur';
+import { EXERCICES, type Zone, exercice, regle } from '../src/moteur/bibliotheque';
+import { CRITERES_AUCUN, type Seance, contexte, remplacant, semaineTractions, semaineType } from '../src/moteur/programme';
 
 /** Volume direct par semaine, dans les catégories des tableaux du cahier des charges. */
 function volume(seances: Seance[], avecFacultatives = false) {

@@ -1,22 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import {
-  type EtatApp,
-  type FinDeSeance,
-  type SeancePreparee,
-  ajouterJours,
-  choisirFormule,
-  contexteDeLaSemaine,
-  estTermine,
-  formuleDeLaSemaine,
-  nouvelleApp,
-  preparer,
-  regle,
-  seancesDeLaSemaine,
-  serieCourante,
-  terminer,
-  valider,
-  zonesARattraper,
-} from '../src/moteur';
+import { type EtatApp, type FinDeSeance, type SeancePreparee, choisirFormule, contexteDeLaSemaine, formuleDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, terminer, zonesARattraper, seriesParMuscle } from '../src/moteur/app';
+import { regle } from '../src/moteur/bibliotheque';
+import { estTermine, serieCourante, valider } from '../src/moteur/progression';
+import { ajouterJours } from '../src/moteur/rythme';
 
 const DEPART = '2027-01-04';
 const jour = (semaineReelle: number, j = 0) => ajouterJours(DEPART, (semaineReelle - 1) * 7 + j);
@@ -128,7 +114,6 @@ describe('L\'app entière', () => {
 
 describe('Mon corps', () => {
   it('une série compte 1 pour chaque muscle principal', async () => {
-    const { seriesParMuscle } = await import('../src/moteur');
     let app = nouvelleApp(DEPART);
     app = semaineComplete(app, 1);
     const m = seriesParMuscle(app, jour(1), jour(1, 6));

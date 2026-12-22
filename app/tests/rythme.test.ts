@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ajouterJours, chronologie, jourDeLaSemaine, lundiDe, numeroCitation, palierBiche, semaineEnCours } from '../src/moteur';
+import { ajouterJours, chronologie, jourDeLaSemaine, lundiDe, numeroCitation, palierBiche, semaineEnCours } from '../src/moteur/rythme';
 
 const DEPART = '2027-01-04'; // un lundi
 const jour = (semaineReelle: number, j = 0) => ajouterJours(DEPART, (semaineReelle - 1) * 7 + j);

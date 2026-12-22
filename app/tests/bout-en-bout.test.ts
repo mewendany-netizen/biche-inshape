@@ -1,39 +1,11 @@
-/**
- * De bout en bout : l'app entière simulée sur 40 semaines réelles, avec des semaines vides, une coupure de
- * 5 semaines, des séances dans le désordre, des exercices passés, des changements de formule et de matériel,
- * des machines absentes, le bilan de la semaine 13 et les semaines légères.
- */
 import { describe, expect, it } from 'vitest';
-import {
-  type EtatApp,
-  type Reponse,
-  type Zone,
-  ajouterJours,
-  avecHalteres,
-  avecMachine,
-  avecPlusPetitDisque,
-  changerMateriel,
-  CHOIX_EN_PLUS,
-  appliquerFocus,
-  remplacer,
-  seanceEnPlus,
-  zonesFocusPossibles,
-  choisirFormule,
-  contexteDeLaSemaine,
-  estTermine,
-  exercice,
-  listeHalteres,
-  nouvelleApp,
-  plafondFessiers,
-  preparer,
-  regle,
-  semaineLegereAProposer,
-  semaineReelle,
-  seancesDeLaSemaine,
-  serieCourante,
-  terminer,
-  valider,
-} from '../src/moteur';
+import { CHOIX_EN_PLUS, appliquerFocus, remplacer, seanceEnPlus, zonesFocusPossibles } from '../src/moteur/actions';
+import { type EtatApp, changerMateriel, choisirFormule, contexteDeLaSemaine, nouvelleApp, preparer, seancesDeLaSemaine, semaineLegereAProposer, semaineReelle, terminer } from '../src/moteur/app';
+import { type Zone, exercice, regle } from '../src/moteur/bibliotheque';
+import { avecHalteres, avecMachine, avecPlusPetitDisque, listeHalteres } from '../src/moteur/materiel';
+import { plafondFessiers } from '../src/moteur/programme';
+import { type Reponse, estTermine, serieCourante, valider } from '../src/moteur/progression';
+import { ajouterJours } from '../src/moteur/rythme';
 import { estReelle } from './reel';
 
 function hasard(graine: number): () => number {

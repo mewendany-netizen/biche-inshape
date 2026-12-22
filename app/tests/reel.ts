@@ -1,5 +1,6 @@
-import { type Charge, type Materiel, type RegleExo, listeHalteres, reglageMachine } from '../src/moteur';
-
+import type { Charge } from '../src/moteur/charges';
+import { type Materiel, listeHalteres, reglageMachine } from '../src/moteur/materiel';
+import type { RegleExo } from '../src/moteur/progression';
 export /** Vérification indépendante du moteur : la charge existe-t-elle dans le matériel ? */
 function estReelle(c: Charge, r: RegleExo, m: Materiel): boolean {
   const eq = r.equipement;

@@ -1,34 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import {
-  type Charge,
-  type EtatExo,
-  appliquerMateriel,
-  avecHalteres,
-  avecMachine,
-  cloturer,
-  corrigerCharge,
-  demarrer,
-  materielParDefaut,
-  nouvelEtat,
-  pasPlusFin,
-  serieCourante,
-  valider,
-} from '../src/moteur';
-import {
-  ABDUCTION,
-  CHEST_PRESS,
-  ELEVATIONS,
-  GAINAGE_LATERAL,
-  HIP_THRUST_BARRE,
-  PLANCHE_LESTEE,
-  RDL,
-  RETOUR_BIEN,
-  ROWING,
-  SQUAT_GOBELET,
-  TRACTIONS,
-  faire,
-  seance,
-} from './aides';
+import type { Charge } from '../src/moteur/charges';
+import { avecHalteres, avecMachine, materielParDefaut } from '../src/moteur/materiel';
+import { type EtatExo, appliquerMateriel, cloturer, corrigerCharge, demarrer, nouvelEtat, pasPlusFin, serieCourante, valider } from '../src/moteur/progression';
+import { ABDUCTION, CHEST_PRESS, ELEVATIONS, GAINAGE_LATERAL, HIP_THRUST_BARRE, PLANCHE_LESTEE, RDL, RETOUR_BIEN, ROWING, SQUAT_GOBELET, TRACTIONS, faire, seance } from './aides';
 
 const M = materielParDefaut();
 const h = (gr: number, nb: 1 | 2 = 2): Charge => ({ type: 'halteres', nb, g: gr });

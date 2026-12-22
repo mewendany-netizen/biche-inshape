@@ -1,32 +1,10 @@
-/**
- * Audit des charges sur le programme entier, avec l'app complète (plan de la semaine, séance test, progression,
- * semaine 13, semaines légères…). Sert au test `charges-app.test.ts` et au bilan lisible `npm run bilan-charges`.
- */
-import {
-  type Avis,
-  type Charge,
-  type EtatApp,
-  type Materiel,
-  type Reponse,
-  type Ressenti,
-  ajouterJours,
-  estTermine,
-  exercice,
-  materielParDefaut,
-  mesure,
-  normaliser,
-  precedente,
-  nouvelleApp,
-  planDeLaSemaine,
-  preparer,
-  regle,
-  semaineReelle,
-  serieCourante,
-  suivante,
-  terminer,
-  valider,
-} from '../src/moteur';
-
+import { planDeLaSemaine } from '../src/moteur/actions';
+import { type EtatApp, nouvelleApp, preparer, semaineReelle, terminer } from '../src/moteur/app';
+import { exercice, regle } from '../src/moteur/bibliotheque';
+import { type Charge, mesure, normaliser, precedente, suivante } from '../src/moteur/charges';
+import { type Materiel, materielParDefaut } from '../src/moteur/materiel';
+import { type Avis, type Reponse, type Ressenti, estTermine, serieCourante, valider } from '../src/moteur/progression';
+import { ajouterJours } from '../src/moteur/rythme';
 /** Petit générateur au hasard reproductible. */
 function hasard(graine: number): () => number {
   let x = graine >>> 0 || 1;
