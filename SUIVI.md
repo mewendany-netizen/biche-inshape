@@ -22,6 +22,9 @@
   repos trop grand, bouton « Focus du jour » qui dépassait.
 - 22/12 — Étape 6 terminée (partie codée) : semaine d'essai (données à part, effacées au vrai départ, réglages de
   la salle gardés) et « Signaler un souci » avec capture d'écran ; page des soucis à envoyer à Mewen. 168 tests verts.
+- 22/12 — Vérification des charges demandée par Mewen : audit du programme entier avec l'app complète
+  (`app/tests/audit-charges.ts`, `charges-app.test.ts`, `npm run bilan-charges`) : 4 profils de réponses × 3 tailles
+  de plus petit disque, 10 320 séances. 2 vrais problèmes trouvés et corrigés (voir Choix pris). 183 tests verts.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
 ## Choix pris (détails manquants)
@@ -109,6 +112,16 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 - « Signaler un souci » : petit bouton jaune en haut de l'écran, seulement pendant l'essai. Chaque souci garde une
   capture (image), l'heure, l'écran, l'étape de la séance et la taille de l'écran. Les soucis restent après l'essai
   jusqu'à ce qu'Yléna les efface (Réglages). Envoi : une page HTML par la feuille de partage de l'iPhone.
+
+- Charges (vérification du 22/12) :
+  - Après « 0 ou 1 » pendant une montée série par série, si la 2e séance de retour a un ressenti « dur » (ou « trop
+    dur »), le nouvel essai à la charge plus lourde attend une séance de plus (règle « jamais de hausse après dur »).
+    Avant la correction, il arrivait quand même.
+  - « Trop dur » deux fois de suite pendant une montée série par série : « baisser d'un pas » = revenir à l'ancienne
+    charge pour toutes les séries (la montée s'arrête). Avant la correction, la charge descendait un pas sous
+    l'ancienne charge (exemple : montée de 3 à 4 kg, puis retour à 2 kg).
+  - Une semaine allégée (semaine 13, semaine légère) ne change pas la progression : une hausse décidée avant elle
+    s'applique après, même si la séance allégée a été « dure ».
 
 ## Problèmes restants
 

@@ -289,6 +289,11 @@ export function cloturer(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement, r
   // « Trop dur » deux fois de suite : charge baissée d'un pas.
   let etat: EtatExo = { ...e, tropDurDeSuite: tropDur ? e.tropDurDeSuite + 1 : ret.avis !== null ? 0 : e.tropDurDeSuite };
   if (etat.tropDurDeSuite >= 2) {
+    // Pendant une montée série par série, la charge la plus lourde est la nouvelle : un pas plus bas, c'est l'ancienne.
+    // La montée s'arrête, toutes les séries reviennent à l'ancienne charge (jamais 2 pas sous la nouvelle).
+    if (etat.phase.nom === 'montee' || etat.phase.nom === 'retour') {
+      return { ...etat, cible: Math.min(etat.cible, r.haut), phase: { nom: 'normal' }, tropDurDeSuite: 0, sansProgres: 0 };
+    }
     const p = precedente(etat.charge, r.equipement, m);
     return {
       ...etat,
@@ -347,6 +352,11 @@ export function cloturer(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement, r
     }
     case 'retour': {
       const faites = ph.seancesFaites + 1;
+      if (faites >= 2 && (dur || tropDur)) {
+        // Jamais de hausse après « dur » ou « trop dur » : le nouvel essai attend une séance de plus (au haut + 5).
+        etat = { ...etat, phase: { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: 1 } };
+        break;
+      }
       etat = {
         ...etat,
         phase: faites >= 2 ? { nom: 'montee', nouvelle: ph.nouvelle, series: 1 } : { nom: 'retour', nouvelle: ph.nouvelle, seancesFaites: faites },

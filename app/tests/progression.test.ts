@@ -207,6 +207,28 @@ describe('Hausse de charge : pas de plus de 25 % (montée série par série)', (
     s = seance(ELEVATIONS, s, M, { semaine: 6 });
     expect(s.phase).toEqual({ nom: 'montee', nouvelle: h(2000), series: 1 });
   });
+  it('ressenti « dur » à la fin du retour : pas de nouvel essai tout de suite (jamais de hausse après « dur »)', () => {
+    let s = seance(ELEVATIONS, e, M, { semaine: 4 });
+    s = seance(ELEVATIONS, s, M, { semaine: 5 }, {}, ['0-1']);
+    s = seance(ELEVATIONS, s, M, { semaine: 5 }); // 1re séance de retour (haut + 3)
+    s = seance(ELEVATIONS, s, M, { semaine: 6, ressenti: 'dur' }); // 2e séance de retour, ressenti « dur »
+    expect(s.phase).toEqual({ nom: 'retour', nouvelle: h(2000), seancesFaites: 1 });
+    expect(demarrer(ELEVATIONS, s, M, { series: 3, allegee: false }).series.every((x) => x.charge.type === 'halteres' && x.charge.g === 1000)).toBe(true);
+    s = seance(ELEVATIONS, s, M, { semaine: 7, avis: 'trop dur' }); // « trop dur » : toujours pas
+    expect(s.phase.nom).toBe('retour');
+    s = seance(ELEVATIONS, s, M, { semaine: 8 }); // une séance « bien » : le nouvel essai revient
+    expect(s.phase).toEqual({ nom: 'montee', nouvelle: h(2000), series: 1 });
+  });
+  it('« trop dur » deux fois pendant la montée : retour à l\'ancienne charge, jamais un pas en dessous', () => {
+    let s = seance(ELEVATIONS, e, M, { semaine: 4 }); // montée vers 2 kg, ancienne charge 1 kg
+    s = { ...s, charge: h(2000), phase: { nom: 'montee', nouvelle: h(3000), series: 1 }, cible: 20 };
+    s = seance(ELEVATIONS, s, M, { semaine: 5, avis: 'trop dur' }, {}, ['2-4']);
+    s = seance(ELEVATIONS, s, M, { semaine: 6, avis: 'trop dur' }, {}, ['2-4']);
+    expect(s.charge).toEqual(h(2000)); // l'ancienne charge, pas 1 kg
+    expect(s.phase).toEqual({ nom: 'normal' });
+    const d = demarrer(ELEVATIONS, s, M, { series: 3, allegee: false });
+    expect(d.series.every((x) => x.charge.type === 'halteres' && x.charge.g === 2000)).toBe(true);
+  });
   it('ressenti « dur » pendant la montée : on n\'ajoute pas de série', () => {
     let s = seance(ELEVATIONS, e, M, { semaine: 4 });
     s = seance(ELEVATIONS, s, M, { semaine: 5, ressenti: 'dur' }, {}, ['5+']);

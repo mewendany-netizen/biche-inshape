@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "check": "tsc --noEmit && vitest run",
-    "apercu": "tsx scripts/apercu.ts"
+    "apercu": "tsx scripts/apercu.ts",
+    "bilan-charges": "tsx scripts/bilan-charges.ts"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
