@@ -4,7 +4,7 @@ import { corrigerChargeExo, elleExisteFinalement, jeNaiPasPlusFin, pasDisponible
 import { seancesDeLaSemaine, semaineReelle } from '../../moteur/app';
 import { EXERCICES, type Exercice, type Zone, PRIORITE_ZONES, exercice, regle } from '../../moteur/bibliotheque';
 import { categoriePas, precedente, suivante } from '../../moteur/charges';
-import { texteCharge } from '../../moteur/affichage';
+import { texteCharge } from '../../moteur/textesCharges';
 import { reglageMachine } from '../../moteur/materiel';
 import { type EtatExo, type RegleExo, nouvelEtat } from '../../moteur/progression';
 import type { Materiel } from '../../moteur/materiel';

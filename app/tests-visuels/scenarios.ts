@@ -11,8 +11,8 @@ import { type Reponse, type Ressenti, estTermine, serieCourante, valider } from 
 import { type DateISO, ajouterJours } from '../src/moteur/rythme';
 import { ecrireFichier } from '../src/stockage/donnees';
 import type { Seance } from '../src/moteur/programme';
-import { type Film, debutExo, nouveauFilm } from '../src/ui/film';
-import { commencerEssai } from '../src/stockage/essai';
+import { type Film, debutExo, nouveauFilm } from '../src/moteur/film';
+import { commencerEssai } from '../src/moteur/essai';
 
 export function faire(app: EtatApp, date: DateISO, s: Seance, ressenti: Ressenti = 'bien', rep: Reponse = '2-4', enPlus = false): EtatApp {
   const semaine = semaineReelle(app, date).semaineProgramme;

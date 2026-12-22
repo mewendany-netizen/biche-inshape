@@ -21,7 +21,7 @@ import {
   repondre,
   serieTerminee,
   seriesFaites,
-} from '../src/ui/film';
+} from '../src/moteur/film';
 import { dureeEstimee, niveauRecap, recapDeLaSemaine, texteCible, texteDuree, zonesDeLaSeance } from '../src/ui/logique';
 import { CITATIONS, citation } from '../src/ui/donnees/citations';
 import { fairePlan } from '../tests-visuels/scenarios';

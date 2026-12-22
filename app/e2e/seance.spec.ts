@@ -4,8 +4,8 @@ import { type EtatApp, nouvelleApp } from '../src/moteur/app';
 import { planDeLaSemaine } from '../src/moteur/actions';
 import { ecrireFichier } from '../src/stockage/donnees';
 import { fairePlan } from '../tests-visuels/scenarios';
-import { nouveauFilm } from '../src/ui/film';
-import type { Film } from '../src/ui/film';
+import { nouveauFilm } from '../src/moteur/film';
+import type { Film } from '../src/moteur/film';
 
 const DEPART = '2026-12-07';
 const horloge = (page: Page, date: string) => page.clock.install({ time: new Date(`${date}T18:00:00`) });

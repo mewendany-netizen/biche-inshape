@@ -4,7 +4,7 @@
  */
 import type { EtatApp } from '../moteur/app';
 import { EXERCICES } from '../moteur/bibliotheque';
-import type { Film } from '../ui/film';
+import type { Film } from '../moteur/film';
 
 type Objet = Record<string, unknown>;
 type Test = (x: unknown) => boolean;

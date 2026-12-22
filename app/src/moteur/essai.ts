@@ -4,8 +4,8 @@
  * Option la plus simple : les réglages de la salle (matériel, haltères, plus petit disque, jours de salle, exercices
  * indisponibles, formule) découverts pendant l'essai sont gardés ; tout le reste (séances, charges, notes) est effacé.
  */
-import { type EtatApp, nouvelleApp } from '../moteur/app';
-import { type DateISO, lundiDe } from '../moteur/rythme';
+import { type EtatApp, nouvelleApp } from './app';
+import { type DateISO, lundiDe } from './rythme';
 
 /** L'essai est possible avant le vrai départ. */
 export function essaiPossible(reel: EtatApp, aujourdhui: DateISO): boolean {

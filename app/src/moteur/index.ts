@@ -1,6 +1,6 @@
 export * from './materiel';
 export * from './charges';
-export * from './affichage';
+export * from './textesCharges';
 export * from './progression';
 export * from './bibliotheque';
 export * from './programme';

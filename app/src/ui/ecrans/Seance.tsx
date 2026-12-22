@@ -4,7 +4,7 @@ import { biche, jeNaiPasCeDisque, jeNaiPasPlusFin, ouvrirRemplacer, proposerPasD
 import type { ExoPrepare } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
 import type { Charge } from '../../moteur/charges';
-import { texteCharge } from '../../moteur/affichage';
+import { texteCharge } from '../../moteur/textesCharges';
 import { preparerItem } from '../../moteur/app';
 import { type Avis, type Reponse, type Ressenti, serieCourante } from '../../moteur/progression';
 import { ChangeCote, Chrono, CompteARebours, EcranRepos } from '../chrono';
@@ -45,7 +45,7 @@ import {
   repondre,
   serieTerminee,
   seriesFaites,
-} from '../film';
+} from '../../moteur/film';
 import { Biche, Dessin, Silhouettes, ZoneDessin, consignes } from '../images';
 import { NOM_MUSCLE, couleursDuJour, musclesTravailles, texteCible, texteDureeReelle, valeurCible } from '../logique';
 import { detail } from '../donnees/details';

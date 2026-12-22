@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { planDeLaSemaine, seanceDuJour } from '../../moteur/actions';
 import { type EntreeJournal, preparer, semaineReelle } from '../../moteur/app';
 import { exercice } from '../../moteur/bibliotheque';
-import { texteCharge } from '../../moteur/affichage';
+import { texteCharge } from '../../moteur/textesCharges';
 import type { IdSeance } from '../../moteur/programme';
 import type { Materiel } from '../../moteur/materiel';
 import { type DateISO, ajouterJours, chronologie, lundiDe } from '../../moteur/rythme';

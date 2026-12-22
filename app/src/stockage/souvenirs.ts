@@ -3,8 +3,8 @@
  * du jour, une semaine légère refusée, le rappel du dimanche déjà vu. Ils ne font pas partie de la sauvegarde.
  */
 import type { Focus } from '../moteur/actions';
-import type { Film } from './film';
-import { filmUtilisable } from '../stockage/verification';
+import type { Film } from '../moteur/film';
+import { filmUtilisable } from './verification';
 
 const CLE_MEMO = 'biche-inshape:memo';
 const CLE_FILM = 'biche-inshape:seance-en-cours';

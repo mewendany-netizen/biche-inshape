@@ -34,7 +34,7 @@ import { dateEntete, dateLongue, jourCourt, jourNomme, nomDuJour } from '../date
 import { citation } from '../donnees/citations';
 import { Biche } from '../images';
 import { NOM_ZONE_COURT, dureeDe, texteDuree, zonesDeLaSeance } from '../logique';
-import { lireMemo, ecrireMemo } from '../memo';
+import { lireMemo, ecrireMemo } from '../../stockage/souvenirs';
 
 /** La prochaine séance à faire : cette semaine (jour prévu ou à placer), sinon la semaine suivante. */
 export function prochaineSeance(app: import('../../moteur/app').EtatApp, aujourdhui: DateISO): SeancePlanifiee | null {

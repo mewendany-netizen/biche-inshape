@@ -20,7 +20,7 @@ import {
 } from '../src/moteur';
 import { VERSION_DONNEES, ecrireFichier, exporter, importer, lireFichier, rappelSauvegarde } from '../src/stockage/donnees';
 import { charger, enregistrer, magasinIndexedDB, magasinLocalStorage, magasinMemoire } from '../src/stockage/magasin';
-import { commencerEssai, essaiFini, essaiPossible, reglagesDeLEssai } from '../src/stockage/essai';
+import { commencerEssai, essaiFini, essaiPossible, reglagesDeLEssai } from '../src/moteur/essai';
 import { ajouterSouci, lireSoucis, pageSoucis } from '../src/stockage/soucis';
 
 const DEPART = '2027-01-04';

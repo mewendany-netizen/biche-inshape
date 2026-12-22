@@ -1,6 +1,6 @@
 """Silhouettes « Mon corps » : reprend les dessins des maquettes (maquettes/Corps.dc.html), cheveux passés en
 blond (#EDC66B, contour #C99A3E, comme les dessins d'exercices), et remplace la couleur de chaque muscle par
-une variable. Écrit app/src/ui/silhouette-formes.ts.
+une variable. Écrit app/src/ui/silhouettes.ts.
 
 Usage : python3 outils/silhouettes.py
 """
@@ -41,7 +41,7 @@ dos = convertir(svgs[1], DOS)
 for nom, t in (('face', face), ('dos', dos)):
     vars_ = set(re.findall(r'\$\{c\.(\w+)\}', t))
     print(nom, sorted(vars_), t.count('${c.'))
-sortie = os.path.join(racine, 'app', 'src', 'ui', 'silhouette-formes.ts')
+sortie = os.path.join(racine, 'app', 'src', 'ui', 'silhouettes.ts')
 with open(sortie, 'w') as f:
     f.write('// Fichier produit par outils/silhouettes.py (dessins des maquettes, cheveux blonds). Ne pas modifier à la main.\n')
     f.write('export interface CouleursSilhouette {\n')

@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { changerDateDeDepart, changerJoursDeSalle, changerReglagesMateriel } from '../../moteur/actions';
 import { choisirFormule } from '../../moteur/app';
 import { EXERCICES } from '../../moteur/bibliotheque';
-import { kg } from '../../moteur/affichage';
+import { kg } from '../../moteur/textesCharges';
 import {
   type Materiel,
   type TailleDisque,

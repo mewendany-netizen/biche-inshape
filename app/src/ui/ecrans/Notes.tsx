@@ -1,7 +1,7 @@
 /** Notes : poids et courbe, notes libres (maquette Notes). */
 import { useState } from 'preact/hooks';
 import { ajouterNote, ajouterPoids, modifierNote } from '../../moteur/actions';
-import { kg } from '../../moteur/affichage';
+import { kg } from '../../moteur/textesCharges';
 import { BarreOnglets, BoutonPrincipal, BoutonSecondaire, CARTE_LEGERE, Entete, Feuille, Surtitre } from '../composants';
 import { useCtx } from '../contexte';
 import { jourEtMois, jourMois } from '../dates';

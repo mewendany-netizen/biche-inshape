@@ -8,8 +8,8 @@ import { charger, demanderStockagePersistant, enregistrer, magasinDuTelephone } 
 import { BoutonPrincipal } from './composants';
 import { Ctx, type Contexte, type Ecran } from './contexte';
 import { dateLocale } from './dates';
-import { type Film, enregistrer as enregistrerFilm, nouveauFilm, seriesFaites } from './film';
-import { ecrireFilm, ecrireMemo, lireFilm, lireMemo } from './memo';
+import { type Film, enregistrer as enregistrerFilm, nouveauFilm, seriesFaites } from '../moteur/film';
+import { ecrireFilm, ecrireMemo, lireFilm, lireMemo } from '../stockage/souvenirs';
 import { Accueil } from './ecrans/Accueil';
 import { BicheEcran } from './ecrans/BicheEcran';
 import { Bilan } from './ecrans/Bilan';
@@ -21,7 +21,7 @@ import { Note, Notes } from './ecrans/Notes';
 import { Halteres, MonMateriel, Reglages } from './ecrans/Reglages';
 import { EcranSeance } from './ecrans/Seance';
 import { lireFichier } from '../stockage/donnees';
-import { commencerEssai, essaiFini, reglagesDeLEssai } from '../stockage/essai';
+import { commencerEssai, essaiFini, reglagesDeLEssai } from '../moteur/essai';
 import { type Souci, ajouterSouci, lireSoucis } from '../stockage/soucis';
 import { BoutonSouci, EcranFinEssai } from './ecrans/Essai';
 

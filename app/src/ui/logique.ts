@@ -6,7 +6,7 @@ import { type EtatApp, formuleDeLaSemaine, seancesDeLaSemaine, semaineReelle, se
 import { type Muscle, type Zone, exercice } from '../moteur/bibliotheque';
 import type { Seance } from '../moteur/programme';
 import { type DateISO, ajouterJours, lundiDe } from '../moteur/rythme';
-import type { CouleursSilhouette } from './silhouette-formes';
+import type { CouleursSilhouette } from './silhouettes';
 import { BLEU_MUSCLE, GRIS_MUSCLE, NIVEAUX } from './images';
 
 export const NOM_ZONE_COURT: Record<Zone, string> = {

@@ -1,6 +1,6 @@
 /** Images : la biche (50 fichiers), les dessins animés des exercices, les silhouettes « Mon corps ». */
 import { useEffect, useRef } from 'preact/hooks';
-import { type CouleursSilhouette, VIEWBOX_SILHOUETTE, silhouetteDos, silhouetteFace } from './silhouette-formes';
+import { type CouleursSilhouette, VIEWBOX_SILHOUETTE, silhouetteDos, silhouetteFace } from './silhouettes';
 
 // ---------------------------------------------------------------------------------------------------------
 // La biche : semaine-01 à semaine-25 (éveillée), dort-01 à dort-25 (endormie)
