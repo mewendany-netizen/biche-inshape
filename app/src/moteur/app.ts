@@ -39,6 +39,8 @@ export interface EntreeJournal {
   allegee: boolean;
   ressenti: Ressenti | null;
   exos: ExoJournal[];
+  /** Durée réelle en minutes (écran « Séance passée »). Absente dans les données plus anciennes. */
+  dureeMin?: number | null;
 }
 
 export interface EtatApp {
@@ -283,6 +285,7 @@ export interface FinDeSeance {
   /** Avis par exercice (même ordre), `null` si passé. */
   avis: Avis[];
   enPlus?: boolean;
+  dureeMin?: number | null;
 }
 
 /** Enregistre la séance : journal (figé) et progression de chaque exercice. */
@@ -312,7 +315,7 @@ export function terminer(app: EtatApp, p: SeancePreparee, fin: FinDeSeance, aujo
       if (apres !== avant) etats[x.item.exo] = apres;
     }
   });
-  const entree: EntreeJournal = { date: aujourdhui, semaine: p.semaine, seance: p.seance.id, enPlus: fin.enPlus ?? false, allegee: p.seance.allegee, ressenti: fin.ressenti, exos };
+  const entree: EntreeJournal = { date: aujourdhui, semaine: p.semaine, seance: p.seance.id, enPlus: fin.enPlus ?? false, allegee: p.seance.allegee, ressenti: fin.ressenti, exos, dureeMin: fin.dureeMin ?? null };
   return { ...app, etats, journal: [...app.journal, entree] };
 }
 

@@ -1,0 +1,97 @@
+/* Biche InShape : styles communs. Les valeurs viennent des maquettes (fond #FFF8F0, Nunito, Fredoka, cartes
+   blanches à coins de 28, bouton principal #2A72B5 avec ombre #1D5488). */
+:root {
+  color-scheme: light only;
+  --fond: #FFF8F0;
+  --texte: #2D3436;
+  --gris: #4F5659;
+  --gris-clair: #5F676B;
+  --bleu: #2A72B5;
+  --bleu-fonce: #1D5488;
+  --bleu-ciel: #DCEEFB;
+  --vert: #8CC9A3;
+  --vert-clair: #E2F1E6;
+  --vert-fonce: #2E6B45;
+  --jaune: #FCE7A8;
+  --jaune-texte: #4A3A00;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Nunito, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+body { min-height: 100vh; min-height: 100dvh; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: .45; }
+a { color: var(--bleu); }
+h1, h2, h3 { font-family: Fredoka, sans-serif; font-weight: 600; margin: 0; }
+
+/* Un écran : la hauteur exacte du téléphone, zones de la barre d'état et du bas réservées. */
+.ecran {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100vh;
+  height: 100dvh;
+  padding: calc(28px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+/* Partie qui défile quand le contenu dépasse (liste, texte agrandi). */
+.defile {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 -16px;
+  padding: 0 16px 14px;
+  /* Bas en fondu : on voit que la liste continue. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+}
+.defile > * { flex-shrink: 0; }
+
+.etoile { position: absolute; pointer-events: none; }
+
+/* Chrono : les 5 dernières secondes, il change de couleur et grossit. */
+.chrono-fin { animation: battement 1s ease-in-out infinite; }
+@keyframes battement { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+.feuille-fond {
+  position: fixed; inset: 0; background: rgba(45, 52, 54, .35); z-index: 20;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.feuille {
+  width: 100%; max-width: 480px; background: var(--fond); border-radius: 28px 28px 0 0;
+  padding: 10px 20px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px;
+  max-height: 92vh; overflow-y: auto;
+}
+.poignee { align-self: center; width: 44px; height: 5px; border-radius: 3px; background: #E3DED8; }
+
+input[type="text"], input[type="number"], input[type="date"], input[type="search"], textarea {
+  font-size: 17px; /* 16 px ou plus : Safari ne zoome pas */
+  font-weight: 700;
+  border: 2px solid #E6E1DA;
+  border-radius: 18px;
+  background: #FFFFFF;
+  padding: 12px 14px;
+  outline: none;
+  width: 100%;
+}
+input:focus, textarea:focus { border-color: var(--bleu); }
+textarea { resize: none; min-height: 110px; line-height: 1.4; }
+
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

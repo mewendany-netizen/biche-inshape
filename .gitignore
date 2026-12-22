@@ -2,3 +2,6 @@ __pycache__/
 illustrations/dist/
 illustrations/shots/
 node_modules/
+app/dist/
+app/public/illustrations/
+app/tests-visuels/resultats/
