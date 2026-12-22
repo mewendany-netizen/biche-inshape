@@ -1,0 +1,85 @@
+# Biche InShape — plan complet
+
+Plan validé (fiche « LIRE EN PREMIER », section 6). État vérifié dans le code le 22/12, pas de mémoire.
+Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
+
+## Étape 0 — Dessins des exercices ✅
+
+- ✅ 92 dessins animés (76 exercices, 2 versions lestées, 14 échauffements) dans `illustrations/`.
+- ✅ Contrôles automatiques : `check.py` (92 dessins, 41 instants, aucune erreur), `check_floor.py` (rien dans le sol).
+- ✅ Noms et consignes identiques au cahier des charges (onglet Consignes, tableaux d'échauffement) :
+  vérifié par `app/tests/articulation.test.ts`.
+
+## Étape 1 — Moteur de règles (TypeScript pur, `app/src/moteur/`)
+
+- ✅ 1.1 Matériel et charges réelles (`materiel.ts`, `charges.ts`, `affichage.ts`) : Mes haltères, Mon plus petit
+  disque, Mon matériel, calculs en grammes, pas, arrondis, garde-fou, approche, dropset, textes.
+- ✅ 1.2 Progression (`progression.ts`) : séance test, progression double, 3 cas de hausse, montée série par série,
+  « trop dur », plateau, tractions, gainages, séances allégées, « Je n'ai pas plus fin ».
+- ✅ 1.3 Bibliothèque des 76 exercices (`bibliotheque.ts`).
+- ✅ 1.4 Programme des 25 semaines, formules 3 et 4 (`programme.ts`) : blocs, semaine 13, critères, bilan, récap,
+  matériel absent, échauffements, séries d'approche.
+- ✅ 1.5 Rythme libre (`rythme.ts`) : semaines faites, semaine refaite, reprise, biche, citations.
+- ✅ 1.6 Calendrier (`calendrier.ts`) : règles de repos, séance manquée.
+- ✅ 1.7 App reliée (`app.ts`) : préparer et terminer une séance, journal, critères, récap, Mon corps, formule, matériel.
+- ⬜ 1.8 Séance en plus : Yléna choisit une partie du corps, l'app génère une séance adaptée à ses charges ; elle compte
+  dans le récap et comme séance de la semaine.
+- ⬜ 1.9 Focus du jour : 1 ou 2 exercices ajoutés ou remplacés, durée gardée (règle fessiers de l'onglet Zone fessiers).
+- 🟡 1.10 « Remplacer » pendant la séance (machine prise), « Pas disponible dans ma salle » (3 premières fois dans
+  « Remplacer », puis lien discret), « Elle existe finalement » : la recherche du remplaçant existe (`remplacant`), pas
+  encore les actions de l'app.
+- ⬜ 1.11 Badge « séance ajustée » : chaque changement expliqué (récap, bilan, allègement, focus, remplacement).
+- 🟡 1.12 Actions de l'app encore à relier : correction de charge depuis la fiche, « Je n'ai pas ce disque »,
+  « Je n'ai pas plus fin », réponse au questionnaire de la semaine 13, semaine légère acceptée, réponse « gêne au
+  bas-ventre », jours de salle, séance manquée (décaler oui / non), palier de la biche et citation depuis l'état.
+- 🟡 1.13 Après la semaine 25 : la chronologie marque « fin » ; l'app doit afficher la fin du programme, ne plus
+  proposer de séance du programme et garder l'historique.
+- ⬜ 1.14 Notes : poids corporel (avec courbe), notes libres.
+
+## Étape 2 — Stockage local ⬜
+
+- ⬜ Sauvegarde automatique à chaque action, dans le téléphone (IndexedDB, repli localStorage).
+- ⬜ Stockage persistant demandé à iOS (`navigator.storage.persist`).
+- ⬜ Numéro de version des données et migrations (chaque version lit les données des versions précédentes).
+- ⬜ Exporter (petit fichier) et Importer (récupère tout), avec contrôle du fichier.
+- ⬜ Rappel discret chaque dimanche.
+- ⬜ Tests : 3 semaines de fausses données relues après migration, export puis import identiques.
+
+## Étape 3 — Écrans ⬜
+
+D'après les maquettes, en 375 × 667, polices Fredoka et Nunito embarquées, palette du cahier des charges, pas de rose.
+
+- ⬜ Accueil jour de séance (Main), accueil jour de repos (AccueilRepos), questionnaire de la semaine 13 (Bilan).
+- ⬜ Séance, le petit film : aperçu et citation, échauffement guidé, exercice (Seance), séance test (SeanceTest),
+  repos (Repos), exercices chronométrés (Chrono, ChangeCote), « Dernier effort ! 7 min », fin et ressenti (Fin),
+  avis par exercice (AvisExos), muscles travaillés (FinMuscles), « Remplacer ».
+- ⬜ Calendrier, séance passée (SeancePassee), séance manquée (SeanceManquee).
+- ⬜ Mon corps (Corps), Focus du jour (Focus).
+- ⬜ Ma biche (Biche) : paliers atteints, « ? » ensuite, biche éveillée ou endormie.
+- ⬜ Exercices (bibliothèque), fiche exercice (FicheExo) avec charge modifiable, « Pas disponible dans ma salle »,
+  « Indisponibles ».
+- ⬜ Notes (poids et courbe, notes libres).
+- ⬜ Réglages : jours de salle, séances dès la semaine 14, Mes haltères, Mon plus petit disque, **Mon matériel**
+  (absent de la maquette), date de départ, sauvegarde.
+- ⬜ Dessins animés intégrés (zone 343 × 236, fond #DCEEFB, coins 28) ; silhouettes « Mon corps » en blond bouclé.
+- ⬜ Images de la biche : 25 éveillées, 25 endormies (`semaine-01` … `dort-25`).
+
+## Étape 4 — Web app hors ligne ⬜
+
+- ⬜ Manifest, icône (maquette Icone), plein écran, mode clair forcé, portrait.
+- ⬜ Service worker : tout fonctionne sans réseau ; mise à jour seule à la prochaine ouverture avec internet.
+- ⬜ Écran allumé pendant la séance (Wake Lock).
+- ⬜ Configuration de l'hébergement (GitHub Pages) préparée. La mise en ligne elle-même attend l'accord de Mewen.
+
+## Étape 5 — Tests d'affichage ⬜
+
+- ⬜ Captures de chaque écran en 375 × 667 dans le moteur de Safari (WebKit), comparées à des captures de référence.
+- ⬜ Cas extrêmes : nom d'exercice le plus long, charges à virgule (2 × 22,5 kg), chrono à 10:00, jour 1 sans données,
+  12 mois de données, plusieurs semaines sans séance, les 25 paliers de la biche éveillée et endormie, texte agrandi.
+- ⬜ Deuxième taille : un grand iPhone récent.
+
+## Étape 6 — Semaine d'essai ⬜
+
+- ⬜ Mode « semaine d'essai » : ses données sont effacées ensuite, elle ne compte pas dans le programme.
+- ⬜ Bouton discret « Signaler un souci » qui garde une capture pour Mewen.
+- ⬜ La semaine d'essai réelle avec Yléna : à faire par Mewen et Yléna (ne peut pas être testée ici).
