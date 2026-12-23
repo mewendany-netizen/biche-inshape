@@ -2,11 +2,32 @@
 import { describe, expect, it } from 'vitest';
 import { exercice, reposDe } from '../src/moteur/bibliotheque';
 import { EXERCICES } from '../src/moteur/exercices';
+import { dureeEstimee } from '../src/moteur/duree';
+import { nouveauFilm, dropsetFait, etapeSuivante, repondre, serieTerminee } from '../src/moteur/film';
+import { CHOIX_EN_PLUS, seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { preparer } from '../src/moteur/preparation';
 import { seancesDeLaSemaine } from '../src/moteur/semaine';
+import type { EtatApp } from '../src/moteur/etat';
+import type { Seance } from '../src/moteur/seances';
 import { SCENARIOS } from './scenarios';
 
 const GROS = ['fessiers', 'quadriceps', 'ischios', 'dos', 'pecs'];
+
+/** Joue la séance écran par écran et additionne les vrais repos et les vraies séries. */
+function jouer(app: EtatApp, s: Seance, date: string): { series: number; repos: number } {
+  let f = nouveauFilm(app, s, 10, date, 0);
+  let [series, repos] = [0, 0];
+  while (f.etape.t !== 'fin') {
+    const e = f.etape;
+    if (e.t === 'repos') repos += e.duree;
+    if (e.t === 'serie') series++;
+    if (e.t === 'serie') f = serieTerminee(f, app);
+    else if (e.t === 'question') f = repondre(f, app, '2-4');
+    else if (e.t === 'dropset') f = dropsetFait(f);
+    else f = etapeSuivante(f);
+  }
+  return { series, repos };
+}
 
 describe('Temps de repos', () => {
   it('chaque exercice : 90 s dès qu’un gros muscle travaille, sinon 60 s', () => {
@@ -32,6 +53,22 @@ describe('Temps de repos', () => {
           expect(x.repos, `${nom} S${semaine} ${exercice(x.item.exo).nom}`).toBe(attendu);
           expect(x.repos).toBeLessThanOrEqual(90);
         }
+      }
+    }
+  });
+
+  it('séance en plus : la durée affichée suit les vrais repos, un seul par paire en superset', () => {
+    for (const [nom, sc] of Object.entries(SCENARIOS)) {
+      const app = sc.etat();
+      if (sc.date < app.depart) continue;
+      for (const { choix } of CHOIX_EN_PLUS) {
+        const s = seanceEnPlus(app, sc.date, choix);
+        const prevues = s.blocs.reduce((n, b) => n + b.items.reduce((k, i) => k + i.series, 0), 0);
+        const { series, repos } = jouer(app, s, sc.date);
+        if (series !== prevues || series === 0) continue; // séance test : une série de plus par exercice, non comptée
+        // 8 min d'échauffement, 1 min par série, les repos joués ; arrondi à 5 min, et le dernier repos (jamais joué)
+        const vraie = 8 + series + repos / 60;
+        expect(Math.abs(dureeEstimee(s, 1, 4) - vraie), `${nom} ${choix}`).toBeLessThanOrEqual(4);
       }
     }
   });

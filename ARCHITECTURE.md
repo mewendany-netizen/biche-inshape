@@ -215,5 +215,5 @@ Autour :
 - État d'un exercice jamais fait : `etatDe()` dans `moteur/etat.ts`. Un poids tapé au clavier : `ui/saisie.ts`.
 - Version des données et migrations : `stockage/donnees.ts`. Forme acceptée : `stockage/verification.ts`.
 - Séance allégée et réserve d'une semaine : `moteur/programme.ts` ; la séance en plus les reprend, sans les recalculer.
-- Temps de repos : `reposDe()` dans `moteur/bibliotheque.ts`, selon le muscle (90 s ou 60 s).
+- Temps de repos : `reposDe()` dans `moteur/bibliotheque.ts`, selon le muscle (90 s ou 60 s) ; superset : le plus long des deux.
 - Les 3 consignes d'un exercice : son dessin (`illustrations/`). Le texte « i » : `ui/donnees/details.ts`.

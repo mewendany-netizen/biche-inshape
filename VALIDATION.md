@@ -95,6 +95,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G8 | — | README à la racine vide ; outils des tests navigateur pas expliqués : impossible de tout relancer en le suivant. | corrigé |
 | G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | corrigé |
 | G10 | P18 | Semaine 13 et semaine de reprise : la séance en plus n'était pas allégée comme les autres (en semaine 13, charges pleines ; réserve fausse dans les deux). Trouvé pendant le rangement. | corrigé |
+| G11 | P18 | Séance en plus avec superset : la durée affichée comptait deux repos par paire au lieu d'un (jusqu'à 11 min de trop). Trouvé grâce à la question de Mewen, avant la mise en ligne. | corrigé |
 
 ### Cosmétiques (notés, pas corrigés)
 

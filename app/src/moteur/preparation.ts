@@ -73,7 +73,7 @@ export function preparerItem(
     deroulement: d,
     approche,
     dropset: item.dropset && !d.calibrage ? dropset(derniere, r.equipement, app.materiel) : null,
-    repos: bloc.type === 'superset' ? Math.max(...bloc.items.map((i) => reposDe(i.exo))) : reposDe(item.exo),
+    repos: bloc.type === 'superset' ? reposDe(...bloc.items.map((i) => i.exo)) : reposDe(item.exo),
     sansAugmentation: der !== null && der <= ajouterJours(aujourdhui, -21),
   };
 }

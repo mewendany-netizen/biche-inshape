@@ -54,9 +54,12 @@ export function exercice(id: string): Exercice {
 
 const GROS_MUSCLES: readonly Muscle[] = ['fessiers', 'quadriceps', 'ischios', 'dos', 'pecs'];
 
-/** Repos en secondes : 1 min 30 dès qu'un gros muscle travaille, 1 min pour les petits (décision de Mewen, 23/12). */
-export function reposDe(id: string): number {
-  return exercice(id).muscles.some((m) => GROS_MUSCLES.includes(m)) ? 90 : 60;
+/**
+ * Repos en secondes : 1 min 30 dès qu'un gros muscle travaille, 1 min pour les petits (décision de Mewen, 23/12).
+ * Superset : donner les 2 exercices, le repos après la paire est le plus long des deux.
+ */
+export function reposDe(...ids: string[]): number {
+  return ids.some((id) => exercice(id).muscles.some((m) => GROS_MUSCLES.includes(m))) ? 90 : 60;
 }
 
 export function existe(id: string): boolean {
