@@ -96,12 +96,12 @@ export function nomExo(x: ExoPrepare): string {
   return exercice(x.item.exo).nom + (x.item.leste ? ' lesté' : '');
 }
 
-/** « 2/3 ». En séance test, la série 1 à vide n'est pas comptée : elle s'affiche « À vide ». `faite` : la série qui vient d'être faite. */
+/** « 2/3 ». En séance test, la 1re série (la plus légère) n'est pas comptée : elle s'affiche « Test ». `faite` : la série qui vient d'être faite. */
 export function texteSerie(f: Film, k: number, faite = false): string {
   const d = f.deroulements[k];
   if (!d) return '';
-  const vide = d.calibrage && d.series[0]?.echauffement === true ? 1 : 0;
-  const n = d.reponses.length + (faite ? 0 : 1) - vide;
-  if (n <= 0) return 'À vide';
-  return `${Math.min(d.total - vide, n)}/${d.total - vide}`;
+  const test = d.calibrage && d.series[0]?.echauffement === true ? 1 : 0;
+  const n = d.reponses.length + (faite ? 0 : 1) - test;
+  if (n <= 0) return 'Test';
+  return `${Math.min(d.total - test, n)}/${d.total - test}`;
 }

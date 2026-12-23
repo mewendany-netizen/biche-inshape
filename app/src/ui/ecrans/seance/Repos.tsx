@@ -18,7 +18,7 @@ function ensuite(f: Film, e: Etape, charge: (c: Charge) => string): { titre: str
     if (e.t === 'approche') return { titre: `${nomExo(x)} · approche`, detail: `6 reps · ${charge(x.approche[e.i] as Charge)}` };
     const s = serieCourante(d);
     return {
-      titre: `${nomExo(x)} · série ${texteSerie(f, e.exo)}`,
+      titre: `${nomExo(x)} · série ${texteSerie(f, e.exo).toLowerCase()}`,
       detail: s ? `${texteCible(x.item.exo, s.cible)} · ${charge(s.charge)}` : '',
     };
   }

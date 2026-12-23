@@ -57,7 +57,7 @@ export function Serie({ film, aller, haut, feuilleQuitter }: PropsEtape) {
       haut={haut}
       chrono={chrono ? s.cible : null}
       titre={ex.unite === 'secondes' && ex.cote === 'cote' ? 'Côté droit' : nomExo(x)}
-      surtitre={`${nomExo(x)} · série ${texteSerie(film, k)}`}
+      surtitre={`${nomExo(x)} · série ${texteSerie(film, k).toLowerCase()}`}
       cote={ex.cote === 'cote'}
       onFini={() => aller(serieTerminee(film, app))}
       feuilleQuitter={feuilleQuitter}
@@ -117,7 +117,7 @@ export function Serie({ film, aller, haut, feuilleQuitter }: PropsEtape) {
           serie={texteSerie(film, k)}
         />
         {s.echauffement && (
-          <span style="font-size: 15px; font-weight: 800; color: #2F6E9E">Séance test · une série à vide pour chauffer, non comptée.</span>
+          <span style="font-size: 15px; font-weight: 800; color: #2F6E9E">Série test, légère : elle n'est pas comptée.</span>
         )}
         {x.item.tempoLent && <span style="font-size: 15px; font-weight: 800; color: #2F6E9E">Descente lente : 3 secondes.</span>}
         {derniere && x.dropset && (

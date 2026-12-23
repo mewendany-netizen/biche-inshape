@@ -38,6 +38,9 @@ test('P05 · la première séance, du début à la fin', async ({ page }) => {
     'Muscles travaillés aujourd’hui'.replace('’', "'"),
   ])
     expect(vus.toLowerCase()).toContain(t.toLowerCase());
+  // La 1re série de la séance test dit « Test » : « à vide » était faux à côté de « 1 cran »
+  expect(vus).toContain('Série test finie');
+  expect(vus.toLowerCase()).not.toContain('série à vide');
   await attendreAccueil(page);
   await expect(page.getByText('Séance faite !')).toBeVisible();
   const e = await lire(page);

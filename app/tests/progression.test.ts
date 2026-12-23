@@ -34,7 +34,7 @@ const h = (gr: number, nb: 1 | 2 = 2): Charge => ({ type: 'halteres', nb, g: gr 
 const calibre = (e: EtatExo, charge: Charge, cible: number): EtatExo => ({ ...e, charge, cible, phase: { nom: 'normal' } });
 
 describe('Séance test (calibrage)', () => {
-  it('série 1 à vide, puis une question après chaque série ; +2 pas sur les gros exercices', () => {
+  it('série 1 à la charge de départ, puis une question après chaque série ; +2 pas sur les gros exercices', () => {
     const e = nouvelEtat(RDL, M);
     let d = demarrer(RDL, e, M, { series: 3, allegee: false });
     expect(d.total).toBe(4); // échauffement + 3 séries prévues

@@ -28,8 +28,7 @@ export function Question({ film, aller, haut, feuilleQuitter }: PropsEtape) {
       <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px">
         <Surtitre couleur="#2F6E9E">{test ? `Séance test · ${nomExo(x)}` : nomExo(x)}</Surtitre>
         <span style="font-size: 16px; font-weight: 700; color: #4F5659">
-          {texteSerie(film, e.exo) === 'À vide' ? 'Série à vide finie' : `Série ${texteSerie(film, e.exo)} finie`} · {charge(s.charge)} ·{' '}
-          {texteCible(x.item.exo, s.cible)}
+          {`Série ${texteSerie(film, e.exo).toLowerCase()} finie`} · {charge(s.charge)} · {texteCible(x.item.exo, s.cible)}
         </span>
       </div>
       <div style="background: #DCEEFB; border-radius: 28px; padding: 22px 20px; display: flex; flex-direction: column; gap: 6px">

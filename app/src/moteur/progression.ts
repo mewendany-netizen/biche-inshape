@@ -77,7 +77,7 @@ export interface SeriePlan {
   charge: Charge;
   /** Répétitions (ou secondes) visées. */
   cible: number;
-  /** Série d'échauffement de la séance test (série 1 à vide, non comptée dans le volume). */
+  /** Série d'échauffement de la séance test (série 1 à la charge la plus légère, non comptée dans le volume). */
   echauffement: boolean;
   /** Une question « combien de plus ? » suit cette série. */
   question: boolean;
@@ -171,7 +171,7 @@ export function demarrer(r: RegleExo, e: EtatExo, m: Materiel, ctx: ContexteExo)
   const ph = e.phase;
   if (ph.nom === 'calibrage') {
     if (ph.prochaine === null) {
-      // Séance test : série 1 à vide (non comptée), puis les séries prévues, une question après chacune.
+      // Séance test : série 1 à la charge de départ (non comptée), puis les séries prévues, une question après chacune.
       return { contexte: ctx, calibrage: true, series: [serie(e.charge, r.bas, true, true)], total: n + 1, reponses: [] };
     }
     return { contexte: ctx, calibrage: true, series: [serie(ph.prochaine, e.cible, true)], total: n, reponses: [] };
