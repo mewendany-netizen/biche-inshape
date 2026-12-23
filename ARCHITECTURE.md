@@ -167,6 +167,7 @@ tests/                                Les règles (vitest)
   charges.test.ts                     Charges possibles, pas, arrondis, textes
   details.test.ts                     Textes du bouton « i »
   film.test.ts                        L'enchaînement d'une séance, du premier écran au dernier
+  passer.test.ts                      « Passer » un exercice en secondes : jamais bloquée, jamais compté comme fait
   programme.test.ts                   Séances et volumes de chaque semaine
   progression.test.ts                 Séance test, hausses, baisses, plateaux
   reel.ts                             Vérifie à part qu'une charge existe vraiment dans la salle

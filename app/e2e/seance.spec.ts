@@ -184,6 +184,94 @@ test('P08 · gainage latéral : un côté puis l’autre, tout seul', async ({ p
   await expect(page.getByText(/Tu aurais pu en faire combien de plus|Souffle un peu/)).toBeVisible();
 });
 
+const PHASES = [
+  ['avant de lancer', 0, 'Lancer le chrono'],
+  ['pendant « 3, 2, 1 »', 1, 'Prête ?'],
+  ['pendant le côté droit', 5000, 'Côté droit'],
+  ['pendant « Change de côté »', 23_500, 'Côté gauche dans'],
+  ['pendant le côté gauche', 30_000, 'Côté gauche'],
+] as const;
+for (const [quand, ms, texte] of PHASES) {
+  test(`P44 · « Passer » un exercice en secondes, ${quand} : la suite arrive tout de suite`, async ({ page }) => {
+    const date = '2026-12-18';
+    const a = fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-17');
+    await horloge(page, date);
+    await ouvrir(page, {
+      date,
+      etat: ecrireFichier(a),
+      film: enCours(a, date, 'fessiers-b', 2, (f) => ({ t: 'serie', exo: rang(f, 'gainage-lateral') })),
+    });
+    if (ms > 0) await bouton(page, /Lancer le chrono/).click();
+    if (ms > 1) for (let t = 0; t < ms; t += 500) await page.clock.runFor(500);
+    await expect(page.getByText(texte).first()).toBeVisible();
+    await bouton(page, 'Passer').click();
+    await expect(page.getByText('Souffle un peu')).toHaveCount(0);
+    await expect(page.getByText(/Série terminée|Lancer le chrono|Comment c'était/i).first()).toBeVisible();
+    const film = await page.evaluate(() => JSON.parse(localStorage.getItem('biche-inshape:seance-en-cours')!));
+    const k = film.preparee.exos.findIndex((x: { item: { exo: string } }) => x.item.exo === 'gainage-lateral');
+    expect(film.deroulements[k].reponses).toHaveLength(0); // pas comptée comme faite
+  });
+}
+
+test('P44 · « Passer » pendant un échauffement chronométré, avant et pendant le chrono', async ({ page }) => {
+  await horloge(page, '2026-12-16');
+  await ouvrir(page, scenario('semaine-2-mercredi')); // Haut du corps : « Cercles de bras », 20 s
+  await bouton(page, 'Démarrer').click();
+  await expect(page.getByRole('heading', { name: /Cercles de bras/ })).toBeVisible();
+  await bouton(page, /Lancer le chrono/).click();
+  await expect(page.getByText('Prête ?')).toBeVisible();
+  for (let i = 0; i < 10; i++) await page.clock.runFor(500);
+  await expect(page.getByText(/secondes · sur 20/)).toBeVisible();
+  await bouton(page, 'Passer').click();
+  await expect(page.getByRole('heading', { name: /Rotation du buste/ })).toBeVisible();
+});
+
+test('P44 · texte agrandi à 150 % : « Passer » reste visible à chaque étape du chrono', async ({ page }) => {
+  await page.setViewportSize({ width: 250, height: 445 });
+  const date = '2026-12-18';
+  const a = fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-17');
+  await horloge(page, date);
+  await ouvrir(page, {
+    date,
+    etat: ecrireFichier(a),
+    film: enCours(a, date, 'fessiers-b', 2, (f) => ({ t: 'serie', exo: rang(f, 'gainage-lateral') })),
+  });
+  await expect(bouton(page, 'Passer')).toBeInViewport({ ratio: 1 });
+  await bouton(page, /Lancer le chrono/).click();
+  for (const texte of ['Prête ?', 'Côté droit', 'Change de côté', 'Côté gauche']) {
+    for (
+      let n = 0;
+      n < 80 &&
+      !(await page
+        .getByRole('heading', { name: texte })
+        .or(page.getByText(texte, { exact: true }))
+        .count());
+      n++
+    )
+      await page.clock.runFor(500);
+    await expect(bouton(page, 'Passer'), texte).toBeInViewport({ ratio: 1 });
+    await expect(bouton(page, 'Pause'), texte).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: `test-results/${texte.replace(/\W/g, '')}.png` });
+    if (texte === 'Prête ?') await page.clock.runFor(3100);
+  }
+});
+
+test('P44 · une séance entière en passant tous les chronos : jamais bloquée', async ({ page }) => {
+  test.setTimeout(120_000);
+  const erreurs = ecouterErreurs(page);
+  const date = '2026-12-18';
+  const a = fairePlan(nouvelleApp(DEPART), DEPART, '2026-12-17');
+  await horloge(page, date);
+  await ouvrir(page, { date, etat: ecrireFichier(a) });
+  await bouton(page, 'Démarrer').click();
+  const vus = (await derouler(page, undefined, { passer: true })).join('\n');
+  expect(vus).toContain('Lancer le chrono');
+  expect(vus).not.toContain('Prête ?');
+  const j = (await lire(page)).journal.at(-1)!;
+  for (const x of j.exos) expect(x.faites, x.exo).toBe(x.exo === 'gainage-lateral' ? 0 : x.prevues);
+  expect(erreurs).toEqual([]);
+});
+
 test('P09 · arrêter avant la première série : pas comptée', async ({ page }) => {
   await ouvrir(page, scenario('semaine-2-mercredi'));
   await bouton(page, 'Démarrer').click();

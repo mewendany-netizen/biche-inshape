@@ -3,6 +3,7 @@ import type { ComponentChildren } from 'preact';
 import { exercice } from '../../../moteur/bibliotheque';
 import { etapesEchauffement, fini, type Film } from '../../../moteur/film';
 import type { ExoPrepare } from '../../../moteur/preparation';
+import { seriesSautees } from '../../../moteur/progression';
 import { BoutonRond } from '../../composants';
 
 /** Ce que reçoit chaque étape : la séance en cours, comment avancer, le haut de l'écran, la question « Arrêter ? ». */
@@ -101,7 +102,7 @@ export function texteSerie(f: Film, k: number, faite = false): string {
   const d = f.deroulements[k];
   if (!d) return '';
   const test = d.calibrage && d.series[0]?.echauffement === true ? 1 : 0;
-  const n = d.reponses.length + (faite ? 0 : 1) - test;
+  const n = d.reponses.length + (faite ? 0 : 1) - test + seriesSautees(d);
   if (n <= 0) return 'Test';
-  return `${Math.min(d.total - test, n)}/${d.total - test}`;
+  return `${Math.min(d.contexte.series, n)}/${d.contexte.series}`;
 }

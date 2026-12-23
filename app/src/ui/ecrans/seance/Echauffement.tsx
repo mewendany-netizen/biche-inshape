@@ -19,6 +19,7 @@ export function Echauffement({ film, aller, haut, feuilleQuitter }: PropsEtape) 
       surtitre={`Échauffement · ${e.i + 1}/${etapes.length}`}
       cote={false}
       onFini={() => aller(etapeSuivante(film))}
+      onPasser={() => aller(etapeSuivante(film))}
       feuilleQuitter={feuilleQuitter}
     >
       {haut}

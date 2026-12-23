@@ -223,6 +223,18 @@ export function valider(d: Deroulement, r: RegleExo, m: Materiel, reponse: Repon
   return { ...d, reponses, series: [...d.series, serie(charge, cible, true)] };
 }
 
+/** Séries passées avec « Passer » : prévues, mais ni faites ni à faire. */
+export function seriesSautees(d: Deroulement): number {
+  return Math.max(0, d.contexte.series - d.total);
+}
+
+/** « Passer » : la série en cours est retirée, elle ne compte pas comme faite. Hors séance test (jamais pour un exercice en secondes). */
+export function sauterSerie(d: Deroulement): Deroulement {
+  const i = d.reponses.length;
+  if (d.calibrage || i >= d.total) return d;
+  return { ...d, series: d.series.filter((_, j) => j !== i), total: d.total - 1 };
+}
+
 /**
  * `progres` : `true` = progrès, `false` = aucun progrès, `null` = progrès impossible à cause d'une règle
  * (hausse déjà faite cette semaine, pas de charge plus lourde) : ce n'est pas une stagnation.
@@ -340,7 +352,7 @@ function progresser(r: RegleExo, etat: EtatExo, m: Materiel, d: Deroulement, ret
  * Un exercice pas terminé (séries passées) ne change rien. Une séance allégée ne fait pas progresser.
  */
 export function cloturer(r: RegleExo, e: EtatExo, m: Materiel, d: Deroulement, ret: Retour): EtatExo {
-  if (!estTermine(d)) return e;
+  if (!estTermine(d) || seriesSautees(d) > 0) return e;
   if (d.calibrage) return apresSeanceTest(r, e, m, d);
   if (d.contexte.allegee || ret.sansAugmentation) return e;
 

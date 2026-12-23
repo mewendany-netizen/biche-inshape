@@ -108,14 +108,14 @@ const SUITE = [
 ];
 
 /** Déroule la séance en touchant les vrais boutons ; les chronos sont accélérés. Rend la liste des écrans vus. */
-export async function derouler(page: Page, jusqua?: RegExp): Promise<string[]> {
+export async function derouler(page: Page, jusqua?: RegExp, opts: { passer?: boolean } = {}): Promise<string[]> {
   const vus: string[] = [];
   for (let n = 0; n < 500; n++) {
     await page.waitForTimeout(25);
     const texte = await page.locator('#app').innerText();
     vus.push(texte);
     if (jusqua?.test(texte)) return vus;
-    if (/Souffle un peu/.test(texte)) {
+    if (/Souffle un peu/.test(texte) || (opts.passer && /Lancer le chrono/.test(texte))) {
       await bouton(page, 'Passer').click();
       continue;
     }

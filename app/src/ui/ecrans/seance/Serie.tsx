@@ -7,6 +7,7 @@ import {
   elastiquePlusFinPropose,
   estFinisher,
   passerFinisher,
+  passerSerie,
   peutRemplacer,
   repreparerExo,
   serieTerminee,
@@ -53,13 +54,14 @@ export function Serie({ film, aller, haut, feuilleQuitter }: PropsEtape) {
   };
   return (
     <EtapeChronometree
-      key={`serie-${k}-${d.reponses.length}`}
+      key={`serie-${k}-${d.reponses.length}-${d.total}`}
       haut={haut}
       chrono={chrono ? s.cible : null}
       titre={ex.unite === 'secondes' && ex.cote === 'cote' ? 'Côté droit' : nomExo(x)}
       surtitre={`${nomExo(x)} · série ${texteSerie(film, k).toLowerCase()}`}
       cote={ex.cote === 'cote'}
       onFini={() => aller(serieTerminee(film, app))}
+      onPasser={() => aller(passerSerie(film))}
       feuilleQuitter={feuilleQuitter}
       boutonFin={
         <div style="margin-top: auto; display: flex; gap: 12px; flex-shrink: 0">

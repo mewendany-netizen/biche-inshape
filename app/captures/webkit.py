@@ -24,7 +24,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 ECRIRE_REFS = '--references' in sys.argv
 TAILLES = [('se', 375, 667, 1.0), ('grand', 430, 932, 1.0), ('texte-125', 375, 667, 1.25), ('texte-150', 375, 667, 1.5)]
 # Texte agrandi : seulement quelques écrans types (Safari agrandit toute la page, comme un zoom)
-ECRANS_TEXTE = {'01-accueil-seance', '02-accueil-repos', '08-corps', '12-fiche', '14-reglages', '23-serie', '26-serie-test', '28-charge-barre-longue', '30-repos-10-min'}
+ECRANS_TEXTE = {'01-accueil-seance', '02-accueil-repos', '08-corps', '12-fiche', '14-reglages', '23-serie', '26-serie-test', '28-charge-barre-longue', '30-repos-10-min', '44-chrono-echauffement'}
 ECRANS_GRAND = {'01-accueil-seance', '02-accueil-repos', '06-calendrier', '08-corps', '10-biche', '11-exercices', '12-fiche', '13-notes', '14-reglages', '23-serie', '30-repos-10-min'}
 
 CADRE = """<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#888}

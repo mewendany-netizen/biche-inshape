@@ -36,6 +36,7 @@ export const ECRANS: readonly (readonly [string, string, readonly string[]])[] =
   ['36-12-mois-calendrier', '12-mois', ['text=Mon calendrier']],
   ['37-12-mois-corps', '12-mois', ['nav >> text=Mon corps']],
   ['38-12-mois-notes', '12-mois', ['nav >> text=Notes']],
+  ['44-chrono-echauffement', 'semaine-2-mercredi', ['text=Démarrer']],
   ['40-essai-accueil', 'essai-en-cours', []],
   ['41-essai-souci', 'essai-en-cours', ['text=Essai · Signaler un souci']],
   ['42-essai-fini', 'essai-fini', []],

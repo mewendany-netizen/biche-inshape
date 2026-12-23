@@ -3,7 +3,7 @@ import { regle } from './bibliotheque';
 import { ECHAUFFEMENT_FESSIERS, ECHAUFFEMENT_HAUT, type EtapeEchauffement } from './echauffement';
 import type { EtatApp } from './etat';
 import { type SeancePreparee, preparer, preparerItem, terminer } from './preparation';
-import { type Avis, type Deroulement, type Reponse, type Ressenti, estTermine, serieCourante, valider } from './progression';
+import { type Avis, type Deroulement, type Reponse, type Ressenti, estTermine, sauterSerie, serieCourante, valider } from './progression';
 import { repondreGeneBasVentre } from './reglages';
 import { type MotifRemplacement, remplacer as remplacerMoteur } from './remplacement';
 import type { DateISO } from './rythme';
@@ -174,6 +174,17 @@ function apresValidation(f: Film, k: number): Film {
   const d = f.deroulements[k];
   if (x && d && estTermine(d) && x.dropset !== null) return { ...f, etape: { t: 'dropset', exo: k } };
   return { ...f, etape: suite(f, k) };
+}
+
+/** « Passer » pendant un exercice en secondes : la série n'est pas comptée, et la suite arrive tout de suite, sans repos. */
+export function passerSerie(f: Film): Film {
+  const e = f.etape;
+  if (e.t !== 'serie') return f;
+  const d = f.deroulements[e.exo];
+  if (!d) return f;
+  const g = avecDeroulement(f, e.exo, sauterSerie(d));
+  const apres = suite(g, e.exo);
+  return { ...g, etape: apres.t === 'repos' ? apres.apres : apres };
 }
 
 /** Après le dropset (« une seule fois, sans pause »). */

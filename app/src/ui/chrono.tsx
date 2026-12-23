@@ -4,7 +4,7 @@
  */
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { BoutonPrincipal, STYLE_SECONDAIRE } from './composants';
+import { BoutonPrincipal, BoutonSecondaire, STYLE_SECONDAIRE } from './composants';
 import { Etoile, Icone, IconePause } from './icones';
 import { minSec } from './dates';
 
@@ -110,6 +110,25 @@ export function BoutonPause(p: { pause: boolean; onClick: () => void; style?: st
   );
 }
 
+/** « Passer » : jamais bloquée à attendre l'app (demande de Mewen, 23/12). */
+export function BoutonPasser(p: { onClick: () => void }) {
+  return (
+    <BoutonSecondaire onClick={p.onClick} style="flex: 1; min-width: 0; padding: 0 8px">
+      Passer
+    </BoutonSecondaire>
+  );
+}
+
+/** Le bas de tous les chronos d'exercice. */
+function PauseEtPasser(p: { pause: boolean; basculer: () => void; onPasser: () => void }) {
+  return (
+    <div style="margin-top: auto; align-self: stretch; display: flex; gap: 12px; flex-shrink: 0">
+      <BoutonPause pause={p.pause} onClick={p.basculer} style="flex: 1; min-width: 0; padding: 0 8px" />
+      <BoutonPasser onClick={p.onPasser} />
+    </div>
+  );
+}
+
 /** Écran de repos (maquette Repos) : chrono animé, « Ensuite », Pause et Passer. Fin : passage automatique. */
 export function EcranRepos(p: {
   duree: number;
@@ -161,61 +180,63 @@ export function EcranRepos(p: {
 }
 
 /** « Prête ? 3, 2, 1 » puis le chrono. */
-export function CompteARebours(p: { haut: ComponentChildren; onFin: () => void }) {
+export function CompteARebours(p: { haut: ComponentChildren; onFin: () => void; onPasser: () => void }) {
   const m = useMinuteur(3, p.onFin);
   return (
     <>
       {p.haut}
-      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+      <div class="defile" style="flex: 1; align-items: center; justify-content: safe center; gap: 12px">
         <span style="font-family: Fredoka, sans-serif; font-size: 36px; font-weight: 600">Prête ?</span>
         <span role="timer" style="font-family: Fredoka, sans-serif; font-size: 120px; font-weight: 600; line-height: 1; color: #2A72B5">
           {Math.max(1, Math.ceil(m.restant))}
         </span>
       </div>
-      <BoutonPause pause={m.pause} onClick={m.basculer} />
+      <PauseEtPasser pause={m.pause} basculer={m.basculer} onPasser={p.onPasser} />
     </>
   );
 }
 
 /** Chrono d'un exercice ou d'un échauffement en secondes (maquette Chrono). */
-export function Chrono(p: { duree: number; haut: ComponentChildren; ensuite: string | null; onFin: () => void }) {
+export function Chrono(p: { duree: number; haut: ComponentChildren; ensuite: string | null; onFin: () => void; onPasser: () => void }) {
   const m = useMinuteur(p.duree, p.onFin);
   const s = Math.ceil(m.restant);
   const fin5 = m.restant <= 5;
   return (
     <>
       {p.haut}
-      <div style="margin-top: 6px; align-self: stretch; display: flex; justify-content: center; flex-shrink: 0">
-        <Anneau fraction={(p.duree - m.restant) / p.duree} piste="#E2F1E6" couleur="#2A72B5">
-          <span
-            class={fin5 ? 'chrono-fin' : ''}
-            role="timer"
-            style={`font-family: Fredoka, sans-serif; font-size: min(${fin5 ? 120 : 88}px, ${fin5 ? 32 : 24}vw, ${fin5 ? 18 : 13}vh); font-weight: 600; line-height: 1; color: ${fin5 ? '#2A72B5' : '#24577E'}`}
-          >
-            {s >= 60 ? minSec(s) : s}
-          </span>
-          <span style="font-size: 15px; font-weight: 700; color: #4F5659">secondes · sur {p.duree}</span>
-        </Anneau>
-      </div>
-      {p.ensuite && (
-        <div style="align-self: stretch; background: #FCE7A8; border-radius: 22px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-shrink: 0">
-          <Icone nom="remplacer" taille={24} couleur="#6B4E00" epaisseur={2.2} style="flex-shrink: 0" />
-          <span style="font-size: 16px; font-weight: 800; color: #4A3A00">Ensuite : {p.ensuite}</span>
+      <div class="defile" style="gap: 14px">
+        <div style="margin-top: 6px; align-self: stretch; display: flex; justify-content: center; flex-shrink: 0">
+          <Anneau fraction={(p.duree - m.restant) / p.duree} piste="#E2F1E6" couleur="#2A72B5">
+            <span
+              class={fin5 ? 'chrono-fin' : ''}
+              role="timer"
+              style={`font-family: Fredoka, sans-serif; font-size: min(${fin5 ? 120 : 88}px, ${fin5 ? 32 : 24}vw, ${fin5 ? 18 : 13}vh); font-weight: 600; line-height: 1; color: ${fin5 ? '#2A72B5' : '#24577E'}`}
+            >
+              {s >= 60 ? minSec(s) : s}
+            </span>
+            <span style="font-size: 15px; font-weight: 700; color: #4F5659">secondes · sur {p.duree}</span>
+          </Anneau>
         </div>
-      )}
-      <span style="text-align: center; font-size: 14px; font-weight: 700; color: #4F5659">L'écran passe tout seul à la suite.</span>
-      <BoutonPause pause={m.pause} onClick={m.basculer} style="margin-top: auto" />
+        {p.ensuite && (
+          <div style="align-self: stretch; background: #FCE7A8; border-radius: 22px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-shrink: 0">
+            <Icone nom="remplacer" taille={24} couleur="#6B4E00" epaisseur={2.2} style="flex-shrink: 0" />
+            <span style="font-size: 16px; font-weight: 800; color: #4A3A00">Ensuite : {p.ensuite}</span>
+          </div>
+        )}
+        <span style="text-align: center; font-size: 14px; font-weight: 700; color: #4F5659">L'écran passe tout seul à la suite.</span>
+      </div>
+      <PauseEtPasser pause={m.pause} basculer={m.basculer} onPasser={p.onPasser} />
     </>
   );
 }
 
 /** « Change de côté » : 5 s (maquette ChangeCote). */
-export function ChangeCote(p: { haut: ComponentChildren; onFin: () => void }) {
+export function ChangeCote(p: { haut: ComponentChildren; onFin: () => void; onPasser: () => void }) {
   const m = useMinuteur(5, p.onFin);
   return (
     <>
       {p.haut}
-      <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center">
+      <div class="defile" style="flex: 1; align-items: center; justify-content: safe center; gap: 18px; text-align: center">
         <div style="width: 150px; height: 150px; border-radius: 75px; background: #FCE7A8; display: flex; align-items: center; justify-content: center">
           <Icone nom="remplacer" taille={80} couleur="#6B4E00" />
         </div>
@@ -225,7 +246,7 @@ export function ChangeCote(p: { haut: ComponentChildren; onFin: () => void }) {
           {Math.max(1, Math.ceil(m.restant))}
         </span>
       </div>
-      <BoutonPause pause={m.pause} onClick={m.basculer} />
+      <PauseEtPasser pause={m.pause} basculer={m.basculer} onPasser={p.onPasser} />
     </>
   );
 }
