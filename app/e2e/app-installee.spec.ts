@@ -6,7 +6,9 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { type Page, expect, test } from '@playwright/test';
-import { attendreAccueil, bouton, ecouterErreurs, lire, recharger } from './outils';
+import paquet from '../package.json' with { type: 'json' };
+import type { EtatApp } from '../src/moteur/etat';
+import { type Donnees, attendreAccueil, bouton, ecouterErreurs, lire, ouvrir, recharger, scenario } from './outils';
 
 test.use({ serviceWorkers: 'allow' });
 
@@ -112,4 +114,26 @@ test("P42 · nouvelle version en ligne : elle sert à l'ouverture suivante, donn
     serveur.close();
     rmSync(dossier, { recursive: true });
   }
+});
+
+test('P42 · données écrites par la version 1.0.0 : gardées, et la séance commencée reprend au même endroit', async ({ page }) => {
+  const erreurs = ecouterErreurs(page);
+  // Vraies données de la 1.0.0 en ligne : une note, une semaine d'essai, une séance faite, une autre arrêtée pendant un repos
+  const d = JSON.parse(readFileSync('e2e/donnees-1.0.0.json', 'utf8')) as Donnees & { etat: string; essai: string };
+  const etat = (t: string) => (JSON.parse(t) as { etat: EtatApp }).etat;
+  // 30 s avant la fin du repos enregistré
+  await page.clock.install({ time: (JSON.parse(d.film!) as { etape: { fin: number } }).etape.fin - 30_000 });
+  await ouvrir(page, d);
+  await expect(page.getByText('Souffle un peu')).toBeVisible();
+  expect(await lire(page)).toEqual(etat(d.etat));
+  expect(await lire(page, 'essai')).toEqual(etat(d.essai));
+  await bouton(page, 'Passer').click();
+  await expect(page.getByText(/Série terminée|Lancer le chrono/).first()).toBeVisible();
+  expect(erreurs).toEqual([]);
+});
+
+test("Le numéro de version s'affiche en bas des Réglages", async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  await bouton(page, 'Réglages').click();
+  await expect(page.getByText(`Version ${paquet.version}`, { exact: true })).toBeVisible();
 });

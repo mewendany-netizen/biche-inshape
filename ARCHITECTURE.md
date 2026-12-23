@@ -181,6 +181,7 @@ e2e/                                  Les parcours de VALIDATION.md (Playwright)
   app-installee.spec.ts               L'app installée : sans réseau, mise à jour, écran allumé
   demarrer.spec.ts                    Premier lancement et semaine d'essai
   dessins.spec.ts                     Les 92 dessins : aucune erreur, rien hors cadre ni dans le sol
+  donnees-1.0.0.json                  Données écrites par la version 1.0.0 : chaque nouvelle version doit les garder
   donnees.spec.ts                     Exporter, importer, tout effacer, données abîmées
   ecrans.ts                           Liste des écrans à vérifier
   exercices-notes-reglages.spec.ts    Exercices, notes, réglages
@@ -216,5 +217,6 @@ Autour :
 - État d'un exercice jamais fait : `etatDe()` dans `moteur/etat.ts`. Un poids tapé au clavier : `ui/saisie.ts`.
 - Version des données et migrations : `stockage/donnees.ts`. Forme acceptée : `stockage/verification.ts`.
 - Séance allégée et réserve d'une semaine : `moteur/programme.ts` ; la séance en plus les reprend, sans les recalculer.
+- Numéro de version : `package.json`, affiché en bas des Réglages.
 - Temps de repos : `reposDe()` dans `moteur/bibliotheque.ts`, selon le muscle (90 s ou 60 s) ; superset : le plus long des deux.
 - Les 3 consignes d'un exercice : son dessin (`illustrations/`). Le texte « i » : `ui/donnees/details.ts`.

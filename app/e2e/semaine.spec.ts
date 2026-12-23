@@ -203,3 +203,12 @@ test('P26 · rappel du dimanche', async ({ page }) => {
   await bouton(page, 'Retour').click();
   await expect(page.getByText('pense à exporter une copie')).toHaveCount(0);
 });
+
+test('P17 · la durée affichée est la même sur l’accueil, dans le calendrier et dans le détail', async ({ page }) => {
+  await ouvrir(page, scenario('semaine-2-mercredi')); // Haut du corps, semaine 2
+  await expect(page.getByText('≈ 45 min').first()).toBeVisible();
+  await page.getByText('Tout voir').click();
+  await expect(page.getByText("Aujourd'hui · ≈ 45 min")).toBeVisible();
+  await page.getByText('Mer 16 · Haut du corps').click();
+  await expect(page.getByText('≈ 45 min')).toBeVisible();
+});

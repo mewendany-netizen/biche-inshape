@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
+import { version } from '../../../../package.json';
 import { Entete } from '../../composants';
 import { EssaiEnCours } from './EssaiEnCours';
 import { JoursEtSeances } from './JoursEtSeances';
@@ -21,6 +22,7 @@ export function Reglages() {
         <EssaiEnCours montrer={montrer} />
         <SoucisSignales montrer={montrer} />
         <ToutEffacer montrer={montrer} />
+        <span style="text-align: center; font-size: 13px; font-weight: 700; color: #5F676B">Version {version}</span>
       </div>
       {feuille}
     </div>

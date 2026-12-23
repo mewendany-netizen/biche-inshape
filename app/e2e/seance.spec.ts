@@ -41,6 +41,9 @@ test('P05 · la première séance, du début à la fin', async ({ page }) => {
   // La 1re série de la séance test dit « Test » : « à vide » était faux à côté de « 1 cran »
   expect(vus).toContain('Série test finie');
   expect(vus.toLowerCase()).not.toContain('série à vide');
+  // Fessiers : 1 min 30 de repos partout, jamais plus
+  const repos = [...vus.matchAll(/sur (\d+:\d+)/g)].map((m) => m[1]);
+  expect(new Set(repos)).toEqual(new Set(['1:30']));
   await attendreAccueil(page);
   await expect(page.getByText('Séance faite !')).toBeVisible();
   const e = await lire(page);
@@ -442,4 +445,23 @@ test('P14 · passer le finisher', async ({ page }) => {
   const j = (await lire(page)).journal.at(-1)!;
   expect(j.exos.map((x) => x.faites === x.prevues)).toEqual(j.exos.map((_, k) => k < j.exos.length - 2));
   expect(j.exos.slice(-2).map((x) => x.faites)).toEqual([0, 0]);
+});
+
+test('P12 · le « i » et la fiche annoncent le même repos que le chrono : 1 min pour les bras, 1 min 30 pour les fessiers', async ({
+  page,
+}) => {
+  await ouvrir(page, scenario('en-seance'));
+  await bouton(page, "Plus d'infos sur l'exercice").click();
+  await expect(page.getByText('Repos : 1:30.')).toBeVisible();
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  for (const [exo, repos] of [
+    ['RDL haltères', '1:30'],
+    ['Curl incliné haltères', '1:00'],
+  ] as const) {
+    await page.getByRole('navigation').getByText('Exercices').click();
+    await page.getByText(exo, { exact: true }).first().click();
+    await page.getByText(/Plus de détails/).click();
+    await expect(page.getByText(new RegExp(`repos ${repos}`))).toBeVisible();
+    await bouton(page, 'Retour').click();
+  }
 });

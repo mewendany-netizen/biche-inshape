@@ -45,7 +45,7 @@ describe("L'app entière", () => {
     let app = nouvelleApp(DEPART);
     const p = preparer(app, seancesDeLaSemaine(app, jour(1))[0]!, 1, jour(1));
     expect(p.exos.every((e) => e.deroulement.calibrage)).toBe(true);
-    expect(p.exos.every((e) => e.approche.length === 0)).toBe(true); // la série à vide remplace l'approche
+    expect(p.exos.every((e) => e.approche.length === 0)).toBe(true); // la série « Test » remplace l'approche
     app = semaineComplete(app, 1);
     expect(app.etats['rdl-halteres']?.phase).toEqual({ nom: 'normal' });
     expect(contexteDeLaSemaine(app, jour(2)).semaine).toBe(2);

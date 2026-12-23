@@ -32,5 +32,7 @@ Il faut Linux avec `webkit2gtk-driver` et `xvfb` (`Xvfb :99 &`, `export DISPLAY=
 
 ## Mise en ligne
 
+Avant chaque nouvelle version : `npm version X.Y.Z --no-git-tag-version`, et une ligne dans `../SUIVI.md` (« Versions »).
+
 L'app est sur https://mewendany-netizen.github.io/biche-inshape/ (GitHub Pages). Une nouvelle version part seulement quand on
 lance `.github/workflows/pages.yml` à la main sur GitHub, avec l'accord de Mewen.

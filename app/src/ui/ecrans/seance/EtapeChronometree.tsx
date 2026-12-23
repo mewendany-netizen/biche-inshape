@@ -14,7 +14,7 @@ export function EtapeChronometree(p: {
   surtitre: string;
   cote: boolean;
   onFini: () => void;
-  /** « Passer », sur tous les écrans du chrono : l'exercice est sauté. */
+  /** « Passer », sur tous les écrans du chrono : l'étape ou la série en cours est sautée. */
   onPasser: () => void;
   boutonFin?: preact.ComponentChildren;
   /** Question « Arrêter la séance ? » : elle s'ouvre aussi pendant le chrono. */

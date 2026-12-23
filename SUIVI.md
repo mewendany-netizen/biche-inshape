@@ -162,6 +162,16 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     Les échauffements sans chrono avaient déjà « Suivant », et les repos avaient déjà « Passer ».
   - Répétitions : inchangées (jusqu'à 20 pour bras, élévations, abductions). Limiter à 12 casserait la progression des petites charges.
 
+## Versions
+
+- **1.1.0** (23/12) : série « Test », repos de 1 min 30 au plus, durées recalculées, « Passer » sur tous les chronos, numéro de version
+  affiché en bas des Réglages. Mise à jour essayée pour de vrai depuis la 1.0.0 : données et séance en cours gardées.
+- **1.0.0** (23/12, commit 72eedff) : première mise en ligne.
+
+Revenir à la version d'avant : sur GitHub, Actions → « Mise en ligne de l'app » → le passage de la version voulue → « Re-run all jobs »
+(possible 30 jours). Ensuite, ou après 30 jours : annuler les commits dans `main` (`git revert`), puis relancer la mise en ligne.
+Le format des données n'a pas changé : la 1.0.0 relit celles de la 1.1.0 (essayé).
+
 ## Problèmes restants
 
 - 6 détails cosmétiques, notés sans être corrigés comme demandé : `VALIDATION.md`, C1 à C6.

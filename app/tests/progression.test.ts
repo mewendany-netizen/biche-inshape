@@ -62,7 +62,7 @@ describe('Séance test (calibrage)', () => {
     expect(apres.charge).toEqual(h(5000, 1)); // 2 → 3 → 4 → 5 kg sur 4 séries
     expect(apres.phase).toEqual({ nom: 'calibrage', prochaine: h(6000, 1) });
     const d = demarrer(ROWING, apres, M, { series: 3, allegee: false });
-    expect(d.total).toBe(3); // pas de nouvelle série à vide
+    expect(d.total).toBe(3); // pas de nouvelle série « Test »
     expect(serieCourante(d)?.charge).toEqual(h(6000, 1));
   });
   it('« 0 à 1 » à la plus petite charge : répétitions −2, jamais sous 6', () => {
