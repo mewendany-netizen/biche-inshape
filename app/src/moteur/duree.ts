@@ -1,4 +1,5 @@
 /** Durée estimée d'une séance, échauffement compris. */
+import { reposDe } from './bibliotheque';
 import type { EtatApp } from './etat';
 import { type DateISO } from './rythme';
 import type { Seance } from './seances';
@@ -9,24 +10,24 @@ function arrondi5(n: number): number {
 }
 
 /**
- * Durée estimée, échauffement compris (onglets Zone fessiers, Semaine type et Cycle 2) : Fessiers 45 min (S1-2),
- * 50 min (S3-8), 1 h 10 (S9-12), 1 h au cycle 2 en 4 séances, 1 h 15 en 3 séances ; Haut du corps 50 min (S1-2) puis
- * 1 h 10 ; Tirage et Poussée 1 h 10 ; Bonus 50 min. Séance allégée : environ 60 % (moitié des séries).
- * Séance en plus : 8 min d'échauffement et environ 2 min 30 par série.
+ * Durée estimée, échauffement compris : les durées du cahier des charges, moins le repos gagné depuis la décision du 23/12
+ * (1 min 30 au plus). Fessiers 45 min (S1-8), 1 h 05 (S9-13), 1 h au cycle 2 en 4 séances, 1 h 10 en 3 séances ; Haut du
+ * corps 45 min (S1-2) puis 1 h 05 ; Tirage 1 h 05 ; Poussée 1 h ; Bonus 45 min. Séance allégée : environ 60 % (moitié des
+ * séries). Séance en plus : 8 min d'échauffement, puis 1 min et le repos pour chaque série.
  */
 export function dureeEstimee(s: Seance, semaine: number, formule: 3 | 4): number {
   let d: number;
   if (s.id === 'en-plus') {
-    const series = s.blocs.reduce((n, b) => n + b.items.reduce((k, i) => k + i.series, 0), 0);
-    d = 8 + series * 2.5;
+    const items = s.blocs.flatMap((b) => b.items);
+    d = 8 + items.reduce((n, i) => n + i.series * (1 + reposDe(i.exo) / 60), 0);
   } else if (s.id === 'fessiers-a' || s.id === 'fessiers-b') {
-    d = semaine <= 2 ? 45 : semaine <= 8 ? 50 : semaine <= 13 ? 70 : formule === 4 ? 60 : 75;
+    d = semaine <= 8 ? 45 : semaine <= 13 ? 65 : formule === 4 ? 60 : 70;
   } else if (s.id === 'haut-du-corps') {
-    d = semaine <= 2 ? 50 : semaine <= 13 ? 70 : 75;
+    d = semaine <= 2 ? 45 : 65;
   } else if (s.id === 'bonus') {
-    d = 50;
+    d = 45;
   } else {
-    d = 70;
+    d = s.id === 'poussee' ? 60 : 65;
   }
   if (s.allegee && s.id !== 'en-plus') d *= 0.6;
   return arrondi5(d);
