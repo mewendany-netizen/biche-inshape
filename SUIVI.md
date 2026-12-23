@@ -31,8 +31,9 @@
   92 tests de parcours. Le calcul des charges réécrit a été comparé à l'ancien : 136 800 résultats identiques.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
-- 23/12 — Avec l'accord de Mewen : `validation` fusionnée dans `main`, dépôt rendu public, app en ligne sur
-  https://mewendany-netizen.github.io/biche-inshape/ (`.github/workflows/pages.yml`, lancé à la main).
+- 23/12 — Avec l'accord de Mewen : `validation` fusionnée dans `main`. Mise en ligne prête, pas encore faite : Mewen doit d'abord
+  rendre le dépôt public et choisir « GitHub Actions » dans Settings → Pages (Claude n'a pas le droit de changer ces réglages).
+  Ensuite : lancer `.github/workflows/pages.yml`. Adresse prévue : https://mewendany-netizen.github.io/biche-inshape/
   Avant : tout l'historique contrôlé, aucun mot de passe, e-mail, poids ou âge dedans.
 
 ## Choix pris (détails manquants)
