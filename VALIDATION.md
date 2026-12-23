@@ -17,6 +17,7 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P06 | Faire une séance avec approche, superset, planche, finisher, dropset | Va jusqu'au bout, toutes les séries comptées, question « gêne » posée | OK |
 | P07 | Repos : attendre, pause, passer | Passe tout seul à zéro ; la pause arrête le temps ; reste juste si le téléphone dort | OK |
 | P08 | Exercice en secondes, un côté puis l'autre | 3, 2, 1, côté droit, change de côté, côté gauche, suite toute seule | OK |
+| P44 | « Passer » un exercice ou un échauffement en secondes, à n'importe quel moment du chrono (demande du 23/12) | La suite arrive tout de suite, sans repos ; la série n'est pas comptée comme faite, l'exercice ne devient pas plus dur | OK |
 | P09 | Arrêter la séance (avant, pendant, pendant un chrono) | Confirmation aussitôt ; ce qui est fait est gardé ; rien de fait = pas comptée | OK |
 | P10 | Fermer l'app en pleine séance, la rouvrir | Même jour : reprise au même endroit ; autre jour : ce qui est fait est enregistré une fois | OK |
 | P11 | Remplacer un exercice (prise, mal, pas disponible) | Un autre exercice, mêmes séries ; « pas disponible » = plus jamais proposé | OK |
@@ -59,6 +60,7 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | OK |
 | P43 | Autres tailles de téléphone | Rien ne dépasse, bouton principal visible | OK |
 
+Depuis le 23/12 : 44 parcours, 100 tests, tous OK.
 Statuts après corrections (22/12) : 43 parcours OK sur 43, 92 tests. Avant : 12 KO.
 
 ## Premier passage (22/12, avant toute correction)

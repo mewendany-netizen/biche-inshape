@@ -157,6 +157,9 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     exercice du cahier des charges (jusqu'à 2 min). Durées affichées recalculées :
     celles du cahier des charges moins le repos gagné, arrondies à 5 min (exemples : Haut du corps 70 → 65 min, Poussée 70 → 60).
   - Séance test : la 1re série s'affiche « Test » au lieu de « À vide » (elle se fait à la charge la plus légère, 1 cran par exemple).
+  - « Passer » sur tous les chronos d'exercice et d'échauffement (avant, « 3, 2, 1 », pendant, « Change de côté »). Il saute la série
+    en cours, sans repos. Elle n'est pas comptée : si une série manque, l'exercice garde sa charge et sa durée.
+    Les échauffements sans chrono avaient déjà « Suivant », et les repos avaient déjà « Passer ».
   - Répétitions : inchangées (jusqu'à 20 pour bras, élévations, abductions). Limiter à 12 casserait la progression des petites charges.
 
 ## Problèmes restants
