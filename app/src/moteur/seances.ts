@@ -36,7 +36,7 @@ export interface Item {
 export interface Bloc {
   /** Clé stable de l'emplacement (sert aux remplacements et au suivi). */
   emplacement: string;
-  /** `exo` : un exercice ; `superset` : 1 série de chaque, sans pause, repos de 90 s après la paire. */
+  /** `exo` : un exercice ; `superset` : 1 série de chaque, sans pause, repos après la paire (le plus long des deux). */
   type: 'exo' | 'superset';
   /** `finisher` : finisher bras des semaines 3-8 (bouton « Passer », 2 répétitions en réserve). */
   role: 'principal' | 'finisher' | 'superset' | 'abdos';

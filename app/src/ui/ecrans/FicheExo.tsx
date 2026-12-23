@@ -1,5 +1,5 @@
 /** La fiche d'un exercice (maquette FicheExo). */
-import { exercice, regle } from '../../moteur/bibliotheque';
+import { exercice, regle, reposDe } from '../../moteur/bibliotheque';
 import { precedente, suivante } from '../../moteur/charges';
 import { etatDe } from '../../moteur/etat';
 import { reglageMachine } from '../../moteur/materiel';
@@ -57,7 +57,7 @@ export function FicheExo(p: { exo: string }) {
             <li>
               {e.series[0] === e.series[1] ? e.series[0] : `${e.series[0]} à ${e.series[1]}`} séries de {fourchette}
               {e.cote === 'jambe' ? ' par jambe' : e.cote === 'bras' ? ' par bras' : e.cote === 'cote' ? ' par côté' : ''}, repos{' '}
-              {minSec(e.repos)}.
+              {minSec(reposDe(e.id))}.
             </li>
             <li>Muscles : {e.muscles.map((x) => NOM_MUSCLE[x].toLowerCase()).join(', ')}.</li>
             {e.incontournable && <li>Incontournable ⭐ : il reste dans le programme.</li>}

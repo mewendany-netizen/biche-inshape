@@ -120,7 +120,7 @@ export function premiereEtapeExos(f: Film): Etape {
 
 /**
  * Après une série de l'exercice `k` : la série suivante (repos), l'autre exercice de la paire (superset : sans
- * pause, repos de 90 s après la paire), l'exercice suivant (repos), ou la fin.
+ * pause, repos après la paire), l'exercice suivant (repos), ou la fin.
  */
 export function suite(f: Film, k: number): Etape {
   const exos = f.preparee.exos;

@@ -1,5 +1,5 @@
 /** Préparer une séance (charges, séries) et l'enregistrer quand elle est finie. */
-import { exercice, regle } from './bibliotheque';
+import { regle, reposDe } from './bibliotheque';
 import { type Charge, chargeApproche, dropset, mesure, suivante } from './charges';
 import { type EntreeJournal, type EtatApp, type ExoJournal, etatDe } from './etat';
 import { type Avis, type Deroulement, type EtatExo, type Ressenti, cloturer, demarrer, estTermine } from './progression';
@@ -73,7 +73,7 @@ export function preparerItem(
     deroulement: d,
     approche,
     dropset: item.dropset && !d.calibrage ? dropset(derniere, r.equipement, app.materiel) : null,
-    repos: bloc.type === 'superset' ? 90 : exercice(item.exo).repos,
+    repos: bloc.type === 'superset' ? Math.max(...bloc.items.map((i) => reposDe(i.exo))) : reposDe(item.exo),
     sansAugmentation: der !== null && der <= ajouterJours(aujourdhui, -21),
   };
 }

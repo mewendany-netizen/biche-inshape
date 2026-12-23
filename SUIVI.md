@@ -151,6 +151,13 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
   - Anciens scripts Python de test (parcours, hors connexion, téléphone, essai, contrôles des dessins) retirés : les mêmes
     contrôles sont dans `app/e2e/`, lancés à chaque envoi.
 
+- Retours de Mewen (23/12, premiers essais) :
+  - Repos : 1 min 30 dès qu'un gros muscle travaille (fessiers, quadriceps, ischios, dos, pecs), 1 min pour les petits (épaules,
+    arrière d'épaule, biceps, triceps, abdos), jamais plus. Superset : le plus long des deux. Remplace les repos par
+    exercice du cahier des charges (jusqu'à 2 min). Les durées de séance affichées n'ont pas changé : séances un peu plus courtes.
+  - Séance test : la 1re série s'affiche « Test » au lieu de « À vide » (elle se fait à la charge la plus légère, 1 cran par exemple).
+  - Répétitions : inchangées (jusqu'à 20 pour bras, élévations, abductions). Limiter à 12 casserait la progression des petites charges.
+
 ## Problèmes restants
 
 - 6 détails cosmétiques, notés sans être corrigés comme demandé : `VALIDATION.md`, C1 à C6.

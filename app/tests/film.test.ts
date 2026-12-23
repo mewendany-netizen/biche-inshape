@@ -1,6 +1,6 @@
 /** L'enchaînement d'une séance, du premier écran au dernier. */
 import { describe, expect, it } from 'vitest';
-import { regle } from '../src/moteur/bibliotheque';
+import { regle, reposDe } from '../src/moteur/bibliotheque';
 import { dureeEstimee } from '../src/moteur/duree';
 import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import {
@@ -74,7 +74,7 @@ describe('Le petit film', () => {
     for (const x of a.journal[0]?.exos ?? []) expect(x.faites).toBe(x.prevues);
   });
 
-  it('superset : une série de chaque sans pause, puis 90 s de repos après la paire', () => {
+  it('superset : une série de chaque sans pause, puis un repos après la paire (le plus long des deux)', () => {
     const app = nouvelleApp(DEPART);
     const s = seance(14, 'tirage');
     const f = nouveauFilm(app, s, 14, DEPART, 0);
@@ -83,7 +83,7 @@ describe('Le petit film', () => {
     const [a, b] = paire as [number, number];
     const { etapes } = jouer(app, f);
     const series = etapes.map((e, i) => ({ e, i })).filter(({ e }) => e.t === 'serie' && (e.exo === a || e.exo === b));
-    // A, B, A, B… et le repos de 90 s seulement après B
+    // A, B, A, B… et le repos seulement après B
     const ordre = series.map(({ e }) => (e as { exo: number }).exo);
     const distincts = ordre.filter((x, i) => i === 0 || x !== ordre[i - 1]);
     expect(distincts.slice(0, 4)).toEqual([a, b, a, b]);
@@ -91,13 +91,14 @@ describe('Le petit film', () => {
       const suivante = etapes[i + 1];
       if ((e as { exo: number }).exo === a && suivante?.t !== 'question') expect(suivante?.t).toBe('serie');
     }
-    // Le repos qui suit une série de B (dans la paire) dure 90 s
+    // Le repos qui suit une série de B (dans la paire) dure le plus long des deux
     const repos = etapes.filter((e, i): e is Extract<Etape, { t: 'repos' }> => {
       const avant = etapes[i - 1];
       return e.t === 'repos' && avant !== undefined && (avant.t === 'serie' || avant.t === 'question') && avant.exo === b;
     });
     expect(repos.length).toBeGreaterThan(0);
-    expect(repos.every((r) => r.duree === 90)).toBe(true);
+    const attendu = Math.max(...[a, b].map((k) => reposDe(f.preparee.exos[k]!.item.exo)));
+    expect(repos.every((r) => r.duree === attendu)).toBe(true);
   });
 
   it('finisher bras : écran « Dernier effort ! 7 min », et « Passer » passe tout le finisher', () => {

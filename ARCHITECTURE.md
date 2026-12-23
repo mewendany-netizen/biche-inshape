@@ -170,6 +170,7 @@ tests/                                Les règles (vitest)
   programme.test.ts                   Séances et volumes de chaque semaine
   progression.test.ts                 Séance test, hausses, baisses, plateaux
   reel.ts                             Vérifie à part qu'une charge existe vraiment dans la salle
+  repos.test.ts                       Temps de repos : 1 min 30 ou 1 min selon le muscle
   rythme.test.ts                      Semaines faites, biche, reprise
   scenarios.ts                        Données de départ communes à tous les tests (jour 1, semaine 13, 12 mois…)
   seance-en-plus.test.ts              La séance en plus suit les règles de la semaine
@@ -214,4 +215,5 @@ Autour :
 - État d'un exercice jamais fait : `etatDe()` dans `moteur/etat.ts`. Un poids tapé au clavier : `ui/saisie.ts`.
 - Version des données et migrations : `stockage/donnees.ts`. Forme acceptée : `stockage/verification.ts`.
 - Séance allégée et réserve d'une semaine : `moteur/programme.ts` ; la séance en plus les reprend, sans les recalculer.
+- Temps de repos : `reposDe()` dans `moteur/bibliotheque.ts`, selon le muscle (90 s ou 60 s).
 - Les 3 consignes d'un exercice : son dessin (`illustrations/`). Le texte « i » : `ui/donnees/details.ts`.

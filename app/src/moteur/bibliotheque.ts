@@ -29,8 +29,6 @@ export interface Exercice {
   unite: 'reps' | 'secondes';
   /** Répétitions comptées par jambe, par bras ou par côté. */
   cote: 'aucun' | 'jambe' | 'bras' | 'cote';
-  /** Repos en secondes (borne haute quand la bibliothèque donne une plage). */
-  repos: number;
   /** ⭐ */
   incontournable: boolean;
   incrementLarge: boolean;
@@ -52,6 +50,13 @@ export function exercice(id: string): Exercice {
   const e = PAR_ID.get(id);
   if (!e) throw new Error(`exercice inconnu : ${id}`);
   return e;
+}
+
+const GROS_MUSCLES: readonly Muscle[] = ['fessiers', 'quadriceps', 'ischios', 'dos', 'pecs'];
+
+/** Repos en secondes : 1 min 30 dès qu'un gros muscle travaille, 1 min pour les petits (décision de Mewen, 23/12). */
+export function reposDe(id: string): number {
+  return exercice(id).muscles.some((m) => GROS_MUSCLES.includes(m)) ? 90 : 60;
 }
 
 export function existe(id: string): boolean {
