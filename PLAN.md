@@ -80,8 +80,8 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 - ✅ Service worker (`scripts/service-worker.mjs`) : tout fonctionne sans réseau ; une nouvelle version s'installe
   seule et sert dès la prochaine ouverture. Testé : app chargée une fois, puis ouverte sans réseau.
 - ✅ Écran allumé pendant la séance (Wake Lock, repris au retour dans l'app).
-- ✅ Configuration de l'hébergement (GitHub Pages) préparée dans `outils/github-pages.yml`, pas activée :
-  la mise en ligne attend l'accord de Mewen.
+- ✅ Configuration de l'hébergement (GitHub Pages) dans `.github/workflows/pages.yml`, lancée à la main.
+  Accord de Mewen le 23/12.
 
 ## Étape 5 — Tests d'affichage ✅
 
@@ -105,4 +105,5 @@ Code : `app/src/ui/` (Vite + Preact). Lancer : `npm run dev` ; construire : `npm
 
 - ✅ 43 parcours listés et testés un par un (`VALIDATION.md`, `app/e2e/`) ; bloquants et gênants corrigés.
 - ✅ Code rangé (`ARCHITECTURE.md`), linter et formateur, GitHub Actions à chaque envoi.
-- ⬜ Essai sur le téléphone de Mewen, puis mise en ligne : attendent son accord.
+- ✅ Fusion dans `main` et mise en ligne : accord de Mewen le 23/12.
+- ⬜ Essai sur le téléphone de Mewen.

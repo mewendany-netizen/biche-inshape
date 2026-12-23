@@ -1,7 +1,5 @@
-# Mise en ligne de l'app sur GitHub Pages — PRÉPARÉ, PAS ACTIVÉ.
-# Pour l'activer (avec l'accord de Mewen) : copier ce fichier dans .github/workflows/pages.yml,
-# puis dans GitHub : Settings → Pages → Source : « GitHub Actions ». L'app sera à
-# https://mewendany-netizen.github.io/biche-inshape/
+# Met l'app en ligne sur GitHub Pages : https://mewendany-netizen.github.io/biche-inshape/
+# Se lance à la main seulement (GitHub : Actions → « Mise en ligne de l'app » → Run workflow), avec l'accord de Mewen.
 # Seul le code de l'app est mis en ligne. Les données d'Yléna restent dans son téléphone.
 name: Mise en ligne de l'app
 on:

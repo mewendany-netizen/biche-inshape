@@ -204,7 +204,8 @@ Autour :
 | `app/*.config.*`, `tsconfig.json` | Vite, Playwright, ESLint, TypeScript. |
 | `app/public/` | Biche, icônes, manifest ; dessins copiés à la construction. |
 | `illustrations/` | Les 92 dessins. |
-| `outils/` | Ce qui fabrique les images de la biche, l'icône et les silhouettes ; mise en ligne préparée. |
+| `outils/` | Ce qui fabrique les images de la biche, l'icône et les silhouettes. |
+| `.github/workflows/` | Tests à chaque envoi (`tests.yml`) ; mise en ligne à la main (`pages.yml`). |
 | `maquettes/` | Référence visuelle des écrans. |
 
 ### Ce qui n'existe qu'à un seul endroit

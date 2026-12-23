@@ -31,6 +31,10 @@
   92 tests de parcours. Le calcul des charges réécrit a été comparé à l'ancien : 136 800 résultats identiques.
 - 22/12 — Branche de travail `suite-app` (partie de `main` à jour). Plus aucune fusion dans `main` sans l'accord de Mewen.
 
+- 23/12 — Avec l'accord de Mewen : `validation` fusionnée dans `main`, dépôt rendu public, app en ligne sur
+  https://mewendany-netizen.github.io/biche-inshape/ (`.github/workflows/pages.yml`, lancé à la main).
+  Avant : tout l'historique contrôlé, aucun mot de passe, e-mail, poids ou âge dedans.
+
 ## Choix pris (détails manquants)
 
 Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet Semaine type,
@@ -151,7 +155,7 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 
 - 6 détails cosmétiques, notés sans être corrigés comme demandé : `VALIDATION.md`, C1 à C6.
 - La branche `tmp-safari` reste sur GitHub (impossible à supprimer d'ici) : sans effet, à supprimer à la main.
-- Mise en ligne gratuite sur GitHub Pages : possible seulement si le dépôt devient public.
+- Le dépôt doit rester public : sinon GitHub Pages (gratuit) coupe la mise en ligne.
 
 ## Pas testable ici
 
