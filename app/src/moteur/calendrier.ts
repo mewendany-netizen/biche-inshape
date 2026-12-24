@@ -32,29 +32,31 @@ export function versAPlacer(seances: Seance[]): SeanceAPlacer[] {
   });
 }
 
-interface Pose {
+/** Une séance et son jour : 0 = lundi … 6 = dimanche ; négatif = semaine d'avant (-1 = dimanche). */
+export interface Pose {
   s: SeanceAPlacer;
   jour: number;
 }
 
-/** Les règles du calendrier sont-elles respectées entre ces séances (jours de la même semaine) ? */
-export function respecteLesRegles(poses: Pose[]): boolean {
-  for (let a = 0; a < poses.length; a++) {
-    for (let b = a + 1; b < poses.length; b++) {
-      const x = poses[a] as Pose;
-      const y = poses[b] as Pose;
-      const ecart = Math.abs(x.jour - y.jour);
-      if (x.s.fessiers && y.s.fessiers && ecart <= 1) return false;
-      if (x.s.bras && y.s.bras && ecart < 2) return false;
-      if (ecart === 0 && ((x.s.id === 'tirage' && y.s.id === 'poussee') || (x.s.id === 'poussee' && y.s.id === 'tirage'))) return false;
-    }
-  }
-  return true;
+function compatibles(x: Pose, y: Pose): boolean {
+  const ecart = Math.abs(x.jour - y.jour);
+  if (x.s.fessiers && y.s.fessiers && ecart <= 1) return false;
+  if (x.s.bras && y.s.bras && ecart < 2) return false;
+  return !(ecart === 0 && ((x.s.id === 'tirage' && y.s.id === 'poussee') || (x.s.id === 'poussee' && y.s.id === 'tirage')));
+}
+
+/**
+ * Les règles du calendrier sont-elles respectées entre ces séances, et avec celles déjà faites ? Les séances faites ne
+ * sont pas jugées entre elles : Yléna est libre, et ça ne doit pas empêcher de placer la suite.
+ */
+export function respecteLesRegles(poses: Pose[], faites: Pose[] = []): boolean {
+  return poses.every((x, k) => poses.slice(k + 1).every((y) => compatibles(x, y)) && faites.every((y) => compatibles(x, y)));
 }
 
 /**
  * Propose un jour pour chaque séance pas encore faite de la semaine.
  * `faites` : séances déjà faites cette semaine (elles restent à leur date) ; `aujourdhui` : rien n'est placé avant.
+ * `voisines` : autres séances déjà faites (semaine d'avant, séance en plus), qui comptent dans les règles.
  * Une séance par jour au plus. Renvoie `null` pour une séance qui ne trouve aucun jour (elle reste faisable
  * n'importe quel jour, l'app ne bloque jamais).
  */
@@ -64,9 +66,10 @@ export function placerSemaine(
   lundi: DateISO,
   faites: { id: IdSeance; date: DateISO }[],
   aujourdhui: DateISO,
+  voisines: Pose[] = [],
 ): Map<IdSeance, DateISO | null> {
   const debut = aujourdhui > lundi ? jourDeLaSemaine(aujourdhui) : 0;
-  const fixes: Pose[] = [];
+  const fixes: Pose[] = [...voisines];
   const prises = new Set<number>();
   for (const f of faites) {
     if (lundiDe(f.date) !== lundi) continue;
@@ -87,12 +90,12 @@ export function placerSemaine(
     return 0;
   };
   const evaluer = () => {
-    const poses: Pose[] = [...fixes];
+    const poses: Pose[] = [];
     restantes.forEach((s, k) => {
       const j = choix[k];
       if (j !== null && j !== undefined) poses.push({ s, jour: j });
     });
-    if (!respecteLesRegles(poses)) return;
+    if (!respecteLesRegles(poses, fixes)) return;
     const obligatoires = restantes.filter((s, k) => !s.facultative && choix[k] !== null).length;
     const toutes = restantes.filter((_, k) => choix[k] !== null).length;
     let desordre = 0;

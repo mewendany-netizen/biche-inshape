@@ -53,8 +53,10 @@ src/                                  L'app
     focus.ts                          Focus du jour : insister sur une zone sans casser les règles de repos
     materiel.ts                       Haltères, disques, barres, machines
     notes.ts                          Le poids et les notes
+    placement.ts                      Le jour de chaque séance de la semaine, replacé quand l'ordre change
     plan.ts                           La semaine telle qu'elle s'affiche : séances faites, prévues, manquées ; biche et citation du jour
     preparation.ts                    Préparer une séance (charges, séries) et l'enregistrer quand elle est finie
+    prevision.ts                      Les jours de salle des 4 prochaines semaines
     programme.ts                      Les séances prévues, semaine par semaine
     progression.ts                    Séance test, hausses, baisses, plateaux
     recap.ts                          « Mon corps » : muscles travaillés
@@ -168,6 +170,7 @@ tests/                                Les règles (vitest)
   details.test.ts                     Textes du bouton « i »
   film.test.ts                        L'enchaînement d'une séance, du premier écran au dernier
   passer.test.ts                      « Passer » un exercice en secondes : jamais bloquée, jamais compté comme fait
+  prevision.test.ts                   Jours prévus : jamais contraires aux règles, ils s'adaptent (500 personnes simulées)
   programme.test.ts                   Séances et volumes de chaque semaine
   progression.test.ts                 Séance test, hausses, baisses, plateaux
   reel.ts                             Vérifie à part qu'une charge existe vraiment dans la salle
@@ -218,5 +221,6 @@ Autour :
 - Version des données et migrations : `stockage/donnees.ts`. Forme acceptée : `stockage/verification.ts`.
 - Séance allégée et réserve d'une semaine : `moteur/programme.ts` ; la séance en plus les reprend, sans les recalculer.
 - Numéro de version : `package.json`, affiché en bas des Réglages.
+- Règles d'enchaînement des séances : `moteur/calendrier.ts` ; ce qui est fait et replacé : `moteur/placement.ts`.
 - Temps de repos : `reposDe()` dans `moteur/bibliotheque.ts`, selon le muscle (90 s ou 60 s) ; superset : le plus long des deux.
 - Les 3 consignes d'un exercice : son dessin (`illustrations/`). Le texte « i » : `ui/donnees/details.ts`.

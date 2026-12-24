@@ -160,10 +160,15 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
   - « Passer » sur tous les chronos d'exercice et d'échauffement (avant, « 3, 2, 1 », pendant, « Change de côté »). Il saute la série
     en cours, sans repos. Elle n'est pas comptée : si une série manque, l'exercice garde sa charge et sa durée.
     Les échauffements sans chrono avaient déjà « Suivant », et les repos avaient déjà « Passer ».
+  - Calendrier (24/12) : 4 semaines à venir en pointillés, « si tu gardes ce rythme ». L'app suppose faites les séances prévues, bonus
+    compris, et recalcule tout à chaque ouverture ; rien n'est enregistré. Pendant l'essai : l'essai, puis le vrai programme.
+    Séance faite un autre jour, ou en plus : ce qui reste bouge au plus près, sinon « À placer ».
   - Répétitions : inchangées (jusqu'à 20 pour bras, élévations, abductions). Limiter à 12 casserait la progression des petites charges.
 
 ## Versions
 
+- **1.2.0** (24/12, pas encore en ligne : attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; les séances prévues se
+  replacent toutes seules quand l'ordre change, et les règles de repos comptent aussi d'une semaine à l'autre. Format des données inchangé.
 - **1.1.0** (23/12) : série « Test », repos de 1 min 30 au plus, durées recalculées, « Passer » sur tous les chronos, numéro de version
   affiché en bas des Réglages. Mise à jour essayée pour de vrai depuis la 1.0.0 : données et séance en cours gardées.
 - **1.0.0** (23/12, commit 72eedff) : première mise en ligne.

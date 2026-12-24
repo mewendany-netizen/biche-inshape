@@ -1,5 +1,5 @@
 /** La semaine : calendrier, séance manquée, bilan, focus, séance en plus. */
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 import { nouvelleApp } from '../src/moteur/etat';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { ecrireFichier } from '../src/stockage/donnees';
@@ -211,4 +211,41 @@ test('P17 · la durée affichée est la même sur l’accueil, dans le calendrie
   await expect(page.getByText("Aujourd'hui · ≈ 45 min")).toBeVisible();
   await page.getByText('Mer 16 · Haut du corps').click();
   await expect(page.getByText('≈ 45 min')).toBeVisible();
+});
+
+/** Les jours en pointillés du calendrier, du mois affiché et du suivant. */
+async function joursPrevusPlusTard(page: Page): Promise<string[]> {
+  const jours = page.getByRole('img', { name: /séance prévue si tu gardes ce rythme/ });
+  await expect(page.getByRole('heading', { name: 'Calendrier' })).toBeVisible();
+  const lire = () => jours.evaluateAll((l) => l.map((x) => x.getAttribute('aria-label')!.split(' :')[0]!));
+  const res = await lire();
+  await bouton(page, 'Mois suivant').click();
+  return [...res, ...(await lire())];
+}
+
+test("P45 · calendrier : les 4 prochaines semaines, et elles suivent les jours de salle et l'ordre des séances", async ({ page }) => {
+  const erreurs = ecouterErreurs(page);
+  await ouvrir(page, scenario('semaine-2-mercredi')); // mercredi 16 décembre, semaine 2
+  await page.getByText('Tout voir').click();
+  await expect(page.getByText('Si tu gardes ce rythme')).toBeVisible();
+  for (const n of [3, 4]) await expect(page.getByLabel(`Semaine ${n} du programme`)).toBeVisible();
+  const avant = await joursPrevusPlusTard(page);
+  expect(avant).toEqual([21, 23, 25, 28, 30, 1, 4, 6, 8, 11, 13, 15].map((j) => expect.stringMatching(new RegExp(`\\D${j}\\D`))));
+  // Mardi, jeudi, samedi à la place : toutes les semaines à venir bougent
+  await bouton(page, 'Retour').click();
+  await bouton(page, 'Réglages').click();
+  for (const j of ['lundi', 'mercredi', 'vendredi', 'jeudi']) await bouton(page, j).click();
+  await bouton(page, 'Retour').click();
+  await page.getByText('Tout voir').click();
+  const apres = await joursPrevusPlusTard(page);
+  expect(apres.map((j) => j.slice(0, 3))).toEqual(Array.from({ length: 4 }, () => ['Mar', 'Jeu', 'Sam']).flat());
+  expect(erreurs).toEqual([]);
+});
+
+test("P45 · semaine d'essai : les séances de l'essai, puis le vrai programme à partir de sa date", async ({ page }) => {
+  await ouvrir(page, scenario('essai-en-cours')); // mercredi 2 décembre, vrai départ le 7
+  await bouton(page, 'Calendrier').click();
+  const l = await joursPrevusPlusTard(page);
+  expect(l[0]).toMatch(/\D7\D/);
+  expect(l).toHaveLength(11); // semaine 1 : 2 séances, puis 3 par semaine
 });

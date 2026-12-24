@@ -28,6 +28,7 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P15 | Jour de repos : voir la prochaine séance, la faire maintenant | Séance démarrée, avec un avertissement si jour déconseillé | OK |
 | P16 | Séance manquée : Oui, Non | Oui = décalée ; Non = sautée ; la question ne revient pas | OK |
 | P17 | Calendrier : mois, séance passée, séance prévue | Toutes les séances faites sont consultables, même deux le même jour | OK |
+| P45 | Calendrier : les 4 prochaines semaines (demande du 24/12) | Jours prévus en pointillés, toujours conformes aux règles ; ils bougent si les jours de salle, l'ordre ou la formule changent | OK |
 | P18 | Séance en plus | Séance de la zone choisie, comptée dans la semaine | OK |
 | P19 | Focus du jour | Séance changée comme annoncé, visible aussi dans le détail de la séance | OK |
 | P20 | Ma biche | Palier du jour, paliers atteints visibles, la suite cachée | OK |
@@ -98,6 +99,8 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | corrigé |
 | G10 | P18 | Semaine 13 et semaine de reprise : la séance en plus n'était pas allégée comme les autres (en semaine 13, charges pleines ; réserve fausse dans les deux). Trouvé pendant le rangement. | corrigé |
 | G11 | P18 | Séance en plus avec superset : la durée affichée comptait deux repos par paire au lieu d'un (jusqu'à 11 min de trop). Trouvé grâce à la question de Mewen, avant la mise en ligne. | corrigé |
+| G12 | P16 | Une séance faite un autre jour que prévu (ou en plus) ne faisait pas bouger la suite : bras proposés deux jours de suite. | corrigé |
+| G13 | P16 | Les règles ne regardaient pas la semaine d'avant : fessiers possibles le dimanche puis le lundi. | corrigé |
 
 ### Cosmétiques (notés, pas corrigés)
 
