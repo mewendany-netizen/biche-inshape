@@ -103,6 +103,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G11 | P18 | Séance en plus avec superset : la durée affichée comptait deux repos par paire au lieu d'un (jusqu'à 11 min de trop). Trouvé grâce à la question de Mewen, avant la mise en ligne. | corrigé |
 | G12 | P16 | Une séance faite un autre jour que prévu (ou en plus) ne faisait pas bouger la suite : bras proposés deux jours de suite. | corrigé |
 | G13 | P16 | Les règles ne regardaient pas la semaine d'avant : fessiers possibles le dimanche puis le lundi. | corrigé |
+| G14 | P11 | Après « Passer cet exercice » : l'exercice suivant perdait ses séries d'approche, le finisher son écran, et l'essai de traction n'était pas proposé. Trouvé à la relecture du 24/12. | corrigé |
 
 ### Cosmétiques (notés, pas corrigés)
 

@@ -15,6 +15,7 @@ import {
   etapesEchauffement,
   exosFaits,
   nouveauFilm,
+  passerExo,
   passerFinisher,
   remplacerDansFilm,
   repondre,
@@ -199,6 +200,49 @@ describe('Le petit film', () => {
     const fin = jouer(app, nouveauFilm(app, { ...s, id: 'en-plus' }, 1, '2026-12-08', 0, { enPlus: true })).film;
     const a = enregistrerFilm(app, { ...fin, ressenti: 'facile' });
     expect(a.journal[0]?.enPlus).toBe(true);
+  });
+});
+
+describe('« Passer cet exercice » (aucun remplaçant possible)', () => {
+  const app = nouvelleApp(DEPART);
+  const passe = (s: Seance, semaine: number, k: number) => {
+    const f = nouveauFilm(app, s, semaine, '2026-12-21', 0);
+    return passerExo({ ...f, etape: { t: 'serie', exo: k } }, k);
+  };
+  it("l'exercice suivant garde ses séries d'approche", () => {
+    // le hip thrust calibré : une série d'approche l'attend après le RDL
+    const e = nouvelEtat(regle('hip-thrust-barre', 5), app.materiel);
+    const pret = {
+      ...app,
+      etats: { 'hip-thrust-barre': { ...e, phase: { nom: 'normal' as const }, charge: { ...e.charge, parCote: 10000 } as never } },
+    };
+    const f = nouveauFilm(pret, seance(5, 'fessiers-a'), 5, '2027-01-04', 0);
+    expect(f.preparee.exos[1]?.approche.length).toBeGreaterThan(0);
+    expect(passerExo({ ...f, etape: { t: 'serie', exo: 0 } }, 0).etape).toEqual({ t: 'approche', exo: 1, i: 0 });
+  });
+  it('le finisher garde son écran « Dernier effort ! »', () => {
+    const s = seance(3, 'fessiers-a');
+    expect(passe(s, 3, 3).etape).toEqual({ t: 'finisher', exo: 4 });
+  });
+  it("dernier exercice passé : l'essai de traction prévu est proposé", () => {
+    const f = nouveauFilm(app, { ...seance(15, 'tirage'), essaiTractionSansAide: true }, 15, '2027-03-15', 0);
+    const dernier = f.preparee.exos.length - 1;
+    const reste = { ...f, passes: f.passes.map((_, j) => j !== dernier) };
+    expect(passerExo(reste, dernier).etape).toEqual({ t: 'essai-traction' });
+  });
+  it('leg extension passé en dernier : fin de séance', () => {
+    const s = seance(4, 'fessiers-a');
+    const f = nouveauFilm(app, s, 4, '2026-12-28', 0);
+    const dernier = f.preparee.exos.length - 1;
+    expect(f.preparee.exos[dernier]?.item.exo).toBe('leg-extension');
+    expect(passerExo({ ...f, passes: f.passes.map((_, j) => j !== dernier) }, dernier).etape).toEqual({ t: 'fin' });
+  });
+  it('finisher passé en semaine 4 : le leg extension arrive quand même', () => {
+    const f = nouveauFilm(app, seance(4, 'fessiers-a'), 4, '2026-12-28', 0);
+    const k = f.preparee.exos.findIndex((x) => x.item.exo === 'curl-pupitre-haltere');
+    const g = passerFinisher({ ...f, passes: f.passes.map((_, j) => j < k), etape: { t: 'finisher', exo: k } });
+    const apres = g.etape.t === 'repos' ? g.etape.apres : g.etape;
+    expect(apres).toEqual({ t: 'serie', exo: f.preparee.exos.length - 1 });
   });
 });
 
