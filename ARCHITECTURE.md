@@ -1,34 +1,6 @@
 # Biche InShape — architecture
 
-## 1. Avant la réorganisation (22/12)
-
-### Rôle des dossiers
-
-| Dossier | Rôle |
-| --- | --- |
-| `app/src/moteur/` | Les règles du programme : charges, progression, séances, calendrier. Aucun affichage. |
-| `app/src/stockage/` | Lire et écrire les données du téléphone, exporter, importer. |
-| `app/src/ui/` | Les écrans (Preact). |
-| `app/tests/` | Tests des règles. `app/e2e/` : tests des parcours. `app/tests-visuels/` : captures, et anciens scripts Python. |
-| `app/scripts/` | Construction (dessins copiés, service worker) et aperçus. |
-| `illustrations/` | Les 95 dessins. `outils/` : scripts qui fabriquent les images. `maquettes/` : référence visuelle. |
-
-### Problèmes
-
-- **Dépendance à l'envers** : le stockage lit un fichier de l'interface (`film.ts`), qui est en fait une règle métier.
-- **Fourre-tout** : `ui/ecrans/Seance.tsx` (830 lignes, 9 écrans), `ui/ecrans/Reglages.tsx` (3 écrans), `moteur/actions.ts`
-  (430 lignes, 8 sujets), `moteur/app.ts` (état, semaine, séance, récap), `ui/logique.ts` (durées, textes, couleurs, récap).
-- **Logique mal rangée** : la semaine d'essai (règle) est dans `stockage/` ; le récap « Mon corps » et la durée d'une séance
-  (règles) sont dans `ui/` ; la mémoire du téléphone (`memo.ts`) est dans `ui/` ; des écrans importent d'autres écrans.
-- **Doublons** : noms des séances (2 fois), « les séances de la semaine » filtrées à la main (6 fois), lecture d'un poids
-  tapé (2 fois), liste des 3 consignes (2 fois), état d'un exercice par défaut (4 fois), répétitions en réserve (2 fois).
-- **Noms trompeurs** : `moteur/app.ts` et `ui/App.tsx` ; `actions.ts` ; `logique.ts` ; trois « contexte » différents.
-- **Code mort** : `JOURS_COURTS_LISTE` ; `moteur/index.ts` (utilisé par les tests seulement).
-- **Tests en double** : 4 scripts Python refont ce que font les tests de `e2e/`. Les contrôles des dessins (`check.py`,
-  `check_floor.py`) affichent les problèmes mais n'échouent jamais.
-- Dépendances circulaires : aucune.
-
-## 2. La structure (en place depuis le 22/12)
+## La structure
 
 Trois parties, qui dépendent toujours dans le même sens : **`ui` → `stockage` → `moteur`**. Le moteur ne connaît ni l'écran ni
 le téléphone. Seul `App.tsx` ouvre les écrans ; un écran n'en importe jamais un autre. ESLint bloque ces erreurs.
@@ -224,4 +196,9 @@ Autour :
 - Numéro de version : `package.json`, affiché en bas des Réglages.
 - Règles d'enchaînement des séances : `moteur/calendrier.ts` ; ce qui est fait et replacé : `moteur/placement.ts`.
 - Temps de repos : `reposDe()` dans `moteur/bibliotheque.ts`, selon le muscle (90 s ou 60 s) ; superset : le plus long des deux.
+- Zones et priorités : `PRIORITE_ZONES` et `ZONES` dans `moteur/bibliotheque.ts`. « Jambes » n'a pas de priorité : elle ne compte ni
+  dans les fessiers, ni dans le rattrapage, le bilan, le focus ou les séances en plus.
+- Fourchette d'un exercice selon la semaine : `regle()` dans `moteur/bibliotheque.ts`. Ses textes (« 2 séries de 8 à 12 répétitions par
+  jambe », « Par jambe ») et le conseil en cas de douleur : `ui/textes.ts`.
+- Nombre d'exercices affiché : compté dans `moteur/exercices.ts`, jamais écrit à la main dans un écran.
 - Les 3 consignes d'un exercice : son dessin (`illustrations/`). Le texte « i » : `ui/donnees/details.ts`.

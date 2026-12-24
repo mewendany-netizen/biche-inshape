@@ -30,4 +30,5 @@ GitHub relance ces tests à chaque envoi (`.github/workflows/tests.yml`), dans C
 - `app/` : l'app (voir `app/README.md`). `illustrations/` : les 95 dessins animés. `outils/` : ce qui fabrique les images.
 - `maquettes/` : la référence visuelle des écrans.
 - `ARCHITECTURE.md` : comment le code est rangé.
+- `MODIFICATIONS.md` : chaque demande de Mewen, ses conséquences et ses tests.
 - `VALIDATION.md` : les parcours testés et les problèmes trouvés. `PLAN.md`, `SUIVI.md` : le plan et le journal.

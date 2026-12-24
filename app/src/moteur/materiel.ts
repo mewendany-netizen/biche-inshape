@@ -12,7 +12,7 @@ export type Grammes = number;
 /** Tailles possibles du plus petit disque de la salle. */
 export type TailleDisque = 1250 | 2500 | 5000;
 
-export type TypeMachine = 'crans' | 'disques';
+type TypeMachine = 'crans' | 'disques';
 
 export interface ReglageMachine {
   type: TypeMachine;
@@ -32,7 +32,7 @@ export interface Materiel {
 }
 
 /** « Mes haltères » par défaut : 1 à 10 kg de 1 en 1, puis 12, 14 et 16 kg. */
-export const HALTERES_DEFAUT: readonly Grammes[] = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000, 16000];
+const HALTERES_DEFAUT: readonly Grammes[] = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000, 16000];
 
 /** Valeurs par défaut des barres. */
 export const BARRE_DROITE_DEFAUT: Grammes = 20000;

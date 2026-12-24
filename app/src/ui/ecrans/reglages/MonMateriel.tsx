@@ -18,7 +18,7 @@ import { useCtx } from '../../contexte';
 import { lireKg } from '../../saisie';
 
 /** Les machines de la bibliothèque, avec les exercices qui s'en servent. */
-export function machinesDeLaBibliotheque(): { id: string; exos: string[] }[] {
+function machinesDeLaBibliotheque(): { id: string; exos: string[] }[] {
   const res = new Map<string, string[]>();
   for (const e of EXERCICES)
     if (e.equipement.type === 'machine') res.set(e.equipement.machine, [...(res.get(e.equipement.machine) ?? []), e.nom]);

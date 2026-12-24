@@ -51,7 +51,7 @@ const MUSCLES: Muscle[] = [
 ];
 
 /** Séries prévues par muscle dans les séances du plan de la semaine (hors séances facultatives). */
-export function seriesPrevuesParMuscle(seances: Seance[]): Partial<Record<Muscle, number>> {
+function seriesPrevuesParMuscle(seances: Seance[]): Partial<Record<Muscle, number>> {
   const res: Partial<Record<Muscle, number>> = {};
   for (const s of seances) {
     if (s.facultative) continue;

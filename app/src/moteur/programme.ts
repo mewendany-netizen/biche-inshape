@@ -25,12 +25,12 @@ function seul(emplacement: string, i: Item, role: Bloc['role'] = 'principal'): B
   return { emplacement, type: 'exo', role, items: [i] };
 }
 
-export function paire(emplacement: string, a: Item, b: Item, role: Bloc['role'] = 'superset'): Bloc {
+function paire(emplacement: string, a: Item, b: Item, role: Bloc['role'] = 'superset'): Bloc {
   return { emplacement, type: 'superset', role, items: [a, b] };
 }
 
 /** Bloc du cycle 2 : 1, 2 ou 3 (semaines 14-17, 18-21, 22-25). */
-export function blocCycle2(semaine: number): 1 | 2 | 3 {
+function blocCycle2(semaine: number): 1 | 2 | 3 {
   return semaine <= 17 ? 1 : semaine <= 21 ? 2 : 3;
 }
 
@@ -270,7 +270,7 @@ function seance(id: IdSeance, jour: Jour, blocs: Bloc[], s: number, o: Partial<S
 }
 
 /** Formule réellement appliquée : 3 séances jusqu'à la semaine 13, puis le choix d'Yléna. */
-export function formuleEffective(semaine: number, choix: Formule): Formule {
+function formuleEffective(semaine: number, choix: Formule): Formule {
   return semaine <= 13 ? 3 : choix;
 }
 

@@ -113,7 +113,7 @@ function finDeSeance(f: Film): Etape {
 }
 
 /** Le premier exercice pas fini, à partir du début (après l'échauffement). */
-export function premiereEtapeExos(f: Film): Etape {
+function premiereEtapeExos(f: Film): Etape {
   const k = f.preparee.exos.findIndex((_, j) => !fini(f, j));
   return k < 0 ? finDeSeance(f) : debutExo(f, k);
 }
@@ -122,7 +122,7 @@ export function premiereEtapeExos(f: Film): Etape {
  * Après une série de l'exercice `k` : la série suivante (repos), l'autre exercice de la paire (superset : sans
  * pause, repos après la paire), l'exercice suivant (repos), ou la fin.
  */
-export function suite(f: Film, k: number): Etape {
+function suite(f: Film, k: number): Etape {
   const exos = f.preparee.exos;
   const x = exos[k];
   if (!x) return finDeSeance(f);
@@ -194,7 +194,7 @@ export function dropsetFait(f: Film): Film {
   return { ...f, etape: suite(f, e.exo) };
 }
 
-export function regleDe(f: Film, k: number) {
+function regleDe(f: Film, k: number) {
   const x = f.preparee.exos[k];
   if (!x) throw new Error('exercice absent');
   return regle(x.item.exo, f.preparee.semaine);

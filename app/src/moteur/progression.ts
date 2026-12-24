@@ -45,7 +45,7 @@ export interface RegleExo {
   grosExo: boolean;
 }
 
-export type Phase =
+type Phase =
   /** Séance test à faire. `prochaine` : charge de reprise quand le calibrage continue (« 5 ou plus » à la fin). */
   | { nom: 'calibrage'; prochaine: Charge | null }
   /** Progression double ordinaire. */
@@ -117,7 +117,7 @@ export interface Retour {
   sansAugmentation?: boolean;
 }
 
-export const REPS_MINIMUM = 6;
+const REPS_MINIMUM = 6;
 
 function increment(r: RegleExo): number {
   if (r.unite === 'secondes') return 5;
@@ -152,7 +152,7 @@ export function nouvelEtat(r: RegleExo, m: Materiel): EtatExo {
 }
 
 /** Charge allégée de 10 % (garde-fou des petites charges), ou répétitions −2 si la baisse est impossible. */
-export function allegee(c: Charge, cible: number, r: RegleExo, m: Materiel): { charge: Charge; cible: number } {
+function allegee(c: Charge, cible: number, r: RegleExo, m: Materiel): { charge: Charge; cible: number } {
   const b = baisserPourcent(c, 10, r.equipement, m, true);
   if (b !== null) return { charge: b, cible };
   return { charge: c, cible: moinsDeux(cible, r) };

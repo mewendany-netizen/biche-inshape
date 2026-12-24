@@ -6,7 +6,7 @@ import { estDate, verifierEtat } from './verification';
 /** Version actuelle du format des données. À augmenter à chaque changement de forme, avec sa migration. */
 export const VERSION_DONNEES = 1;
 
-export interface Fichier {
+interface Fichier {
   app: 'biche-inshape';
   version: number;
   /** Date et heure de l'enregistrement (ISO). */
@@ -71,7 +71,7 @@ export function ecrireFichier(etat: EtatApp, maintenant: Date = new Date()): str
 }
 
 /** Nom du fichier exporté : « biche-inshape-sauvegarde-2027-01-04.json ». */
-export function nomExport(aujourdhui: string): string {
+function nomExport(aujourdhui: string): string {
   return `biche-inshape-sauvegarde-${aujourdhui}.json`;
 }
 

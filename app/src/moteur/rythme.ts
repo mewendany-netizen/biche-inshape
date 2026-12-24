@@ -43,9 +43,9 @@ export function departParDefaut(aujourdhui: DateISO): DateISO {
   return j === 0 ? aujourdhui : ajouterJours(aujourdhui, 7 - j);
 }
 
-export const SEMAINES_DU_PROGRAMME = 25;
+const SEMAINES_DU_PROGRAMME = 25;
 
-export type StatutSemaine =
+type StatutSemaine =
   /** Au moins une séance : la semaine compte. */
   | 'comptee'
   /** Aucune séance : la même semaine du programme sera reprise. */

@@ -1,5 +1,5 @@
 /** Textes courts communs aux écrans : noms, durées, répétitions. */
-import { type Muscle, type Zone, exercice } from '../moteur/bibliotheque';
+import { type Exercice, type Muscle, type Zone, exercice } from '../moteur/bibliotheque';
 import { type Recap } from '../moteur/recap';
 
 export const NOM_ZONE_COURT: Record<Zone, string> = {
@@ -44,14 +44,27 @@ export function texteDureeReelle(min: number): string {
   return `${Math.floor(t / 60)} h ${String(t % 60).padStart(2, '0')}`;
 }
 
+const PAR_COTE: Record<Exercice['cote'], string> = { aucun: '', jambe: ' par jambe', bras: ' par bras', cote: ' par côté' };
+
 /** « 10 reps », « 10 par jambe », « 30 s », « 12 par bras ». */
 export function texteCible(exo: string, cible: number): string {
   const e = exercice(exo);
-  if (e.unite === 'secondes') return e.cote === 'cote' ? `${cible} s par côté` : `${cible} s`;
-  if (e.cote === 'jambe') return `${cible} par jambe`;
-  if (e.cote === 'bras') return `${cible} par bras`;
-  if (e.cote === 'cote') return `${cible} par côté`;
-  return `${cible} reps`;
+  if (e.unite === 'secondes') return `${cible} s${PAR_COTE[e.cote]}`;
+  return `${cible}${PAR_COTE[e.cote] || ' reps'}`;
+}
+
+/** « 2 séries de 8 à 12 répétitions par jambe », « 2 séries de 20 à 40 s par côté ». */
+export function texteSeries(exo: string, series: string): string {
+  const e = exercice(exo);
+  return `${series} séries de ${e.bas} à ${e.haut} ${e.unite === 'secondes' ? 's' : 'répétitions'}${PAR_COTE[e.cote]}`;
+}
+
+/** Titre de la tuile des répétitions : « Reps », « Par jambe », « Durée ». */
+export function titreCible(exo: string): string {
+  const e = exercice(exo);
+  const cote = PAR_COTE[e.cote].trim();
+  if (cote) return cote.charAt(0).toUpperCase() + cote.slice(1);
+  return e.unite === 'secondes' ? 'Durée' : 'Reps';
 }
 
 /** Valeur courte de la tuile « Reps » : « 11 », « 30 s ». */

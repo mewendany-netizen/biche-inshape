@@ -71,10 +71,6 @@ export function reposDe(...ids: string[]): number {
   return ids.some((id) => exercice(id).muscles.some((m) => GROS_MUSCLES.includes(m))) ? 90 : 60;
 }
 
-export function existe(id: string): boolean {
-  return PAR_ID.has(id);
-}
-
 /**
  * Règle de progression d'un exercice pour une semaine du programme.
  * Dos et pecs : 10-12 en semaines 1-2, puis la fourchette de la bibliothèque (8-12).

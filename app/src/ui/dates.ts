@@ -67,7 +67,7 @@ export function moisAnnee(a: number, m: number): string {
 export const INITIALES_JOURS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 
 /** Date du jour du téléphone (heure locale). */
-export function dateLocale(maintenant: Date = new Date()): DateISO {
+function dateLocale(maintenant: Date = new Date()): DateISO {
   const a = maintenant.getFullYear();
   const m = String(maintenant.getMonth() + 1).padStart(2, '0');
   const j = String(maintenant.getDate()).padStart(2, '0');

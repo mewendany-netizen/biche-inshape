@@ -6,7 +6,7 @@ import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe, numeroCitation, p
 import type { IdSeance, Seance } from './seances';
 import { seancesDeLaSemaine, semaineDuProgramme } from './semaine';
 
-export type StatutPlan = 'faite' | 'aujourdhui' | 'a-venir' | 'manquee' | 'sautee' | 'a-placer';
+type StatutPlan = 'faite' | 'aujourdhui' | 'a-venir' | 'manquee' | 'sautee' | 'a-placer';
 
 export interface SeancePlanifiee {
   seance: Seance;

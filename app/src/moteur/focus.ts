@@ -11,7 +11,7 @@ import { seancesDeReference, semaineDuProgramme } from './semaine';
 
 const rang = (z: Zone) => PRIORITE_ZONES.indexOf(z);
 
-export const items = (x: Seance) => x.blocs.flatMap((b) => b.items);
+const items = (x: Seance) => x.blocs.flatMap((b) => b.items);
 
 const copie = (x: Seance): Seance => ({
   ...x,
