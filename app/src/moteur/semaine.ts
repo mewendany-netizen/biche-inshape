@@ -33,7 +33,7 @@ function toutesLesSeries(x: ExoJournal, f: (s: { charge: Charge; cible: number }
  * Critères : planche lestée et traction sans aide à tout moment ; rowing barre, développé couché barre et
  * roll-out décidés au début du bloc 3 (les exos restent fixes pendant tout un bloc).
  */
-export function criteres(app: EtatApp, aujourdhui: DateISO): Criteres {
+function criteres(app: EtatApp, aujourdhui: DateISO): Criteres {
   const chrono = chronologie(app.depart, datesDesSeances(app), aujourdhui);
   const debutBloc3 = chrono.find((s) => s.semaineProgramme >= 22)?.lundi ?? null;
   const g = (c: Charge) => (c.type === 'halteres' ? c.g : 0);

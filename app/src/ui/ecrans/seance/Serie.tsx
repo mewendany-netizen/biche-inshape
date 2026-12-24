@@ -20,7 +20,7 @@ import { BoutonPrincipal, BoutonSecondaire, Consignes, LienDiscret } from '../..
 import { Icone } from '../../icones';
 import { useCtx } from '../../contexte';
 import { ZoneDessin, consignes } from '../../images';
-import { valeurCible } from '../../textes';
+import { titreCible, valeurCible } from '../../textes';
 import { EtapeChronometree } from './EtapeChronometree';
 import { FeuilleInfos } from './FeuilleInfos';
 import { FeuilleRemplacer } from './FeuilleRemplacer';
@@ -101,19 +101,7 @@ export function Serie({ film, aller, haut, feuilleQuitter }: PropsEtape) {
         </div>
         <Tuiles
           charge={charge(s.charge)}
-          titreReps={
-            chrono
-              ? ex.cote === 'cote'
-                ? 'Par côté'
-                : 'Durée'
-              : ex.cote === 'jambe'
-                ? 'Par jambe'
-                : ex.cote === 'bras'
-                  ? 'Par bras'
-                  : ex.cote === 'cote'
-                    ? 'Par côté'
-                    : 'Reps'
-          }
+          titreReps={titreCible(x.item.exo)}
           reps={valeurCible(x.item.exo, s.cible)}
           titreSerie="Série"
           serie={texteSerie(film, k)}
@@ -131,7 +119,9 @@ export function Serie({ film, aller, haut, feuilleQuitter }: PropsEtape) {
           <LienDiscret onClick={() => corriger(jeNaiPasPlusFin(app, true, film.date))}>Je n'ai pas d'élastique plus fin</LienDiscret>
         )}
       </div>
-      {infos && <FeuilleInfos x={x} reserve={film.preparee.seance.reserve} onFermer={() => setInfos(false)} />}
+      {infos && (
+        <FeuilleInfos x={x} semaine={film.preparee.semaine} reserve={film.preparee.seance.reserve} onFermer={() => setInfos(false)} />
+      )}
       {remplacer && <FeuilleRemplacer film={film} k={k} aller={aller} onFermer={() => setRemplacer(false)} />}
     </EtapeChronometree>
   );

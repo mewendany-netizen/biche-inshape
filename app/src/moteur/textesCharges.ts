@@ -4,7 +4,7 @@
  */
 import { categoriePas, suivante, type Charge } from './charges';
 import { MACHINE_PRESSE, poidsBarre, type Grammes, type Materiel } from './materiel';
-import { type EtatExo, type RegleExo } from './progression';
+import { type EtatExo, type RegleExo, plafondDepassement } from './progression';
 
 /** 2500 → « 2,5 kg », 1250 → « 1,25 kg », 20000 → « 20 kg ». Jamais d'arrondi caché. */
 export function kg(g: Grammes): string {
@@ -62,6 +62,6 @@ export function texteProchaineHausse(r: RegleExo, e: EtatExo, m: Materiel): stri
     return `Montée en cours vers ${texteCharge(e.phase.nouvelle, m)}, série par série.`;
   const cat = categoriePas(e.charge, n, m);
   if (cat === 'gros') return `Prochaine hausse : ${t}, après ${r.haut} répétitions, série par série.`;
-  if (cat === 'moyen') return `Prochaine hausse : ${t}, après ${r.haut + (r.depassementLarge ? 5 : 3)} répétitions.`;
+  if (cat === 'moyen') return `Prochaine hausse : ${t}, après ${plafondDepassement(r)} répétitions.`;
   return `Prochaine hausse : ${t}, après ${r.haut} répétitions.`;
 }

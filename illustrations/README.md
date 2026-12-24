@@ -1,6 +1,6 @@
 # Dessins des exercices
 
-92 dessins animés : les 76 exercices de la bibliothèque, 2 variantes lestées et les 14 mouvements d'échauffement.
+95 dessins animés : les 79 exercices de la bibliothèque, 2 variantes lestées et les 14 mouvements d'échauffement.
 
 - `rig.js` : le moteur de dessin commun (vue de profil, de face, de dos), le matériel, les repères et le tempo des animations.
 - `exos-lot1.js` à `exos-lot7.js` : un fichier par lot. Chaque exercice a son identifiant, son nom officiel (onglet Consignes du cahier des charges), ses 3 consignes, son tempo et son dessin.

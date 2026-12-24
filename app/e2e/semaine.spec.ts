@@ -1,5 +1,5 @@
 /** La semaine : calendrier, séance manquée, bilan, focus, séance en plus. */
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 import { nouvelleApp } from '../src/moteur/etat';
 import { seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { ecrireFichier } from '../src/stockage/donnees';
@@ -211,4 +211,100 @@ test('P17 · la durée affichée est la même sur l’accueil, dans le calendrie
   await expect(page.getByText("Aujourd'hui · ≈ 45 min")).toBeVisible();
   await page.getByText('Mer 16 · Haut du corps').click();
   await expect(page.getByText('≈ 45 min')).toBeVisible();
+});
+
+/** Les jours en pointillés du calendrier, du mois affiché et du suivant. */
+async function joursPrevusPlusTard(page: Page): Promise<string[]> {
+  const jours = page.getByRole('img', { name: /séance prévue si tu gardes ce rythme/ });
+  await expect(page.getByRole('heading', { name: 'Calendrier' })).toBeVisible();
+  const lire = () => jours.evaluateAll((l) => l.map((x) => x.getAttribute('aria-label')!.split(' :')[0]!));
+  const res = await lire();
+  await bouton(page, 'Mois suivant').click();
+  return [...res, ...(await lire())];
+}
+
+test("P45 · calendrier : les 4 prochaines semaines, et elles suivent les jours de salle et l'ordre des séances", async ({ page }) => {
+  const erreurs = ecouterErreurs(page);
+  await ouvrir(page, scenario('semaine-2-mercredi')); // mercredi 16 décembre, semaine 2
+  await page.getByText('Tout voir').click();
+  await expect(page.getByText('Si tu gardes ce rythme')).toBeVisible();
+  for (const n of [3, 4]) await expect(page.getByLabel(`Semaine ${n} du programme`)).toBeVisible();
+  const avant = await joursPrevusPlusTard(page);
+  expect(avant).toEqual([21, 23, 25, 28, 30, 1, 4, 6, 8, 11, 13, 15].map((j) => expect.stringMatching(new RegExp(`\\D${j}\\D`))));
+  // Mardi, jeudi, samedi à la place : toutes les semaines à venir bougent
+  await bouton(page, 'Retour').click();
+  await bouton(page, 'Réglages').click();
+  for (const j of ['lundi', 'mercredi', 'vendredi', 'jeudi']) await bouton(page, j).click();
+  await bouton(page, 'Retour').click();
+  await bouton(page, 'Calendrier').click(); // mercredi est devenu un jour de repos
+  const apres = await joursPrevusPlusTard(page);
+  expect(apres.map((j) => j.slice(0, 3))).toEqual(Array.from({ length: 4 }, () => ['Mar', 'Jeu', 'Sam']).flat());
+  expect(erreurs).toEqual([]);
+});
+
+test("P45 · semaine d'essai : les séances de l'essai, puis le vrai programme à partir de sa date", async ({ page }) => {
+  await ouvrir(page, scenario('essai-en-cours')); // mercredi 2 décembre, vrai départ le 7
+  await bouton(page, 'Calendrier').click();
+  const l = await joursPrevusPlusTard(page);
+  expect(l[0]).toMatch(/\D7\D/);
+  expect(l).toHaveLength(11); // semaine 1 : 2 séances, puis 3 par semaine
+});
+
+test('P49 · 3 semaines de suite : progression, séance arrêtée, manquée puis décalée, app fermée en pleine séance', async ({ page }) => {
+  test.setTimeout(300_000);
+  const erreurs = ecouterErreurs(page);
+  await page.clock.install({ time: new Date('2026-12-07T18:00:00') });
+  await ouvrir(page, { date: DEPART, etat: ecrireFichier(nouvelleApp(DEPART)) });
+  const faireSeance = async (date: string) => {
+    await rouvrirLe(page, date);
+    await bouton(page, 'Démarrer').click();
+    await derouler(page);
+    await attendreAccueil(page);
+  };
+  const etat = async () => (await lire(page)).etats;
+  // Semaine 1 : lundi et vendredi, tout est fait
+  await faireSeance('2026-12-07');
+  const apresS1 = await etat();
+  await faireSeance('2026-12-11');
+  // Semaine 2, lundi : arrêtée au milieu, ce qui est fait est gardé
+  await rouvrirLe(page, '2026-12-14');
+  await bouton(page, 'Démarrer').click();
+  await derouler(page, /Hip thrust machine[\s\S]*Série terminée/);
+  await bouton(page, 'Quitter la séance').click();
+  await bouton(page, 'Arrêter', true).click();
+  await derouler(page);
+  let e = await lire(page);
+  expect(e.journal).toHaveLength(3);
+  expect(e.journal[2]!.exos.map((x) => x.faites > 0)).toEqual([true, false, false, false]);
+  expect(e.etats['step-up-banc-bas'], 'pas fait : rien ne bouge').toEqual(apresS1['step-up-banc-bas']);
+  // Mercredi fait, vendredi manqué, décalé à samedi
+  await faireSeance('2026-12-16');
+  await rouvrirLe(page, '2026-12-19');
+  await expect(page.getByText("Fessiers B n'a pas été faite vendredi.")).toBeVisible();
+  await bouton(page, 'Oui').click();
+  await bouton(page, 'Démarrer').click();
+  await derouler(page);
+  // Semaine 3, lundi : le téléphone ferme l'app en pleine séance, elle reprend et se termine
+  await rouvrirLe(page, '2026-12-21');
+  await bouton(page, 'Démarrer').click();
+  await derouler(page, /Souffle un peu/);
+  await recharger(page);
+  await expect(page.getByText('Souffle un peu')).toBeVisible();
+  await derouler(page);
+  await attendreAccueil(page);
+  // Rien de perdu, rien en double, et les répétitions ou la charge ont monté
+  e = await lire(page);
+  expect(e.journal.map((j) => [j.date, j.seance, j.semaine])).toEqual([
+    ['2026-12-07', 'fessiers-a', 1],
+    ['2026-12-11', 'haut-du-corps', 1],
+    ['2026-12-14', 'fessiers-a', 2],
+    ['2026-12-16', 'haut-du-corps', 2],
+    ['2026-12-19', 'fessiers-b', 2],
+    ['2026-12-21', 'fessiers-a', 3],
+  ]);
+  const rdl = e.journal.flatMap((j) => j.exos.filter((x) => x.exo === 'rdl-halteres' && x.faites > 0).map((x) => x.series.at(-1)!));
+  expect(rdl).toHaveLength(3);
+  const effort = (s: (typeof rdl)[number]) => (s.charge.type === 'halteres' ? s.charge.g : 0) * 100 + s.cible;
+  expect(effort(rdl[2]!)).toBeGreaterThan(effort(rdl[0]!));
+  expect(erreurs).toEqual([]);
 });

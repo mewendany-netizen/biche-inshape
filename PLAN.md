@@ -1,6 +1,7 @@
 # Biche InShape — plan complet
 
 Plan validé (fiche « LIRE EN PREMIER », section 6). État vérifié dans le code le 22/12, pas de mémoire.
+Les demandes faites ensuite (79 exercices, 95 dessins, repos, calendrier…) sont dans `MODIFICATIONS.md`.
 Légende : ✅ faite · 🟡 partielle · ⬜ à faire.
 
 ## Étape 0 — Dessins des exercices ✅

@@ -45,6 +45,8 @@ function enSeance(app: EtatApp, date: DateISO, etape?: (f: Film) => Film, id?: s
   return JSON.stringify(etape ? etape(g) : { ...g, etape: { t: 'serie', exo: 0 } });
 }
 
+const dernierExo = (f: Film): Film => ({ ...f, etape: debutExo(f, f.preparee.exos.length - 1) });
+
 const essaiDeDecembre = (): EtatApp => fairePlan(commencerEssai(nouvelleApp('2026-12-07'), '2026-11-30'), '2026-11-30', '2026-12-01');
 
 export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; film?: (a: EtatApp) => string; essai?: () => EtatApp }> = {
@@ -63,9 +65,9 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
       a = {
         ...a,
         poids: [
-          { date: '2026-12-07', g: 45000 },
-          { date: '2026-12-10', g: 45300 },
-          { date: '2026-12-14', g: 45200 },
+          { date: '2026-12-07', g: 60000 },
+          { date: '2026-12-10', g: 60300 },
+          { date: '2026-12-14', g: 60200 },
         ],
         notes: [
           { id: 2, date: '2026-12-14', texte: 'Hip thrust : mettre le coussin plus haut sur la barre.' },
@@ -94,6 +96,17 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
     date: '2026-12-07',
     etat: () => nouvelleApp('2026-12-07'),
     film: (a) => enSeance(a, '2026-12-07'),
+  },
+  // Jambes, de temps en temps : le dernier exercice de la séance
+  'en-seance-leg-extension': {
+    date: '2026-12-28',
+    etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2026-12-27'),
+    film: (a) => enSeance(a, '2026-12-28', dernierExo),
+  },
+  'en-seance-mollets': {
+    date: '2027-01-08',
+    etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2027-01-07'),
+    film: (a) => enSeance(a, '2027-01-08', dernierExo),
   },
   // Cas extrêmes : charge à virgule (2 × 22,5 kg), nom d'exercice le plus long
   'charges-lourdes': {

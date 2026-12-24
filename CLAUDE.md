@@ -28,12 +28,13 @@
 
 - `ARCHITECTURE.md` : où est quoi, et qui dépend de qui. À lire avant de coder.
 - `VALIDATION.md` : chaque parcours, son test, les problèmes trouvés et leur état.
-- `illustrations/` : les 92 dessins animés (JavaScript sans compilation), contrôlés par `app/e2e/dessins.spec.ts`.
+- `illustrations/` : les 95 dessins animés (JavaScript sans compilation), contrôlés par `app/e2e/dessins.spec.ts`.
 - `app/` : l'app en TypeScript. Dans `app/` :
   - `npm run check` : types et tests des règles. `npm run build` puis `npm run e2e` : tous les parcours.
   - `npm run lint` : linter et formateur. `npm run ranger` : corrige ce qui peut l'être tout seul.
   - `npm run captures` : photos des écrans dans WebKit, comparées aux références.
 - GitHub relance lint, tests et parcours (Chromium et WebKit) à chaque envoi : `.github/workflows/tests.yml`.
+- `MODIFICATIONS.md` : chaque demande de Mewen, ses conséquences, ses tests. À compléter à chaque nouvelle demande.
 - `PLAN.md` : le plan et l'état de chaque étape. `SUIVI.md` : journal des étapes, choix, problèmes, ce qui n'a pas pu être testé.
 
 ## Organisation du code

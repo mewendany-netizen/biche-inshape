@@ -233,12 +233,12 @@ describe('Semaine, séance manquée, réglages', () => {
 describe('Notes', () => {
   it('poids et notes libres', () => {
     let app = nouvelleApp(DEPART);
-    app = ajouterPoids(app, jour(1), 45200);
-    app = ajouterPoids(app, jour(2), 45400);
-    app = ajouterPoids(app, jour(1), 45100);
+    app = ajouterPoids(app, jour(1), 60200);
+    app = ajouterPoids(app, jour(2), 60400);
+    app = ajouterPoids(app, jour(1), 60100);
     expect(app.poids).toEqual([
-      { date: jour(1), g: 45100 },
-      { date: jour(2), g: 45400 },
+      { date: jour(1), g: 60100 },
+      { date: jour(2), g: 60400 },
     ]);
     app = ajouterNote(app, jour(1), ' Machine à tirage n° 4 ');
     app = ajouterNote(app, jour(2), 'Hip thrust : coussin plus haut');

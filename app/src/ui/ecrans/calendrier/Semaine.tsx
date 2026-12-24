@@ -54,7 +54,7 @@ function texteStatut(p: SeancePlanifiee, decalee: boolean): string {
     case 'sautee':
       return 'Sautée, sans rattrapage';
     default:
-      return 'À placer · pas de jour libre';
+      return 'Pas de jour libre cette semaine';
   }
 }
 

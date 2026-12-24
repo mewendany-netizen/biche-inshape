@@ -4,7 +4,7 @@ import { recapDeLaSemaine } from '../../moteur/recap';
 import { BarreOnglets, CARTE } from '../composants';
 import { Icone } from '../icones';
 import { useCtx } from '../contexte';
-import { NIVEAUX, couleursDuRecap } from '../couleurs';
+import { GRIS_ENTRETIEN, NIVEAUX, couleursDuRecap } from '../couleurs';
 import { Silhouettes } from '../images';
 import { labelRecap } from '../textes';
 
@@ -15,6 +15,7 @@ const PLURIEL: Record<Zone, string> = {
   epaules: 'Épaules un peu moins travaillées',
   abdos: 'Abdos un peu moins travaillés',
   pecs: 'Pecs un peu moins travaillés',
+  jambes: 'Jambes un peu moins travaillées',
 };
 
 export function Corps() {
@@ -76,7 +77,7 @@ export function Corps() {
             <span>Pas assez</span>
           </div>
           <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #4F5659">
-            <span style="width: 12px; height: 12px; border-radius: 6px; background: #D9D4CF" />
+            <span style={`width: 12px; height: 12px; border-radius: 6px; background: ${GRIS_ENTRETIEN}`} />
             Mollets : entretien
           </span>
         </div>

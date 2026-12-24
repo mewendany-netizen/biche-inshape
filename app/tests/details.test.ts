@@ -6,7 +6,7 @@ import { DETAILS, detail } from '../src/ui/donnees/details';
 describe('Textes du bouton « i »', () => {
   it('chaque exercice de la bibliothèque a son texte, et aucun texte ne vise un exercice inconnu', () => {
     const ids = EXERCICES.map((e) => e.id).sort();
-    expect(ids).toHaveLength(76);
+    expect(ids).toHaveLength(79);
     expect(Object.keys(DETAILS).sort()).toEqual(ids);
     for (const id of ids) expect(detail(id).length).toBeGreaterThan(40);
   });

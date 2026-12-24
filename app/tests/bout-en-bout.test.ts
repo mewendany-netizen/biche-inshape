@@ -63,7 +63,7 @@ function simuler(graine: number): Bilan {
       if (quoi === 'machine')
         app = changerMateriel(
           app,
-          avecMachine(app.materiel, pick(['squat-machine', 'hip-thrust-machine', 'chest-press', 'abduction']), {
+          avecMachine(app.materiel, pick(['squat-machine', 'hip-thrust-machine', 'chest-press', 'pendule']), {
             type: pick(['crans', 'disques'] as const),
             vide: null,
           }),

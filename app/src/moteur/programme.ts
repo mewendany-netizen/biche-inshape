@@ -25,12 +25,12 @@ function seul(emplacement: string, i: Item, role: Bloc['role'] = 'principal'): B
   return { emplacement, type: 'exo', role, items: [i] };
 }
 
-export function paire(emplacement: string, a: Item, b: Item, role: Bloc['role'] = 'superset'): Bloc {
+function paire(emplacement: string, a: Item, b: Item, role: Bloc['role'] = 'superset'): Bloc {
   return { emplacement, type: 'superset', role, items: [a, b] };
 }
 
 /** Bloc du cycle 2 : 1, 2 ou 3 (semaines 14-17, 18-21, 22-25). */
-export function blocCycle2(semaine: number): 1 | 2 | 3 {
+function blocCycle2(semaine: number): 1 | 2 | 3 {
   return semaine <= 17 ? 1 : semaine <= 21 ? 2 : 3;
 }
 
@@ -54,7 +54,7 @@ function fessiersA1(s: number): Bloc[] {
       seul('fa-etirement', item('rdl-halteres', 2, { approche: APPROCHE_RDL })),
       seul('fa-contraction', item('hip-thrust-machine', 2, { approche: APPROCHE_HIP_THRUST })),
       seul('fa-unilateral', item('step-up-banc-bas', 2)),
-      s === 1 ? seul('fa-isolation', item('abduction-machine', 2)) : seul('fa-isolation', item('kickback-poulie', 2)),
+      s === 1 ? seul('fa-isolation', item('abduction-pendule', 2)) : seul('fa-isolation', item('kickback-poulie', 2)),
     ];
   }
   if (s <= 8) {
@@ -84,7 +84,7 @@ function fessiersB1(s: number): Bloc[] {
       seul('fb-etirement', item('squat-gobelet', n)),
       seul('fb-contraction', item('hip-thrust-machine', n, { approche: APPROCHE_HIP_THRUST })),
       seul('fb-unilateral', item('fentes-arriere', 2)),
-      seul('fb-isolation', item('abduction-machine', 2)),
+      seul('fb-isolation', item('abduction-pendule', 2)),
     ];
     if (s >= 3) blocs.push(paire('fb-finisher', item('curl-marteau-poulie-corde', 2), item('extension-poulie-un-bras', 2), 'finisher'));
     return [...blocs, gainage];
@@ -94,7 +94,7 @@ function fessiersB1(s: number): Bloc[] {
       seul('fb-etirement', item('squat-machine', 3)),
       seul('fb-contraction', item('kas-glute-bridge', 3, { approche: APPROCHE_HIP_THRUST })),
       seul('fb-unilateral', item('split-squat-bulgare', 2)),
-      seul('fb-isolation', item('abduction-machine', 2)),
+      seul('fb-isolation', item('abduction-pendule', 2)),
       paire('fb-finisher', item('curl-marteau-poulie-corde', 2), item('extension-poulie-un-bras', 2), 'finisher'),
       gainage,
     ];
@@ -103,7 +103,7 @@ function fessiersB1(s: number): Bloc[] {
     seul('fb-etirement', item('presse-pieds-hauts', 3)),
     seul('fb-contraction', item('hip-thrust-machine', 4, { approche: APPROCHE_HIP_THRUST })),
     seul('fb-unilateral', item('split-squat-bulgare', 2)),
-    seul('fb-isolation', item('abduction-machine', 3)),
+    seul('fb-isolation', item('abduction-pendule', 3)),
     paire('fb-superset-dos-epaules', item('rowing-haltere-un-bras', 3), item('elevations-laterales-halteres', 3)),
     gainage,
   ];
@@ -124,11 +124,13 @@ function hautDuCorps1(s: number): Bloc[] {
   return [
     seul('hc-largeur', item(largeur, debut ? 2 : 4, { approche: APPROCHE_HAUT })),
     seul('hc-pecs', item('chest-press-machine', debut ? 2 : 3)),
-    seul('hc-epaisseur', item('rowing-haltere-un-bras', debut ? 2 : 4)),
+    // Assise et calée pour apprendre à tirer avec le dos, puis l'haltère dès la semaine 3 (décision du 24/12).
+    seul('hc-epaisseur', debut ? item('rowing-assis-poulie', 2) : item('rowing-haltere-un-bras', 4)),
     seul('hc-cote', item('elevations-laterales-halteres', debut ? 2 : 4)),
     seul('hc-haut-du-dos', item('oiseau-machine', 2)),
+    // Triceps à la poulie pour commencer, puis l'haltère au-dessus de la tête dès la semaine 3 (décision du 24/12).
     s <= 8
-      ? paire('hc-superset-bras', item('curl-incline-halteres', 3), item('extension-haltere-assise', 3))
+      ? paire('hc-superset-bras', item('curl-incline-halteres', 3), item(debut ? 'extension-poulie-corde' : 'extension-haltere-assise', 3))
       : paire('hc-superset-bras', item('curl-pupitre-haltere', 3), item('extension-poulie-corde', 3)),
     ...abdos,
   ];
@@ -164,12 +166,23 @@ function fessiersB2(s: number, formule: Formule): Bloc[] {
     seul('fb-etirement', item(b === 2 ? 'presse-pieds-hauts' : 'squat-machine', 3)),
     seul('fb-contraction', item(b === 2 ? 'hip-thrust-machine' : 'kas-glute-bridge', 4, { approche: APPROCHE_HIP_THRUST })),
     seul('fb-unilateral', unilateral),
-    seul('fb-isolation', item('abduction-machine', 3, { dropset: b !== 2 })),
+    seul('fb-isolation', item('abduction-pendule', 3, { dropset: b !== 2 })),
   ];
   if (formule === 3)
     blocs.push(paire('fb-superset-dos-epaules', item('rowing-haltere-un-bras', 4), item('elevations-laterales-halteres', 4)));
   blocs.push(seul('fb-gainage', item('gainage-lateral', 2), 'abdos'));
   return blocs;
+}
+
+/**
+ * Jambes, de temps en temps (décision du 24/12) : 2 séries en toute fin de séance, sans rien changer avant. Une semaine le leg
+ * extension en fin de Fessiers A, la suivante les mollets en fin de Fessiers B, la troisième rien. Pas en semaines 1-3, ni en
+ * semaine 12, que la transition (semaine 13) reprend.
+ */
+function jambes(s: number, seance: 'fessiers-a' | 'fessiers-b'): Bloc[] {
+  if (s < 4) return [];
+  if (seance === 'fessiers-a') return s % 3 === 1 ? [seul('fa-jambes', item('leg-extension', 2))] : [];
+  return s % 3 === 2 ? [seul('fb-jambes', item('mollets-machine', 2))] : [];
 }
 
 function deuxiemeExoDos(s: number, c: Criteres): string {
@@ -250,14 +263,14 @@ function seance(id: IdSeance, jour: Jour, blocs: Bloc[], s: number, o: Partial<S
     reserve: reserve(s),
     allegee: false,
     essaiTractionSansAide: false,
-    blocs,
+    blocs: id === 'fessiers-a' || id === 'fessiers-b' ? [...blocs, ...jambes(s, id)] : blocs,
     ajustements: [],
     ...o,
   };
 }
 
 /** Formule réellement appliquée : 3 séances jusqu'à la semaine 13, puis le choix d'Yléna. */
-export function formuleEffective(semaine: number, choix: Formule): Formule {
+function formuleEffective(semaine: number, choix: Formule): Formule {
   return semaine <= 13 ? 3 : choix;
 }
 

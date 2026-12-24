@@ -12,7 +12,7 @@ import { useCtx } from '../contexte';
 import { minSec } from '../dates';
 import { detail } from '../donnees/details';
 import { Dessin, ZoneDessin, consignes } from '../images';
-import { NOM_MUSCLE } from '../textes';
+import { EN_CAS_DE_DOULEUR, NOM_MUSCLE, texteSeries } from '../textes';
 
 export function FicheExo(p: { exo: string }) {
   const { app, jourProgramme, maj, aller } = useCtx();
@@ -31,7 +31,6 @@ export function FicheExo(p: { exo: string }) {
       : r.equipement.type === 'barre' || machine?.type === 'disques'
         ? ' Disques de ta salle : Réglages.'
         : '';
-  const fourchette = e.unite === 'secondes' ? `${e.bas} à ${e.haut} s` : `${e.bas} à ${e.haut} répétitions`;
   return (
     <div class="ecran" style="padding-top: calc(24px + env(safe-area-inset-top)); padding-bottom: calc(10px + env(safe-area-inset-bottom))">
       <Entete titre={e.nom} taille={e.nom.length > 22 ? 22 : 28} />
@@ -55,13 +54,13 @@ export function FicheExo(p: { exo: string }) {
           <p style="margin: 10px 0 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #2D3436">{detail(e.id)}</p>
           <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; font-weight: 600; line-height: 1.45; color: #4F5659">
             <li>
-              {e.series[0] === e.series[1] ? e.series[0] : `${e.series[0]} à ${e.series[1]}`} séries de {fourchette}
-              {e.cote === 'jambe' ? ' par jambe' : e.cote === 'bras' ? ' par bras' : e.cote === 'cote' ? ' par côté' : ''}, repos{' '}
+              {texteSeries(e.id, e.series[0] === e.series[1] ? String(e.series[0]) : e.series.join(' à '), semaine)}, repos{' '}
               {minSec(reposDe(e.id))}.
             </li>
             <li>Muscles : {e.muscles.map((x) => NOM_MUSCLE[x].toLowerCase()).join(', ')}.</li>
             {e.incontournable && <li>Incontournable ⭐ : il reste dans le programme.</li>}
-            <li>Souffle pendant l'effort. Douleur articulaire : arrête et remplace l'exercice.</li>
+            <li>Souffle pendant l'effort.</li>
+            <li>{EN_CAS_DE_DOULEUR}</li>
           </ul>
         </details>
         {machine && e.equipement.type === 'machine' && (

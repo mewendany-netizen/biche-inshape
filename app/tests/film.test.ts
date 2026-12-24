@@ -15,6 +15,7 @@ import {
   etapesEchauffement,
   exosFaits,
   nouveauFilm,
+  passerExo,
   passerFinisher,
   remplacerDansFilm,
   repondre,
@@ -27,7 +28,7 @@ import { niveauRecap, recapDeLaSemaine } from '../src/moteur/recap';
 import { type Seance, contexteSemaine, zonesDeLaSeance } from '../src/moteur/seances';
 import { seancesDeLaSemaine, semaineReelle } from '../src/moteur/semaine';
 import { CITATIONS, citation } from '../src/ui/donnees/citations';
-import { texteCible, texteDuree } from '../src/ui/textes';
+import { texteCible, texteDuree, texteSeries } from '../src/ui/textes';
 import { fairePlan } from './scenarios';
 
 const DEPART = '2026-12-07';
@@ -119,14 +120,14 @@ describe('Le petit film', () => {
 
   it('dropset : un écran juste après la dernière série (abduction, cycle 2)', () => {
     const app0 = nouvelleApp(DEPART);
-    const r = regle('abduction-machine', 14);
+    const r = regle('abduction-pendule', 14);
     // Abduction déjà calibrée, au cran 4 : une charge plus légère existe pour le dropset
     const app: EtatApp = {
       ...app0,
       etats: {
-        'abduction-machine': {
+        'abduction-pendule': {
           ...nouvelEtat(r, app0.materiel),
-          charge: { type: 'crans', machine: 'abduction', cran: 4 },
+          charge: { type: 'crans', machine: 'pendule', cran: 4 },
           cible: 15,
           phase: { nom: 'normal' },
         },
@@ -134,7 +135,7 @@ describe('Le petit film', () => {
     };
     const s = seance(14, 'fessiers-b');
     const f = nouveauFilm(app, s, 14, DEPART, 0);
-    const k = f.preparee.exos.findIndex((x) => x.item.exo === 'abduction-machine');
+    const k = f.preparee.exos.findIndex((x) => x.item.exo === 'abduction-pendule');
     expect(f.preparee.exos[k]?.dropset).not.toBeNull();
     const { etapes } = jouer(app, f);
     const i = etapes.findIndex((e) => e.t === 'dropset');
@@ -202,11 +203,62 @@ describe('Le petit film', () => {
   });
 });
 
+describe('« Passer cet exercice » (aucun remplaçant possible)', () => {
+  const app = nouvelleApp(DEPART);
+  const passe = (s: Seance, semaine: number, k: number) => {
+    const f = nouveauFilm(app, s, semaine, '2026-12-21', 0);
+    return passerExo({ ...f, etape: { t: 'serie', exo: k } }, k);
+  };
+  it("l'exercice suivant garde ses séries d'approche", () => {
+    // le hip thrust calibré : une série d'approche l'attend après le RDL
+    const e = nouvelEtat(regle('hip-thrust-barre', 5), app.materiel);
+    const pret = {
+      ...app,
+      etats: { 'hip-thrust-barre': { ...e, phase: { nom: 'normal' as const }, charge: { ...e.charge, parCote: 10000 } as never } },
+    };
+    const f = nouveauFilm(pret, seance(5, 'fessiers-a'), 5, '2027-01-04', 0);
+    expect(f.preparee.exos[1]?.approche.length).toBeGreaterThan(0);
+    expect(passerExo({ ...f, etape: { t: 'serie', exo: 0 } }, 0).etape).toEqual({ t: 'approche', exo: 1, i: 0 });
+  });
+  it('le finisher garde son écran « Dernier effort ! »', () => {
+    const s = seance(3, 'fessiers-a');
+    expect(passe(s, 3, 3).etape).toEqual({ t: 'finisher', exo: 4 });
+  });
+  it("dernier exercice passé : l'essai de traction prévu est proposé", () => {
+    const f = nouveauFilm(app, { ...seance(15, 'tirage'), essaiTractionSansAide: true }, 15, '2027-03-15', 0);
+    const dernier = f.preparee.exos.length - 1;
+    const reste = { ...f, passes: f.passes.map((_, j) => j !== dernier) };
+    expect(passerExo(reste, dernier).etape).toEqual({ t: 'essai-traction' });
+  });
+  it('leg extension passé en dernier : fin de séance', () => {
+    const s = seance(4, 'fessiers-a');
+    const f = nouveauFilm(app, s, 4, '2026-12-28', 0);
+    const dernier = f.preparee.exos.length - 1;
+    expect(f.preparee.exos[dernier]?.item.exo).toBe('leg-extension');
+    expect(passerExo({ ...f, passes: f.passes.map((_, j) => j !== dernier) }, dernier).etape).toEqual({ t: 'fin' });
+  });
+  it('finisher passé en semaine 4 : le leg extension arrive quand même', () => {
+    const f = nouveauFilm(app, seance(4, 'fessiers-a'), 4, '2026-12-28', 0);
+    const k = f.preparee.exos.findIndex((x) => x.item.exo === 'curl-pupitre-haltere');
+    const g = passerFinisher({ ...f, passes: f.passes.map((_, j) => j < k), etape: { t: 'finisher', exo: k } });
+    const apres = g.etape.t === 'repos' ? g.etape.apres : g.etape;
+    expect(apres).toEqual({ t: 'serie', exo: f.preparee.exos.length - 1 });
+  });
+});
+
 describe('Calculs des écrans', () => {
+  it('fourchette affichée : celle de la semaine, et « 1 série » sans s', () => {
+    expect(texteSeries('tirage-vertical', '2', 1)).toBe('2 séries de 10 à 12 répétitions');
+    expect(texteSeries('tirage-vertical', '4', 3)).toBe('4 séries de 8 à 12 répétitions');
+    expect(texteSeries('dead-bug', '1', 5)).toBe('1 série de 8 à 12 répétitions par côté');
+    expect(texteSeries('gainage-lateral', '2', 2)).toBe('2 séries de 20 à 40 s par côté');
+    expect(texteSeries('leg-extension', '2', 4)).toBe('2 séries de 8 à 12 répétitions');
+  });
+
   it('durées estimées : cahier des charges, moins le repos gagné (1 min 30 au plus, décision du 23/12)', () => {
     expect(dureeEstimee(seance(1, 'fessiers-a'), 1, 4)).toBe(45);
     expect(dureeEstimee(seance(5, 'fessiers-a'), 5, 4)).toBe(45);
-    expect(dureeEstimee(seance(10, 'fessiers-a', 3), 10, 3)).toBe(65);
+    expect(dureeEstimee(seance(9, 'fessiers-a', 3), 9, 3)).toBe(65);
     expect(dureeEstimee(seance(14, 'fessiers-a', 3), 14, 3)).toBe(70);
     expect(dureeEstimee(seance(14, 'haut-du-corps', 3), 14, 3)).toBe(65);
     expect(dureeEstimee(seance(14, 'poussee'), 14, 4)).toBe(60);

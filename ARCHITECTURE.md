@@ -1,34 +1,6 @@
 # Biche InShape — architecture
 
-## 1. Avant la réorganisation (22/12)
-
-### Rôle des dossiers
-
-| Dossier | Rôle |
-| --- | --- |
-| `app/src/moteur/` | Les règles du programme : charges, progression, séances, calendrier. Aucun affichage. |
-| `app/src/stockage/` | Lire et écrire les données du téléphone, exporter, importer. |
-| `app/src/ui/` | Les écrans (Preact). |
-| `app/tests/` | Tests des règles. `app/e2e/` : tests des parcours. `app/tests-visuels/` : captures, et anciens scripts Python. |
-| `app/scripts/` | Construction (dessins copiés, service worker) et aperçus. |
-| `illustrations/` | Les 92 dessins. `outils/` : scripts qui fabriquent les images. `maquettes/` : référence visuelle. |
-
-### Problèmes
-
-- **Dépendance à l'envers** : le stockage lit un fichier de l'interface (`film.ts`), qui est en fait une règle métier.
-- **Fourre-tout** : `ui/ecrans/Seance.tsx` (830 lignes, 9 écrans), `ui/ecrans/Reglages.tsx` (3 écrans), `moteur/actions.ts`
-  (430 lignes, 8 sujets), `moteur/app.ts` (état, semaine, séance, récap), `ui/logique.ts` (durées, textes, couleurs, récap).
-- **Logique mal rangée** : la semaine d'essai (règle) est dans `stockage/` ; le récap « Mon corps » et la durée d'une séance
-  (règles) sont dans `ui/` ; la mémoire du téléphone (`memo.ts`) est dans `ui/` ; des écrans importent d'autres écrans.
-- **Doublons** : noms des séances (2 fois), « les séances de la semaine » filtrées à la main (6 fois), lecture d'un poids
-  tapé (2 fois), liste des 3 consignes (2 fois), état d'un exercice par défaut (4 fois), répétitions en réserve (2 fois).
-- **Noms trompeurs** : `moteur/app.ts` et `ui/App.tsx` ; `actions.ts` ; `logique.ts` ; trois « contexte » différents.
-- **Code mort** : `JOURS_COURTS_LISTE` ; `moteur/index.ts` (utilisé par les tests seulement).
-- **Tests en double** : 4 scripts Python refont ce que font les tests de `e2e/`. Les contrôles des dessins (`check.py`,
-  `check_floor.py`) affichent les problèmes mais n'échouent jamais.
-- Dépendances circulaires : aucune.
-
-## 2. La structure (en place depuis le 22/12)
+## La structure
 
 Trois parties, qui dépendent toujours dans le même sens : **`ui` → `stockage` → `moteur`**. Le moteur ne connaît ni l'écran ni
 le téléphone. Seul `App.tsx` ouvre les écrans ; un écran n'en importe jamais un autre. ESLint bloque ces erreurs.
@@ -48,13 +20,15 @@ src/                                  L'app
     echauffement.ts                   Les 2 échauffements
     essai.ts                          Semaine d'essai : quand elle est possible, ce qu'elle garde et ce qu'elle efface
     etat.ts                           Les données d'Yléna : leur forme, une app vierge, l'état d'un exercice, les séances faites
-    exercices.ts                      Les 76 exercices, un par ligne
+    exercices.ts                      Les 79 exercices, un par ligne
     film.ts                           L'enchaînement d'une séance, étape par étape : échauffement, séries, repos, questions, fin
     focus.ts                          Focus du jour : insister sur une zone sans casser les règles de repos
     materiel.ts                       Haltères, disques, barres, machines
     notes.ts                          Le poids et les notes
+    placement.ts                      Le jour de chaque séance de la semaine, replacé quand l'ordre change
     plan.ts                           La semaine telle qu'elle s'affiche : séances faites, prévues, manquées ; biche et citation du jour
     preparation.ts                    Préparer une séance (charges, séries) et l'enregistrer quand elle est finie
+    prevision.ts                      Les jours de salle des 4 prochaines semaines
     programme.ts                      Les séances prévues, semaine par semaine
     progression.ts                    Séance test, hausses, baisses, plateaux
     recap.ts                          « Mon corps » : muscles travaillés
@@ -167,7 +141,9 @@ tests/                                Les règles (vitest)
   charges.test.ts                     Charges possibles, pas, arrondis, textes
   details.test.ts                     Textes du bouton « i »
   film.test.ts                        L'enchaînement d'une séance, du premier écran au dernier
+  jambes.test.ts                      Leg extension et mollets : ajoutés de temps en temps, rien d'autre ne bouge
   passer.test.ts                      « Passer » un exercice en secondes : jamais bloquée, jamais compté comme fait
+  prevision.test.ts                   Jours prévus : jamais contraires aux règles, ils s'adaptent (500 personnes simulées)
   programme.test.ts                   Séances et volumes de chaque semaine
   progression.test.ts                 Séance test, hausses, baisses, plateaux
   reel.ts                             Vérifie à part qu'une charge existe vraiment dans la salle
@@ -180,8 +156,9 @@ tests/                                Les règles (vitest)
 e2e/                                  Les parcours de VALIDATION.md (Playwright)
   app-installee.spec.ts               L'app installée : sans réseau, mise à jour, écran allumé
   demarrer.spec.ts                    Premier lancement et semaine d'essai
-  dessins.spec.ts                     Les 92 dessins : aucune erreur, rien hors cadre ni dans le sol
+  dessins.spec.ts                     Les 95 dessins : aucune erreur, rien hors cadre ni dans le sol
   donnees-1.0.0.json                  Données écrites par la version 1.0.0 : chaque nouvelle version doit les garder
+  donnees-1.1.0.json                  Données écrites par la version 1.1.0, séance en cours comprise
   donnees.spec.ts                     Exporter, importer, tout effacer, données abîmées
   ecrans.ts                           Liste des écrans à vérifier
   exercices-notes-reglages.spec.ts    Exercices, notes, réglages
@@ -206,7 +183,7 @@ Autour :
 | --- | --- |
 | `app/*.config.*`, `tsconfig.json` | Vite, Playwright, ESLint, TypeScript. |
 | `app/public/` | Biche, icônes, manifest ; dessins copiés à la construction. |
-| `illustrations/` | Les 92 dessins. |
+| `illustrations/` | Les 95 dessins. |
 | `outils/` | Ce qui fabrique les images de la biche, l'icône et les silhouettes. |
 | `.github/workflows/` | Tests à chaque envoi (`tests.yml`) ; mise en ligne à la main (`pages.yml`). |
 | `maquettes/` | Référence visuelle des écrans. |
@@ -218,5 +195,11 @@ Autour :
 - Version des données et migrations : `stockage/donnees.ts`. Forme acceptée : `stockage/verification.ts`.
 - Séance allégée et réserve d'une semaine : `moteur/programme.ts` ; la séance en plus les reprend, sans les recalculer.
 - Numéro de version : `package.json`, affiché en bas des Réglages.
+- Règles d'enchaînement des séances : `moteur/calendrier.ts` ; ce qui est fait et replacé : `moteur/placement.ts`.
 - Temps de repos : `reposDe()` dans `moteur/bibliotheque.ts`, selon le muscle (90 s ou 60 s) ; superset : le plus long des deux.
+- Zones et priorités : `PRIORITE_ZONES` et `ZONES` dans `moteur/bibliotheque.ts`. « Jambes » n'a pas de priorité : elle ne compte ni
+  dans les fessiers, ni dans le rattrapage, le bilan, le focus ou les séances en plus.
+- Fourchette d'un exercice selon la semaine : `regle()` dans `moteur/bibliotheque.ts`. Ses textes (« 2 séries de 8 à 12 répétitions par
+  jambe », « Par jambe ») et le conseil en cas de douleur : `ui/textes.ts`.
+- Nombre d'exercices affiché : compté dans `moteur/exercices.ts`, jamais écrit à la main dans un écran.
 - Les 3 consignes d'un exercice : son dessin (`illustrations/`). Le texte « i » : `ui/donnees/details.ts`.

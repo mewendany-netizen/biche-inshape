@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import type { SeancePlanifiee } from '../../../moteur/plan';
+import type { SemaineAVenir } from '../../../moteur/prevision';
 import { type DateISO, chronologie, lundiDe } from '../../../moteur/rythme';
 import { CARTE_LEGERE } from '../../composants';
 import { useCtx } from '../../contexte';
@@ -13,8 +14,8 @@ function joursDuMois(a: number, m: number): DateISO[] {
   return res;
 }
 
-/** Le mois : séances faites (à toucher pour les relire), prévues, et la semaine du programme. */
-export function Mois({ plan }: { plan: SeancePlanifiee[] }) {
+/** Le mois : séances faites (à toucher pour les relire), prévues, 4 prochaines semaines en pâle, semaine du programme. */
+export function Mois({ plan, suite }: { plan: SeancePlanifiee[]; suite: SemaineAVenir[] }) {
   const { app, aujourdhui, avantDepart } = useCtx();
   const [a0, m0] = aujourdhui.split('-').map(Number) as [number, number];
   const [mois, setMois] = useState({ a: a0, m: m0 });
@@ -23,6 +24,7 @@ export function Mois({ plan }: { plan: SeancePlanifiee[] }) {
   const decalage = (new Date(`${premier}T12:00:00Z`).getUTCDay() + 6) % 7;
   const faites = new Set(app.journal.map((j) => j.date));
   const prevues = new Set(plan.filter((p) => p.statut === 'a-venir' || p.statut === 'aujourdhui').map((p) => p.date));
+  const plusTard = new Set(suite.flatMap((s) => s.seances.map((x) => x.date)));
   const chrono = avantDepart
     ? []
     : chronologie(
@@ -31,6 +33,7 @@ export function Mois({ plan }: { plan: SeancePlanifiee[] }) {
         aujourdhui,
       );
   const numero = new Map(chrono.map((s) => [s.lundi, s.statut === 'fin' ? null : s.semaineProgramme]));
+  for (const s of suite) if (!numero.has(s.lundi)) numero.set(s.lundi, s.semaineProgramme);
   const lignes: (DateISO | null)[][] = [];
   const cases: (DateISO | null)[] = [...Array.from({ length: decalage }, () => null), ...jours];
   while (cases.length % 7 !== 0) cases.push(null);
@@ -72,7 +75,11 @@ export function Mois({ plan }: { plan: SeancePlanifiee[] }) {
               {n ? `S${n}` : ''}
             </span>,
             ...l.map((d, j) =>
-              d === null ? <span key={`${k}-${j}`} /> : <Jour key={d} d={d} fait={faites.has(d)} prevu={prevues.has(d)} />,
+              d === null ? (
+                <span key={`${k}-${j}`} />
+              ) : (
+                <Jour key={d} d={d} fait={faites.has(d)} prevu={prevues.has(d)} plusTard={plusTard.has(d)} />
+              ),
             ),
           ];
         })}
@@ -90,12 +97,21 @@ export function Mois({ plan }: { plan: SeancePlanifiee[] }) {
           <span style="width: 12px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 2px #8CC9A3" />
           Prévue
         </span>
+        {suite.length > 0 && (
+          <span style="display: flex; align-items: center; gap: 6px">
+            <span style={`width: 12px; height: 12px; border-radius: 4px; box-sizing: border-box; ${BORD_PLUS_TARD}`} />
+            Si tu gardes ce rythme
+          </span>
+        )}
       </div>
     </div>
   );
 }
 
-function Jour({ d, fait, prevu }: { d: DateISO; fait: boolean; prevu: boolean }) {
+/** Séances des prochaines semaines : en pâle, car elles peuvent bouger. */
+const BORD_PLUS_TARD = 'border: 2px dashed #A9D6BA';
+
+function Jour({ d, fait, prevu, plusTard }: { d: DateISO; fait: boolean; prevu: boolean; plusTard: boolean }) {
   const { aujourdhui, aller } = useCtx();
   const num = Number(d.slice(8));
 
@@ -123,9 +139,23 @@ function Jour({ d, fait, prevu }: { d: DateISO; fait: boolean; prevu: boolean })
     );
   if (prevu)
     return (
-      <span style={`${base}; box-shadow: inset 0 0 0 2px #8CC9A3; color: #2D3436; font-weight: 800`}>
+      <span
+        role="img"
+        aria-label={`${jourMois(d)} : séance prévue`}
+        style={`${base}; box-shadow: inset 0 0 0 2px #8CC9A3; color: #2D3436; font-weight: 800`}
+      >
         {num}
         <span style="width: 6px; height: 6px; border-radius: 3px; background: #8CC9A3" />
+      </span>
+    );
+  if (plusTard)
+    return (
+      <span
+        role="img"
+        aria-label={`${jourMois(d)} : séance prévue si tu gardes ce rythme`}
+        style={`${base}; ${BORD_PLUS_TARD}; box-sizing: border-box; color: #4F5659; font-weight: 700`}
+      >
+        {num}
       </span>
     );
   return <span style={`${base}; color: #4F5659; font-weight: 700`}>{num}</span>;

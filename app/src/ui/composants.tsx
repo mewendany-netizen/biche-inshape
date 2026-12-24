@@ -17,7 +17,7 @@ export function BoutonRond(p: { label: string; icone: NomIcone; onClick: () => v
   );
 }
 
-export const STYLE_PRINCIPAL =
+const STYLE_PRINCIPAL =
   'height: 64px; border: none; border-radius: 32px; background: #2A72B5; color: #FFFFFF; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 6px 0 #1D5488; padding: 0 16px';
 export const STYLE_SECONDAIRE =
   'height: 56px; border: 2px solid #8CC9A3; border-radius: 28px; background: #FFFFFF; color: #2E6B45; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px';
@@ -73,7 +73,7 @@ export function Entete(p: { titre: string; onRetour?: () => void; taille?: numbe
 
 export const CARTE = 'background: #FFFFFF; border-radius: 28px; box-shadow: 0 6px 20px rgba(45,52,54,.08)';
 export const CARTE_LEGERE = 'background: #FFFFFF; border-radius: 24px; box-shadow: 0 4px 14px rgba(45,52,54,.06)';
-export const SURTITRE = 'font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase';
+const SURTITRE = 'font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase';
 
 export function Surtitre(p: { children: ComponentChildren; couleur?: string; style?: string }) {
   return <span style={`${SURTITRE}; color: ${p.couleur ?? '#1D5488'}; ${p.style ?? ''}`}>{p.children}</span>;

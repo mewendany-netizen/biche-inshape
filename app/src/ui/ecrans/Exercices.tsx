@@ -1,6 +1,6 @@
 /** Exercices : les siens en premier, puis la bibliothèque, puis « Indisponibles » (maquette Exercices). */
 import { useState } from 'preact/hooks';
-import { PRIORITE_ZONES, type Exercice, type Zone } from '../../moteur/bibliotheque';
+import { type Exercice, ZONES, type Zone } from '../../moteur/bibliotheque';
 import { EXERCICES } from '../../moteur/exercices';
 import { seancesDeLaSemaine } from '../../moteur/semaine';
 import { texteCharge } from '../../moteur/textesCharges';
@@ -17,6 +17,7 @@ const COULEUR_ZONE: Record<Zone, { fond: string; texte: string }> = {
   epaules: { fond: '#E2F1E6', texte: '#2E6B45' },
   abdos: { fond: '#FFF1C9', texte: '#6B4E00' },
   pecs: { fond: '#DCEEFB', texte: '#24577E' },
+  jambes: { fond: '#E2F1E6', texte: '#2E6B45' },
 };
 
 function sansAccents(t: string): string {
@@ -59,7 +60,7 @@ export function Exercices() {
   const q = sansAccents(texte.trim());
   const filtre = (e: Exercice) => (zone === null || e.zone === zone) && (q === '' || sansAccents(e.nom).includes(q));
   const indispo = new Set(app.indisponibles);
-  const ordre = (a: Exercice, b: Exercice) => PRIORITE_ZONES.indexOf(a.zone) - PRIORITE_ZONES.indexOf(b.zone);
+  const ordre = (a: Exercice, b: Exercice) => ZONES.indexOf(a.zone) - ZONES.indexOf(b.zone);
   const miens = EXERCICES.filter((e) => !indispo.has(e.id) && (app.etats[e.id] !== undefined || duPlan.has(e.id)))
     .filter(filtre)
     .sort(ordre);
@@ -91,7 +92,7 @@ export function Exercices() {
         />
       </label>
       <div style="display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0; margin: 0 -16px; padding: 0 16px; scrollbar-width: none">
-        {[null, ...PRIORITE_ZONES].map((z) => {
+        {[null, ...ZONES].map((z) => {
           const actif = zone === z;
           const c = z ? COULEUR_ZONE[z] : { fond: '#F3F1EE', texte: '#4F5659' };
           return (

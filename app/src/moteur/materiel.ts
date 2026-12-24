@@ -12,7 +12,7 @@ export type Grammes = number;
 /** Tailles possibles du plus petit disque de la salle. */
 export type TailleDisque = 1250 | 2500 | 5000;
 
-export type TypeMachine = 'crans' | 'disques';
+type TypeMachine = 'crans' | 'disques';
 
 export interface ReglageMachine {
   type: TypeMachine;
@@ -27,12 +27,12 @@ export interface Materiel {
   plusPetitDisque: TailleDisque;
   /** Poids à vide des barres. `null` = « Je ne sais pas ». */
   barres: { droite: Grammes | null; ez: Grammes | null };
-  /** Type et poids à vide de chaque machine, par identifiant de machine. Absente = à crans. */
+  /** Type et poids à vide de chaque machine, par identifiant de machine. Absente = à crans (à disques pour la presse et les mollets). */
   machines: Record<string, ReglageMachine>;
 }
 
 /** « Mes haltères » par défaut : 1 à 10 kg de 1 en 1, puis 12, 14 et 16 kg. */
-export const HALTERES_DEFAUT: readonly Grammes[] = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000, 16000];
+const HALTERES_DEFAUT: readonly Grammes[] = [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 14000, 16000];
 
 /** Valeurs par défaut des barres. */
 export const BARRE_DROITE_DEFAUT: Grammes = 20000;
@@ -51,6 +51,12 @@ export const VIDE_INCONNU = {
 
 /** Identifiant de machine de la presse (presse une jambe et presse pieds hauts). */
 export const MACHINE_PRESSE = 'presse';
+
+/** Machine à mollets assise : à disques, comme la presse. */
+export const MACHINE_MOLLETS = 'mollets';
+
+/** Machines à disques tant que Yléna n'a rien réglé ; les autres sont à crans. */
+const A_DISQUES: readonly string[] = [MACHINE_PRESSE, MACHINE_MOLLETS];
 
 export function materielParDefaut(): Materiel {
   return {
@@ -72,7 +78,7 @@ export function poidsBarre(m: Materiel, barre: 'droite' | 'ez'): Grammes {
 }
 
 export function reglageMachine(m: Materiel, machine: string): ReglageMachine {
-  return m.machines[machine] ?? { type: 'crans', vide: null };
+  return m.machines[machine] ?? { type: A_DISQUES.includes(machine) ? 'disques' : 'crans', vide: null };
 }
 
 /** Poids à vide d'une machine à disques, avec la valeur prudente si inconnu. */

@@ -76,7 +76,10 @@ describe("L'app entière", () => {
     for (let w = 1; w <= 3; w++) app = semaineComplete(app, w);
     // 3 semaines sans séance
     const p = preparer(app, seancesDeLaSemaine(app, jour(7))[0]!, contexteDeLaSemaine(app, jour(7)).semaine, jour(7));
-    expect(p.exos.every((e) => e.sansAugmentation)).toBe(true);
+    // le leg extension arrive en semaine 4 : jamais fait, donc pas un retour
+    const dejaFaits = p.exos.filter((e) => app.etats[e.item.exo] !== undefined);
+    expect(dejaFaits.length).toBe(p.exos.length - 1);
+    expect(dejaFaits.every((e) => e.sansAugmentation)).toBe(true);
     const avant = app.etats['rdl-halteres'];
     app = terminer(app, p, faireTout(app, p), jour(7));
     expect(app.etats['rdl-halteres']).toEqual(avant);

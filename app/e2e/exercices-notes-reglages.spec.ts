@@ -65,11 +65,11 @@ test('P30 · ajouter un poids', async ({ page }) => {
     await champ.fill(mauvais);
     await expect(bouton(page, 'Valider'), `« ${mauvais} » refusé`).toBeDisabled();
   }
-  await champ.fill('45,7');
+  await champ.fill('60,7');
   await bouton(page, 'Valider').click();
-  await expect(page.getByText('45,7 kg')).toBeVisible();
+  await expect(page.getByText('60,7 kg')).toBeVisible();
   await recharger(page);
-  expect((await lire(page)).poids).toContainEqual({ date: '2026-12-16', g: 45700 });
+  expect((await lire(page)).poids).toContainEqual({ date: '2026-12-16', g: 60700 });
 });
 
 test('P31 · ajouter, modifier, supprimer une note', async ({ page }) => {
@@ -105,7 +105,7 @@ test('P32 · jours de salle, même aucun', async ({ page }) => {
   await attendreAccueil(page);
   await expect(bouton(page, 'Maintenant')).toBeVisible();
   await bouton(page, 'Calendrier').click();
-  await expect(page.getByText('À placer · pas de jour libre')).toBeVisible();
+  await expect(page.getByText('Pas de jour libre cette semaine')).toBeVisible();
 });
 
 test('P33 · 3 ou 4 séances', async ({ page }) => {
@@ -161,4 +161,21 @@ test('P35 · plus petit disque et matériel', async ({ page }) => {
   expect(m.plusPetitDisque).toBe(1250);
   expect(m.barres.droite).toBe(15000);
   expect(Object.values(m.machines).filter((x) => x.type === 'disques')).toHaveLength(2);
+});
+
+test('P46 · abduction au pendule : dans « Mes exercices », avec sa fiche ; l’abduction machine reste dans la bibliothèque', async ({
+  page,
+}) => {
+  await ouvrir(page, scenario('jour-1'));
+  await page.getByRole('navigation').getByText('Exercices').click();
+  const noms = await page.locator('.defile > *').allInnerTexts();
+  const biblio = noms.findIndex((t) => /^la bibliothèque$/i.test(t));
+  const place = (nom: string) => noms.findIndex((t) => t.startsWith(nom));
+  expect(place('Abduction au pendule')).toBeGreaterThan(0);
+  expect(place('Abduction au pendule')).toBeLessThan(biblio);
+  expect(place('Abduction machine')).toBeGreaterThan(biblio);
+  await page.getByText('Abduction au pendule').click();
+  await page.getByText(/Plus de détails/).click();
+  await expect(page.getByText(/12.*15.*par jambe/).first()).toBeVisible();
+  await expect(page.getByText(/rouleau à l'extérieur de la cuisse/)).toBeVisible();
 });

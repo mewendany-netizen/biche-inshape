@@ -18,7 +18,7 @@ export interface Repere {
  * Minuteur : temps restant (s), pause. Appelle `onFin` une seule fois à zéro.
  * Il suit l'heure du téléphone (`Date.now`) : `performance.now` s'arrête quand le téléphone dort.
  */
-export function useMinuteur(
+function useMinuteur(
   duree: number,
   onFin: () => void,
   repere: Repere = {},
@@ -86,7 +86,7 @@ function Anneau(p: { fraction: number; piste: string; couleur: string; children:
   );
 }
 
-export function BoutonPause(p: { pause: boolean; onClick: () => void; style?: string; bleu?: boolean }) {
+function BoutonPause(p: { pause: boolean; onClick: () => void; style?: string; bleu?: boolean }) {
   const c = p.bleu ? '#24577E' : '#2E6B45';
   return (
     <button

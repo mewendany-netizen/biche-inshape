@@ -1,7 +1,9 @@
 /**
  * Les textes du bouton « i » : un par exercice, une ou deux phrases (réglage, bon geste, erreur qui blesse).
- * Ils complètent les 3 consignes du dessin. Source : doc « Biche InShape — les « i » des 76 exercices »
+ * Ils complètent les 3 consignes du dessin. Source : doc « Biche InShape — les « i » des 76 exercices », complété à chaque exercice ajouté
  * (https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT), relu par Claude le 22/12 (Mewen fait confiance).
+ * « Abduction au pendule » (24/12) : réglages de la notice Life Fitness « Multi-Hip » ; bassin et buste stables, revues d'études PMC4595911
+ * et PMC12372021.
  */
 export const DETAILS: Readonly<Record<string, string>> = {
   // Fessiers
@@ -29,6 +31,8 @@ export const DETAILS: Readonly<Record<string, string>> = {
     "Pied au centre de la plateforme, l'autre posé sur le cadre ou au sol. Descends tant que les fesses restent collées au siège, et ne verrouille pas le genou en haut.",
   'split-squat-bulgare':
     "Lacets du pied arrière posés sur un banc, pied avant assez loin pour que le genou reste au-dessus du pied en bas. Buste légèrement penché et descente lente : la jambe avant travaille, l'arrière sert seulement à l'équilibre.",
+  'abduction-pendule':
+    "Debout face à la machine, mains sur les poignées : règle la hanche qui travaille en face de l'axe qui tourne, et le rouleau à l'extérieur de la cuisse, juste au-dessus du genou. Écarte la jambe sur le côté sans pencher le buste (si tu dois te pencher, c'est trop lourd), puis change de jambe à la fin de la série.",
   'abduction-machine':
     "Appuis contre l'extérieur des genoux, dos au dossier ou buste un peu penché en avant (plus de fessiers). Écarte sans à-coup et retiens le retour : les plaques ne doivent pas claquer.",
   'kickback-poulie':
@@ -43,6 +47,10 @@ export const DETAILS: Readonly<Record<string, string>> = {
     "Une main sur un support, l'haltère dans l'autre, jambe d'appui légèrement fléchie. Bascule le buste en envoyant l'autre jambe en arrière, hanches face au sol, et arrête avant que le dos s'arrondisse.",
   'hip-thrust-une-jambe':
     "Même installation que le hip thrust, un pied au centre, l'autre jambe pliée en l'air. Monte sans que le bassin penche d'un côté ; s'il tourne, réduis l'amplitude.",
+  'leg-extension':
+    "Règle le dossier pour que tes genoux soient juste en face de l'axe de la machine, le rouleau juste au-dessus des chevilles, puis tiens les poignées et tends les jambes sans à-coup. Redescends en 3 secondes, sans laisser tomber la charge ; si le devant du genou te gêne, baisse la charge, et si ça fait mal, arrête l'exercice.",
+  'mollets-machine':
+    "Avant du pied sur la marche, coussin posé juste au-dessus des genoux : laisse descendre les talons bien bas, puis monte le plus haut possible sur la pointe, sans rebondir. Si la machine n'a qu'une seule tige, mets les deux disques dessus ; remets la sécurité avant de sortir les jambes.",
   'leg-curl':
     "Rouleau juste au-dessus des talons, genou en face de l'axe de la machine. Plie complètement sans décoller les hanches, puis reviens lentement sans laisser tomber la charge.",
 

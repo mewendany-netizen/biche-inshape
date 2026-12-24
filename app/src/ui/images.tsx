@@ -5,7 +5,7 @@ import { type CouleursSilhouette, VIEWBOX_SILHOUETTE, silhouetteDos, silhouetteF
 // ---------------------------------------------------------------------------------------------------------
 // La biche : semaine-01 à semaine-25 (éveillée), dort-01 à dort-25 (endormie)
 
-export function srcBiche(palier: number, dort: boolean): string {
+function srcBiche(palier: number, dort: boolean): string {
   const p = String(Math.min(25, Math.max(1, Math.round(palier)))).padStart(2, '0');
   return `./biche/${dort ? 'dort' : 'semaine'}-${p}.svg`;
 }
@@ -45,7 +45,7 @@ declare global {
   }
 }
 
-export function dessin(id: string): DessinRig | null {
+function dessin(id: string): DessinRig | null {
   return window.Rig?.EXOS.find((e) => e.id === id) ?? null;
 }
 

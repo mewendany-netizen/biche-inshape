@@ -28,6 +28,11 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P15 | Jour de repos : voir la prochaine séance, la faire maintenant | Séance démarrée, avec un avertissement si jour déconseillé | OK |
 | P16 | Séance manquée : Oui, Non | Oui = décalée ; Non = sautée ; la question ne revient pas | OK |
 | P17 | Calendrier : mois, séance passée, séance prévue | Toutes les séances faites sont consultables, même deux le même jour | OK |
+| P45 | Calendrier : les 4 prochaines semaines (demande du 24/12) | Jours prévus en pointillés, toujours conformes aux règles ; ils bougent si les jours de salle, l'ordre ou la formule changent | OK |
+| P46 | Abduction au pendule (demande du 24/12) | Une jambe après l'autre, dans « Mes exercices » et dans les séances ; l'abduction machine reste dans la bibliothèque | OK |
+| P47 | Leg extension et mollets, de temps en temps (demande du 24/12) | Dernier exercice de certaines séances Fessiers, avec dessin et « i » ; tout le reste identique ; pas disponible : on le passe et il ne revient plus | OK |
+| P48 | Avoir mal pendant un exercice (demande du 24/12) | Le « i », la fiche et « Remplacer » disent d'arrêter, de remplacer, et de consulter si la douleur persiste | OK |
+| P49 | 3 semaines de suite : séances faites, arrêtée, manquée puis décalée, app fermée en pleine séance (24/12) | Rien de perdu ni en double, le RDL progresse, la biche et la semaine suivent | OK |
 | P18 | Séance en plus | Séance de la zone choisie, comptée dans la semaine | OK |
 | P19 | Focus du jour | Séance changée comme annoncé, visible aussi dans le détail de la séance | OK |
 | P20 | Ma biche | Palier du jour, paliers atteints visibles, la suite cachée | OK |
@@ -60,7 +65,8 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | OK |
 | P43 | Autres tailles de téléphone | Rien ne dépasse, bouton principal visible | OK |
 
-Depuis le 23/12 : 44 parcours, 100 tests, tous OK.
+Depuis le 24/12 : 49 parcours, 114 tests dans le navigateur, 245 tests des règles, tous OK.
+Le 23/12 : 44 parcours, 100 tests, tous OK.
 Statuts après corrections (22/12) : 43 parcours OK sur 43, 92 tests. Avant : 12 KO.
 
 ## Premier passage (22/12, avant toute correction)
@@ -98,6 +104,10 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G9 | — | 11 alertes de sécurité dans les outils de développement (aucune dans l'app livrée). | corrigé |
 | G10 | P18 | Semaine 13 et semaine de reprise : la séance en plus n'était pas allégée comme les autres (en semaine 13, charges pleines ; réserve fausse dans les deux). Trouvé pendant le rangement. | corrigé |
 | G11 | P18 | Séance en plus avec superset : la durée affichée comptait deux repos par paire au lieu d'un (jusqu'à 11 min de trop). Trouvé grâce à la question de Mewen, avant la mise en ligne. | corrigé |
+| G12 | P16 | Une séance faite un autre jour que prévu (ou en plus) ne faisait pas bouger la suite : bras proposés deux jours de suite. | corrigé |
+| G13 | P16 | Les règles ne regardaient pas la semaine d'avant : fessiers possibles le dimanche puis le lundi. | corrigé |
+| G14 | P11 | Après « Passer cet exercice » : l'exercice suivant perdait ses séries d'approche, le finisher son écran, et l'essai de traction n'était pas proposé. Trouvé à la relecture du 24/12. | corrigé |
+| G15 | P12, P28 | Semaines 1-2 : le « i » et la fiche annonçaient 8 à 12 répétitions pour le dos et les pecs, alors que la séance en demande 10 à 12. Et « 1 séries ». Trouvé à la relecture du 24/12. | corrigé |
 
 ### Cosmétiques (notés, pas corrigés)
 

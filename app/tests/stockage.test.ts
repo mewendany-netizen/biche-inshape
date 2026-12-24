@@ -36,7 +36,7 @@ function troisSemaines(): EtatApp {
       app = terminer(app, p, fin, pl.date);
     }
   }
-  app = ajouterPoids(app, jour(2), 45200);
+  app = ajouterPoids(app, jour(2), 60200);
   return ajouterNote(app, jour(3), 'Machine à tirage n° 4, siège sur 5.');
 }
 

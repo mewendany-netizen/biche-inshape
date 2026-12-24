@@ -290,6 +290,10 @@
     if (hl.has('obliques')) s.push(muscle([ellipse(torsoAt(0.42, J.front, 0), T * 0.2, 7, angOf(td))]));
     if (hl.has('quads')) s.push(muscle([ellipse(add(add(J.hip, mul(thighD, L.thigh * 0.52)), mul(thAnt, 5)), L.thigh * 0.34, 6, angOf(thighD))]));
     if (hl.has('hams')) s.push(muscle([ellipse(add(add(J.hip, mul(thighD, L.thigh * 0.55)), mul(thAnt, -5)), L.thigh * 0.32, 5.5, angOf(thighD))]));
+    if (hl.has('calves')) {
+      const shinD = norm(sub(J.ankle, J.knee)), arriere = perp(shinD);
+      s.push(muscle([ellipse(add(add(J.knee, mul(shinD, 19)), mul(arriere, 3)), 14, 5, angOf(shinD))]));
+    }
     return s.join('');
   }
   function armMuscles(J, hl) {

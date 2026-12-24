@@ -113,7 +113,7 @@ function finDeSeance(f: Film): Etape {
 }
 
 /** Le premier exercice pas fini, à partir du début (après l'échauffement). */
-export function premiereEtapeExos(f: Film): Etape {
+function premiereEtapeExos(f: Film): Etape {
   const k = f.preparee.exos.findIndex((_, j) => !fini(f, j));
   return k < 0 ? finDeSeance(f) : debutExo(f, k);
 }
@@ -122,7 +122,7 @@ export function premiereEtapeExos(f: Film): Etape {
  * Après une série de l'exercice `k` : la série suivante (repos), l'autre exercice de la paire (superset : sans
  * pause, repos après la paire), l'exercice suivant (repos), ou la fin.
  */
-export function suite(f: Film, k: number): Etape {
+function suite(f: Film, k: number): Etape {
   const exos = f.preparee.exos;
   const x = exos[k];
   if (!x) return finDeSeance(f);
@@ -194,7 +194,7 @@ export function dropsetFait(f: Film): Film {
   return { ...f, etape: suite(f, e.exo) };
 }
 
-export function regleDe(f: Film, k: number) {
+function regleDe(f: Film, k: number) {
   const x = f.preparee.exos[k];
   if (!x) throw new Error('exercice absent');
   return regle(x.item.exo, f.preparee.semaine);
@@ -292,18 +292,11 @@ export function cycleDe(f: Film): 1 | 2 {
   return f.preparee.semaine <= 13 ? 1 : 2;
 }
 
-/** Après un exercice passé sans remplaçant : l'exercice suivant. */
-function etapeApresPasse(f: Film, k: number): Etape {
-  const j = f.preparee.exos.findIndex((_, i) => i > k && !fini(f, i));
-  const i = j >= 0 ? j : f.preparee.exos.findIndex((_, i2) => !fini(f, i2));
-  if (i < 0) return { t: 'fin' };
-  return { t: 'serie', exo: i };
-}
-
-/** « Passer cet exercice » (aucun remplaçant possible). */
+/** « Passer cet exercice » (aucun remplaçant possible) : la suite commence normalement, avec son approche ou son écran finisher. */
 export function passerExo(f: Film, k: number): Film {
   const g = { ...f, passes: f.passes.map((p, j) => p || j === k) };
-  return { ...g, etape: g.preparee.exos.every((_, j) => fini(g, j)) ? { t: 'fin' } : etapeApresPasse(g, k) };
+  const suivant = g.preparee.exos.findIndex((_, i) => i > k && !fini(g, i));
+  return { ...g, etape: suivant >= 0 ? debutExo(g, suivant) : premiereEtapeExos(g) };
 }
 
 /** Le jour où l'app propose un élastique plus fin que la dernière fois (« Je n'ai pas d'élastique plus fin »). */

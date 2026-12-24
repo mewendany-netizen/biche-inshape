@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-/** Les 92 dessins, tels qu'ils sont livrés dans l'app. `R` : le moteur de dessin (illustrations/rig.js). */
+/** Les 95 dessins, tels qu'ils sont livrés dans l'app. `R` : le moteur de dessin (illustrations/rig.js). */
 type Point = [number, number];
 type Dessin = {
   id: string;
@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('?date=2026-12-22');
 });
 
-test('dessins : 92, sans doublon, avec leurs consignes, sans valeur invalide', async ({ page }) => {
+test('dessins : 95, sans doublon, avec leurs consignes, sans valeur invalide', async ({ page }) => {
   const r = await page.evaluate(() => {
     const R = (window as any).Rig;
     const problemes: string[] = [];
@@ -34,7 +34,7 @@ test('dessins : 92, sans doublon, avec leurs consignes, sans valeur invalide', a
     }
     return { nombre: vus.size, problemes };
   });
-  expect(r).toEqual({ nombre: 92, problemes: [] });
+  expect(r).toEqual({ nombre: 95, problemes: [] });
 });
 
 test('dessins : rien ne rentre dans le sol (vues de profil)', async ({ page }) => {

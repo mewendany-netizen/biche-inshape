@@ -11,12 +11,13 @@ svgs = re.findall(r'<svg role="img"[\s\S]*?</svg>', s)
 assert len(svgs) == 2
 
 # Début du tracé -> muscle (la couleur devient une variable). Les autres gardent leur couleur fixe
-# (avant-bras, lombaires, mollets : non suivis ou grisés, onglet Cahier des charges).
+# (avant-bras, lombaires, tibias : non suivis).
 FACE = {'M61 51': 'dos', 'M47 57.1': 'epaules', 'M69.1 59.2': 'pecs', 'M36.5 81.4': 'biceps',
-        'M48.7 85.9': 'abdos', 'M42.4 140': 'quadriceps', 'M58 148': 'quadriceps', 'M45.7 141': 'quadriceps'}
+        'M48.7 85.9': 'abdos', 'M42.4 140': 'quadriceps', 'M58 148': 'quadriceps', 'M45.7 141': 'quadriceps',
+        'M53.3 224.1': 'mollets'}
 DOS = {'M47 57.1': 'epaules', 'M46.9 60.9': 'arriereEpaule', 'M48 78.5': 'dos', 'M48 82.9': 'dos',
        'M36.5 80': 'triceps', 'M48 108': 'abdos', 'M42.1 130.3': 'moyenFessier', 'M42.3 136': 'fessiers',
-       'M45.7 170': 'ischios', 'M70 45.1': 'dos'}
+       'M45.7 170': 'ischios', 'M70 45.1': 'dos', 'M46.1 224.1': 'mollets'}
 
 def convertir(svg, table):
     svg = re.sub(r'^<svg[^>]*>', '', svg).replace('</svg>', '')
@@ -45,7 +46,7 @@ sortie = os.path.join(racine, 'app', 'src', 'ui', 'silhouettes.ts')
 with open(sortie, 'w') as f:
     f.write('// Fichier produit par outils/silhouettes.py (dessins des maquettes, cheveux blonds). Ne pas modifier à la main.\n')
     f.write('export interface CouleursSilhouette {\n')
-    for m in ['fessiers', 'moyenFessier', 'quadriceps', 'ischios', 'biceps', 'triceps', 'dos', 'arriereEpaule', 'epaules', 'pecs', 'abdos']:
+    for m in ['fessiers', 'moyenFessier', 'quadriceps', 'ischios', 'biceps', 'triceps', 'dos', 'arriereEpaule', 'epaules', 'pecs', 'abdos', 'mollets']:
         f.write(f'  {m}: string;\n')
     f.write('}\n\n')
     f.write('export const VIEWBOX_SILHOUETTE = \'0 0 140 300\';\n\n')

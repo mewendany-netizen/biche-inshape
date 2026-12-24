@@ -1,7 +1,7 @@
-/** Les 76 exercices (onglets Zone fessiers, bras, dos, épaules, abdos, pecs). Un par ligne, comme un tableau. Les règles sont dans bibliotheque.ts. */
+/** Les 79 exercices (onglets Zone fessiers, bras, dos, épaules, abdos, pecs ; jambes : décision du 24/12). Un par ligne, comme un tableau. Les règles sont dans bibliotheque.ts. */
 import type { Exercice } from './bibliotheque';
 import type { Equipement } from './charges';
-import type { Grammes } from './materiel';
+import { type Grammes, MACHINE_MOLLETS } from './materiel';
 
 const kg = (x: number): Grammes => Math.round(x * 1000);
 const H1 = (depart: number): Equipement => ({ type: 'halteres', nb: 1, depart: kg(depart) });
@@ -19,6 +19,7 @@ type Def = Omit<
   Exercice,
   | 'incrementLarge'
   | 'depassementLarge'
+  | 'sansDepassement'
   | 'grosExo'
   | 'unite'
   | 'cote'
@@ -33,9 +34,10 @@ type Def = Omit<
 /**
  * Fourchette large (+2 répétitions par séance) : bras (sauf dips, 8-12), élévations latérales, oiseau.
  * Dépassement large (+5 au-dessus du haut dans le cas 10-25 %) : les mêmes, plus les abductions.
+ * Plafond (leg extension, demande du 24/12) : jamais plus de répétitions que le haut de la fourchette, la charge monte à la place.
  * Gros exercice (+2 pas en séance test) : RDL, hip thrust, KAS glute bridge, squats, presses.
  */
-function exo(d: Def, opts: { large?: boolean; abduction?: boolean; gros?: boolean } = {}): Exercice {
+function exo(d: Def, opts: { large?: boolean; abduction?: boolean; gros?: boolean; plafond?: boolean } = {}): Exercice {
   return {
     unite: 'reps',
     cote: 'aucun',
@@ -47,13 +49,14 @@ function exo(d: Def, opts: { large?: boolean; abduction?: boolean; gros?: boolea
     ...d,
     incrementLarge: opts.large ?? false,
     depassementLarge: (opts.large ?? false) || (opts.abduction ?? false),
+    sansDepassement: opts.plafond ?? false,
     grosExo: opts.gros ?? false,
   };
 }
 
 // prettier-ignore
 export const EXERCICES: readonly Exercice[] = [
-  // ============================== FESSIERS (20) ==============================
+  // ============================== FESSIERS (21) ==============================
   exo({ id: 'rdl-halteres', nom: 'RDL haltères', zone: 'fessiers', equipement: H2(2), series: [3, 3], bas: 10, haut: 12, incontournable: true, muscles: ['fessiers', 'ischios'], remplacants: ['extension-45-fessiers'] }, { gros: true }),
   exo({ id: 'squat-gobelet', nom: 'Squat gobelet', zone: 'fessiers', equipement: CORPS({ nb: 1, kg: 4 }), series: [3, 3], bas: 10, haut: 12, muscles: ['fessiers', 'quadriceps'], remplacants: ['squat-machine'] }, { gros: true }),
   exo({ id: 'squat-machine', nom: 'Squat machine', zone: 'fessiers', equipement: MACHINE('squat-machine'), series: [3, 3], bas: 8, haut: 12, muscles: ['fessiers', 'quadriceps'], remplacants: ['presse-pieds-hauts', 'squat-gobelet'] }, { gros: true }),
@@ -66,7 +69,8 @@ export const EXERCICES: readonly Exercice[] = [
   exo({ id: 'fentes-arriere', nom: 'Fentes arrière', zone: 'fessiers', equipement: CORPS({ nb: 2, kg: 1 }), series: [3, 3], bas: 10, haut: 10, cote: 'jambe', muscles: ['fessiers', 'quadriceps'], remplacants: ['step-up-banc-bas'] }),
   exo({ id: 'presse-une-jambe', nom: 'Presse une jambe', zone: 'fessiers', equipement: MACHINE('presse'), series: [3, 3], bas: 10, haut: 12, cote: 'jambe', muscles: ['fessiers', 'quadriceps'], remplacants: ['split-squat-bulgare', 'step-up-banc-bas'] }, { gros: true }),
   exo({ id: 'split-squat-bulgare', nom: 'Split squat bulgare', zone: 'fessiers', equipement: CORPS({ nb: 2, kg: 1 }), series: [3, 3], bas: 8, haut: 12, cote: 'jambe', muscles: ['fessiers', 'quadriceps'], remplacants: ['fentes-arriere', 'step-up-banc-bas'] }, { gros: true }),
-  exo({ id: 'abduction-machine', nom: 'Abduction machine', zone: 'fessiers', equipement: MACHINE('abduction'), series: [3, 3], bas: 15, haut: 20, incontournable: true, muscles: ['fessiers'], remplacants: ['abduction-couchee-cote'], zeroUnEnReserve: true }, { abduction: true }),
+  exo({ id: 'abduction-pendule', nom: 'Abduction au pendule', zone: 'fessiers', equipement: MACHINE('pendule'), series: [3, 3], bas: 12, haut: 15, cote: 'jambe', incontournable: true, muscles: ['fessiers'], remplacants: ['abduction-couchee-cote', 'abduction-machine'], zeroUnEnReserve: true }, { abduction: true }),
+  exo({ id: 'abduction-machine', nom: 'Abduction machine', zone: 'fessiers', equipement: MACHINE('abduction'), series: [3, 3], bas: 15, haut: 20, muscles: ['fessiers'], remplacants: ['abduction-pendule', 'abduction-couchee-cote'], zeroUnEnReserve: true, statut: 'remplacant' }, { abduction: true }),
   exo({ id: 'kickback-poulie', nom: 'Kickback poulie', zone: 'fessiers', equipement: POULIE, series: [3, 3], bas: 12, haut: 15, cote: 'jambe', muscles: ['fessiers'], remplacants: ['extension-hanche-machine'], zeroUnEnReserve: true }),
   exo({ id: 'extension-hanche-machine', nom: 'Extension de hanche machine', zone: 'fessiers', equipement: MACHINE('extension-hanche'), series: [3, 3], bas: 12, haut: 15, muscles: ['fessiers'], remplacants: ['kickback-poulie'], zeroUnEnReserve: true }),
   exo({ id: 'extension-45-fessiers', nom: 'Extension 45° orientée fessiers', zone: 'fessiers', equipement: CORPS(null), series: [3, 3], bas: 10, haut: 15, muscles: ['fessiers'], remplacants: [], statut: 'remplacant' }),
@@ -140,4 +144,8 @@ export const EXERCICES: readonly Exercice[] = [
   exo({ id: 'gainage-lateral-genoux', nom: 'Gainage latéral sur les genoux', zone: 'abdos', equipement: CORPS(null), series: [2, 2], bas: 20, haut: 30, unite: 'secondes', cote: 'cote', muscles: ['abdos'], remplacants: ['gainage-lateral'], statut: 'remplacant' }),
   exo({ id: 'releve-jambes-allongee', nom: 'Relevé de jambes allongée', zone: 'abdos', equipement: CORPS(null), series: [3, 3], bas: 10, haut: 15, muscles: ['abdos'], remplacants: ['crunch-poulie'], statut: 'plusTard' }),
   exo({ id: 'roll-out-genoux', nom: 'Roll-out à genoux', zone: 'abdos', equipement: CORPS(null), series: [3, 3], bas: 6, haut: 10, muscles: ['abdos'], remplacants: ['releve-jambes-allongee'], statut: 'plusTard' }),
+
+  // Jambes : de temps en temps, en toute fin de séance Fessiers (décision du 24/12).
+  exo({ id: 'leg-extension', nom: 'Leg extension', zone: 'jambes', equipement: MACHINE('leg-extension'), series: [2, 2], bas: 8, haut: 12, muscles: ['quadriceps'] }, { plafond: true }),
+  exo({ id: 'mollets-machine', nom: 'Mollets assis', zone: 'jambes', equipement: MACHINE(MACHINE_MOLLETS), series: [2, 2], bas: 15, haut: 20, muscles: ['mollets'] }),
 ];

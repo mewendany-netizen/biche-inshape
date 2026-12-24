@@ -4,11 +4,11 @@ import { BoutonPrincipal, Consignes, Feuille } from '../../composants';
 import { minSec } from '../../dates';
 import { detail } from '../../donnees/details';
 import { Dessin, consignes } from '../../images';
+import { EN_CAS_DE_DOULEUR, texteSeries } from '../../textes';
 
 /** Le bouton « i » : la fiche complète de l'exercice, sans quitter la séance. */
-export function FeuilleInfos(p: { x: ExoPrepare; reserve: string; onFermer: () => void }) {
+export function FeuilleInfos(p: { x: ExoPrepare; semaine: number; reserve: string; onFermer: () => void }) {
   const ex = exercice(p.x.item.exo);
-  const fourchette = ex.unite === 'secondes' ? `${ex.bas} à ${ex.haut} s` : `${ex.bas} à ${ex.haut} répétitions`;
   return (
     <Feuille label={`Infos : ${ex.nom}`} onFermer={p.onFermer}>
       <h2 style="font-size: 24px">{ex.nom}</h2>
@@ -23,17 +23,14 @@ export function FeuilleInfos(p: { x: ExoPrepare; reserve: string; onFermer: () =
       <Consignes liste={consignes(p.x.item.illustration)} />
       <p style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #2D3436">{detail(ex.id)}</p>
       <ul style="margin: 0; padding-left: 20px; font-size: 15px; font-weight: 700; line-height: 1.5; color: #4F5659">
-        <li>
-          {p.x.item.series} séries de {fourchette}
-          {ex.cote === 'jambe' ? ' par jambe' : ex.cote === 'bras' ? ' par bras' : ex.cote === 'cote' ? ' par côté' : ''}.
-        </li>
+        <li>{texteSeries(ex.id, String(p.x.item.series), p.semaine)}.</li>
         <li>Repos : {minSec(p.x.repos)}.</li>
         <li>
           Garde {p.reserve} répétition{p.reserve === '1' ? '' : 's'} en réserve.
         </li>
         {p.x.item.tempoLent && <li>Tempo lent : descente en 3 secondes.</li>}
         <li>Souffle pendant l'effort.</li>
-        <li>Douleur articulaire : arrête et appuie sur « Remplacer ».</li>
+        <li>{EN_CAS_DE_DOULEUR}</li>
       </ul>
       <BoutonPrincipal onClick={p.onFermer}>Compris</BoutonPrincipal>
     </Feuille>

@@ -385,7 +385,7 @@ test('P12 · le « i » pendant la séance', async ({ page }) => {
   const f = page.getByRole('dialog');
   await expect(f.getByText('Cuisses bien calées sous les boudins')).toBeVisible();
   await expect(f.getByRole('img', { name: 'Position de départ' })).toBeVisible();
-  await expect(f.getByText(/2 séries de 8 à 12/)).toBeVisible();
+  await expect(f.getByText(/2 séries de 10 à 12/)).toBeVisible(); // dos et pecs : 10 à 12 en semaines 1-2
   await bouton(page, 'Compris').click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
@@ -464,4 +464,47 @@ test('P12 · le « i » et la fiche annoncent le même repos que le chrono : 1 m
     await expect(page.getByText(new RegExp(`repos ${repos}`))).toBeVisible();
     await bouton(page, 'Retour').click();
   }
+});
+
+for (const [nom, id, titre, consigne, muscle] of [
+  ['en-seance-leg-extension', 'leg-extension', 'Leg extension', /tends les jambes sans à-coup/, 'Quadriceps'],
+  ['en-seance-mollets', 'mollets-machine', 'Mollets assis', /laisse descendre les talons bien bas/, 'Mollets'],
+] as const) {
+  test(`P47 · ${titre} : dernier exercice, avec son « i », jusqu’aux muscles travaillés`, async ({ page }) => {
+    await horloge(page, scenario(nom).date);
+    await ouvrir(page, scenario(nom));
+    await expect(page.getByText(titre).first()).toBeVisible();
+    await bouton(page, "Plus d'infos").click();
+    await expect(page.getByText(consigne)).toBeVisible();
+    await bouton(page, 'Compris').click();
+    const vus = await derouler(page, /Muscles travaillés aujourd'hui/i);
+    expect(vus[vus.length - 1]).toContain(muscle);
+    const x = (await lire(page)).journal.at(-1)!.exos.at(-1)!;
+    expect(x.exo).toBe(id);
+    expect(x.faites).toBe(x.prevues);
+  });
+
+  test(`P47 · ${titre} pas disponible : on le passe, et il ne revient plus`, async ({ page }) => {
+    await ouvrir(page, scenario(nom));
+    await bouton(page, 'Remplacer').click();
+    await bouton(page, 'Pas disponible dans ma salle').click();
+    await expect(page.getByText("Aucun exercice ne peut le remplacer aujourd'hui")).toBeVisible();
+    await bouton(page, 'Passer cet exercice').click();
+    await expect.poll(async () => (await lire(page)).indisponibles).toEqual([id]);
+  });
+}
+
+test('P48 · en cas de douleur : arrêter, remplacer, consulter si elle persiste (« i », fiche, « Remplacer »)', async ({ page }) => {
+  const conseil = /arrête et remplace l'exercice\. Si elle persiste, consulte un médecin ou un kiné/;
+  await ouvrir(page, scenario('en-seance'));
+  await bouton(page, "Plus d'infos").click();
+  await expect(page.getByText(conseil)).toBeVisible();
+  await bouton(page, 'Compris').click();
+  await bouton(page, 'Remplacer').click();
+  await expect(page.getByText(conseil)).toBeVisible();
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  await page.getByRole('navigation').getByText('Exercices').click();
+  await bouton(page, /RDL haltères/).click();
+  await page.getByText('i · Plus de détails').click();
+  await expect(page.getByText(conseil)).toBeVisible();
 });
