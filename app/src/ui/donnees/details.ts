@@ -47,6 +47,10 @@ export const DETAILS: Readonly<Record<string, string>> = {
     "Une main sur un support, l'haltère dans l'autre, jambe d'appui légèrement fléchie. Bascule le buste en envoyant l'autre jambe en arrière, hanches face au sol, et arrête avant que le dos s'arrondisse.",
   'hip-thrust-une-jambe':
     "Même installation que le hip thrust, un pied au centre, l'autre jambe pliée en l'air. Monte sans que le bassin penche d'un côté ; s'il tourne, réduis l'amplitude.",
+  'leg-extension':
+    "Règle le dossier pour que tes genoux soient juste en face de l'axe de la machine, le rouleau juste au-dessus des chevilles, puis tiens les poignées et tends les jambes sans à-coup. Redescends en 3 secondes, sans laisser tomber la charge ; si le devant du genou te gêne, baisse la charge et monte un peu moins haut.",
+  'mollets-machine':
+    "Avant du pied sur la marche, coussin posé juste au-dessus des genoux : laisse descendre les talons bien bas, puis monte le plus haut possible sur la pointe, sans rebondir. Si la machine n'a qu'une seule tige, mets les deux disques dessus ; remets la sécurité avant de sortir les jambes.",
   'leg-curl':
     "Rouleau juste au-dessus des talons, genou en face de l'axe de la machine. Plie complètement sans décoller les hanches, puis reviens lentement sans laisser tomber la charge.",
 

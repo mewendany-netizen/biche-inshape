@@ -465,3 +465,31 @@ test('P12 · le « i » et la fiche annoncent le même repos que le chrono : 1 m
     await bouton(page, 'Retour').click();
   }
 });
+
+for (const [nom, id, titre, consigne, muscle] of [
+  ['en-seance-leg-extension', 'leg-extension', 'Leg extension', /tends les jambes sans à-coup/, 'Quadriceps'],
+  ['en-seance-mollets', 'mollets-machine', 'Mollets assis', /laisse descendre les talons bien bas/, 'Mollets'],
+] as const) {
+  test(`P47 · ${titre} : dernier exercice, avec son « i », jusqu’aux muscles travaillés`, async ({ page }) => {
+    await horloge(page, scenario(nom).date);
+    await ouvrir(page, scenario(nom));
+    await expect(page.getByText(titre).first()).toBeVisible();
+    await bouton(page, "Plus d'infos").click();
+    await expect(page.getByText(consigne)).toBeVisible();
+    await bouton(page, 'Compris').click();
+    const vus = await derouler(page, /Muscles travaillés aujourd'hui/i);
+    expect(vus[vus.length - 1]).toContain(muscle);
+    const x = (await lire(page)).journal.at(-1)!.exos.at(-1)!;
+    expect(x.exo).toBe(id);
+    expect(x.faites).toBe(x.prevues);
+  });
+
+  test(`P47 · ${titre} pas disponible : on le passe, et il ne revient plus`, async ({ page }) => {
+    await ouvrir(page, scenario(nom));
+    await bouton(page, 'Remplacer').click();
+    await bouton(page, 'Pas disponible dans ma salle').click();
+    await expect(page.getByText("Aucun exercice ne peut le remplacer aujourd'hui")).toBeVisible();
+    await bouton(page, 'Passer cet exercice').click();
+    await expect.poll(async () => (await lire(page)).indisponibles).toEqual([id]);
+  });
+}

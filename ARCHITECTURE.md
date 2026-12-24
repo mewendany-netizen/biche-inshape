@@ -11,7 +11,7 @@
 | `app/src/ui/` | Les écrans (Preact). |
 | `app/tests/` | Tests des règles. `app/e2e/` : tests des parcours. `app/tests-visuels/` : captures, et anciens scripts Python. |
 | `app/scripts/` | Construction (dessins copiés, service worker) et aperçus. |
-| `illustrations/` | Les 93 dessins. `outils/` : scripts qui fabriquent les images. `maquettes/` : référence visuelle. |
+| `illustrations/` | Les 95 dessins. `outils/` : scripts qui fabriquent les images. `maquettes/` : référence visuelle. |
 
 ### Problèmes
 
@@ -48,7 +48,7 @@ src/                                  L'app
     echauffement.ts                   Les 2 échauffements
     essai.ts                          Semaine d'essai : quand elle est possible, ce qu'elle garde et ce qu'elle efface
     etat.ts                           Les données d'Yléna : leur forme, une app vierge, l'état d'un exercice, les séances faites
-    exercices.ts                      Les 77 exercices, un par ligne
+    exercices.ts                      Les 79 exercices, un par ligne
     film.ts                           L'enchaînement d'une séance, étape par étape : échauffement, séries, repos, questions, fin
     focus.ts                          Focus du jour : insister sur une zone sans casser les règles de repos
     materiel.ts                       Haltères, disques, barres, machines
@@ -169,6 +169,7 @@ tests/                                Les règles (vitest)
   charges.test.ts                     Charges possibles, pas, arrondis, textes
   details.test.ts                     Textes du bouton « i »
   film.test.ts                        L'enchaînement d'une séance, du premier écran au dernier
+  jambes.test.ts                      Leg extension et mollets : ajoutés de temps en temps, rien d'autre ne bouge
   passer.test.ts                      « Passer » un exercice en secondes : jamais bloquée, jamais compté comme fait
   prevision.test.ts                   Jours prévus : jamais contraires aux règles, ils s'adaptent (500 personnes simulées)
   programme.test.ts                   Séances et volumes de chaque semaine
@@ -183,7 +184,7 @@ tests/                                Les règles (vitest)
 e2e/                                  Les parcours de VALIDATION.md (Playwright)
   app-installee.spec.ts               L'app installée : sans réseau, mise à jour, écran allumé
   demarrer.spec.ts                    Premier lancement et semaine d'essai
-  dessins.spec.ts                     Les 93 dessins : aucune erreur, rien hors cadre ni dans le sol
+  dessins.spec.ts                     Les 95 dessins : aucune erreur, rien hors cadre ni dans le sol
   donnees-1.0.0.json                  Données écrites par la version 1.0.0 : chaque nouvelle version doit les garder
   donnees.spec.ts                     Exporter, importer, tout effacer, données abîmées
   ecrans.ts                           Liste des écrans à vérifier
@@ -209,7 +210,7 @@ Autour :
 | --- | --- |
 | `app/*.config.*`, `tsconfig.json` | Vite, Playwright, ESLint, TypeScript. |
 | `app/public/` | Biche, icônes, manifest ; dessins copiés à la construction. |
-| `illustrations/` | Les 93 dessins. |
+| `illustrations/` | Les 95 dessins. |
 | `outils/` | Ce qui fabrique les images de la biche, l'icône et les silhouettes. |
 | `.github/workflows/` | Tests à chaque envoi (`tests.yml`) ; mise en ligne à la main (`pages.yml`). |
 | `maquettes/` | Référence visuelle des écrans. |

@@ -206,7 +206,7 @@ describe('Calculs des écrans', () => {
   it('durées estimées : cahier des charges, moins le repos gagné (1 min 30 au plus, décision du 23/12)', () => {
     expect(dureeEstimee(seance(1, 'fessiers-a'), 1, 4)).toBe(45);
     expect(dureeEstimee(seance(5, 'fessiers-a'), 5, 4)).toBe(45);
-    expect(dureeEstimee(seance(10, 'fessiers-a', 3), 10, 3)).toBe(65);
+    expect(dureeEstimee(seance(9, 'fessiers-a', 3), 9, 3)).toBe(65);
     expect(dureeEstimee(seance(14, 'fessiers-a', 3), 14, 3)).toBe(70);
     expect(dureeEstimee(seance(14, 'haut-du-corps', 3), 14, 3)).toBe(65);
     expect(dureeEstimee(seance(14, 'poussee'), 14, 4)).toBe(60);

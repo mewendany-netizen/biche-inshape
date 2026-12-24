@@ -173,6 +173,17 @@ function fessiersB2(s: number, formule: Formule): Bloc[] {
   return blocs;
 }
 
+/**
+ * Jambes, de temps en temps (décision du 24/12) : 2 séries en toute fin de séance, sans rien changer avant. Une semaine le leg
+ * extension en fin de Fessiers A, la suivante les mollets en fin de Fessiers B, la troisième rien. Pas en semaines 1-3, ni en
+ * semaine 12, que la transition (semaine 13) reprend.
+ */
+function jambes(s: number, seance: 'fessiers-a' | 'fessiers-b'): Bloc[] {
+  if (s < 4) return [];
+  if (seance === 'fessiers-a') return s % 3 === 1 ? [seul('fa-jambes', item('leg-extension', 2))] : [];
+  return s % 3 === 2 ? [seul('fb-jambes', item('mollets-machine', 2))] : [];
+}
+
 function deuxiemeExoDos(s: number, c: Criteres): string {
   const b = blocCycle2(s);
   if (b === 1) return 'rowing-poulie-un-bras';
@@ -251,7 +262,7 @@ function seance(id: IdSeance, jour: Jour, blocs: Bloc[], s: number, o: Partial<S
     reserve: reserve(s),
     allegee: false,
     essaiTractionSansAide: false,
-    blocs,
+    blocs: id === 'fessiers-a' || id === 'fessiers-b' ? [...blocs, ...jambes(s, id)] : blocs,
     ajustements: [],
     ...o,
   };

@@ -11,6 +11,7 @@ export const NOM_ZONE: Record<Zone, string> = {
   epaules: 'les épaules',
   abdos: 'les abdos',
   pecs: 'les pecs',
+  jambes: 'les jambes',
 };
 
 /** Plafond de séries fessiers par séance : 12 au cycle 1, 14 au cycle 2. */

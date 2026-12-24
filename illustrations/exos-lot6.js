@@ -12,6 +12,58 @@
     return `<g transform="translate(${f(world[0] - piv[0])} ${f(world[1] - piv[1])}) rotate(${f(th)} ${f(piv[0])} ${f(piv[1])})">${g}</g>`;
   }
 
+  // =========================== JAMBES (de temps en temps, décision du 24/12) ===========================
+  reg({
+    id: 'leg-extension', nom: 'Leg extension',
+    consignes: ['Dos collé au dossier', 'Tendre sans à-coup', 'Retour lent'],
+    tempo: R.TEMPO.slowDown, hl: ['quads'], floorY: FLOOR,
+    start: { root: 'hip', at: [130, 150], torso: 262, thigh: 2, shin: 98, foot: 8, neck: 0, uarm: 78, farm: 74 },
+    end: { root: 'hip', at: [130, 150], torso: 262, thigh: 2, shin: 8, foot: 286, neck: 0, uarm: 78, farm: 74 },
+    layers() {
+      return {
+        bg: () => part([rrect(112, 166, 10, FLOOR - 166, 3), rrect(62, FLOOR - 6, 150, 6, 3), rrect(166, 164, 10, FLOOR - 164, 3)], C.metal) +
+                  Gear.pad([101, 108], 92, 15, 262, C.pad) + part([rrect(94, 163, 86, 14, 7)], C.padLight),
+        mid: J => {
+          // bras de la machine : son axe est au genou, son rouleau devant la cheville
+          const d = norm(sub(J.ankle, J.knee));
+          return part([...seg(add(J.knee, [0, 4]), add(J.ankle, mul(d, -10)), 6, 6)], C.metalDark) + part([circle(add(J.knee, [0, 4]), 8)], C.metal);
+        },
+        front: J => {
+          const d = norm(sub(J.ankle, J.knee)), devant = mul(R.perp(d), -1);
+          return part([circle(add(add(J.ankle, mul(d, -11)), mul(devant, 13)), 8.5)], C.padLight);
+        },
+        top: J => Gear.handle(add(J.wrist, [0, 3]), 0)
+      };
+    },
+    cues(J, p, ctx, layer) { return layer === 'under' && !ctx.mini ? Cue.arc(J.knee, 84, 82, 28, 0.35) : ''; }
+  });
+
+  reg({
+    id: 'mollets-machine', nom: 'Mollets assis',
+    consignes: ['Talons bien bas', 'Monter sur la pointe', 'Redescendre lentement'],
+    tempo: R.TEMPO.slowDown, hl: ['calves'], floorY: FLOOR,
+    pose(p) {
+      // l'avant du pied reste posé sur la marche, seul le talon bouge
+      const foot = lerp(-16, 36, p), appui = [216, 200];
+      const footAt = sub(appui, rotv([17, 7], foot)), hip = [140, 146];
+      const genou = R.ik(hip, 54, footAt, 52, -1);
+      return { root: 'hip', at: hip, torso: 274, neck: 0, footAt, foot, footAtF: add(footAt, R.OFF), handAt: add(genou, [6, -25]), elbowSide: 1 };
+    },
+    layers(p) {
+      const axe = [286, 150];
+      const appuiGenou = J => add(J.knee, [-4, -16]);
+      const disque = J => R.lerpPt(axe, appuiGenou(J), 0.42);
+      return {
+        bg: () => part([rrect(122, 172, 10, FLOOR - 172, 3), rrect(axe[0] - 5, axe[1], 10, FLOOR - axe[1], 3), rrect(96, FLOOR - 6, 204, 6, 3)], C.metal) +
+                  part([rrect(98, 160, 74, 14, 7)], C.padLight) + part([rrect(204, 206, 26, 12, 3), rrect(210, 214, 10, 8, 1)], C.metalDark),
+        mid: J => part([...seg(axe, appuiGenou(J), 8, 8)], C.metalDark) + part([circle(axe, 7)], C.metal),
+        front: J => Gear.plate(disque(J), 19) + Gear.pad(appuiGenou(J), 34, 13, 0, C.pad),
+        top: J => part([...seg(add(appuiGenou(J), [8, -5]), add(J.wrist, [0, -4]), 5, 5)], C.metalDark)
+      };
+    },
+    cues(J, p, ctx, layer) { return layer === 'under' && !ctx.mini ? Cue.arrow([178, 214], [178, 184], 0.4) : ''; }
+  });
+
   // =========================== FESSIERS ===========================
   reg({
     id: 'extension-45-fessiers', nom: 'Extension 45° orientée fessiers',

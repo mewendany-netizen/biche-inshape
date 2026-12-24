@@ -1,5 +1,5 @@
 /** Préparer une séance (charges, séries) et l'enregistrer quand elle est finie. */
-import { regle, reposDe } from './bibliotheque';
+import { exercice, regle, reposDe } from './bibliotheque';
 import { type Charge, chargeApproche, dropset, mesure, suivante } from './charges';
 import { type EntreeJournal, type EtatApp, type ExoJournal, etatDe } from './etat';
 import { type Avis, type Deroulement, type EtatExo, type Ressenti, cloturer, demarrer, estTermine } from './progression';
@@ -45,6 +45,14 @@ function derniereFois(app: EtatApp, exo: string): DateISO | null {
   return d;
 }
 
+/**
+ * Jours sans l'exercice à partir desquels la séance de retour se fait sans augmentation : 3 semaines. Les exercices de jambes
+ * reviennent toutes les 3 semaines, c'est leur rythme normal : 4 semaines pour eux, sinon leur charge ne monterait jamais.
+ */
+function joursDAbsence(exo: string): number {
+  return exercice(exo).zone === 'jambes' ? 28 : 21;
+}
+
 /** Prépare un exercice de la séance (charges, approche, dropset, repos). */
 export function preparerItem(
   app: EtatApp,
@@ -74,7 +82,7 @@ export function preparerItem(
     approche,
     dropset: item.dropset && !d.calibrage ? dropset(derniere, r.equipement, app.materiel) : null,
     repos: bloc.type === 'superset' ? reposDe(...bloc.items.map((i) => i.exo)) : reposDe(item.exo),
-    sansAugmentation: der !== null && der <= ajouterJours(aujourdhui, -21),
+    sansAugmentation: der !== null && der <= ajouterJours(aujourdhui, -joursDAbsence(item.exo)),
   };
 }
 

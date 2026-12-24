@@ -27,7 +27,7 @@ export interface Materiel {
   plusPetitDisque: TailleDisque;
   /** Poids à vide des barres. `null` = « Je ne sais pas ». */
   barres: { droite: Grammes | null; ez: Grammes | null };
-  /** Type et poids à vide de chaque machine, par identifiant de machine. Absente = à crans. */
+  /** Type et poids à vide de chaque machine, par identifiant de machine. Absente = à crans (à disques pour la presse et les mollets). */
   machines: Record<string, ReglageMachine>;
 }
 
@@ -52,6 +52,12 @@ export const VIDE_INCONNU = {
 /** Identifiant de machine de la presse (presse une jambe et presse pieds hauts). */
 export const MACHINE_PRESSE = 'presse';
 
+/** Machine à mollets assise : à disques, comme la presse. */
+export const MACHINE_MOLLETS = 'mollets';
+
+/** Machines à disques tant que Yléna n'a rien réglé ; les autres sont à crans. */
+const A_DISQUES: readonly string[] = [MACHINE_PRESSE, MACHINE_MOLLETS];
+
 export function materielParDefaut(): Materiel {
   return {
     halteres: [...HALTERES_DEFAUT],
@@ -72,7 +78,7 @@ export function poidsBarre(m: Materiel, barre: 'droite' | 'ez'): Grammes {
 }
 
 export function reglageMachine(m: Materiel, machine: string): ReglageMachine {
-  return m.machines[machine] ?? { type: 'crans', vide: null };
+  return m.machines[machine] ?? { type: A_DISQUES.includes(machine) ? 'disques' : 'crans', vide: null };
 }
 
 /** Poids à vide d'une machine à disques, avec la valeur prudente si inconnu. */

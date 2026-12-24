@@ -35,11 +35,11 @@ const fessiersParSeance = (x: Seance) =>
     .reduce((n, i) => n + i.series, 0);
 
 describe('Bibliothèque', () => {
-  it('77 exercices : 21 fessiers, 14 bras, 12 dos, 9 épaules, 9 pecs, 12 abdos', () => {
+  it('79 exercices : 21 fessiers, 14 bras, 12 dos, 9 épaules, 9 pecs, 12 abdos, 2 jambes', () => {
     const n = (z: Zone) => EXERCICES.filter((e) => e.zone === z).length;
-    expect(EXERCICES.length).toBe(77);
-    expect([n('fessiers'), n('bras'), n('dos'), n('epaules'), n('pecs'), n('abdos')]).toEqual([21, 14, 12, 9, 9, 12]);
-    expect(new Set(EXERCICES.map((e) => e.id)).size).toBe(77);
+    expect(EXERCICES.length).toBe(79);
+    expect([n('fessiers'), n('bras'), n('dos'), n('epaules'), n('pecs'), n('abdos'), n('jambes')]).toEqual([21, 14, 12, 9, 9, 12, 2]);
+    expect(new Set(EXERCICES.map((e) => e.id)).size).toBe(79);
   });
   it('chaque remplaçant existe', () => {
     for (const e of EXERCICES) for (const r of e.remplacants) expect(() => exercice(r), `${e.id} → ${r}`).not.toThrow();

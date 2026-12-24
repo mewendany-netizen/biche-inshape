@@ -1,7 +1,7 @@
-/** Les 77 exercices (onglets Zone fessiers, bras, dos, épaules, abdos, pecs). Un par ligne, comme un tableau. Les règles sont dans bibliotheque.ts. */
+/** Les 79 exercices (onglets Zone fessiers, bras, dos, épaules, abdos, pecs ; jambes : décision du 24/12). Un par ligne, comme un tableau. Les règles sont dans bibliotheque.ts. */
 import type { Exercice } from './bibliotheque';
 import type { Equipement } from './charges';
-import type { Grammes } from './materiel';
+import { type Grammes, MACHINE_MOLLETS } from './materiel';
 
 const kg = (x: number): Grammes => Math.round(x * 1000);
 const H1 = (depart: number): Equipement => ({ type: 'halteres', nb: 1, depart: kg(depart) });
@@ -141,4 +141,8 @@ export const EXERCICES: readonly Exercice[] = [
   exo({ id: 'gainage-lateral-genoux', nom: 'Gainage latéral sur les genoux', zone: 'abdos', equipement: CORPS(null), series: [2, 2], bas: 20, haut: 30, unite: 'secondes', cote: 'cote', muscles: ['abdos'], remplacants: ['gainage-lateral'], statut: 'remplacant' }),
   exo({ id: 'releve-jambes-allongee', nom: 'Relevé de jambes allongée', zone: 'abdos', equipement: CORPS(null), series: [3, 3], bas: 10, haut: 15, muscles: ['abdos'], remplacants: ['crunch-poulie'], statut: 'plusTard' }),
   exo({ id: 'roll-out-genoux', nom: 'Roll-out à genoux', zone: 'abdos', equipement: CORPS(null), series: [3, 3], bas: 6, haut: 10, muscles: ['abdos'], remplacants: ['releve-jambes-allongee'], statut: 'plusTard' }),
+
+  // Jambes : de temps en temps, en toute fin de séance Fessiers (décision du 24/12).
+  exo({ id: 'leg-extension', nom: 'Leg extension', zone: 'jambes', equipement: MACHINE('leg-extension'), series: [2, 2], bas: 10, haut: 15, muscles: ['quadriceps'] }),
+  exo({ id: 'mollets-machine', nom: 'Mollets assis', zone: 'jambes', equipement: MACHINE(MACHINE_MOLLETS), series: [2, 2], bas: 15, haut: 20, muscles: ['mollets'] }),
 ];

@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { type Film, passerExo, remplacerDansFilm } from '../../../moteur/film';
 import type { ExoPrepare } from '../../../moteur/preparation';
-import { type MotifRemplacement, proposerPasDisponible } from '../../../moteur/remplacement';
+import { type MotifRemplacement, pasDisponible, proposerPasDisponible } from '../../../moteur/remplacement';
 import { BoutonPrincipal, BoutonSecondaire, Feuille } from '../../composants';
 import { useCtx } from '../../contexte';
 import { nomExo } from './morceaux';
@@ -14,6 +14,8 @@ export function FeuilleRemplacer(p: { film: Film; k: number; aller: (f: Film) =>
   const choisir = (motif: MotifRemplacement) => {
     const r = remplacerDansFilm(app, p.film, p.k, motif);
     if (!r) {
+      // Rien ne le remplace, mais l'app retient quand même qu'il n'existe pas dans la salle.
+      if (motif === 'absent') maj((a) => pasDisponible(a, x.item.exo));
       setImpossible(true);
       return;
     }

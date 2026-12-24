@@ -1,5 +1,5 @@
 /**
- * La bibliothèque : chercher un des 77 exercices (`exercices.ts`) et sa règle selon la semaine. Cahier des charges :
+ * La bibliothèque : chercher un des 79 exercices (`exercices.ts`) et sa règle selon la semaine. Cahier des charges :
  * onglets Zone fessiers, bras, dos, épaules, abdos, pecs ; noms officiels de l'onglet Consignes. L'identifiant de chaque exercice est celui de son dessin (dossier `illustrations/`).
  * « Lesté » désigne le même exercice avec des haltères en main : step-up lesté et split squat bulgare lesté
  * partagent la charge du step-up et du bulgare (seul le dessin change).
@@ -8,13 +8,20 @@ import type { Equipement } from './charges';
 import { EXERCICES } from './exercices';
 import type { RegleExo } from './progression';
 
-export type Zone = 'fessiers' | 'bras' | 'dos' | 'epaules' | 'abdos' | 'pecs';
+export type Zone = 'fessiers' | 'bras' | 'dos' | 'epaules' | 'abdos' | 'pecs' | 'jambes';
 
 /** Muscles comptés pour la silhouette (une série compte 1 pour chaque muscle principal). */
-export type Muscle = 'fessiers' | 'quadriceps' | 'ischios' | 'biceps' | 'triceps' | 'dos' | 'arriereEpaule' | 'epaules' | 'pecs' | 'abdos';
+export type Muscle =
+  'fessiers' | 'quadriceps' | 'ischios' | 'biceps' | 'triceps' | 'dos' | 'arriereEpaule' | 'epaules' | 'pecs' | 'abdos' | 'mollets';
 
 /** Ordre de priorité des zones (profil d'Yléna) : du plus prioritaire au moins prioritaire. */
 export const PRIORITE_ZONES: readonly Zone[] = ['fessiers', 'bras', 'dos', 'epaules', 'abdos', 'pecs'];
+
+/**
+ * Toutes les zones de la bibliothèque. « Jambes » (leg extension, mollets) n'a pas de priorité : ses exercices s'ajoutent de
+ * temps en temps, sans compter dans les fessiers, le rattrapage, le bilan, le focus ni les séances en plus (décision du 24/12).
+ */
+export const ZONES: readonly Zone[] = [...PRIORITE_ZONES, 'jambes'];
 
 export interface Exercice {
   id: string;

@@ -62,6 +62,7 @@ function egalesSeances(a: Seance, b: Seance): boolean {
  *   à la zone la moins prioritaire de la séance (durée gardée, plafonds respectés) ;
  * - sinon : 1 ou 2 exercices sont remplacés par des exercices de la zone, avec les mêmes séries : d'abord ceux qui ne
  *   sont pas incontournables, des zones les moins prioritaires (jamais les abdos ni un superset).
+ * Les exercices de jambes ajoutés en fin de séance ne changent jamais.
  */
 export function appliquerFocus(app: EtatApp, seance: Seance, z: Zone, aujourdhui: DateISO): Seance {
   const x = copie(seance);
@@ -77,7 +78,7 @@ export function appliquerFocus(app: EtatApp, seance: Seance, z: Zone, aujourdhui
     const cible = cibles[0];
     if (!cible) return seance;
     const blocDe = (i: Item) => x.blocs.find((b) => b.items.includes(i)) as Bloc;
-    const autres = items(x).filter((i) => i !== cible && i.series >= 2);
+    const autres = items(x).filter((i) => i !== cible && i.series >= 2 && exercice(i.exo).zone !== 'jambes');
     const ordre = (i: Item) => [blocDe(i).type === 'exo' ? 0 : 1, -rang(exercice(i.exo).zone), exercice(i.exo).incontournable ? 1 : 0];
     const retirable = autres
       .filter((i) => exercice(i.exo).zone !== z || !exercice(i.exo).incontournable)
@@ -111,7 +112,7 @@ export function appliquerFocus(app: EtatApp, seance: Seance, z: Zone, aujourdhui
   // Exercices remplacés : jamais les abdos ni un superset ; d'abord les non incontournables, des zones les moins
   // prioritaires ; un 2e seulement s'il n'est pas incontournable.
   const blocsSimples = x.blocs
-    .filter((b) => b.type === 'exo' && b.role !== 'abdos' && exercice((b.items[0] as Item).exo).zone !== z)
+    .filter((b) => b.type === 'exo' && b.role !== 'abdos' && ![z, 'jambes'].includes(exercice((b.items[0] as Item).exo).zone))
     .sort((a, b) => {
       const ea = exercice((a.items[0] as Item).exo);
       const eb = exercice((b.items[0] as Item).exo);

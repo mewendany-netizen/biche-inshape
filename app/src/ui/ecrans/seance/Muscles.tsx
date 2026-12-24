@@ -5,7 +5,7 @@ import { BoutonPrincipal, CARTE_LEGERE, Puce, Surtitre } from '../../composants'
 import { useCtx } from '../../contexte';
 import { couleursDuJour } from '../../couleurs';
 import { Silhouettes } from '../../images';
-import { NOM_MUSCLE } from '../../textes';
+import { MUSCLES_DE_LA_VUE, NOM_MUSCLE } from '../../textes';
 import type { PropsSeance } from './morceaux';
 
 /** Dernier écran : les muscles travaillés aujourd'hui. */
@@ -13,8 +13,8 @@ export function Muscles({ film, setFilm }: PropsSeance) {
   const { remplacerPar } = useCtx();
   const muscles = musclesTravailles(exosFaits(film).map((k) => (film.preparee.exos[k] as ExoPrepare).item.exo));
   const couleurs = couleursDuJour(muscles);
-  const face = muscles.filter((m) => ['epaules', 'pecs', 'biceps', 'abdos', 'quadriceps'].includes(m));
-  const dos = muscles.filter((m) => ['fessiers', 'dos', 'triceps', 'arriereEpaule', 'ischios'].includes(m));
+  const face = muscles.filter((m) => MUSCLES_DE_LA_VUE.face.includes(m));
+  const dos = muscles.filter((m) => MUSCLES_DE_LA_VUE.dos.includes(m));
   const label = (vue: string, ms: string[]) =>
     `${vue} : ${ms.length ? `${ms.map((m) => NOM_MUSCLE[m as keyof typeof NOM_MUSCLE].toLowerCase()).join(', ')} travaillés aujourd'hui` : 'aucun muscle travaillé'}`;
   return (

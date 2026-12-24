@@ -9,6 +9,7 @@ export const NOM_ZONE_COURT: Record<Zone, string> = {
   epaules: 'Épaules',
   abdos: 'Abdos',
   pecs: 'Pecs',
+  jambes: 'Jambes',
 };
 
 export const NOM_MUSCLE: Record<Muscle, string> = {
@@ -22,6 +23,7 @@ export const NOM_MUSCLE: Record<Muscle, string> = {
   epaules: 'Épaules',
   pecs: 'Pecs',
   abdos: 'Abdos',
+  mollets: 'Mollets',
 };
 
 /** « ≈ 50 min », « ≈ 1 h 10 » */
@@ -54,11 +56,16 @@ export function valeurCible(exo: string, cible: number): string {
   return exercice(exo).unite === 'secondes' ? `${cible} s` : String(cible);
 }
 
+/** Les muscles nommés sur la silhouette de face, puis de dos. */
+export const MUSCLES_DE_LA_VUE: Record<'face' | 'dos', readonly Muscle[]> = {
+  face: ['epaules', 'pecs', 'biceps', 'abdos', 'quadriceps'],
+  dos: ['fessiers', 'dos', 'triceps', 'arriereEpaule', 'ischios', 'mollets'],
+};
+
 const NOM_NIVEAU = ['très sollicités', 'bien', 'moyen', 'pas assez'];
 
 /** Texte lu par VoiceOver pour la silhouette du récap. */
 export function labelRecap(r: Recap, vue: 'face' | 'dos'): string {
-  const muscles: Muscle[] =
-    vue === 'face' ? ['epaules', 'pecs', 'biceps', 'abdos', 'quadriceps'] : ['fessiers', 'dos', 'triceps', 'arriereEpaule', 'ischios'];
+  const muscles = MUSCLES_DE_LA_VUE[vue].filter((m) => m !== 'mollets' || r.faites.mollets); // sinon « entretien », en gris
   return `Silhouette de ${vue === 'face' ? 'face' : 'dos'} : ${muscles.map((m) => `${NOM_MUSCLE[m].toLowerCase()} ${NOM_NIVEAU[r.niveaux[m]]}`).join(', ')}`;
 }

@@ -32,10 +32,23 @@ const NIVEAU_PRIORITE: Record<Muscle, number> = {
   epaules: 2,
   arriereEpaule: 2,
   abdos: 2,
+  mollets: 2,
   pecs: 3,
 };
 
-const MUSCLES: Muscle[] = ['fessiers', 'quadriceps', 'ischios', 'biceps', 'triceps', 'dos', 'arriereEpaule', 'epaules', 'pecs', 'abdos'];
+const MUSCLES: Muscle[] = [
+  'fessiers',
+  'quadriceps',
+  'ischios',
+  'biceps',
+  'triceps',
+  'dos',
+  'arriereEpaule',
+  'epaules',
+  'pecs',
+  'abdos',
+  'mollets',
+];
 
 /** Séries prévues par muscle dans les séances du plan de la semaine (hors séances facultatives). */
 export function seriesPrevuesParMuscle(seances: Seance[]): Partial<Record<Muscle, number>> {
