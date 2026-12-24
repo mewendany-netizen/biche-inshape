@@ -101,7 +101,7 @@
   });
 
   reg({
-    id: 'leg-curl', nom: 'Leg curl (facultatif)',
+    id: 'leg-curl', nom: 'Leg curl',
     consignes: ['Hanches collées au siège', 'Plier complètement', 'Retour lent'],
     tempo: R.TEMPO.std, hl: ['hams'], floorY: FLOOR,
     start: { root: 'hip', at: [130, 156], torso: 266, thigh: 0, shin: 6, foot: 280, neck: 0, uarm: 70, farm: 20 },

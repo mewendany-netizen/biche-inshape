@@ -1,4 +1,4 @@
-/** Leg extension et mollets, de temps en temps (décision du 24/12) : ils s'ajoutent, et rien d'autre ne bouge. */
+/** Leg extension, mollets et leg curl, de temps en temps (décision du 24/12) : ils s'ajoutent, et rien d'autre ne bouge. */
 import { describe, expect, it } from 'vitest';
 import { remplacant } from '../src/moteur/ajustements';
 import { type Zone, PRIORITE_ZONES, exercice, regle, reposDe } from '../src/moteur/bibliotheque';
@@ -21,19 +21,19 @@ import { labelRecap } from '../src/ui/textes';
 import { PROFILS, parcourir } from './audit-charges';
 import { faire, fairePlan } from './scenarios';
 
-const JAMBES = ['leg-extension', 'mollets-machine'];
+const JAMBES = ['leg-extension', 'mollets-machine', 'leg-curl'];
 const D = '2027-01-04';
 const jour = (w: number, j = 0): DateISO => ajouterJours(D, (w - 1) * 7 + j);
 const ids = (x: Seance) => x.blocs.flatMap((b) => b.items.map((i) => i.exo));
 const sansJambes = (x: Seance): Seance => ({ ...x, blocs: x.blocs.filter((b) => !b.items.some((i) => JAMBES.includes(i.exo))) });
-/** Une app où ces 2 exercices n'ont jamais existé. */
+/** Une app où ces 3 exercices n'ont jamais existé. */
 const sans = <T extends { indisponibles: string[] }>(a: T): T => ({ ...a, indisponibles: [...a.indisponibles, ...JAMBES] });
 /** Les séances sans la phrase « retiré : pas disponible » qui vient de `sans`. */
 const nettes = (l: Seance[]) =>
   l.map((x) => ({ ...x, ajustements: x.ajustements.filter((t) => !JAMBES.some((id) => t.startsWith(`${exercice(id).nom} retiré`))) }));
 
-describe('Leg extension et mollets : de temps en temps', () => {
-  it('une semaine le leg extension, la suivante les mollets, la troisième rien ; jamais au début ni en semaines 12-13', () => {
+describe('Leg extension, mollets et leg curl : de temps en temps', () => {
+  it('une semaine le leg extension, la suivante les mollets, la troisième le leg curl, jamais deux ; jamais au début ni en semaines 12-13', () => {
     for (const formule of [3, 4] as const) {
       const ou = (exo: string) =>
         Array.from({ length: 25 }, (_, k) => k + 1).flatMap((w) =>
@@ -43,6 +43,7 @@ describe('Leg extension et mollets : de temps en temps', () => {
         );
       expect(ou('leg-extension')).toEqual([4, 7, 10, 16, 19, 22, 25].map((w) => `${w} fessiers-a`));
       expect(ou('mollets-machine')).toEqual([5, 8, 11, 14, 17, 20, 23].map((w) => `${w} fessiers-b`));
+      expect(ou('leg-curl')).toEqual([6, 9, 15, 18, 21, 24].map((w) => `${w} fessiers-b`));
     }
   });
 
@@ -109,19 +110,20 @@ describe('Leg extension et mollets : de temps en temps', () => {
   });
 });
 
-describe('Leg extension et mollets : fiche', () => {
-  it('leg extension 8 à 12, 1 min 30 ; mollets 15 à 20, 1 min (petit muscle)', () => {
+describe('Leg extension, mollets et leg curl : fiche', () => {
+  it('leg extension 8 à 12, leg curl 10 à 15, 1 min 30 ; mollets 15 à 20, 1 min (petit muscle)', () => {
     const l = JAMBES.map((id) => [exercice(id).bas, exercice(id).haut, reposDe(id), exercice(id).zone]);
     expect(l).toEqual([
       [8, 12, 90, 'jambes'],
       [15, 20, 60, 'jambes'],
+      [10, 15, 90, 'jambes'],
     ]);
   });
   it('séance test au plus léger ; mollets à disques, réglable en crans', () => {
     const m = materielParDefaut();
     const texte = (id: string, x = m) => texteCharge(nouvelEtat(regle(id, 5), x).charge, x);
-    expect(JAMBES.map((id) => nouvelEtat(regle(id, 5), m).phase.nom)).toEqual(['calibrage', 'calibrage']);
-    expect(JAMBES.map((id) => texte(id))).toEqual(['Cran 1', 'Machine à vide']);
+    expect(JAMBES.map((id) => nouvelEtat(regle(id, 5), m).phase.nom)).toEqual(['calibrage', 'calibrage', 'calibrage']);
+    expect(JAMBES.map((id) => texte(id))).toEqual(['Cran 1', 'Machine à vide', 'Cran 1']);
     expect(texte('mollets-machine', avecMachine(m, 'mollets', { type: 'crans', vide: null }))).toBe('Cran 1');
   });
   it('machine prise ou absente : jamais remplacé par un exercice de fessiers', () => {
@@ -135,7 +137,8 @@ describe('Leg extension et mollets : fiche', () => {
         4,
       );
     expect([3, 4, 5].map((w) => duree(w, 'fessiers-a'))).toEqual([45, 50, 45]);
-    expect([4, 5, 6].map((w) => duree(w, 'fessiers-b'))).toEqual([45, 50, 45]);
+    expect([4, 5, 6, 7].map((w) => duree(w, 'fessiers-b'))).toEqual([45, 50, 50, 45]);
+    expect([12, 13].map((w) => duree(w, 'fessiers-b'))).toEqual([65, 40]);
     expect([10, 11].map((w) => duree(w, 'fessiers-a'))).toEqual([70, 65]);
   });
   it('silhouette : mollets colorés seulement quand ils sont travaillés', () => {
@@ -151,6 +154,15 @@ describe('Leg extension et mollets : fiche', () => {
     const s5 = recapDeLaSemaine(app, jour(5, 6));
     expect(couleursDuRecap(s5).mollets).not.toBe(GRIS_ENTRETIEN);
     expect(labelRecap(s5, 'dos')).toContain('mollets');
+  });
+  it('leg curl : l’arrière des cuisses travaille 5 séries ces semaines-là, 2 jours différents, au lieu de 3 en 1 jour', () => {
+    const ischios = (w: number) =>
+      semaineType(contexteSemaine(w))
+        .map((x) => x.blocs.flatMap((b) => b.items).reduce((n, i) => n + (exercice(i.exo).muscles.includes('ischios') ? i.series : 0), 0))
+        .filter((n) => n > 0);
+    expect(ischios(5)).toEqual([3]);
+    expect(ischios(6)).toEqual([3, 2]);
+    expect(ischios(9)).toEqual([3, 2]);
   });
   it('la zone « jambes » ne se choisit ni au bilan ni au focus', () => {
     expect((PRIORITE_ZONES as Zone[]).includes('jambes')).toBe(false);

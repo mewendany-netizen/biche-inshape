@@ -108,6 +108,11 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
     etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2027-01-07'),
     film: (a) => enSeance(a, '2027-01-08', dernierExo),
   },
+  'en-seance-leg-curl': {
+    date: '2027-01-15',
+    etat: () => fairePlan(nouvelleApp('2026-12-07'), '2026-12-07', '2027-01-14'),
+    film: (a) => enSeance(a, '2027-01-15', dernierExo),
+  },
   // Cas extrêmes : charge à virgule (2 × 22,5 kg), nom d'exercice le plus long
   'charges-lourdes': {
     date: '2027-03-24',
