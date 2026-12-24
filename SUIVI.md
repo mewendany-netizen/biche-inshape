@@ -33,7 +33,10 @@
 
 - 23/12 — Avec l'accord de Mewen : `validation` fusionnée dans `main`, dépôt rendu public, app en ligne sur
   https://mewendany-netizen.github.io/biche-inshape/ (`.github/workflows/pages.yml`, lancé à la main).
-  Avant : tout l'historique contrôlé, aucun mot de passe, e-mail, poids ou âge dedans.
+  Avant : tout l'historique contrôlé, aucun mot de passe ni e-mail dedans.
+- 24/12 — Relecture complète demandée par Mewen : `MODIFICATIONS.md`, cahier des charges et code comparés, G14 et G15 corrigés, consigne
+  de douleur complétée, poids d'exemple des tests remplacés par des chiffres inventés, mise à jour 1.1.0 → 1.2.0 → 1.1.0 essayée
+  pour de vrai (données et séance en cours gardées), parcours de 3 semaines ajouté (P49).
 
 ## Choix pris (détails manquants)
 
@@ -189,7 +192,7 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 
 ## Versions
 
-- **1.2.0** (24/12, pas encore en ligne : attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; rowing assis à la poulie en semaines 1 et 2 ;
+- **1.2.0** (24/12, dans `main`, pas encore en ligne : la mise en ligne attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; rowing assis à la poulie en semaines 1 et 2 ;
   triceps à la poulie en semaines 1 et 2 ; leg extension et mollets de temps en temps ; les séances prévues se
   replacent toutes seules quand l'ordre change, et les règles de repos comptent aussi d'une semaine à l'autre. Format des données inchangé.
 - **1.1.0** (23/12) : série « Test », repos de 1 min 30 au plus, durées recalculées, « Passer » sur tous les chronos, numéro de version
@@ -198,11 +201,13 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 
 Revenir à la version d'avant : sur GitHub, Actions → « Mise en ligne de l'app » → le passage de la version voulue → « Re-run all jobs »
 (possible 30 jours). Ensuite, ou après 30 jours : annuler les commits dans `main` (`git revert`), puis relancer la mise en ligne.
-Le format des données n'a pas changé : la 1.0.0 relit celles de la 1.1.0 (essayé).
+Le format des données n'a pas changé : la 1.0.0 relit celles de la 1.1.0, la 1.1.0 celles de la 1.2.0 (essayé).
 
 ## Problèmes restants
 
 - 6 détails cosmétiques, notés sans être corrigés comme demandé : `VALIDATION.md`, C1 à C6.
+- Les anciens poids d'exemple des tests restent dans l'historique Git (visible, le dépôt est public). Les effacer obligerait à
+  réécrire l'historique : à décider par Mewen.
 - La branche `tmp-safari` reste sur GitHub (impossible à supprimer d'ici) : sans effet, à supprimer à la main.
 - Le dépôt doit rester public : sinon GitHub Pages (gratuit) coupe la mise en ligne.
 

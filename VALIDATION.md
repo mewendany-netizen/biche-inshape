@@ -32,6 +32,7 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P46 | Abduction au pendule (demande du 24/12) | Une jambe après l'autre, dans « Mes exercices » et dans les séances ; l'abduction machine reste dans la bibliothèque | OK |
 | P47 | Leg extension et mollets, de temps en temps (demande du 24/12) | Dernier exercice de certaines séances Fessiers, avec dessin et « i » ; tout le reste identique ; pas disponible : on le passe et il ne revient plus | OK |
 | P48 | Avoir mal pendant un exercice (demande du 24/12) | Le « i », la fiche et « Remplacer » disent d'arrêter, de remplacer, et de consulter si la douleur persiste | OK |
+| P49 | 3 semaines de suite : séances faites, arrêtée, manquée puis décalée, app fermée en pleine séance (24/12) | Rien de perdu ni en double, le RDL progresse, la biche et la semaine suivent | OK |
 | P18 | Séance en plus | Séance de la zone choisie, comptée dans la semaine | OK |
 | P19 | Focus du jour | Séance changée comme annoncé, visible aussi dans le détail de la séance | OK |
 | P20 | Ma biche | Palier du jour, paliers atteints visibles, la suite cachée | OK |
@@ -64,7 +65,8 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | OK |
 | P43 | Autres tailles de téléphone | Rien ne dépasse, bouton principal visible | OK |
 
-Depuis le 23/12 : 44 parcours, 100 tests, tous OK.
+Depuis le 24/12 : 49 parcours, 114 tests dans le navigateur, 245 tests des règles, tous OK.
+Le 23/12 : 44 parcours, 100 tests, tous OK.
 Statuts après corrections (22/12) : 43 parcours OK sur 43, 92 tests. Avant : 12 KO.
 
 ## Premier passage (22/12, avant toute correction)

@@ -34,6 +34,7 @@
   - `npm run lint` : linter et formateur. `npm run ranger` : corrige ce qui peut l'être tout seul.
   - `npm run captures` : photos des écrans dans WebKit, comparées aux références.
 - GitHub relance lint, tests et parcours (Chromium et WebKit) à chaque envoi : `.github/workflows/tests.yml`.
+- `MODIFICATIONS.md` : chaque demande de Mewen, ses conséquences, ses tests. À compléter à chaque nouvelle demande.
 - `PLAN.md` : le plan et l'état de chaque étape. `SUIVI.md` : journal des étapes, choix, problèmes, ce qui n'a pas pu être testé.
 
 ## Organisation du code
