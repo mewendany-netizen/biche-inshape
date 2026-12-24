@@ -158,6 +158,7 @@ e2e/                                  Les parcours de VALIDATION.md (Playwright)
   demarrer.spec.ts                    Premier lancement et semaine d'essai
   dessins.spec.ts                     Les 95 dessins : aucune erreur, rien hors cadre ni dans le sol
   donnees-1.0.0.json                  Données écrites par la version 1.0.0 : chaque nouvelle version doit les garder
+  donnees-1.1.0.json                  Données écrites par la version 1.1.0, séance en cours comprise
   donnees.spec.ts                     Exporter, importer, tout effacer, données abîmées
   ecrans.ts                           Liste des écrans à vérifier
   exercices-notes-reglages.spec.ts    Exercices, notes, réglages
