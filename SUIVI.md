@@ -170,11 +170,13 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     répétitions par jambe (au lieu de 15 à 20 : même fourchette que le kickback, l'autre exercice une jambe), mêmes séries, 1 min 30 de repos,
     séance test au premier cran, machine « pendule » dans Mon matériel. Remplaçants : version au sol, puis abduction machine.
     L'abduction machine garde ses réglages et reste dans la bibliothèque. 93e dessin.
+  - Rowing assis à la poulie en semaines 1 et 2 (24/12), à la place du rowing haltère un bras : plus simple pour débuter. Mêmes séries.
+    L'haltère arrive en semaine 3, avec sa séance test. Remplaçant : l'haltère.
   - Répétitions : inchangées (jusqu'à 20 pour bras, élévations, abductions). Limiter à 12 casserait la progression des petites charges.
 
 ## Versions
 
-- **1.2.0** (24/12, pas encore en ligne : attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; les séances prévues se
+- **1.2.0** (24/12, pas encore en ligne : attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; rowing assis à la poulie en semaines 1 et 2 ; les séances prévues se
   replacent toutes seules quand l'ordre change, et les règles de repos comptent aussi d'une semaine à l'autre. Format des données inchangé.
 - **1.1.0** (23/12) : série « Test », repos de 1 min 30 au plus, durées recalculées, « Passer » sur tous les chronos, numéro de version
   affiché en bas des Réglages. Mise à jour essayée pour de vrai depuis la 1.0.0 : données et séance en cours gardées.

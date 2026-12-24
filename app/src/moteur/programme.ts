@@ -124,7 +124,8 @@ function hautDuCorps1(s: number): Bloc[] {
   return [
     seul('hc-largeur', item(largeur, debut ? 2 : 4, { approche: APPROCHE_HAUT })),
     seul('hc-pecs', item('chest-press-machine', debut ? 2 : 3)),
-    seul('hc-epaisseur', item('rowing-haltere-un-bras', debut ? 2 : 4)),
+    // Assise et calée pour apprendre à tirer avec le dos, puis l'haltère dès la semaine 3 (décision du 24/12).
+    seul('hc-epaisseur', debut ? item('rowing-assis-poulie', 2) : item('rowing-haltere-un-bras', 4)),
     seul('hc-cote', item('elevations-laterales-halteres', debut ? 2 : 4)),
     seul('hc-haut-du-dos', item('oiseau-machine', 2)),
     s <= 8

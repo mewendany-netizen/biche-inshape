@@ -301,6 +301,27 @@ describe('Matériel absent de la salle', () => {
   });
 });
 
+describe('Rowing assis à la poulie pour débuter (décision du 24/12)', () => {
+  it('semaines 1 et 2, à la place de l’haltère ; l’haltère dès la semaine 3, avec sa séance test', () => {
+    for (const formule of [3, 4] as const)
+      for (let w = 1; w <= 25; w++) {
+        const tous = semaineType(contexteSemaine(w, { formule })).flatMap(ids);
+        expect(tous.includes('rowing-assis-poulie'), `S${w}`).toBe(w <= 2);
+        expect(tous.includes('rowing-haltere-un-bras'), `S${w}`).toBe(w >= 3);
+      }
+  });
+  it('même place, mêmes séries, 10 à 12 répétitions, premier cran ; pris ou absent : l’haltère', () => {
+    const haut = semaineType(contexteSemaine(2)).find((s) => s.id === 'haut-du-corps')!;
+    const bloc = haut.blocs.find((b) => b.emplacement === 'hc-epaisseur')!;
+    expect(bloc.items).toMatchObject([{ exo: 'rowing-assis-poulie', series: 2 }]);
+    const r = regle('rowing-assis-poulie', 1);
+    expect([r.bas, r.haut]).toEqual([10, 12]);
+    expect(nouvelEtat(r, materielParDefaut()).charge).toEqual({ type: 'crans', machine: 'poulie', cran: 1 });
+    expect(remplacant('rowing-assis-poulie', 1, new Set(ids(haut)), new Set())).toBe('rowing-haltere-un-bras');
+    expect(nouvelEtat(regle('rowing-haltere-un-bras', 3), materielParDefaut()).phase.nom).toBe('calibrage');
+  });
+});
+
 describe('Abduction au pendule (décision du 24/12)', () => {
   it('remplace partout l’abduction machine, qui reste dans la bibliothèque', () => {
     for (const formule of [3, 4] as const)
