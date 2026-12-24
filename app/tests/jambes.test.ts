@@ -9,15 +9,16 @@ import { zonesFocusPossibles, appliquerFocus } from '../src/moteur/focus';
 import { avecMachine, materielParDefaut } from '../src/moteur/materiel';
 import { planDeLaSemaine } from '../src/moteur/plan';
 import { semaineType } from '../src/moteur/programme';
-import { nouvelEtat } from '../src/moteur/progression';
+import { type EtatExo, cloturer, demarrer, estTermine, nouvelEtat, serieCourante, valider } from '../src/moteur/progression';
 import { musclesTravailles, recapDeLaSemaine } from '../src/moteur/recap';
 import { type DateISO, ajouterJours } from '../src/moteur/rythme';
 import { CHOIX_EN_PLUS, seanceEnPlus } from '../src/moteur/seanceEnPlus';
 import { type ContexteSemaine, type Seance, contexteSemaine } from '../src/moteur/seances';
 import { seancesDeLaSemaine, zonesARattraper } from '../src/moteur/semaine';
-import { texteCharge } from '../src/moteur/textesCharges';
+import { texteCharge, texteProchaineHausse } from '../src/moteur/textesCharges';
 import { GRIS_ENTRETIEN, couleursDuJour, couleursDuRecap } from '../src/ui/couleurs';
 import { labelRecap } from '../src/ui/textes';
+import { PROFILS, parcourir } from './audit-charges';
 import { faire, fairePlan } from './scenarios';
 
 const JAMBES = ['leg-extension', 'mollets-machine'];
@@ -109,10 +110,10 @@ describe('Leg extension et mollets : de temps en temps', () => {
 });
 
 describe('Leg extension et mollets : fiche', () => {
-  it('leg extension 10 à 15, 1 min 30 ; mollets 15 à 20, 1 min (petit muscle)', () => {
+  it('leg extension 8 à 12, 1 min 30 ; mollets 15 à 20, 1 min (petit muscle)', () => {
     const l = JAMBES.map((id) => [exercice(id).bas, exercice(id).haut, reposDe(id), exercice(id).zone]);
     expect(l).toEqual([
-      [10, 15, 90, 'jambes'],
+      [8, 12, 90, 'jambes'],
       [15, 20, 60, 'jambes'],
     ]);
   });
@@ -153,5 +154,42 @@ describe('Leg extension et mollets : fiche', () => {
   });
   it('la zone « jambes » ne se choisit ni au bilan ni au focus', () => {
     expect((PRIORITE_ZONES as Zone[]).includes('jambes')).toBe(false);
+  });
+});
+
+describe('Leg extension : jamais plus de 12 répétitions (demande du 24/12)', () => {
+  it('chez tout le monde, quel que soit le ressenti : à 12, c’est le poids qui monte', () => {
+    let monte = 0;
+    for (const profil of PROFILS)
+      for (let graine = 1; graine <= 5; graine++) {
+        const l = parcourir(profil, graine).passages.get('leg-extension') ?? [];
+        for (const p of l) for (const s of p.series) expect(s.cible, `${profil.nom} ${graine}`).toBeLessThanOrEqual(12);
+        const crans = l.flatMap((p) => p.series.map((s) => (s.charge.type === 'crans' ? s.charge.cran : 0)));
+        if (Math.max(...crans) > (crans[0] ?? 0)) monte++;
+      }
+    expect(monte).toBeGreaterThan(0);
+  }, 120_000);
+  it('petit, moyen ou gros pas : charge plus lourde après 12, et l’écran l’annonce', () => {
+    const m = materielParDefaut();
+    const r = regle('leg-extension', 4);
+    for (const cran of [2, 5, 12]) {
+      let e: EtatExo = {
+        ...nouvelEtat(r, m),
+        charge: { type: 'crans', machine: 'leg-extension', cran },
+        cible: 12,
+        phase: { nom: 'normal' },
+      };
+      expect(texteProchaineHausse(r, e, m)).toContain('après 12 répétitions');
+      for (let w = 4; w < 40; w += 3) {
+        let d = demarrer(r, e, m, { series: 2, allegee: false });
+        while (!estTermine(d)) {
+          expect(serieCourante(d)!.cible).toBeLessThanOrEqual(12);
+          d = valider(d, r, m, serieCourante(d)!.question ? (w % 2 ? '0-1' : '2-4') : null); // des montées ratées aussi
+        }
+        e = cloturer(r, e, m, d, { ressenti: 'bien', avis: 'bien', semaine: w, cycle: 1 });
+      }
+      if (cran > 2)
+        expect(mesure(e.charge, m), `cran ${cran}`).toBeGreaterThan(mesure({ type: 'crans', machine: 'leg-extension', cran }, m));
+    }
   });
 });

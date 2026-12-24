@@ -128,8 +128,9 @@ function hautDuCorps1(s: number): Bloc[] {
     seul('hc-epaisseur', debut ? item('rowing-assis-poulie', 2) : item('rowing-haltere-un-bras', 4)),
     seul('hc-cote', item('elevations-laterales-halteres', debut ? 2 : 4)),
     seul('hc-haut-du-dos', item('oiseau-machine', 2)),
+    // Triceps à la poulie pour commencer, puis l'haltère au-dessus de la tête dès la semaine 3 (décision du 24/12).
     s <= 8
-      ? paire('hc-superset-bras', item('curl-incline-halteres', 3), item('extension-haltere-assise', 3))
+      ? paire('hc-superset-bras', item('curl-incline-halteres', 3), item(debut ? 'extension-poulie-corde' : 'extension-haltere-assise', 3))
       : paire('hc-superset-bras', item('curl-pupitre-haltere', 3), item('extension-poulie-corde', 3)),
     ...abdos,
   ];

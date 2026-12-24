@@ -19,6 +19,7 @@ type Def = Omit<
   Exercice,
   | 'incrementLarge'
   | 'depassementLarge'
+  | 'sansDepassement'
   | 'grosExo'
   | 'unite'
   | 'cote'
@@ -33,9 +34,10 @@ type Def = Omit<
 /**
  * Fourchette large (+2 répétitions par séance) : bras (sauf dips, 8-12), élévations latérales, oiseau.
  * Dépassement large (+5 au-dessus du haut dans le cas 10-25 %) : les mêmes, plus les abductions.
+ * Plafond (leg extension, demande du 24/12) : jamais plus de répétitions que le haut de la fourchette, la charge monte à la place.
  * Gros exercice (+2 pas en séance test) : RDL, hip thrust, KAS glute bridge, squats, presses.
  */
-function exo(d: Def, opts: { large?: boolean; abduction?: boolean; gros?: boolean } = {}): Exercice {
+function exo(d: Def, opts: { large?: boolean; abduction?: boolean; gros?: boolean; plafond?: boolean } = {}): Exercice {
   return {
     unite: 'reps',
     cote: 'aucun',
@@ -47,6 +49,7 @@ function exo(d: Def, opts: { large?: boolean; abduction?: boolean; gros?: boolea
     ...d,
     incrementLarge: opts.large ?? false,
     depassementLarge: (opts.large ?? false) || (opts.abduction ?? false),
+    sansDepassement: opts.plafond ?? false,
     grosExo: opts.gros ?? false,
   };
 }
@@ -143,6 +146,6 @@ export const EXERCICES: readonly Exercice[] = [
   exo({ id: 'roll-out-genoux', nom: 'Roll-out à genoux', zone: 'abdos', equipement: CORPS(null), series: [3, 3], bas: 6, haut: 10, muscles: ['abdos'], remplacants: ['releve-jambes-allongee'], statut: 'plusTard' }),
 
   // Jambes : de temps en temps, en toute fin de séance Fessiers (décision du 24/12).
-  exo({ id: 'leg-extension', nom: 'Leg extension', zone: 'jambes', equipement: MACHINE('leg-extension'), series: [2, 2], bas: 10, haut: 15, muscles: ['quadriceps'] }),
+  exo({ id: 'leg-extension', nom: 'Leg extension', zone: 'jambes', equipement: MACHINE('leg-extension'), series: [2, 2], bas: 8, haut: 12, muscles: ['quadriceps'] }, { plafond: true }),
   exo({ id: 'mollets-machine', nom: 'Mollets assis', zone: 'jambes', equipement: MACHINE(MACHINE_MOLLETS), series: [2, 2], bas: 15, haut: 20, muscles: ['mollets'] }),
 ];

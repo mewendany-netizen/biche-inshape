@@ -322,6 +322,35 @@ describe('Rowing assis à la poulie pour débuter (décision du 24/12)', () => {
   });
 });
 
+describe('Triceps à la poulie pour débuter (décision du 24/12)', () => {
+  it('semaines 1 et 2 : poulie corde à la place de l’haltère, même superset ; l’haltère dès la semaine 3', () => {
+    const superset = (w: number) =>
+      semaineType(contexteSemaine(w))
+        .find((s) => s.id === 'haut-du-corps')!
+        .blocs.find((b) => b.emplacement === 'hc-superset-bras')!
+        .items.map((i) => [i.exo, i.series]);
+    for (const w of [1, 2])
+      expect(superset(w)).toEqual([
+        ['curl-incline-halteres', 3],
+        ['extension-poulie-corde', 3],
+      ]);
+    expect(superset(3)).toEqual([
+      ['curl-incline-halteres', 3],
+      ['extension-haltere-assise', 3],
+    ]);
+  });
+  it('semaines 1 à 8 : la poulie a toujours plus de séries de triceps que l’haltère', () => {
+    for (let w = 1; w <= 8; w++) {
+      const t = semaineType(contexteSemaine(w))
+        .flatMap((s) => s.blocs.flatMap((b) => b.items))
+        .filter((i) => exercice(i.exo).muscles.includes('triceps'));
+      const n = (oui: boolean) =>
+        t.filter((i) => (exercice(i.exo).equipement.type === 'machine') === oui).reduce((k, i) => k + i.series, 0);
+      expect(n(true), `S${w}`).toBeGreaterThan(n(false));
+    }
+  });
+});
+
 describe('Abduction au pendule (décision du 24/12)', () => {
   it('remplace partout l’abduction machine, qui reste dans la bibliothèque', () => {
     for (const formule of [3, 4] as const)

@@ -39,6 +39,8 @@ export interface RegleExo {
   incrementLarge: boolean;
   /** Cas 10-25 % : monter jusqu'à 5 répétitions au-dessus du haut au lieu de 3 (bras, élévations, oiseau, abductions). */
   depassementLarge: boolean;
+  /** Jamais de répétitions au-dessus du haut de la fourchette : la charge monte directement. */
+  sansDepassement?: boolean;
   /** Gros exercice de jambes et fessiers : +2 pas sur « 5 ou plus » en séance test. */
   grosExo: boolean;
 }
@@ -122,7 +124,8 @@ function increment(r: RegleExo): number {
   return r.incrementLarge ? 2 : 1;
 }
 
-function plafondDepassement(r: RegleExo): number {
+export function plafondDepassement(r: RegleExo): number {
+  if (r.sansDepassement) return r.haut;
   return r.haut + (r.depassementLarge ? 5 : 3);
 }
 
@@ -185,7 +188,7 @@ export function demarrer(r: RegleExo, e: EtatExo, m: Materiel, ctx: ContexteExo)
     const k = Math.min(ph.series, n);
     series = Array.from({ length: n }, (_, i) => (i < k ? serie(ph.nouvelle, r.bas, i === k - 1) : serie(e.charge, r.haut)));
   } else if (ph.nom === 'retour') {
-    const cible = r.haut + (ph.seancesFaites === 0 ? 3 : 5);
+    const cible = r.sansDepassement ? r.haut : r.haut + (ph.seancesFaites === 0 ? 3 : 5);
     series = Array.from({ length: n }, () => serie(e.charge, cible));
   } else {
     series = Array.from({ length: n }, () => serie(e.charge, e.cible));
@@ -264,7 +267,7 @@ function hausse(r: RegleExo, e: EtatExo, m: Materiel, semaine: number, depuisDep
     if (dejaCetteSemaine) return bloque;
     return { etat: { ...e, cible: r.haut, phase: { nom: 'montee', nouvelle: n, series: 1 }, derniereHausse: semaine }, progres: true };
   }
-  if (cat === 'moyen' && !depuisDepassement) {
+  if (cat === 'moyen' && !depuisDepassement && !r.sansDepassement) {
     // Pas encore une hausse : les répétitions montent d'abord au-dessus du haut de la fourchette.
     return { etat: { ...e, cible: Math.min(plafondDepassement(r), e.cible + increment(r)), phase: { nom: 'depassement' } }, progres: true };
   }

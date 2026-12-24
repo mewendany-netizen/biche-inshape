@@ -40,6 +40,8 @@ export interface Exercice {
   incontournable: boolean;
   incrementLarge: boolean;
   depassementLarge: boolean;
+  /** Jamais de répétitions au-dessus du haut de la fourchette. */
+  sansDepassement: boolean;
   grosExo: boolean;
   muscles: Muscle[];
   /** Remplaçants proposés par « Remplacer », dans l'ordre. */
@@ -92,6 +94,7 @@ export function regle(id: string, semaine: number): RegleExo {
     unite: e.unite,
     incrementLarge: e.incrementLarge,
     depassementLarge: e.depassementLarge,
+    sansDepassement: e.sansDepassement,
     grosExo: e.grosExo,
   };
 }

@@ -174,9 +174,13 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     L'haltère arrive en semaine 3, avec sa séance test. Remplaçant : l'haltère.
   - Leg extension et mollets assis à la machine (24/12), de temps en temps : 2 séries en toute fin de séance Fessiers. Leg extension
     en Fessiers A (semaines 4, 7, 10, 16, 19, 22, 25), mollets en Fessiers B (5, 8, 11, 14, 17, 20, 23) ; jamais les deux la même
-    semaine, rien en semaines 1-3, 12 et 13. Leg extension 10-15, repos 1 min 30 ; mollets 15-20 (Kassiano 2024), repos 1 min.
+    semaine, rien en semaines 1-3, 12 et 13. Leg extension 8-12, repos 1 min 30 ; mollets 15-20 (Kassiano 2024), repos 1 min.
     Zone à part, « Jambes » : ne compte pas dans les séries de fessiers, le rattrapage, le bilan, le focus ni les séances en plus.
     Environ 5 min de plus ces jours-là. Machine prise : on passe l'exercice. « Pas disponible » : il ne revient plus.
+  - Leg extension : jamais plus de 12 répétitions (demande de Mewen). La règle « 3 répétitions de plus avant un pas moyen » ne s'y applique
+    pas : à 12, la charge monte et on repart à 8.
+  - Triceps à la poulie corde en semaines 1 et 2 (24/12), à la place de l'extension haltère assise : mêmes séries, même superset. L'haltère
+    arrive en semaine 3 avec sa séance test ; jusqu'en semaine 8, la poulie garde 4 séries de triceps sur 7.
   - Leur charge peut monter tant que l'absence reste sous 28 jours (21 pour les autres) : 3 semaines, c'est leur rythme normal.
   - Machine à mollets : à disques par défaut, réglable dans Mon matériel. Mollets colorés sur la silhouette les semaines où ils
     sont travaillés, gris « entretien » sinon.
@@ -186,7 +190,7 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 ## Versions
 
 - **1.2.0** (24/12, pas encore en ligne : attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; rowing assis à la poulie en semaines 1 et 2 ;
-  leg extension et mollets de temps en temps ; les séances prévues se
+  triceps à la poulie en semaines 1 et 2 ; leg extension et mollets de temps en temps ; les séances prévues se
   replacent toutes seules quand l'ordre change, et les règles de repos comptent aussi d'une semaine à l'autre. Format des données inchangé.
 - **1.1.0** (23/12) : série « Test », repos de 1 min 30 au plus, durées recalculées, « Passer » sur tous les chronos, numéro de version
   affiché en bas des Réglages. Mise à jour essayée pour de vrai depuis la 1.0.0 : données et séance en cours gardées.

@@ -1,6 +1,6 @@
 /**
  * Les textes du bouton « i » : un par exercice, une ou deux phrases (réglage, bon geste, erreur qui blesse).
- * Ils complètent les 3 consignes du dessin. Source : doc « Biche InShape — les « i » des 76 exercices »
+ * Ils complètent les 3 consignes du dessin. Source : doc « Biche InShape — les « i » des 76 exercices », complété à chaque exercice ajouté
  * (https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT), relu par Claude le 22/12 (Mewen fait confiance).
  * « Abduction au pendule » (24/12) : réglages de la notice Life Fitness « Multi-Hip » ; bassin et buste stables, revues d'études PMC4595911
  * et PMC12372021.
