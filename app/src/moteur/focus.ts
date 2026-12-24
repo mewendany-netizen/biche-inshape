@@ -1,6 +1,7 @@
 /** Focus du jour : insister sur une zone sans casser les règles de repos. */
 import { plafondFessiers } from './ajustements';
 import { type Exercice, type Zone, PRIORITE_ZONES, exercice } from './bibliotheque';
+import { brasQuiCompte } from './calendrier';
 import { EXERCICES } from './exercices';
 import type { EtatApp } from './etat';
 import { planDeLaSemaine } from './plan';
@@ -22,19 +23,20 @@ function aDesExosDe(x: Seance, z: Zone): boolean {
   return items(x).some((i) => exercice(i.exo).zone === z);
 }
 
-/** Séances faites ou prévues la veille ou le lendemain (pour les règles de repos). */
-function voisines(app: EtatApp, aujourdhui: DateISO): { date: DateISO; zones: Set<Zone> }[] {
-  const res: { date: DateISO; zones: Set<Zone> }[] = [];
-  const proches = [ajouterJours(aujourdhui, -1), ajouterJours(aujourdhui, 1)];
-  for (const j of app.journal) {
-    if (proches.includes(j.date))
-      res.push({ date: j.date, zones: new Set(j.exos.filter((x) => x.faites > 0).map((x) => exercice(x.exo).zone)) });
-  }
-  for (const p of planDeLaSemaine(app, aujourdhui)) {
-    if (p.statut !== 'a-venir' || p.date === null) continue;
-    if (p.date === ajouterJours(aujourdhui, 1))
-      res.push({ date: p.date, zones: new Set(items(p.seance).map((i) => exercice(i.exo).zone)) });
-  }
+/** Zones travaillées la veille et le lendemain (faites ou prévues), telles qu'elles comptent dans les règles de repos. */
+function zonesVoisines(app: EtatApp, aujourdhui: DateISO): Set<Zone> {
+  const res = new Set<Zone>();
+  const ajouter = (seance: IdSeance, exo: string, emplacement: string) => {
+    const z = exercice(exo).zone;
+    if (z !== 'bras' || brasQuiCompte(seance, exo, emplacement)) res.add(z);
+  };
+  const demain = ajouterJours(aujourdhui, 1);
+  for (const j of app.journal)
+    if (j.date === ajouterJours(aujourdhui, -1) || j.date === demain)
+      for (const x of j.exos) if (x.faites > 0) ajouter(j.seance, x.exo, x.emplacement);
+  for (const p of planDeLaSemaine(app, aujourdhui))
+    if (p.statut === 'a-venir' && p.date === demain)
+      for (const b of p.seance.blocs) for (const i of b.items) ajouter(p.seance.id, i.exo, b.emplacement);
   return res;
 }
 
@@ -43,9 +45,9 @@ function voisines(app: EtatApp, aujourdhui: DateISO): { date: DateISO; zones: Se
  * (pas de fessiers ni de bras ajoutés si la veille ou le lendemain en a déjà).
  */
 export function zonesFocusPossibles(app: EtatApp, seance: Seance, aujourdhui: DateISO): Zone[] {
-  const v = voisines(app, aujourdhui);
+  const voisines = zonesVoisines(app, aujourdhui);
   return PRIORITE_ZONES.filter((z) => {
-    if ((z === 'fessiers' || z === 'bras') && !aDesExosDe(seance, z) && v.some((x) => x.zones.has(z))) return false;
+    if ((z === 'fessiers' || z === 'bras') && !aDesExosDe(seance, z) && voisines.has(z)) return false;
     return !egalesSeances(appliquerFocus(app, seance, z, aujourdhui), seance);
   });
 }

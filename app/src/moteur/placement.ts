@@ -1,6 +1,6 @@
 /** Le jour de chaque séance de la semaine, replacé quand Yléna change l'ordre, saute, décale ou ajoute une séance. */
-import { type Zone, exercice } from './bibliotheque';
-import { type Pose, type SeanceAPlacer, placerSemaine, respecteLesRegles, versAPlacer } from './calendrier';
+import { exercice } from './bibliotheque';
+import { type Pose, type SeanceAPlacer, brasQuiCompte, estFessiers, placerSemaine, respecteLesRegles, versAPlacer } from './calendrier';
 import type { EtatApp, ExoJournal } from './etat';
 import { type DateISO, ajouterJours, jourDeLaSemaine, lundiDe } from './rythme';
 import type { IdSeance, Seance } from './seances';
@@ -14,11 +14,11 @@ export function posesFaites(app: EtatApp, lundi: DateISO): PoseFaite[] {
   return app.journal
     .filter((j) => j.date >= ajouterJours(lundi, -2) && j.date <= ajouterJours(lundi, 6))
     .map((j) => {
-      const travaille = (zone: Zone, x: ExoJournal) => x.faites > 0 && exercice(x.exo).zone === zone;
-      const ajoute = (x: ExoJournal) => j.enPlus || x.emplacement.startsWith('focus-');
       const jour = jourDeLaSemaine(j.date) - (j.date < lundi ? 7 : 0);
-      const fessiers = j.seance === 'fessiers-a' || j.seance === 'fessiers-b' || j.exos.some((x) => ajoute(x) && travaille('fessiers', x));
-      const bras = j.exos.some((x) => travaille('bras', x));
+      const faits = j.exos.filter((x) => x.faites > 0);
+      const ajoute = (x: ExoJournal) => j.enPlus || x.emplacement.startsWith('focus-');
+      const fessiers = estFessiers(j.seance) || faits.some((x) => ajoute(x) && exercice(x.exo).zone === 'fessiers');
+      const bras = faits.some((x) => brasQuiCompte(j.seance, x.exo, x.emplacement));
       return { jour, enPlus: j.enPlus, s: { id: j.seance, jour, fessiers, bras, facultative: false } };
     });
 }

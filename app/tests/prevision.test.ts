@@ -25,13 +25,14 @@ const prevu = (s: Seance, date: DateISO): Travail => ({
   date,
   id: s.id,
   fessiers: s.id.startsWith('fessiers'),
-  bras: s.blocs.some((b) => b.items.some((i) => exercice(i.exo).zone === 'bras')),
+  // Les bras en fin de séance Fessiers ne comptent pas (décision du 24/12)
+  bras: !s.id.startsWith('fessiers') && s.blocs.some((b) => b.items.some((i) => exercice(i.exo).zone === 'bras')),
 });
 const fait = (j: EntreeJournal): Travail => ({
   date: j.date,
   id: j.enPlus ? 'en-plus' : j.seance,
   fessiers: j.seance.startsWith('fessiers') || (j.enPlus && j.exos.some((x) => x.faites > 0 && exercice(x.exo).zone === 'fessiers')),
-  bras: j.exos.some((x) => x.faites > 0 && exercice(x.exo).zone === 'bras'),
+  bras: !j.seance.startsWith('fessiers') && j.exos.some((x) => x.faites > 0 && exercice(x.exo).zone === 'bras'),
 });
 const ecart = (a: Travail, b: Travail) => Math.abs(Date.parse(a.date) - Date.parse(b.date)) / 86_400_000;
 function conflit(a: Travail, b: Travail): string | null {
@@ -138,9 +139,9 @@ describe("Les jours prévus s'adaptent", () => {
     for (const l of dates(app, D)) expect(l.map(jourDeLaSemaine)).toEqual([1, 3, 5]);
   });
 
-  it('jours trop serrés : 2 séances de bras espacées de 48 h plutôt que 3 trop proches', () => {
-    const app = changerJoursDeSalle(nouvelleApp(D), [1, 2, 4, 5]); // dès la semaine 3, les 3 séances travaillent les bras
-    expect(semainesAVenir(app, D).map((s) => s.seances.length)).toEqual([3, 2, 2, 2]);
+  it('jours qui se suivent : les 3 séances ont leur place, chaque semaine', () => {
+    const app = changerJoursDeSalle(nouvelleApp(D), [1, 2, 4, 5]);
+    expect(semainesAVenir(app, D).map((s) => s.seances.length)).toEqual([3, 3, 3, 3]);
   });
 
   it('semaine sans séance : la même semaine du programme est reprise', () => {
@@ -155,7 +156,7 @@ describe("Les jours prévus s'adaptent", () => {
     expect(semainesAVenir(choisirFormule(app, 3, jour(15)), jour(15)).map((s) => s.seances.length)).toEqual([3, 3, 3, 3]);
   });
 
-  it('une séance de bras faite un autre jour : la suivante est repoussée, jamais le lendemain', () => {
+  it('une séance faite à la place d’une autre : celle-ci passe au jour de salle suivant', () => {
     let app = nouvelleApp(D);
     for (let w = 1; w <= 4; w++) for (const p of planDeLaSemaine(app, jour(w))) app = faireSemblant(app, p.seance, p.date!);
     const s = (id: string) => planDeLaSemaine(app, jour(5)).find((p) => p.seance.id === id)!.seance;

@@ -36,17 +36,53 @@ describe('Règles du calendrier', () => {
     const s2 = versAPlacer(semaineType(contexteSemaine(2)));
     const p2 = placerSemaine(s2, JOURS_DE_SALLE_DEFAUT, LUNDI, [], ajouterJours(LUNDI, 1));
     expect(p2.get('fessiers-a')).not.toBeNull();
-    // Semaine 5 : les 3 séances travaillent les bras ; lundi manqué, il ne reste pas assez de jours espacés.
+    // Semaine 5 : les bras en fin de séance Fessiers ne comptent pas (décision du 24/12) : mardi, puis Haut du corps mercredi.
     const s5 = versAPlacer(semaineType(contexteSemaine(5)));
     const p5 = placerSemaine(s5, JOURS_DE_SALLE_DEFAUT, LUNDI, [], ajouterJours(LUNDI, 1));
+    expect(p5.get('fessiers-a')).toBe(ajouterJours(LUNDI, 1));
     expect(p5.get('haut-du-corps')).toBe(ajouterJours(LUNDI, 2));
     expect(p5.get('fessiers-b')).toBe(ajouterJours(LUNDI, 4));
-    expect(p5.get('fessiers-a')).toBeNull();
+    // Il ne reste que vendredi et samedi : les 2 séances fessiers ne tiennent pas, une est sautée.
+    const fin = placerSemaine(s5, JOURS_DE_SALLE_DEFAUT, LUNDI, [], ajouterJours(LUNDI, 4));
+    expect([fin.get('fessiers-a'), fin.get('fessiers-b')].filter((d) => d === null)).toHaveLength(1);
   });
   it('les séances faites restent à leur date et comptent dans les règles', () => {
     const s = versAPlacer(semaineType(contexteSemaine(14)));
     const p = placerSemaine(s, JOURS_DE_SALLE_DEFAUT, LUNDI, [{ id: 'fessiers-a', date: ajouterJours(LUNDI, 0) }], LUNDI);
     expect(p.has('fessiers-a')).toBe(false);
     expect(p.get('fessiers-b')).not.toBe(ajouterJours(LUNDI, 1));
+  });
+
+  it('toutes les combinaisons de jours de salle : chaque séance a sa place dès qu’il y a autant de jours que de séances', () => {
+    for (const formule of [3, 4] as const)
+      for (let w = 1; w <= 25; w++) {
+        const seances = semaineType(contexteSemaine(w, { formule }));
+        const s = versAPlacer(seances);
+        for (let masque = 1; masque < 128; masque++) {
+          const jours = [0, 1, 2, 3, 4, 5, 6].filter((j) => masque & (1 << j));
+          if (jours.length < s.filter((x) => !x.facultative).length) continue;
+          const p = placerSemaine(s, jours, LUNDI, [], LUNDI);
+          for (const x of s) if (!x.facultative) expect(p.get(x.id), `S${w} F${formule} ${jours} ${x.id}`).not.toBeNull();
+        }
+      }
+  }, 120_000);
+
+  it('48 h entre deux séances du haut du corps, mais pas avec les bras en fin de séance Fessiers', () => {
+    const s = versAPlacer(semaineType(contexteSemaine(14)));
+    const de = (id: string) => s.find((x) => x.id === id)!;
+    expect(
+      respecteLesRegles([
+        { s: de('tirage'), jour: 1 },
+        { s: de('poussee'), jour: 2 },
+      ]),
+    ).toBe(false);
+    expect(
+      respecteLesRegles([
+        { s: de('tirage'), jour: 1 },
+        { s: de('poussee'), jour: 3 },
+      ]),
+    ).toBe(true);
+    const s10 = versAPlacer(semaineType(contexteSemaine(10))); // Fessiers A finit par un superset bras
+    expect(respecteLesRegles(s10.filter((x) => x.id !== 'fessiers-b').map((x, k) => ({ s: x, jour: k })))).toBe(true);
   });
 });

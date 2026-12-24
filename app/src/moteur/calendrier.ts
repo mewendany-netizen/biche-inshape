@@ -19,14 +19,23 @@ export interface SeanceAPlacer {
   facultative: boolean;
 }
 
+export const estFessiers = (id: IdSeance) => id === 'fessiers-a' || id === 'fessiers-b';
+
+/**
+ * Cet exercice compte-t-il dans la règle des 48 h entre deux séances de bras ? Pas les bras en fin de séance Fessiers
+ * (décision de Mewen, 24/12), sauf ceux ajoutés par un focus du jour.
+ */
+export function brasQuiCompte(seance: IdSeance, exo: string, emplacement: string): boolean {
+  return exercice(exo).zone === 'bras' && (!estFessiers(seance) || emplacement.startsWith('focus-'));
+}
+
 export function versAPlacer(seances: Seance[]): SeanceAPlacer[] {
   return seances.map((x) => {
-    const items = x.blocs.flatMap((b) => b.items);
     return {
       id: x.id,
       jour: NUMERO_JOUR[x.jour],
-      fessiers: x.id === 'fessiers-a' || x.id === 'fessiers-b',
-      bras: items.some((i) => exercice(i.exo).zone === 'bras'),
+      fessiers: estFessiers(x.id),
+      bras: x.blocs.some((b) => b.items.some((i) => brasQuiCompte(x.id, i.exo, b.emplacement))),
       facultative: x.facultative,
     };
   });

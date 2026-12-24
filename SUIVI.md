@@ -162,7 +162,10 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
     Les échauffements sans chrono avaient déjà « Suivant », et les repos avaient déjà « Passer ».
   - Calendrier (24/12) : 4 semaines à venir en pointillés, « si tu gardes ce rythme ». L'app suppose faites les séances prévues, bonus
     compris, et recalcule tout à chaque ouverture ; rien n'est enregistré. Pendant l'essai : l'essai, puis le vrai programme.
-    Séance faite un autre jour, ou en plus : ce qui reste bouge au plus près, sinon « À placer ».
+    Séance faite un autre jour, ou en plus : ce qui reste bouge au plus près.
+  - Règle des 48 h (décision de Mewen, 24/12) : les bras en fin de séance Fessiers ne comptent plus. Elle reste entre deux séances du haut
+    du corps (Haut du corps, Tirage, Poussée, Bonus, séance en plus de bras). Dès qu'il y a autant de jours de salle que de séances,
+    chaque séance a sa place (toutes les combinaisons testées).
   - Répétitions : inchangées (jusqu'à 20 pour bras, élévations, abductions). Limiter à 12 casserait la progression des petites charges.
 
 ## Versions

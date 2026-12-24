@@ -105,7 +105,7 @@ test('P32 · jours de salle, même aucun', async ({ page }) => {
   await attendreAccueil(page);
   await expect(bouton(page, 'Maintenant')).toBeVisible();
   await bouton(page, 'Calendrier').click();
-  await expect(page.getByText('À placer · pas de jour libre')).toBeVisible();
+  await expect(page.getByText('Pas de jour libre cette semaine')).toBeVisible();
 });
 
 test('P33 · 3 ou 4 séances', async ({ page }) => {

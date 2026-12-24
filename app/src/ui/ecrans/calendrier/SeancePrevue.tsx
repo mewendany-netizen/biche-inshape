@@ -32,7 +32,7 @@ export function SeancePrevue(p: { seance: IdSeance }) {
   const puce = 'font-size: 14px; font-weight: 800; background: #FFFFFF; color: #6B4E00; padding: 6px 12px; border-radius: 14px';
   return (
     <div class="ecran" style="gap: 12px">
-      <Entete titre={sp.date ? jourMois(sp.date) : 'À placer'} />
+      <Entete titre={sp.date ? jourMois(sp.date) : 'Cette semaine'} />
       <div class="defile" style="gap: 12px">
         <div style="background: #FFF1C9; border-radius: 28px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
           <h2 style="font-size: 26px">{s.nom}</h2>
