@@ -469,6 +469,7 @@ test('P12 · le « i » et la fiche annoncent le même repos que le chrono : 1 m
 for (const [nom, id, titre, consigne, muscle] of [
   ['en-seance-leg-extension', 'leg-extension', 'Leg extension', /tends les jambes sans à-coup/, 'Quadriceps'],
   ['en-seance-mollets', 'mollets-machine', 'Mollets assis', /laisse descendre les talons bien bas/, 'Mollets'],
+  ['en-seance-leg-curl', 'leg-curl', 'Leg curl', /Plie complètement sans décoller les hanches/, 'Ischios'],
 ] as const) {
   test(`P47 · ${titre} : dernier exercice, avec son « i », jusqu’aux muscles travaillés`, async ({ page }) => {
     await horloge(page, scenario(nom).date);

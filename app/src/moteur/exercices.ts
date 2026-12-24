@@ -77,7 +77,6 @@ export const EXERCICES: readonly Exercice[] = [
   exo({ id: 'abduction-couchee-cote', nom: 'Abduction couchée sur le côté', zone: 'fessiers', equipement: CORPS(null), series: [2, 2], bas: 15, haut: 20, cote: 'jambe', muscles: ['fessiers'], remplacants: [], statut: 'remplacant' }, { abduction: true }),
   exo({ id: 'rdl-une-jambe', nom: 'RDL une jambe', zone: 'fessiers', equipement: H1(1), series: [3, 3], bas: 8, haut: 10, cote: 'jambe', muscles: ['fessiers', 'ischios'], remplacants: ['rdl-halteres'], statut: 'plusTard' }, { gros: true }),
   exo({ id: 'hip-thrust-une-jambe', nom: 'Hip thrust une jambe', zone: 'fessiers', equipement: CORPS({ nb: 1, kg: 4 }), series: [3, 3], bas: 10, haut: 10, cote: 'jambe', muscles: ['fessiers'], remplacants: ['hip-thrust-machine'], statut: 'plusTard' }, { gros: true }),
-  exo({ id: 'leg-curl', nom: 'Leg curl (facultatif)', zone: 'fessiers', equipement: MACHINE('leg-curl'), series: [3, 3], bas: 10, haut: 15, muscles: ['ischios'], statut: 'horsPlan' }),
 
   // ================================ BRAS (14) ================================
   exo({ id: 'curl-incline-halteres', nom: 'Curl incliné haltères', zone: 'bras', equipement: H2(1), series: [3, 3], bas: 10, haut: 20, incontournable: true, muscles: ['biceps'], remplacants: ['curl-bayesien-poulie'] }, { large: true }),
@@ -148,4 +147,5 @@ export const EXERCICES: readonly Exercice[] = [
   // Jambes : de temps en temps, en toute fin de séance Fessiers (décision du 24/12).
   exo({ id: 'leg-extension', nom: 'Leg extension', zone: 'jambes', equipement: MACHINE('leg-extension'), series: [2, 2], bas: 8, haut: 12, muscles: ['quadriceps'] }, { plafond: true }),
   exo({ id: 'mollets-machine', nom: 'Mollets assis', zone: 'jambes', equipement: MACHINE(MACHINE_MOLLETS), series: [2, 2], bas: 15, haut: 20, muscles: ['mollets'] }),
+  exo({ id: 'leg-curl', nom: 'Leg curl', zone: 'jambes', equipement: MACHINE('leg-curl'), series: [2, 2], bas: 10, haut: 15, muscles: ['ischios'] }),
 ];

@@ -18,7 +18,7 @@ export type Muscle =
 export const PRIORITE_ZONES: readonly Zone[] = ['fessiers', 'bras', 'dos', 'epaules', 'abdos', 'pecs'];
 
 /**
- * Toutes les zones de la bibliothèque. « Jambes » (leg extension, mollets) n'a pas de priorité : ses exercices s'ajoutent de
+ * Toutes les zones de la bibliothèque. « Jambes » (leg extension, mollets, leg curl) n'a pas de priorité : ses exercices s'ajoutent de
  * temps en temps, sans compter dans les fessiers, le rattrapage, le bilan, le focus ni les séances en plus (décision du 24/12).
  */
 export const ZONES: readonly Zone[] = [...PRIORITE_ZONES, 'jambes'];

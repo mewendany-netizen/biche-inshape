@@ -176,13 +176,13 @@ function fessiersB2(s: number, formule: Formule): Bloc[] {
 
 /**
  * Jambes, de temps en temps (décision du 24/12) : 2 séries en toute fin de séance, sans rien changer avant. Une semaine le leg
- * extension en fin de Fessiers A, la suivante les mollets en fin de Fessiers B, la troisième rien. Pas en semaines 1-3, ni en
- * semaine 12, que la transition (semaine 13) reprend.
+ * extension en fin de Fessiers A, la suivante les mollets en fin de Fessiers B, la troisième le leg curl en fin de Fessiers B. Pas
+ * en semaines 1-3, ni en semaine 12, que la transition (semaine 13) reprend.
  */
 function jambes(s: number, seance: 'fessiers-a' | 'fessiers-b'): Bloc[] {
-  if (s < 4) return [];
+  if (s < 4 || s === 12) return [];
   if (seance === 'fessiers-a') return s % 3 === 1 ? [seul('fa-jambes', item('leg-extension', 2))] : [];
-  return s % 3 === 2 ? [seul('fb-jambes', item('mollets-machine', 2))] : [];
+  return s % 3 === 1 ? [] : [seul('fb-jambes', item(s % 3 === 2 ? 'mollets-machine' : 'leg-curl', 2))];
 }
 
 function deuxiemeExoDos(s: number, c: Criteres): string {

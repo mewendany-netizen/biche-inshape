@@ -37,6 +37,9 @@
 - 24/12 — Relecture complète demandée par Mewen : `MODIFICATIONS.md`, cahier des charges et code comparés, G14 et G15 corrigés, consigne
   de douleur complétée, poids d'exemple des tests remplacés par des chiffres inventés, mise à jour 1.1.0 → 1.2.0 → 1.1.0 essayée
   pour de vrai (données et séance en cours gardées), parcours de 3 semaines ajouté (P49).
+- 25/12 — Leg curl de temps en temps (S14) : 5 tests de cas limites ajoutés, 251 tests des règles, 116 parcours, 72 captures. Mise à jour
+  1.1.0 → 1.2.0 essayée pour de vrai avec 5 semaines de séances et une charge de leg curl déjà réglée à la main, puis réseau coupé :
+  tout est gardé. Fusion dans `main` et mise en ligne autorisées par Mewen.
 
 ## Choix pris (détails manquants)
 
@@ -176,10 +179,13 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
   - Rowing assis à la poulie en semaines 1 et 2 (24/12), à la place du rowing haltère un bras : plus simple pour débuter. Mêmes séries.
     L'haltère arrive en semaine 3, avec sa séance test. Remplaçant : l'haltère.
   - Leg extension et mollets assis à la machine (24/12), de temps en temps : 2 séries en toute fin de séance Fessiers. Leg extension
-    en Fessiers A (semaines 4, 7, 10, 16, 19, 22, 25), mollets en Fessiers B (5, 8, 11, 14, 17, 20, 23) ; jamais les deux la même
+    en Fessiers A (semaines 4, 7, 10, 16, 19, 22, 25), mollets en Fessiers B (5, 8, 11, 14, 17, 20, 23) ; jamais deux la même
     semaine, rien en semaines 1-3, 12 et 13. Leg extension 8-12, repos 1 min 30 ; mollets 15-20 (Kassiano 2024), repos 1 min.
     Zone à part, « Jambes » : ne compte pas dans les séries de fessiers, le rattrapage, le bilan, le focus ni les séances en plus.
     Environ 5 min de plus ces jours-là. Machine prise : on passe l'exercice. « Pas disponible » : il ne revient plus.
+  - Leg curl (24/12, accord de Mewen) : 2 séries de 10 à 15, 1 min 30 de repos, en toute fin de Fessiers B les semaines 6, 9, 15, 18, 21
+    et 24 : la semaine sur trois qui n'avait ni leg extension ni mollets. L'arrière des cuisses passe de 3 à 5 séries ces semaines-là.
+    Il passe de la zone fessiers (hors programme) à la zone « Jambes », avec les mêmes règles que les deux autres.
   - Leg extension : jamais plus de 12 répétitions (demande de Mewen). La règle « 3 répétitions de plus avant un pas moyen » ne s'y applique
     pas : à 12, la charge monte et on repart à 8.
   - Triceps à la poulie corde en semaines 1 et 2 (24/12), à la place de l'extension haltère assise : mêmes séries, même superset. L'haltère
@@ -192,8 +198,8 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 
 ## Versions
 
-- **1.2.0** (24/12, dans `main`, pas encore en ligne : la mise en ligne attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; rowing assis à la poulie en semaines 1 et 2 ;
-  triceps à la poulie en semaines 1 et 2 ; leg extension et mollets de temps en temps ; les séances prévues se
+- **1.2.0** (mise en ligne le 25/12, avec l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; rowing assis à la poulie en semaines 1 et 2 ;
+  triceps à la poulie en semaines 1 et 2 ; leg extension, mollets et leg curl de temps en temps ; les séances prévues se
   replacent toutes seules quand l'ordre change, et les règles de repos comptent aussi d'une semaine à l'autre. Format des données inchangé.
 - **1.1.0** (23/12) : série « Test », repos de 1 min 30 au plus, durées recalculées, « Passer » sur tous les chronos, numéro de version
   affiché en bas des Réglages. Mise à jour essayée pour de vrai depuis la 1.0.0 : données et séance en cours gardées.
@@ -201,7 +207,9 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
 
 Revenir à la version d'avant : sur GitHub, Actions → « Mise en ligne de l'app » → le passage de la version voulue → « Re-run all jobs »
 (possible 30 jours). Ensuite, ou après 30 jours : annuler les commits dans `main` (`git revert`), puis relancer la mise en ligne.
-Le format des données n'a pas changé : la 1.0.0 relit celles de la 1.1.0, la 1.1.0 celles de la 1.2.0 (essayé).
+Le format des données n'a pas changé : la 1.0.0 relit celles de la 1.1.0. La 1.1.0 relit celles de la 1.2.0 (essayé), mais seulement tant
+qu'Yléna n'a fait ni leg extension ni mollets assis (semaine 4) : elle ne connaît pas ces exercices et affiche « Oups ». Rien n'est effacé,
+mais après la semaine 4, corriger la 1.2.0 plutôt que revenir en arrière.
 
 ## Problèmes restants
 

@@ -141,7 +141,7 @@ tests/                                Les règles (vitest)
   charges.test.ts                     Charges possibles, pas, arrondis, textes
   details.test.ts                     Textes du bouton « i »
   film.test.ts                        L'enchaînement d'une séance, du premier écran au dernier
-  jambes.test.ts                      Leg extension et mollets : ajoutés de temps en temps, rien d'autre ne bouge
+  jambes.test.ts                      Leg extension, mollets, leg curl : ajoutés de temps en temps, rien d'autre ne bouge
   passer.test.ts                      « Passer » un exercice en secondes : jamais bloquée, jamais compté comme fait
   prevision.test.ts                   Jours prévus : jamais contraires aux règles, ils s'adaptent (500 personnes simulées)
   programme.test.ts                   Séances et volumes de chaque semaine
