@@ -236,7 +236,7 @@ test("P45 · calendrier : les 4 prochaines semaines, et elles suivent les jours 
   await bouton(page, 'Réglages').click();
   for (const j of ['lundi', 'mercredi', 'vendredi', 'jeudi']) await bouton(page, j).click();
   await bouton(page, 'Retour').click();
-  await page.getByText('Tout voir').click();
+  await bouton(page, 'Calendrier').click(); // mercredi est devenu un jour de repos
   const apres = await joursPrevusPlusTard(page);
   expect(apres.map((j) => j.slice(0, 3))).toEqual(Array.from({ length: 4 }, () => ['Mar', 'Jeu', 'Sam']).flat());
   expect(erreurs).toEqual([]);
