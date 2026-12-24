@@ -65,11 +65,11 @@ test('P30 · ajouter un poids', async ({ page }) => {
     await champ.fill(mauvais);
     await expect(bouton(page, 'Valider'), `« ${mauvais} » refusé`).toBeDisabled();
   }
-  await champ.fill('45,7');
+  await champ.fill('60,7');
   await bouton(page, 'Valider').click();
-  await expect(page.getByText('45,7 kg')).toBeVisible();
+  await expect(page.getByText('60,7 kg')).toBeVisible();
   await recharger(page);
-  expect((await lire(page)).poids).toContainEqual({ date: '2026-12-16', g: 45700 });
+  expect((await lire(page)).poids).toContainEqual({ date: '2026-12-16', g: 60700 });
 });
 
 test('P31 · ajouter, modifier, supprimer une note', async ({ page }) => {

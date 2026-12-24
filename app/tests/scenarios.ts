@@ -65,9 +65,9 @@ export const SCENARIOS: Record<string, { date: DateISO; etat: () => EtatApp; fil
       a = {
         ...a,
         poids: [
-          { date: '2026-12-07', g: 45000 },
-          { date: '2026-12-10', g: 45300 },
-          { date: '2026-12-14', g: 45200 },
+          { date: '2026-12-07', g: 60000 },
+          { date: '2026-12-10', g: 60300 },
+          { date: '2026-12-14', g: 60200 },
         ],
         notes: [
           { id: 2, date: '2026-12-14', texte: 'Hip thrust : mettre le coussin plus haut sur la barre.' },

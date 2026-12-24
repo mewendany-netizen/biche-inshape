@@ -67,7 +67,7 @@ export function Notes() {
               type="text"
               inputMode="decimal"
               autoFocus
-              placeholder="45,2"
+              placeholder="55,5"
               value={saisie}
               onInput={(ev) => setSaisie((ev.currentTarget as HTMLInputElement).value)}
             />
