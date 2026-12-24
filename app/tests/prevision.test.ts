@@ -102,7 +102,7 @@ describe('Les 4 prochaines semaines', () => {
             `${salle} F${formule} ${lundi}`,
           ).toEqual([...l].sort());
       }
-  });
+  }, 120_000); // long : chaque jour de 25 semaines, 10 réglages
 
   it('fin du programme : rien après la semaine 25', () => {
     let app = nouvelleApp(D);
