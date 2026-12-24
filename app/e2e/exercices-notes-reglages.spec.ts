@@ -162,3 +162,20 @@ test('P35 · plus petit disque et matériel', async ({ page }) => {
   expect(m.barres.droite).toBe(15000);
   expect(Object.values(m.machines).filter((x) => x.type === 'disques')).toHaveLength(2);
 });
+
+test('P46 · abduction au pendule : dans « Mes exercices », avec sa fiche ; l’abduction machine reste dans la bibliothèque', async ({
+  page,
+}) => {
+  await ouvrir(page, scenario('jour-1'));
+  await page.getByRole('navigation').getByText('Exercices').click();
+  const noms = await page.locator('.defile > *').allInnerTexts();
+  const biblio = noms.findIndex((t) => /^la bibliothèque$/i.test(t));
+  const place = (nom: string) => noms.findIndex((t) => t.startsWith(nom));
+  expect(place('Abduction au pendule')).toBeGreaterThan(0);
+  expect(place('Abduction au pendule')).toBeLessThan(biblio);
+  expect(place('Abduction machine')).toBeGreaterThan(biblio);
+  await page.getByText('Abduction au pendule').click();
+  await page.getByText(/Plus de détails/).click();
+  await expect(page.getByText(/12.*15.*par jambe/).first()).toBeVisible();
+  await expect(page.getByText(/rouleau à l'extérieur de la cuisse/)).toBeVisible();
+});

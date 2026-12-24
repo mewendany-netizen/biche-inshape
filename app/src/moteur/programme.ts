@@ -54,7 +54,7 @@ function fessiersA1(s: number): Bloc[] {
       seul('fa-etirement', item('rdl-halteres', 2, { approche: APPROCHE_RDL })),
       seul('fa-contraction', item('hip-thrust-machine', 2, { approche: APPROCHE_HIP_THRUST })),
       seul('fa-unilateral', item('step-up-banc-bas', 2)),
-      s === 1 ? seul('fa-isolation', item('abduction-machine', 2)) : seul('fa-isolation', item('kickback-poulie', 2)),
+      s === 1 ? seul('fa-isolation', item('abduction-pendule', 2)) : seul('fa-isolation', item('kickback-poulie', 2)),
     ];
   }
   if (s <= 8) {
@@ -84,7 +84,7 @@ function fessiersB1(s: number): Bloc[] {
       seul('fb-etirement', item('squat-gobelet', n)),
       seul('fb-contraction', item('hip-thrust-machine', n, { approche: APPROCHE_HIP_THRUST })),
       seul('fb-unilateral', item('fentes-arriere', 2)),
-      seul('fb-isolation', item('abduction-machine', 2)),
+      seul('fb-isolation', item('abduction-pendule', 2)),
     ];
     if (s >= 3) blocs.push(paire('fb-finisher', item('curl-marteau-poulie-corde', 2), item('extension-poulie-un-bras', 2), 'finisher'));
     return [...blocs, gainage];
@@ -94,7 +94,7 @@ function fessiersB1(s: number): Bloc[] {
       seul('fb-etirement', item('squat-machine', 3)),
       seul('fb-contraction', item('kas-glute-bridge', 3, { approche: APPROCHE_HIP_THRUST })),
       seul('fb-unilateral', item('split-squat-bulgare', 2)),
-      seul('fb-isolation', item('abduction-machine', 2)),
+      seul('fb-isolation', item('abduction-pendule', 2)),
       paire('fb-finisher', item('curl-marteau-poulie-corde', 2), item('extension-poulie-un-bras', 2), 'finisher'),
       gainage,
     ];
@@ -103,7 +103,7 @@ function fessiersB1(s: number): Bloc[] {
     seul('fb-etirement', item('presse-pieds-hauts', 3)),
     seul('fb-contraction', item('hip-thrust-machine', 4, { approche: APPROCHE_HIP_THRUST })),
     seul('fb-unilateral', item('split-squat-bulgare', 2)),
-    seul('fb-isolation', item('abduction-machine', 3)),
+    seul('fb-isolation', item('abduction-pendule', 3)),
     paire('fb-superset-dos-epaules', item('rowing-haltere-un-bras', 3), item('elevations-laterales-halteres', 3)),
     gainage,
   ];
@@ -164,7 +164,7 @@ function fessiersB2(s: number, formule: Formule): Bloc[] {
     seul('fb-etirement', item(b === 2 ? 'presse-pieds-hauts' : 'squat-machine', 3)),
     seul('fb-contraction', item(b === 2 ? 'hip-thrust-machine' : 'kas-glute-bridge', 4, { approche: APPROCHE_HIP_THRUST })),
     seul('fb-unilateral', unilateral),
-    seul('fb-isolation', item('abduction-machine', 3, { dropset: b !== 2 })),
+    seul('fb-isolation', item('abduction-pendule', 3, { dropset: b !== 2 })),
   ];
   if (formule === 3)
     blocs.push(paire('fb-superset-dos-epaules', item('rowing-haltere-un-bras', 4), item('elevations-laterales-halteres', 4)));

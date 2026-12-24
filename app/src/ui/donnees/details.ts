@@ -2,6 +2,8 @@
  * Les textes du bouton « i » : un par exercice, une ou deux phrases (réglage, bon geste, erreur qui blesse).
  * Ils complètent les 3 consignes du dessin. Source : doc « Biche InShape — les « i » des 76 exercices »
  * (https://claude.ai/artifact/HxThc8sJKA55GpytzLvGXT), relu par Claude le 22/12 (Mewen fait confiance).
+ * « Abduction au pendule » (24/12) : réglages de la notice Life Fitness « Multi-Hip » ; bassin et buste stables, revues d'études PMC4595911
+ * et PMC12372021.
  */
 export const DETAILS: Readonly<Record<string, string>> = {
   // Fessiers
@@ -29,6 +31,8 @@ export const DETAILS: Readonly<Record<string, string>> = {
     "Pied au centre de la plateforme, l'autre posé sur le cadre ou au sol. Descends tant que les fesses restent collées au siège, et ne verrouille pas le genou en haut.",
   'split-squat-bulgare':
     "Lacets du pied arrière posés sur un banc, pied avant assez loin pour que le genou reste au-dessus du pied en bas. Buste légèrement penché et descente lente : la jambe avant travaille, l'arrière sert seulement à l'équilibre.",
+  'abduction-pendule':
+    "Debout face à la machine, mains sur les poignées : règle la hanche qui travaille en face de l'axe qui tourne, et le rouleau à l'extérieur de la cuisse, juste au-dessus du genou. Écarte la jambe sur le côté sans pencher le buste (si tu dois te pencher, c'est trop lourd), puis change de jambe à la fin de la série.",
   'abduction-machine':
     "Appuis contre l'extérieur des genoux, dos au dossier ou buste un peu penché en avant (plus de fessiers). Écarte sans à-coup et retiens le retour : les plaques ne doivent pas claquer.",
   'kickback-poulie':

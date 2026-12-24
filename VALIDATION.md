@@ -29,6 +29,7 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P16 | Séance manquée : Oui, Non | Oui = décalée ; Non = sautée ; la question ne revient pas | OK |
 | P17 | Calendrier : mois, séance passée, séance prévue | Toutes les séances faites sont consultables, même deux le même jour | OK |
 | P45 | Calendrier : les 4 prochaines semaines (demande du 24/12) | Jours prévus en pointillés, toujours conformes aux règles ; ils bougent si les jours de salle, l'ordre ou la formule changent | OK |
+| P46 | Abduction au pendule (demande du 24/12) | Une jambe après l'autre, dans « Mes exercices » et dans les séances ; l'abduction machine reste dans la bibliothèque | OK |
 | P18 | Séance en plus | Séance de la zone choisie, comptée dans la semaine | OK |
 | P19 | Focus du jour | Séance changée comme annoncé, visible aussi dans le détail de la séance | OK |
 | P20 | Ma biche | Palier du jour, paliers atteints visibles, la suite cachée | OK |

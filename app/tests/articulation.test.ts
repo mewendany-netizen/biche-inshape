@@ -22,8 +22,8 @@ for (const m of sources.matchAll(new RegExp(`pressExo\\('([a-z0-9-]+)', ${chaine
   dessins.set(m[1] as string, (m[2] ?? m[3]) as string);
 
 describe('Moteur ↔ dessins', () => {
-  it('les 92 dessins sont lus', () => {
-    expect(dessins.size).toBe(92);
+  it('les 93 dessins sont lus', () => {
+    expect(dessins.size).toBe(93);
   });
   it('chaque exercice de la bibliothèque a son dessin, sous le même nom officiel', () => {
     for (const e of EXERCICES) {

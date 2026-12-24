@@ -1,4 +1,4 @@
-/** Les 76 exercices (onglets Zone fessiers, bras, dos, épaules, abdos, pecs). Un par ligne, comme un tableau. Les règles sont dans bibliotheque.ts. */
+/** Les 77 exercices (onglets Zone fessiers, bras, dos, épaules, abdos, pecs). Un par ligne, comme un tableau. Les règles sont dans bibliotheque.ts. */
 import type { Exercice } from './bibliotheque';
 import type { Equipement } from './charges';
 import type { Grammes } from './materiel';
@@ -53,7 +53,7 @@ function exo(d: Def, opts: { large?: boolean; abduction?: boolean; gros?: boolea
 
 // prettier-ignore
 export const EXERCICES: readonly Exercice[] = [
-  // ============================== FESSIERS (20) ==============================
+  // ============================== FESSIERS (21) ==============================
   exo({ id: 'rdl-halteres', nom: 'RDL haltères', zone: 'fessiers', equipement: H2(2), series: [3, 3], bas: 10, haut: 12, incontournable: true, muscles: ['fessiers', 'ischios'], remplacants: ['extension-45-fessiers'] }, { gros: true }),
   exo({ id: 'squat-gobelet', nom: 'Squat gobelet', zone: 'fessiers', equipement: CORPS({ nb: 1, kg: 4 }), series: [3, 3], bas: 10, haut: 12, muscles: ['fessiers', 'quadriceps'], remplacants: ['squat-machine'] }, { gros: true }),
   exo({ id: 'squat-machine', nom: 'Squat machine', zone: 'fessiers', equipement: MACHINE('squat-machine'), series: [3, 3], bas: 8, haut: 12, muscles: ['fessiers', 'quadriceps'], remplacants: ['presse-pieds-hauts', 'squat-gobelet'] }, { gros: true }),
@@ -66,7 +66,8 @@ export const EXERCICES: readonly Exercice[] = [
   exo({ id: 'fentes-arriere', nom: 'Fentes arrière', zone: 'fessiers', equipement: CORPS({ nb: 2, kg: 1 }), series: [3, 3], bas: 10, haut: 10, cote: 'jambe', muscles: ['fessiers', 'quadriceps'], remplacants: ['step-up-banc-bas'] }),
   exo({ id: 'presse-une-jambe', nom: 'Presse une jambe', zone: 'fessiers', equipement: MACHINE('presse'), series: [3, 3], bas: 10, haut: 12, cote: 'jambe', muscles: ['fessiers', 'quadriceps'], remplacants: ['split-squat-bulgare', 'step-up-banc-bas'] }, { gros: true }),
   exo({ id: 'split-squat-bulgare', nom: 'Split squat bulgare', zone: 'fessiers', equipement: CORPS({ nb: 2, kg: 1 }), series: [3, 3], bas: 8, haut: 12, cote: 'jambe', muscles: ['fessiers', 'quadriceps'], remplacants: ['fentes-arriere', 'step-up-banc-bas'] }, { gros: true }),
-  exo({ id: 'abduction-machine', nom: 'Abduction machine', zone: 'fessiers', equipement: MACHINE('abduction'), series: [3, 3], bas: 15, haut: 20, incontournable: true, muscles: ['fessiers'], remplacants: ['abduction-couchee-cote'], zeroUnEnReserve: true }, { abduction: true }),
+  exo({ id: 'abduction-pendule', nom: 'Abduction au pendule', zone: 'fessiers', equipement: MACHINE('pendule'), series: [3, 3], bas: 12, haut: 15, cote: 'jambe', incontournable: true, muscles: ['fessiers'], remplacants: ['abduction-couchee-cote', 'abduction-machine'], zeroUnEnReserve: true }, { abduction: true }),
+  exo({ id: 'abduction-machine', nom: 'Abduction machine', zone: 'fessiers', equipement: MACHINE('abduction'), series: [3, 3], bas: 15, haut: 20, muscles: ['fessiers'], remplacants: ['abduction-pendule', 'abduction-couchee-cote'], zeroUnEnReserve: true, statut: 'remplacant' }, { abduction: true }),
   exo({ id: 'kickback-poulie', nom: 'Kickback poulie', zone: 'fessiers', equipement: POULIE, series: [3, 3], bas: 12, haut: 15, cote: 'jambe', muscles: ['fessiers'], remplacants: ['extension-hanche-machine'], zeroUnEnReserve: true }),
   exo({ id: 'extension-hanche-machine', nom: 'Extension de hanche machine', zone: 'fessiers', equipement: MACHINE('extension-hanche'), series: [3, 3], bas: 12, haut: 15, muscles: ['fessiers'], remplacants: ['kickback-poulie'], zeroUnEnReserve: true }),
   exo({ id: 'extension-45-fessiers', nom: 'Extension 45° orientée fessiers', zone: 'fessiers', equipement: CORPS(null), series: [3, 3], bas: 10, haut: 15, muscles: ['fessiers'], remplacants: [], statut: 'remplacant' }),

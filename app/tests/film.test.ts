@@ -119,14 +119,14 @@ describe('Le petit film', () => {
 
   it('dropset : un écran juste après la dernière série (abduction, cycle 2)', () => {
     const app0 = nouvelleApp(DEPART);
-    const r = regle('abduction-machine', 14);
+    const r = regle('abduction-pendule', 14);
     // Abduction déjà calibrée, au cran 4 : une charge plus légère existe pour le dropset
     const app: EtatApp = {
       ...app0,
       etats: {
-        'abduction-machine': {
+        'abduction-pendule': {
           ...nouvelEtat(r, app0.materiel),
-          charge: { type: 'crans', machine: 'abduction', cran: 4 },
+          charge: { type: 'crans', machine: 'pendule', cran: 4 },
           cible: 15,
           phase: { nom: 'normal' },
         },
@@ -134,7 +134,7 @@ describe('Le petit film', () => {
     };
     const s = seance(14, 'fessiers-b');
     const f = nouveauFilm(app, s, 14, DEPART, 0);
-    const k = f.preparee.exos.findIndex((x) => x.item.exo === 'abduction-machine');
+    const k = f.preparee.exos.findIndex((x) => x.item.exo === 'abduction-pendule');
     expect(f.preparee.exos[k]?.dropset).not.toBeNull();
     const { etapes } = jouer(app, f);
     const i = etapes.findIndex((e) => e.t === 'dropset');

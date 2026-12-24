@@ -1,9 +1,11 @@
 /** Séances et volumes de chaque semaine. */
 import { describe, expect, it } from 'vitest';
 import { remplacant } from '../src/moteur/ajustements';
-import { type Zone, exercice, regle } from '../src/moteur/bibliotheque';
+import { type Zone, exercice, regle, reposDe } from '../src/moteur/bibliotheque';
 import { EXERCICES } from '../src/moteur/exercices';
+import { materielParDefaut } from '../src/moteur/materiel';
 import { semaineTractions, semaineType } from '../src/moteur/programme';
+import { nouvelEtat } from '../src/moteur/progression';
 import { CRITERES_AUCUN, type Seance, contexteSemaine } from '../src/moteur/seances';
 
 /** Volume direct par semaine, dans les catégories des tableaux du cahier des charges. */
@@ -33,11 +35,11 @@ const fessiersParSeance = (x: Seance) =>
     .reduce((n, i) => n + i.series, 0);
 
 describe('Bibliothèque', () => {
-  it('76 exercices : 20 fessiers, 14 bras, 12 dos, 9 épaules, 9 pecs, 12 abdos', () => {
+  it('77 exercices : 21 fessiers, 14 bras, 12 dos, 9 épaules, 9 pecs, 12 abdos', () => {
     const n = (z: Zone) => EXERCICES.filter((e) => e.zone === z).length;
-    expect(EXERCICES.length).toBe(76);
-    expect([n('fessiers'), n('bras'), n('dos'), n('epaules'), n('pecs'), n('abdos')]).toEqual([20, 14, 12, 9, 9, 12]);
-    expect(new Set(EXERCICES.map((e) => e.id)).size).toBe(76);
+    expect(EXERCICES.length).toBe(77);
+    expect([n('fessiers'), n('bras'), n('dos'), n('epaules'), n('pecs'), n('abdos')]).toEqual([21, 14, 12, 9, 9, 12]);
+    expect(new Set(EXERCICES.map((e) => e.id)).size).toBe(77);
   });
   it('chaque remplaçant existe', () => {
     for (const e of EXERCICES) for (const r of e.remplacants) expect(() => exercice(r), `${e.id} → ${r}`).not.toThrow();
@@ -52,8 +54,10 @@ describe('Bibliothèque', () => {
     expect(exercice('curl-incline-halteres').incrementLarge).toBe(true);
     expect(exercice('dips-assistes-machine').incrementLarge).toBe(false);
     expect(exercice('oiseau-machine').incrementLarge).toBe(true);
-    expect(exercice('abduction-machine').incrementLarge).toBe(false);
-    expect(exercice('abduction-machine').depassementLarge).toBe(true);
+    for (const id of ['abduction-pendule', 'abduction-machine']) {
+      expect(exercice(id).incrementLarge).toBe(false);
+      expect(exercice(id).depassementLarge).toBe(true);
+    }
     expect(exercice('rdl-halteres').grosExo).toBe(true);
     expect(exercice('kickback-poulie').grosExo).toBe(false);
   });
@@ -66,7 +70,7 @@ describe('Cycle 1 : séances et volumes des tableaux', () => {
       ['fessiers-a', 'lundi'],
       ['haut-du-corps', 'vendredi'],
     ]);
-    expect(ids(s[0] as Seance)).toEqual(['rdl-halteres', 'hip-thrust-machine', 'step-up-banc-bas', 'abduction-machine']);
+    expect(ids(s[0] as Seance)).toEqual(['rdl-halteres', 'hip-thrust-machine', 'step-up-banc-bas', 'abduction-pendule']);
     expect(volume(s)).toEqual({ fessiers: 8, biceps: 3, triceps: 3, dos: 4, arriere: 2, pecs: 2, cote: 2, developpe: 0, abdos: 2 });
     expect((s[1] as Seance).blocs.flatMap((b) => b.items).reduce((n, i) => n + i.series, 0)).toBe(18);
   });
@@ -119,13 +123,13 @@ describe('Cycle 1 : séances et volumes des tableaux', () => {
       'squat-machine',
       'kas-glute-bridge',
       'split-squat-bulgare',
-      'abduction-machine',
+      'abduction-pendule',
     ]);
     expect(ids(semaineType(contexteSemaine(9))[2] as Seance).slice(0, 4)).toEqual([
       'presse-pieds-hauts',
       'hip-thrust-machine',
       'split-squat-bulgare',
-      'abduction-machine',
+      'abduction-pendule',
     ]);
   });
   it('tractions les semaines impaires dès la semaine 3, tirage vertical les semaines paires', () => {
@@ -228,9 +232,9 @@ describe('Cycle 2', () => {
         .find((i) => i.exo === id);
     expect(it(18, 'hip-thrust-barre')?.tempoLent).toBe(true);
     expect(it(14, 'hip-thrust-barre')?.tempoLent).toBe(false);
-    expect(it(14, 'abduction-machine')?.dropset).toBe(true);
-    expect(it(18, 'abduction-machine')?.dropset).toBe(false);
-    expect(it(22, 'abduction-machine')?.dropset).toBe(true);
+    expect(it(14, 'abduction-pendule')?.dropset).toBe(true);
+    expect(it(18, 'abduction-pendule')?.dropset).toBe(false);
+    expect(it(22, 'abduction-pendule')?.dropset).toBe(true);
     expect(it(14, 'step-up-banc-bas')).toMatchObject({ leste: true, illustration: 'step-up-leste' });
     expect(it(22, 'split-squat-bulgare')).toMatchObject({ leste: true, illustration: 'split-squat-bulgare-leste', series: 3 });
   });
@@ -297,10 +301,32 @@ describe('Matériel absent de la salle', () => {
   });
 });
 
+describe('Abduction au pendule (décision du 24/12)', () => {
+  it('remplace partout l’abduction machine, qui reste dans la bibliothèque', () => {
+    for (const formule of [3, 4] as const)
+      for (let w = 1; w <= 25; w++) {
+        const tous = semaineType(contexteSemaine(w, { formule })).flatMap(ids);
+        expect(tous, `S${w}`).toContain('abduction-pendule');
+        expect(tous, `S${w}`).not.toContain('abduction-machine');
+      }
+    expect(exercice('abduction-machine').nom).toBe('Abduction machine');
+  });
+  it('12 à 15 par jambe, 1 min 30 de repos, départ au premier cran', () => {
+    const e = exercice('abduction-pendule');
+    expect([e.bas, e.haut, e.cote, reposDe(e.id)]).toEqual([12, 15, 'jambe', 90]);
+    const etat = nouvelEtat(regle(e.id, 1), materielParDefaut());
+    expect(etat).toMatchObject({ charge: { type: 'crans', machine: 'pendule', cran: 1 }, phase: { nom: 'calibrage' } });
+  });
+  it('pendule pris ou absent : la version au sol, sans matériel ; puis l’abduction machine', () => {
+    expect(remplacant('abduction-pendule', 5, new Set(), new Set())).toBe('abduction-couchee-cote');
+    expect(remplacant('abduction-pendule', 5, new Set(), new Set(['abduction-couchee-cote']))).toBe('abduction-machine');
+  });
+});
+
 describe('Semaine légère', () => {
   it('moitié des séries, pas de dropset', () => {
     const s = semaineType(contexteSemaine(14, { allegee: true }));
-    const abd = s.flatMap((x) => x.blocs.flatMap((b) => b.items)).find((i) => i.exo === 'abduction-machine');
+    const abd = s.flatMap((x) => x.blocs.flatMap((b) => b.items)).find((i) => i.exo === 'abduction-pendule');
     expect(abd).toMatchObject({ series: 2, dropset: false });
     expect(s.every((x) => x.allegee)).toBe(true);
   });

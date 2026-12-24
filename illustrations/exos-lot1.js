@@ -154,4 +154,41 @@
       });
     }
   });
+
+  // ------------------------------------------------------------------
+  // Abduction au pendule — vue de dos, debout face à la machine, une jambe après l'autre.
+  // L'axe du pendule est à la hauteur de la hanche ; le rouleau appuie sur l'extérieur de la cuisse, juste au-dessus du genou.
+  // ------------------------------------------------------------------
+  R.register({
+    id: 'abduction-pendule', nom: 'Abduction au pendule', lot, lotName, vue: 'dos',
+    consignes: ['Buste droit, bassin stable', 'Écarter sans élan', 'Contrôler le retour'],
+    tempo: R.TEMPO.std,
+    draw(p, ctx) {
+      const cx = 172, FLOOR = 241, hip = [cx + 13, 134], th = lerp(6, 34, p), monte = 24 * p;
+      const le = (x, y) => add(hip, R.rotv([x, y], -th));       // point fixé à la jambe qui travaille
+      const H = sd => [cx + sd * 40, 112];
+      return R.drawFront({ cx, floorY: FLOOR - 7, back: true, hl: ['gmed'], legs: { stand: true, abdR: th },
+        arms: { L: { E: [cx - 45, 104], H: H(-1) }, R: { E: [cx + 45, 104], H: H(1) } } }, {
+        bg() {
+          let s = Cue.floor(16, 344, FLOOR);
+          // pile de poids à crans, derrière elle pour nous
+          s += part([rrect(cx - 62, 14, 7, FLOOR - 14, 3), rrect(cx + 55, 14, 7, FLOOR - 14, 3), rrect(cx - 62, 10, 124, 9, 4)], C.metal);
+          s += part([rrect(cx - 3, 18, 6, 180, 2)], C.metal) + part([rrect(cx - 34, 166, 68, 62, 4), rrect(cx - 34, 130 - monte, 68, 34, 4)], C.metalDark);
+          for (const y of [141 - monte, 153 - monte, 178, 190, 202, 214]) s += R.line([cx - 33, y], [cx + 33, y], C.metal, 1.6);
+          // barre d'appui
+          s += part([...seg([cx - 58, 112], [cx + 58, 112], 7, 7)], C.metalDark);
+          // plateau où elle se tient
+          s += part([rrect(cx - 66, FLOOR - 6, 132, 6, 3)], C.metalDark);
+          // bras du pendule : axe à la hanche, puis le long de la cuisse
+          s += part([...seg(le(0, 0), le(36, 2), 11, 11), ...seg(le(36, 2), le(36, 42), 9, 9)], C.metal);
+          if (!ctx.mini) s += Cue.arc(hip, 120, 58, 28, 0.4);
+          return s;
+        },
+        legs() {
+          // rouleau contre l'extérieur de la cuisse
+          return part([...seg(le(36, 40), le(27, 40), 7, 7)], C.metalDark) + part([R.obox(le(21, 38), 34, 14, 90 - th, 7)], C.pad);
+        }
+      });
+    }
+  });
 })();

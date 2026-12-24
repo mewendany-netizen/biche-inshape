@@ -166,11 +166,15 @@ Les choix faits jusqu'ici sont aussi écrits dans le cahier des charges, onglet 
   - Règle des 48 h (décision de Mewen, 24/12) : les bras en fin de séance Fessiers ne comptent plus. Elle reste entre deux séances du haut
     du corps (Haut du corps, Tirage, Poussée, Bonus, séance en plus de bras). Dès qu'il y a autant de jours de salle que de séances,
     chaque séance a sa place (toutes les combinaisons testées).
+  - Abduction au pendule (24/12) : remplace l'abduction machine dans tout le programme (S1, puis Fessiers B). Une jambe après l'autre, 12 à 15
+    répétitions par jambe (au lieu de 15 à 20 : même fourchette que le kickback, l'autre exercice une jambe), mêmes séries, 1 min 30 de repos,
+    séance test au premier cran, machine « pendule » dans Mon matériel. Remplaçants : version au sol, puis abduction machine.
+    L'abduction machine garde ses réglages et reste dans la bibliothèque. 93e dessin.
   - Répétitions : inchangées (jusqu'à 20 pour bras, élévations, abductions). Limiter à 12 casserait la progression des petites charges.
 
 ## Versions
 
-- **1.2.0** (24/12, pas encore en ligne : attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; les séances prévues se
+- **1.2.0** (24/12, pas encore en ligne : attend l'accord de Mewen) : calendrier des 4 prochaines semaines ; abduction au pendule ; les séances prévues se
   replacent toutes seules quand l'ordre change, et les règles de repos comptent aussi d'une semaine à l'autre. Format des données inchangé.
 - **1.1.0** (23/12) : série « Test », repos de 1 min 30 au plus, durées recalculées, « Passer » sur tous les chronos, numéro de version
   affiché en bas des Réglages. Mise à jour essayée pour de vrai depuis la 1.0.0 : données et séance en cours gardées.

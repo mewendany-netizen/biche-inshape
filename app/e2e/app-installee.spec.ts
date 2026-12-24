@@ -58,7 +58,7 @@ test("P41 · sans réseau : l'app s'ouvre et marche", async ({ page }) => {
   const erreurs = ecouterErreurs(page);
   await page.goto(`${url}?date=2026-12-28`);
   await expect(bouton(page, 'Démarrer')).toBeVisible();
-  expect(await page.evaluate(() => (window as unknown as { Rig: { EXOS: unknown[] } }).Rig.EXOS.length)).toBe(92);
+  expect(await page.evaluate(() => (window as unknown as { Rig: { EXOS: unknown[] } }).Rig.EXOS.length)).toBe(93);
   expect(
     await page.evaluate(
       async () => (await document.fonts.ready, document.fonts.check('700 16px Nunito') && document.fonts.check('600 16px Fredoka')),

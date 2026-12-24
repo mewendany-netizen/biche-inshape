@@ -1,4 +1,5 @@
 import type { Charge } from '../../../moteur/charges';
+import { exercice } from '../../../moteur/bibliotheque';
 import { dropsetFait } from '../../../moteur/film';
 import { texteCharge } from '../../../moteur/textesCharges';
 import { BoutonPrincipal, Surtitre } from '../../composants';
@@ -24,7 +25,10 @@ export function Dropset({ film, aller, haut, feuilleQuitter }: PropsEtape) {
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
         <Tuile titre="Charge" valeur={charge(x.dropset)} jaune />
       </div>
-      <span style="font-size: 16px; font-weight: 700; color: #4F5659">Continue jusqu'à 0 ou 1 répétition en réserve. Une seule fois.</span>
+      <span style="font-size: 16px; font-weight: 700; color: #4F5659">
+        Continue jusqu'à 0 ou 1 répétition en réserve. Une seule fois
+        {exercice(x.item.exo).cote === 'aucun' ? '' : ', une jambe puis l’autre'}.
+      </span>
       <BoutonPrincipal onClick={() => aller(dropsetFait(film))} style="margin-top: auto">
         <Icone nom="check" taille={22} couleur="#FFFFFF" epaisseur={3} />
         Terminé
