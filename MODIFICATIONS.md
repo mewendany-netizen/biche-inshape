@@ -21,7 +21,7 @@ P05, P42… : parcours de `VALIDATION.md`, joués dans un vrai navigateur (`e2e/
 | S11 | 24/12 | Leg extension : jamais plus de 12 répétitions, quitte à mettre du poids | `moteur/progression.ts` (`sansDepassement`), `moteur/exercices.ts` | 8 à 12 ; pas de « 3 de plus » avant une hausse ; texte « Prochaine hausse » | `jambes.test.ts` | fait |
 | S12 | 24/12 | Triceps : la poulie d'abord, comme pour le rowing | `moteur/programme.ts` | Semaines 1-2 : poulie corde ; l'haltère arrive en semaine 3 avec sa séance test | `programme.test.ts` | fait |
 | S13 | 24/12 | Arrêter en cas de douleur, consulter si elle persiste | `ui/textes.ts` (`EN_CAS_DE_DOULEUR`) | « i », fiche, « Remplacer » : un seul texte | P48 | fait (la 2e moitié manquait) |
-| S14 | 24/12 | Leg curl de temps en temps (proposé à la relecture, accepté par Mewen) | `moteur/programme.ts` (`jambes`), `moteur/exercices.ts` | Fin de Fessiers B, semaines 6, 9, 15, 18, 21, 24 ; zone « Jambes » ; + 5 min ; séance test au premier cran ; reste du programme identique | `jambes.test.ts`, P47 | fait |
+| S14 | 24/12 | Leg curl de temps en temps (proposé à la relecture, accepté par Mewen) | `moteur/programme.ts` (`jambes`), `moteur/exercices.ts` | Fin de Fessiers B, semaines 6, 9, 15, 18, 21, 24 ; zone « Jambes » ; + 5 min ; séance test au premier cran ; charge déjà réglée à la main gardée ; « Pas disponible » : retiré ; semaine légère : 1 série ; jamais dans une séance en plus ; reste du programme identique | `jambes.test.ts`, P47 | fait |
 
 ## 2. Demandes sur l'app
 
@@ -49,7 +49,7 @@ P05, P42… : parcours de `VALIDATION.md`, joués dans un vrai navigateur (`e2e/
 | C5 | Cahier : 48 h entre toutes les séances avec des bras | Seulement entre deux séances du haut du corps (S7) |
 | C6 | Cahier : abduction machine incontournable | Abduction au pendule (S8) |
 | C7 | Cahier : extension haltère et rowing haltère dès la semaine 1 | Poulie en semaines 1-2 (S9, S12) |
-| C8 | « Attends mon accord avant de téléverser » | 24/12 : accord pour envoyer sur GitHub et fusionner dans `main`. La mise en ligne reste une décision à part |
+| C8 | « Attends mon accord avant de téléverser » | 24/12 : accord pour envoyer sur GitHub et fusionner dans `main`. La mise en ligne reste une décision à part ; accordée le 25/12 pour la 1.2.0 |
 
 ## 4. Corrigé pendant cette relecture
 

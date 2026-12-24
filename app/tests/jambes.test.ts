@@ -4,9 +4,11 @@ import { remplacant } from '../src/moteur/ajustements';
 import { type Zone, PRIORITE_ZONES, exercice, regle, reposDe } from '../src/moteur/bibliotheque';
 import { mesure } from '../src/moteur/charges';
 import { dureeEstimee } from '../src/moteur/duree';
-import { nouvelleApp } from '../src/moteur/etat';
+import { type EtatApp, nouvelleApp } from '../src/moteur/etat';
 import { zonesFocusPossibles, appliquerFocus } from '../src/moteur/focus';
 import { avecMachine, materielParDefaut } from '../src/moteur/materiel';
+import { preparer } from '../src/moteur/preparation';
+import { changerMateriel, corrigerChargeExo } from '../src/moteur/reglages';
 import { planDeLaSemaine } from '../src/moteur/plan';
 import { semaineType } from '../src/moteur/programme';
 import { type EtatExo, cloturer, demarrer, estTermine, nouvelEtat, serieCourante, valider } from '../src/moteur/progression';
@@ -203,5 +205,50 @@ describe('Leg extension : jamais plus de 12 répétitions (demande du 24/12)', (
       if (cran > 2)
         expect(mesure(e.charge, m), `cran ${cran}`).toBeGreaterThan(mesure({ type: 'crans', machine: 'leg-extension', cran }, m));
     }
+  });
+});
+
+describe('Leg curl : cas limites (24/12)', () => {
+  const fb = (app: EtatApp, w: number) => seancesDeLaSemaine(app, jour(w)).find((x) => x.id === 'fessiers-b')!;
+  const vecu = (w: number, app = nouvelleApp(D)) => {
+    let a = app;
+    for (let k = 1; k <= w; k++) a = fairePlan(a, jour(k), jour(k, 6));
+    return a;
+  };
+  it('une charge réglée à la main avec l’ancienne version est reprise telle quelle, sans séance test', () => {
+    let app = corrigerChargeExo(vecu(5), 'leg-curl', { type: 'crans', machine: 'leg-curl', cran: 4 }, jour(5));
+    app = fairePlan(app, jour(6), jour(6, 3));
+    const x = preparer(app, fb(app, 6), 6, jour(6, 4)).exos.at(-1)!;
+    expect(x.item.exo).toBe('leg-curl');
+    expect(x.deroulement.calibrage).toBe(false);
+    expect(x.deroulement.series.map((s) => [s.charge, s.cible])).toEqual([
+      [{ type: 'crans', machine: 'leg-curl', cran: 4 }, 10],
+      [{ type: 'crans', machine: 'leg-curl', cran: 4 }, 10],
+    ]);
+  });
+  it('déjà « Pas disponible » : jamais proposé, et la séance garde sa durée', () => {
+    const app = { ...vecu(5), indisponibles: ['leg-curl'] };
+    expect(ids(fb(app, 6))).not.toContain('leg-curl');
+    expect(dureeEstimee(fb(app, 6), 6, 4)).toBe(45);
+  });
+  it('d’une série à l’autre, la charge ne monte jamais de plus d’un cran', () => {
+    for (const profil of PROFILS)
+      for (const p of parcourir(profil, 7).passages.get('leg-curl') ?? []) {
+        const crans = p.series.map((s) => (s.charge.type === 'crans' ? s.charge.cran : 0));
+        for (let k = 1; k < crans.length; k++) expect((crans[k] as number) - (crans[k - 1] as number)).toBeLessThanOrEqual(1);
+      }
+  }, 60_000);
+  it('machine déclarée à disques : séance test relancée, au plus léger', () => {
+    const app = vecu(6);
+    expect(app.etats['leg-curl']).toBeDefined();
+    const m = avecMachine(app.materiel, 'leg-curl', { type: 'disques', vide: null });
+    const apres = changerMateriel(app, m, 7).etats['leg-curl']!;
+    expect([apres.phase.nom, texteCharge(apres.charge, m)]).toEqual(['calibrage', 'Machine à vide']);
+  });
+  it('semaine légère : 1 série ; séance en plus « Fessiers » et focus : jamais', () => {
+    const allegee = semaineType(contexteSemaine(6, { allegee: true })).find((x) => x.id === 'fessiers-b')!;
+    expect(allegee.blocs.at(-1)!.items).toMatchObject([{ exo: 'leg-curl', series: 1 }]);
+    const app = vecu(5);
+    for (const { choix } of CHOIX_EN_PLUS) expect(ids(seanceEnPlus(app, jour(6), choix)), choix).not.toContain('leg-curl');
   });
 });

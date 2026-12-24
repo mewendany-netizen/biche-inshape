@@ -65,7 +65,7 @@ Statuts : non testé · OK · KO. Un test par parcours, dans `app/e2e/` (le num�
 | P42 | Une nouvelle version est mise en ligne | Elle sert à l'ouverture suivante, données gardées, jamais d'écran blanc | OK |
 | P43 | Autres tailles de téléphone | Rien ne dépasse, bouton principal visible | OK |
 
-Depuis le 24/12 : 49 parcours, 116 tests dans le navigateur, 246 tests des règles, tous OK.
+Depuis le 25/12 : 49 parcours, 116 tests dans le navigateur, 251 tests des règles, tous OK.
 Le 23/12 : 44 parcours, 100 tests, tous OK.
 Statuts après corrections (22/12) : 43 parcours OK sur 43, 92 tests. Avant : 12 KO.
 
