@@ -54,7 +54,8 @@ export function FicheExo(p: { exo: string }) {
           <p style="margin: 10px 0 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #2D3436">{detail(e.id)}</p>
           <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; font-weight: 600; line-height: 1.45; color: #4F5659">
             <li>
-              {texteSeries(e.id, e.series[0] === e.series[1] ? String(e.series[0]) : e.series.join(' à '))}, repos {minSec(reposDe(e.id))}.
+              {texteSeries(e.id, e.series[0] === e.series[1] ? String(e.series[0]) : e.series.join(' à '), semaine)}, repos{' '}
+              {minSec(reposDe(e.id))}.
             </li>
             <li>Muscles : {e.muscles.map((x) => NOM_MUSCLE[x].toLowerCase()).join(', ')}.</li>
             {e.incontournable && <li>Incontournable ⭐ : il reste dans le programme.</li>}

@@ -385,7 +385,7 @@ test('P12 · le « i » pendant la séance', async ({ page }) => {
   const f = page.getByRole('dialog');
   await expect(f.getByText('Cuisses bien calées sous les boudins')).toBeVisible();
   await expect(f.getByRole('img', { name: 'Position de départ' })).toBeVisible();
-  await expect(f.getByText(/2 séries de 8 à 12/)).toBeVisible();
+  await expect(f.getByText(/2 séries de 10 à 12/)).toBeVisible(); // dos et pecs : 10 à 12 en semaines 1-2
   await bouton(page, 'Compris').click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });

@@ -119,7 +119,9 @@ export function Serie({ film, aller, haut, feuilleQuitter }: PropsEtape) {
           <LienDiscret onClick={() => corriger(jeNaiPasPlusFin(app, true, film.date))}>Je n'ai pas d'élastique plus fin</LienDiscret>
         )}
       </div>
-      {infos && <FeuilleInfos x={x} reserve={film.preparee.seance.reserve} onFermer={() => setInfos(false)} />}
+      {infos && (
+        <FeuilleInfos x={x} semaine={film.preparee.semaine} reserve={film.preparee.seance.reserve} onFermer={() => setInfos(false)} />
+      )}
       {remplacer && <FeuilleRemplacer film={film} k={k} aller={aller} onFermer={() => setRemplacer(false)} />}
     </EtapeChronometree>
   );

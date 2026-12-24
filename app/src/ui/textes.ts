@@ -1,5 +1,5 @@
 /** Textes courts communs aux écrans : noms, durées, répétitions. */
-import { type Exercice, type Muscle, type Zone, exercice } from '../moteur/bibliotheque';
+import { type Exercice, type Muscle, type Zone, exercice, regle } from '../moteur/bibliotheque';
 import { type Recap } from '../moteur/recap';
 
 export const NOM_ZONE_COURT: Record<Zone, string> = {
@@ -53,10 +53,11 @@ export function texteCible(exo: string, cible: number): string {
   return `${cible}${PAR_COTE[e.cote] || ' reps'}`;
 }
 
-/** « 2 séries de 8 à 12 répétitions par jambe », « 2 séries de 20 à 40 s par côté ». */
-export function texteSeries(exo: string, series: string): string {
+/** Les séries, avec la fourchette de la semaine : « 2 séries de 8 à 12 répétitions par jambe », « 2 séries de 20 à 40 s par côté ». */
+export function texteSeries(exo: string, series: string, semaine: number): string {
   const e = exercice(exo);
-  return `${series} séries de ${e.bas} à ${e.haut} ${e.unite === 'secondes' ? 's' : 'répétitions'}${PAR_COTE[e.cote]}`;
+  const { bas, haut } = regle(exo, semaine);
+  return `${series} série${series === '1' ? '' : 's'} de ${bas} à ${haut} ${e.unite === 'secondes' ? 's' : 'répétitions'}${PAR_COTE[e.cote]}`;
 }
 
 /** Titre de la tuile des répétitions : « Reps », « Par jambe », « Durée ». */

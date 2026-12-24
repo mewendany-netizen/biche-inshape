@@ -105,6 +105,7 @@ Puis `npx playwright test --project=chromium` : **88 tests, 66 réussis, 22 éch
 | G12 | P16 | Une séance faite un autre jour que prévu (ou en plus) ne faisait pas bouger la suite : bras proposés deux jours de suite. | corrigé |
 | G13 | P16 | Les règles ne regardaient pas la semaine d'avant : fessiers possibles le dimanche puis le lundi. | corrigé |
 | G14 | P11 | Après « Passer cet exercice » : l'exercice suivant perdait ses séries d'approche, le finisher son écran, et l'essai de traction n'était pas proposé. Trouvé à la relecture du 24/12. | corrigé |
+| G15 | P12, P28 | Semaines 1-2 : le « i » et la fiche annonçaient 8 à 12 répétitions pour le dos et les pecs, alors que la séance en demande 10 à 12. Et « 1 séries ». Trouvé à la relecture du 24/12. | corrigé |
 
 ### Cosmétiques (notés, pas corrigés)
 

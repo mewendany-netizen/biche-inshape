@@ -28,7 +28,7 @@ import { niveauRecap, recapDeLaSemaine } from '../src/moteur/recap';
 import { type Seance, contexteSemaine, zonesDeLaSeance } from '../src/moteur/seances';
 import { seancesDeLaSemaine, semaineReelle } from '../src/moteur/semaine';
 import { CITATIONS, citation } from '../src/ui/donnees/citations';
-import { texteCible, texteDuree } from '../src/ui/textes';
+import { texteCible, texteDuree, texteSeries } from '../src/ui/textes';
 import { fairePlan } from './scenarios';
 
 const DEPART = '2026-12-07';
@@ -247,6 +247,14 @@ describe('« Passer cet exercice » (aucun remplaçant possible)', () => {
 });
 
 describe('Calculs des écrans', () => {
+  it('fourchette affichée : celle de la semaine, et « 1 série » sans s', () => {
+    expect(texteSeries('tirage-vertical', '2', 1)).toBe('2 séries de 10 à 12 répétitions');
+    expect(texteSeries('tirage-vertical', '4', 3)).toBe('4 séries de 8 à 12 répétitions');
+    expect(texteSeries('dead-bug', '1', 5)).toBe('1 série de 8 à 12 répétitions par côté');
+    expect(texteSeries('gainage-lateral', '2', 2)).toBe('2 séries de 20 à 40 s par côté');
+    expect(texteSeries('leg-extension', '2', 4)).toBe('2 séries de 8 à 12 répétitions');
+  });
+
   it('durées estimées : cahier des charges, moins le repos gagné (1 min 30 au plus, décision du 23/12)', () => {
     expect(dureeEstimee(seance(1, 'fessiers-a'), 1, 4)).toBe(45);
     expect(dureeEstimee(seance(5, 'fessiers-a'), 5, 4)).toBe(45);
