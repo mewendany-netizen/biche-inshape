@@ -12,7 +12,7 @@ import { useCtx } from '../contexte';
 import { minSec } from '../dates';
 import { detail } from '../donnees/details';
 import { Dessin, ZoneDessin, consignes } from '../images';
-import { NOM_MUSCLE } from '../textes';
+import { EN_CAS_DE_DOULEUR, NOM_MUSCLE } from '../textes';
 
 export function FicheExo(p: { exo: string }) {
   const { app, jourProgramme, maj, aller } = useCtx();
@@ -61,7 +61,8 @@ export function FicheExo(p: { exo: string }) {
             </li>
             <li>Muscles : {e.muscles.map((x) => NOM_MUSCLE[x].toLowerCase()).join(', ')}.</li>
             {e.incontournable && <li>Incontournable ⭐ : il reste dans le programme.</li>}
-            <li>Souffle pendant l'effort. Douleur articulaire : arrête et remplace l'exercice.</li>
+            <li>Souffle pendant l'effort.</li>
+            <li>{EN_CAS_DE_DOULEUR}</li>
           </ul>
         </details>
         {machine && e.equipement.type === 'machine' && (

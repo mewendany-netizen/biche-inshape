@@ -493,3 +493,18 @@ for (const [nom, id, titre, consigne, muscle] of [
     await expect.poll(async () => (await lire(page)).indisponibles).toEqual([id]);
   });
 }
+
+test('P48 · en cas de douleur : arrêter, remplacer, consulter si elle persiste (« i », fiche, « Remplacer »)', async ({ page }) => {
+  const conseil = /arrête et remplace l'exercice\. Si elle persiste, consulte un médecin ou un kiné/;
+  await ouvrir(page, scenario('en-seance'));
+  await bouton(page, "Plus d'infos").click();
+  await expect(page.getByText(conseil)).toBeVisible();
+  await bouton(page, 'Compris').click();
+  await bouton(page, 'Remplacer').click();
+  await expect(page.getByText(conseil)).toBeVisible();
+  await ouvrir(page, scenario('semaine-2-mercredi'));
+  await page.getByRole('navigation').getByText('Exercices').click();
+  await bouton(page, /RDL haltères/).click();
+  await page.getByText('i · Plus de détails').click();
+  await expect(page.getByText(conseil)).toBeVisible();
+});

@@ -4,6 +4,7 @@ import { BoutonPrincipal, Consignes, Feuille } from '../../composants';
 import { minSec } from '../../dates';
 import { detail } from '../../donnees/details';
 import { Dessin, consignes } from '../../images';
+import { EN_CAS_DE_DOULEUR } from '../../textes';
 
 /** Le bouton « i » : la fiche complète de l'exercice, sans quitter la séance. */
 export function FeuilleInfos(p: { x: ExoPrepare; reserve: string; onFermer: () => void }) {
@@ -33,7 +34,7 @@ export function FeuilleInfos(p: { x: ExoPrepare; reserve: string; onFermer: () =
         </li>
         {p.x.item.tempoLent && <li>Tempo lent : descente en 3 secondes.</li>}
         <li>Souffle pendant l'effort.</li>
-        <li>Douleur articulaire : arrête et appuie sur « Remplacer ».</li>
+        <li>{EN_CAS_DE_DOULEUR}</li>
       </ul>
       <BoutonPrincipal onClick={p.onFermer}>Compris</BoutonPrincipal>
     </Feuille>

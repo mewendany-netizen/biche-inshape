@@ -4,6 +4,7 @@ import type { ExoPrepare } from '../../../moteur/preparation';
 import { type MotifRemplacement, pasDisponible, proposerPasDisponible } from '../../../moteur/remplacement';
 import { BoutonPrincipal, BoutonSecondaire, Feuille } from '../../composants';
 import { useCtx } from '../../contexte';
+import { EN_CAS_DE_DOULEUR } from '../../textes';
 import { nomExo } from './morceaux';
 
 /** « Remplacer » : la raison, puis l'app choisit l'exercice ; sans remplaçant, on peut le passer. */
@@ -47,6 +48,7 @@ export function FeuilleRemplacer(p: { film: Film; k: number; aller: (f: Film) =>
           {proposerPasDisponible(app, x.item.exo) && (
             <BoutonSecondaire onClick={() => choisir('absent')}>Pas disponible dans ma salle</BoutonSecondaire>
           )}
+          <span style="font-size: 14px; font-weight: 700; color: #4F5659">{EN_CAS_DE_DOULEUR}</span>
         </>
       )}
     </Feuille>

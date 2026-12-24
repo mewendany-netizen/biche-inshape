@@ -26,6 +26,9 @@ export const NOM_MUSCLE: Record<Muscle, string> = {
   mollets: 'Mollets',
 };
 
+/** Le conseil en cas de douleur : le même dans le « i », la fiche et « Remplacer ». */
+export const EN_CAS_DE_DOULEUR = "Douleur articulaire : arrête et remplace l'exercice. Si elle persiste, consulte un médecin ou un kiné.";
+
 /** « ≈ 50 min », « ≈ 1 h 10 » */
 export function texteDuree(min: number): string {
   if (min < 60) return `≈ ${min} min`;
